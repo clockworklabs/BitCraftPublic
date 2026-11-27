@@ -79,29 +79,32 @@ impl VaultState {
                         ctx.db.player_prefs_state().entity_id().update(prefs);
                     }
 
-                    // Create location-less deployable
+                    // Reuse an owned deployable of this type, or create a location-less one.
                     let deployable_description = ctx
                         .db
                         .deployable_desc()
                         .deploy_from_collectible_id()
                         .find(collectible_desc.id)
                         .unwrap();
-                    let username = PlayerState::username_by_id(ctx, self.entity_id).unwrap();
                     let deployable = ctx
                         .db
                         .deployable_state_v2()
-                        .try_insert(DeployableStateV2 {
-                            entity_id: game_state::create_entity(ctx),
-                            owner_id: self.entity_id,
-                            claim_entity_id: 0,
-                            direction: 0,
-                            deployable_description_id: deployable_description.id,
-                            appearance_override_id: 0,
-                            nickname: format!("{}'s {}", username, deployable_description.name),
-                            hidden: false,
-                        })
-                        .ok()
-                        .unwrap();
+                        .owner_id()
+                        .filter(self.entity_id)
+                        .find(|deployable| deployable.deployable_description_id == deployable_description.id)
+                        .unwrap_or_else(|| {
+                            let username = PlayerState::username_by_id(ctx, self.entity_id).unwrap();
+                            ctx.db.deployable_state_v2().insert(DeployableStateV2 {
+                                entity_id: game_state::create_entity(ctx),
+                                owner_id: self.entity_id,
+                                claim_entity_id: 0,
+                                direction: 0,
+                                deployable_description_id: deployable_description.id,
+                                appearance_override_id: 0,
+                                nickname: format!("{}'s {}", username, deployable_description.name),
+                                hidden: false,
+                            })
+                        });
 
                     let _ = ctx.db.deployable_collectible_state().try_insert(DeployableCollectibleState {
                         owner_entity_id: self.entity_id,

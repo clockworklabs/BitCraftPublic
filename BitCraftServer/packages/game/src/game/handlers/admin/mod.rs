@@ -31,6 +31,7 @@ pub mod admin_npc_helpers;
 pub mod admin_onboarding_reducers;
 pub mod admin_patch_housing_costs;
 pub mod admin_quests;
+pub mod admin_recount_resources;
 pub mod admin_region_moderation_config;
 pub mod admin_remove_collectible;
 pub mod admin_rename_building;

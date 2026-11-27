@@ -1802,6 +1802,7 @@ pub struct ClosedListingState {
 pub struct DistantVisibleEntity {
     #[primary_key]
     pub entity_id: u64,
+    #[index(btree)]
     pub chunk_index: u64, //Needed because we can't double join or do a where on the left table when joining
 }
 

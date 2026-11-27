@@ -34,6 +34,14 @@ use crate::{
 
 use spacetimedb::{log, ReducerContext, Table};
 
+fn scale_clearing_damage(damage: i32, clear_from_claim: bool, multiplier: f32) -> i32 {
+    if clear_from_claim {
+        (damage as f32 * multiplier).round() as i32
+    } else {
+        damage
+    }
+}
+
 fn apply_self_buffs(ctx: &ReducerContext, actor_id: u64, self_buffs: &[PlaceableSelfBuffChance]) -> Result<(), String> {
     for self_buff in self_buffs {
         if ctx.rng().gen_range(0.0..=1.0) <= self_buff.chance {
@@ -325,9 +333,18 @@ fn reduce_with_options(
         return Err("You don't have permission to forage on this claim.".into());
     }
 
-    if request.clear_from_claim && claim_helper::get_claim_on_tile(ctx, coordinates).is_none() {
-        return Err("You can only clear a resource on a claim".into());
-    }
+    let destroy_multiplier = if request.clear_from_claim {
+        let claim_tile = claim_helper::get_claim_on_tile(ctx, coordinates)
+            .ok_or_else(|| "You can only clear a resource on a claim".to_string())?;
+        ctx.db
+            .claim_tech_state()
+            .entity_id()
+            .find(claim_tile.claim_id)
+            .map(|techs| techs.destroy_multiplier(ctx))
+            .unwrap_or(1.0)
+    } else {
+        1.0
+    };
 
     // Validate Tool Requirement
     let skill_power = match recipe.get_skill_type() {
@@ -465,6 +482,7 @@ fn reduce_with_options(
                 let bonus_damage = profession_hit_bonus_damage.unwrap_or(0);
                 let base_damage = (tool_power.round() as i32).saturating_add(bonus_damage);
                 let damage = ((tool_power * crit_multiplier).round() as i32).saturating_add(bonus_damage);
+                let damage = scale_clearing_damage(damage, request.clear_from_claim, destroy_multiplier);
 
                 let experience_damage_output = i32::min(deposit_health.health, base_damage);
                 let damage_output = i32::min(deposit_health.health, damage);
@@ -737,4 +755,34 @@ fn validate_tile(
         return false;
     }
     true
+}
+
+#[cfg(test)]
+mod clearing_damage_tests {
+    use super::scale_clearing_damage;
+
+    #[test]
+    fn extraction_never_uses_claim_multiplier() {
+        assert_eq!(scale_clearing_damage(37, false, 7.25), 37);
+    }
+
+    #[test]
+    fn default_preserves_clearing_damage() {
+        assert_eq!(scale_clearing_damage(37, true, 1.0), 37);
+    }
+
+    #[test]
+    fn starter_and_settlement_values_scale_final_damage() {
+        assert_eq!(scale_clearing_damage(20, true, 1.25), 25);
+        assert_eq!(scale_clearing_damage(20, true, 2.0), 40);
+        assert_eq!(scale_clearing_damage(20, true, 2.75), 55);
+        assert_eq!(scale_clearing_damage(20, true, 7.25), 145);
+    }
+
+    #[test]
+    fn fractional_damage_rounds_and_large_damage_saturates() {
+        assert_eq!(scale_clearing_damage(10, true, 1.25), 13);
+        assert_eq!(scale_clearing_damage(0, true, 7.25), 0);
+        assert_eq!(scale_clearing_damage(i32::MAX, true, 7.25), i32::MAX);
+    }
 }

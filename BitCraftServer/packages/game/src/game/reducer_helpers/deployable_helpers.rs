@@ -570,10 +570,11 @@ pub fn deactivate_deployable_collectible(
     // Deactivate deployable collectible
     let mut vault = unwrap_or_err!(ctx.db.vault_state().entity_id().find(actor_id), "Player has no vault");
     let collectible_id = deployable_desc.deploy_from_collectible_id;
-    let collectible = unwrap_or_err!(
-        vault.collectibles.iter_mut().find(|c| c.id == collectible_id),
-        "You don't own the right collectible"
-    );
+    let Some(collectible) = vault.collectibles.iter_mut().find(|c| c.id == collectible_id) else {
+        // Static data fixes can leave a deployed entity pointing to an unowned collectible.
+        // Allow it to be despawned without changing the vault.
+        return Ok(());
+    };
 
     if !dry_run {
         collectible.activated = false;

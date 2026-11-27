@@ -2379,6 +2379,8 @@ pub struct ClaimTechDesc {
     pub blocking_claim_techs: Option<Vec<i32>>,
     #[default(false)]
     pub not_shown_in_ui: bool,
+    #[default(1.0f32)]
+    pub destroy_multiplier: f32,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, spacetimedb::SpacetimeType)]

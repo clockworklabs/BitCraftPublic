@@ -91,7 +91,7 @@ impl ResourceState {
         } else {
             ctx.db.resource_count().insert(ResourceCount {
                 resource_id,
-                num_in_world: 0,
+                num_in_world: 1,
             });
         };
         Ok(())
@@ -222,6 +222,14 @@ impl ResourceState {
         if !ctx.db.resource_state().entity_id().delete(self.entity_id) {
             return false;
         }
+        let mut count = ctx
+            .db
+            .resource_count()
+            .resource_id()
+            .find(self.resource_id)
+            .unwrap_or_else(|| panic!("No ResourceCount for resource_id: {}", self.resource_id));
+        count.num_in_world -= 1;
+        ctx.db.resource_count().resource_id().update(count);
         ctx.db.light_source_state().entity_id().delete(self.entity_id);
         delete_footprint(ctx, self.entity_id);
         AttachedHerdsState::delete(ctx, self.entity_id);
@@ -545,9 +553,7 @@ impl ResourceState {
             direction_index,
         };
 
-        // We do not want to use insert_one so that type of resource isn't added to the eco-system
-        // and considered for the resources regen
-        ctx.db.resource_state().try_insert(deposit_state)?;
+        Self::insert_one(ctx, deposit_state)?;
         Self::insert_light_source_state(ctx, entity_id, resource.light_radius);
 
         let health_state = ResourceHealthState { entity_id, health };

@@ -5,6 +5,7 @@ pub mod admin_broadcast;
 pub mod admin_clean_sieges;
 pub mod admin_create_direct_chat_message;
 pub mod admin_create_player_report;
+pub mod admin_deduct_shards;
 pub mod admin_delete_moderation_action_log_entry;
 pub mod admin_grant_shards;
 pub mod admin_log_moderation_action;

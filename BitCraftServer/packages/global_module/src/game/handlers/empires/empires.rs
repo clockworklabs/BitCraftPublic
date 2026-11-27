@@ -3,7 +3,7 @@ use crate::game::handlers::authentication::has_role;
 use crate::game::reducer_helpers::timer_helpers::now_plus_secs;
 use crate::game::reducer_helpers::user_text_input_helpers::{is_user_text_input_valid, sanitize_user_inputs};
 use crate::inter_module::send_inter_module_message;
-use crate::messages::authentication::Role;
+use crate::messages::authentication::{Role, ServerIdentity};
 use crate::messages::components::*;
 use crate::messages::global::{player_shard_state, user_region_state, PlayerVoteState, PlayerVoteType};
 use crate::messages::inter_module::{MessageContentsV5, OnEmpireBuildingDeletedMsg, OnPlayerLeftEmpireMsg};
@@ -445,13 +445,15 @@ pub fn empire_set_player_rank(ctx: &ReducerContext, request: EmpireSetPlayerRank
             .empire_entity_id()
             .filter(player_data.empire_entity_id)
             .count();
-        let mut maximum_count = 0;
-        for entry in ctx.db.empire_territory_desc().iter() {
-            if controlled_chunks < entry.chunks as usize {
-                break;
-            }
-            maximum_count = entry.ranks[target_rank as usize];
-        }
+        // Table scans are not ordered by territory size. Match the highest unlocked tier.
+        let maximum_count = ctx
+            .db
+            .empire_territory_desc()
+            .iter()
+            .filter(|entry| entry.chunks as usize <= controlled_chunks)
+            .max_by_key(|entry| entry.chunks)
+            .map(|entry| entry.ranks[target_rank as usize])
+            .unwrap_or(0);
         let current_count = ctx
             .db
             .empire_player_data_state()
@@ -598,9 +600,7 @@ pub fn empire_craft_supplies_scheduled(ctx: &ReducerContext, timer: EmpireCraftS
 #[spacetimedb::reducer]
 #[feature_gate("craft")]
 pub fn empire_craft_supplies(ctx: &ReducerContext, foundry_entity_id: u64) -> Result<(), String> {
-    if !has_role(ctx, &ctx.sender(), Role::Admin) {
-        return Err("Invalid permissions".into());
-    }
+    ServerIdentity::validate_server_or_admin(ctx)?;
 
     let mut foundry = unwrap_or_err!(
         ctx.db.empire_foundry_state().entity_id().find(foundry_entity_id),

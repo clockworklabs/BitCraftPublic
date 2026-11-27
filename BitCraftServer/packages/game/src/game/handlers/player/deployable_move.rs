@@ -2,6 +2,7 @@ use crate::game::game_state::{game_state_filters, wind_system};
 use crate::game::handlers::authentication::has_role_no_dev;
 use crate::game::reducer_helpers;
 use crate::messages::authentication::Role;
+use crate::messages::events::*;
 use crate::messages::util::FloatHexTileMessage;
 use crate::{
     game::{
@@ -11,7 +12,6 @@ use crate::{
     messages::{action_request::PlayerDeployableMoveRequest, components::*, static_data::*},
     unwrap_or_err,
 };
-use crate::messages::events::*;
 use bitcraft_macro::feature_gate;
 use spacetimedb::{ReducerContext, Table};
 
@@ -26,10 +26,7 @@ pub fn deployable_move(ctx: &ReducerContext, request: PlayerDeployableMoveReques
 
     PlayerTimestampState::refresh(ctx, actor_id, ctx.timestamp);
 
-    let mounting = unwrap_or_err!(
-        ctx.db.mounting_state().entity_id().find(actor_id),
-        "Player is not in a deployable!"
-    ); //*DEPLOYABLE*//
+    let mounting = unwrap_or_err!(ctx.db.mounting_state().entity_id().find(actor_id), "Player is not in a deployable!"); //*DEPLOYABLE*//
 
     if mounting.deployable_slot != 0 {
         return Err("Player is not the one controlling the deployable".into());
@@ -76,11 +73,7 @@ pub fn deployable_move(ctx: &ReducerContext, request: PlayerDeployableMoveReques
         "Invalid deployable type"
     );
 
-    let water_body_type = if terrain_start.is_submerged() {
-        terrain_start.water_body_type
-    } else {
-        SurfaceType::Ground as u8
-    };
+    let water_body_type = get_move_surface_type(desc.deployable_type, &terrain_prev);
     let speed = game_state_filters::get_speed_on_water_type(&desc.speed, water_body_type, None, false);
 
     if !has_role_no_dev(ctx, &ctx.sender(), Role::Gm) {
@@ -173,6 +166,17 @@ pub fn deployable_move(ctx: &ReducerContext, request: PlayerDeployableMoveReques
         is_follow: false,
     });
     Ok(())
+}
+
+fn get_move_surface_type(deployable_type: DeployableType, terrain: &TerrainCell) -> u8 {
+    if !terrain.is_submerged() {
+        return SurfaceType::Ground as u8;
+    }
+    if deployable_type == DeployableType::Mount && !terrain.player_should_swim() {
+        return SurfaceType::Ground as u8;
+    }
+
+    terrain.water_body_type
 }
 
 #[expect(clippy::too_many_arguments, reason = "pre-existing signature, left as is when clippy was enabled")]
