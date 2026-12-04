@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e40de6d0c2448d1ae4d9178ab0d621a, type: 3}
+  m_Name: PlaceableInteraction_SilkmothCocoon-Harvest
+  m_EditorClassIdentifier: 
+  id: 880675277
+  placeable: {fileID: 11400000, guid: de428aed301263c469c14a2c603a68a7, type: 2}
+  verbPhrase: Harvest
+  requiredKnowledges: []
+  blockingKnowledges: []
+  consumedStacks: []
+  outputStacks:
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: 52f7b7ac4e97aa7429290388ba2898a4, type: 2}
+    cargo: {fileID: 0}
+  toolRequirements:
+  - tool: {fileID: 11400000, guid: 0a5f1902b31ba204f9fe9efe2b8a7b70, type: 2}
+    tier: 2
+  levelRequirements:
+  - skill: {fileID: 11400000, guid: e82756edac94cd74ab2e6eb3844905b7, type: 2}
+    level: 28
+  experiencePerProgress:
+    manualMode: 1
+    skill: {fileID: 11400000, guid: e82756edac94cd74ab2e6eb3844905b7, type: 2}
+    manualExp:
+    - skill: {fileID: 11400000, guid: e82756edac94cd74ab2e6eb3844905b7, type: 2}
+      picker:
+        obj: {fileID: 11400000, guid: b82429c01c234cc49873d3573f8dda07, type: 2}
+    autoCalc:
+      obj: {fileID: 11400000, guid: 6af411f9d1de89c49b91ccefcd7ebece, type: 2}
+  timeRequirement: 1.6
+  staminaRequirement:
+    obj: {fileID: 11400000, guid: 8ce9720085ee9fd479fadc56f2be1ac3, type: 2}
+  toolDurabilityLost: 0
+  range: 1
+  allowUseHands: 0
+  powerMultiplier: 1
+  recipePerformance:
+    obj: {fileID: 11400000, guid: 94e679ff48c39f241b92bc4c59caab22, type: 2}
+  onDestroyOutcomes: []

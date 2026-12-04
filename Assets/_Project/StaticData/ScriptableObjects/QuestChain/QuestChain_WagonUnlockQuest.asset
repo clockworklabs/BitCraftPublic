@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e16c4af4c6b4e288937f52c0900d579, type: 3}
+  m_Name: QuestChain_WagonUnlockQuest
+  m_EditorClassIdentifier: 
+  id: 1762918554
+  QuestChainNameInternal: Wagon Unlock Quest
+  QuestChainName: The Long Haul
+  description: You can really never get enough cargo space. Brico could probably
+    help you make a new type of deployable to haul more cargo than your cart.
+  shortDescription: Work with Brico to make a new type deployable
+  questGroup:
+    obj: {fileID: 11400000, guid: ad3d0727f6fe58d488d08d52c31edcf2, type: 2}
+  isHint: 0
+  isSecret: 0
+  recommendedPriority: 0
+  onboardingEvent:
+    rid: -2
+  <HintPopup>k__BackingField:
+    waitForClose: 1
+    windowTitle: 
+    text:
+      text: 
+    spriteAddress: 
+  unstartable: 0
+  requirements:
+  - type: 1
+    questChain: {fileID: 0}
+    skillAndLevel:
+      skill: {fileID: 11400000, guid: b41d4c01158cbab4584cf46dc081568c, type: 2}
+      level: 20
+    achievement: {fileID: 0}
+    itemStack:
+      quantity: 0
+      type: 0
+      item: {fileID: 0}
+      cargo: {fileID: 0}
+    collectible: {fileID: 0}
+    knowledge: {fileID: 0}
+  rewards:
+  - type: 1
+    itemStack:
+      quantity: 0
+      type: 0
+      item: {fileID: 0}
+      cargo: {fileID: 0}
+    experience:
+      skill: {fileID: 11400000, guid: b41d4c01158cbab4584cf46dc081568c, type: 2}
+      experience: 500
+    achievement: {fileID: 0}
+    collectible: {fileID: 0}
+    knowledge: {fileID: 0}
+  - type: 0
+    itemStack:
+      quantity: 1
+      type: 0
+      item: {fileID: 11400000, guid: da26a90a3b9f0d84f8d358494a18a4e8, type: 2}
+      cargo: {fileID: 0}
+    experience:
+      skill: {fileID: 0}
+      experience: 0
+    achievement: {fileID: 0}
+    collectible: {fileID: 0}
+    knowledge: {fileID: 0}
+  - type: 0
+    itemStack:
+      quantity: 1
+      type: 0
+      item: {fileID: 11400000, guid: 8fca944d3b1ea08459b02a4b01489246, type: 2}
+      cargo: {fileID: 0}
+    experience:
+      skill: {fileID: 0}
+      experience: 0
+    achievement: {fileID: 0}
+    collectible: {fileID: 0}
+    knowledge: {fileID: 0}
+  implicitRewards: []
+  questStages:
+  - {fileID: 11400000, guid: 90857b0138ee7a0459217f16fd5a0dba, type: 2}
+  - {fileID: 11400000, guid: 39196eb21fd11e9499ada59f9028f1fa, type: 2}
+  - {fileID: 11400000, guid: 0a488eabd24956e4f932d90aeb426e63, type: 2}
+  - {fileID: 11400000, guid: a743702b5bd20244caef13df5088688e, type: 2}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

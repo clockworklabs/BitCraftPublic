@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 463f5d53e4f0488f9ba480258ab6a4dd, type: 3}
+  m_Name: CombatAction_HuntingBowAutoattack
+  m_EditorClassIdentifier: 
+  id: 17
+  actionName: Hunting Bow Autoattack
+  description: A quick shot that deals a low amount of damage
+  spriteAddress: UI/autottack-autottack
+  learnedByPlayer: 1
+  range: 6
+  maxRange: 8
+  autoCast: 1
+  requiredWeapons:
+  - {fileID: 11400000, guid: e9da93085880aca418510f231130762f, type: 2}
+  leadInTime: 0.35
+  inactionTime: 0
+  canMoveDuringLeadIn: 1
+  cooldown: 1.5
+  globalCooldown: 1.5
+  ignoreGlobalCooldown: 0
+  strengthMultiplier: 1
+  accuracyMultiplier: 1
+  staminaUse: 0
+  weaponDurabilityLost: 0
+  selfBuffEffects: []
+  targetBuffEffects: []
+  skillRequired: {fileID: 11400000, guid: 529209149382be84697b9c9e14cd30cd, type: 2}
+  skillLevelRequired: 1
+  attackAnimation:
+    isPlayerAnim: 1
+    npcAnimationName: 
+    playerAnimationStateName: BowShoot
+  hasProjectile: 1
+  projectileVfx:
+    key: BasicArrow
+  projectileSpeed: 18
+  impactVfx:
+    key: GenericWeaponHit
+  selfThreatAgainstBuildings: 0
+  selfThreatAgainstEnemies: 0
+  baseThreat: 0
+  threatPerDamage: 1
+  isSelfTargeting: 0
+  isTauntAction: 0

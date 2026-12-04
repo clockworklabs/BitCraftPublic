@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7349de6f76894b50969b24f0f5aea65e, type: 3}
+  m_Name: Crafting_FineAnimalOutput
+  m_EditorClassIdentifier: 
+  id: 306002
+  output:
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: 0eb1d990a171b0f4fa6e55e67fbbb072, type: 2}
+    cargo: {fileID: 0}
+  discoveryTriggers: []
+  experiencePerProgress:
+    manualMode: 0
+    skill: {fileID: 11400000, guid: 2bfd4bded5a417f41b120833384dc629, type: 2}
+    manualExp: []
+    autoCalc:
+      obj: {fileID: 11400000, guid: bd25e1bcd42ac79429d175fab49828ec, type: 2}
+  input:
+  - quantity: 1
+    type: 1
+    item: {fileID: 0}
+    cargo: {fileID: 11400000, guid: 16c1ce5e448ff4346a7bd96f384c5fa4, type: 2}
+    discoveryScore: 1
+    hasConsumptionChance: 0
+    consumptionChance: 1
+  actionsRequired: 165
+  timeRequired: 1.6
+  staminaRequired:
+    obj: {fileID: 11400000, guid: cdb9ac76208a8694fa502109f255ba3f, type: 2}
+  toolDurabilityLost: 0
+  buildingRequired:
+    building: {fileID: 11400000, guid: 01b0029b4b7316240862c3b46146b7dc, type: 2}
+    tier: 4
+  levelsRequired:
+  - skill: {fileID: 11400000, guid: 2bfd4bded5a417f41b120833384dc629, type: 2}
+    level: 40
+  toolsRequired:
+  - tool: {fileID: 11400000, guid: 3ba6a665005ff5c4bb9a488b61a0d58a, type: 2}
+    tier: 4
+  requiredClaimTech: {fileID: 11400000, guid: 65e961ed5d6399d438e0caae64b4c7ef, type: 2}
+  blockingKnowledges: []
+  hideWithBlockingKnowledges: 0
+  requiredKnowledges: []
+  hideWithoutRequiredKnowledge: 0
+  actionName: Harvest {0}
+  isPassive: 0
+  allowUseHands: 0
+  fullDiscoveryScore: 1
+  recipePerformance:
+    obj: {fileID: 11400000, guid: 857263a652d9dbe41b3a72dcaa58b9c1, type: 2}
+  editorDisplayName: 
+  showInProgression: 0

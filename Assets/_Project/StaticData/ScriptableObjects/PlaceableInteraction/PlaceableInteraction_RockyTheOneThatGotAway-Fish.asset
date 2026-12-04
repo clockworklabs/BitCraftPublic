@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e40de6d0c2448d1ae4d9178ab0d621a, type: 3}
+  m_Name: PlaceableInteraction_RockyTheOneThatGotAway-Fish
+  m_EditorClassIdentifier: 
+  id: 173215858
+  placeable: {fileID: 11400000, guid: 008e1b944fe74b23a94697740a259f2c, type: 2}
+  verbPhrase: Fish
+  requiredKnowledges: []
+  blockingKnowledges: []
+  consumedStacks: []
+  outputStacks:
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: 9e33e1ddf4a946c6840b9594cd0378c0, type: 2}
+    cargo: {fileID: 0}
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: 0fee155f9227458489ea0d88afd83b55, type: 2}
+    cargo: {fileID: 0}
+  toolRequirements:
+  - tool: {fileID: 11400000, guid: a5e39699c942c6248ba652da280d0f3c, type: 2}
+    tier: 5
+  levelRequirements:
+  - skill: {fileID: 11400000, guid: 015f9d541cc057940aa365254d1dfaa6, type: 2}
+    level: 57
+  experiencePerProgress:
+    manualMode: 1
+    skill: {fileID: 11400000, guid: 015f9d541cc057940aa365254d1dfaa6, type: 2}
+    manualExp:
+    - skill: {fileID: 11400000, guid: 015f9d541cc057940aa365254d1dfaa6, type: 2}
+      picker:
+        obj: {fileID: 11400000, guid: 456bf58ed39e42ff95f5f3f79d2ca52d, type: 2}
+    autoCalc:
+      obj: {fileID: 0}
+  timeRequirement: 1.6
+  staminaRequirement:
+    obj: {fileID: 11400000, guid: 6af411f9d1de89c49b91ccefcd7ebece, type: 2}
+  toolDurabilityLost: 0
+  range: 5
+  allowUseHands: 0
+  powerMultiplier: 1
+  recipePerformance:
+    obj: {fileID: 11400000, guid: f3a9124cf16853642b0262f50fc9497f, type: 2}
+  onDestroyOutcomes: []
+  selfBuffs: []

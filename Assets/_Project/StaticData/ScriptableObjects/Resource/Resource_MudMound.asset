@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4eab470db2f643f985e85e1ac764eaf3, type: 3}
+  m_Name: Resource_MudMound
+  m_EditorClassIdentifier: 
+  id: 66
+  resourceName: Mud Mound
+  tag: Clay
+  tier: 1
+  description: 
+  rarity: 1
+  modelAssetName: Resources/MudMound
+  iconAssetName: GeneratedIcons/Other/GeneratedIcons/Other/ClayT1
+  flattenable: 0
+  maxHealth: 1100
+  ignoreDamage: 0
+  despawnTime: 0
+  spawnPriority: 0
+  compendiumEntry: 1
+  onDestroyYieldItems: []
+  onDestroyYieldResource: {fileID: 0}
+  onDestroyYieldResourceChance: 1
+  onDestroyYieldResourceRadius: {x: 0, y: 0}
+  onDestroyBuildingOutcomes:
+  - probabilityWeight: 13.2
+    building: {fileID: 11400000, guid: da3fc588c4e463c43bbfaf4dbeb5ebc4, type: 2}
+    radius: {x: 0, y: 0}
+  - probabilityWeight: 86.8
+    building: {fileID: 0}
+    radius: {x: 0, y: 0}
+  footprint:
+    tiles:
+    - x: 0
+      z: 0
+      type: 3
+    - x: 0
+      z: -1
+      type: 1
+    - x: -1
+      z: 0
+      type: 1
+  enemyParamsIds: []
+  scheduledRespawnTime: 600
+  notRespawning: 0
+  showTimeLeft: 0
+  lightRadius: 0
+  spawnsOnLand: 1
+  landElevationRange: {x: 0, y: 1000}
+  spawnsInWater: 0
+  waterDepthRange: {x: 0, y: 1000}
+  maxElevationDelta: 0

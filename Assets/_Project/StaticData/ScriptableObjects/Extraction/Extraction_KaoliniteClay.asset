@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be2ed6a5a049407c80eb4fcd5ccc135b, type: 3}
+  m_Name: Extraction_KaoliniteClay
+  m_EditorClassIdentifier: 
+  id: 68
+  target:
+    type: 0
+    resource: {fileID: 11400000, guid: d85c1e962616f2b4ba6088fbe03927c1, type: 2}
+    cargo: {fileID: 0}
+  discoveryTriggers: []
+  requiredKnowledges: []
+  extractedStacks:
+  - chance: 0.07008
+    stack:
+      quantity: 1
+      type: 0
+      item: {fileID: 11400000, guid: 9c3e05e06c002df489d8ba0122f09ac1, type: 2}
+      cargo: {fileID: 0}
+  timeRequirement: 1.6
+  staminaRequirement:
+    obj: {fileID: 11400000, guid: 2882432ebcd5f1442b2c10bab09492f2, type: 2}
+  toolDurabilityLost: 0
+  consumedStacks: []
+  toolRequirements:
+  - tool: {fileID: 11400000, guid: 2753b6f61c09a6a46be9f1644dfe844c, type: 2}
+    tier: 5
+  levelRequirements:
+  - skill: {fileID: 11400000, guid: b6c68188562024d4f972377672f32b35, type: 2}
+    level: 50
+  experiencePerProgress:
+    manualMode: 0
+    skill: {fileID: 11400000, guid: b6c68188562024d4f972377672f32b35, type: 2}
+    manualExp: []
+    autoCalc:
+      obj: {fileID: 11400000, guid: caf338233b3cb1b48b06b5e87c7b0769, type: 2}
+  range: 1
+  allowUseHands: 0
+  verbPhrase: Dig
+  recipePerformance:
+    obj: {fileID: 11400000, guid: 0f853a78f008cbc4b876a4d2680e09e4, type: 2}

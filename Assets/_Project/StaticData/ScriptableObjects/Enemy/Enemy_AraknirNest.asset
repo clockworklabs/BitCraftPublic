@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 318a38a15bbc423484854196e5251f71, type: 3}
+  m_Name: Enemy_AraknirNest
+  m_EditorClassIdentifier: 
+  id: 1223232885
+  type: 40
+  enemyName: Araknir Nest
+  huntable: 0
+  description: A spider nest which is protected by the spiders in the cave.
+  pathfinding: {fileID: 11400000, guid: 9f650407fff65bd43a135b1fe0d1986a, type: 2}
+  targetingMatrix: {fileID: 11400000, guid: 7e849b9e2c2b38b4aa5e0e219a08c420, type: 2}
+  combatActions:
+  - {fileID: 11400000, guid: a95cc90c4cbc3f24b95579ae032910d3, type: 2}
+  - {fileID: 11400000, guid: 1fdc644e0bd6aae4f9a0c697b8f7fdb1, type: 2}
+  - {fileID: 11400000, guid: 15404dde137f958448a3165177749fc3, type: 2}
+  tag: Monster
+  tier: 1
+  rarity: 1
+  extractedStacks: []
+  experiencePerDamageDealt:
+  - skill: {fileID: 11400000, guid: 29a8039f362314d4eb98c50b7b3d7f05, type: 2}
+    experience: 2.5
+  minSpeed: 0
+  maxSpeed: 0
+  radius: 2
+  awarenessDestinationThreshold: 0.5
+  minAwarenessTickSec: 1
+  maxAwarenessTickSec: 5
+  maxHealth: 25000
+  ignoreDamage: 0
+  healthRegenQuantity: 1000
+  armor: 50000
+  strength: 100
+  accuracy: 893
+  evasion: 456
+  minDamage: 0
+  maxDamage: 1
+  cooldownMultiplier: 1
+  daytimeDetectRange: 25
+  daytimeAggroRange: 10
+  daytimeDeaggroRange: 50
+  nighttimeDetectRange: 25
+  nighttimeAggroRange: 10
+  nighttimeDeaggroRange: 50
+  evadeRange: 0
+  deaggroHealthThreshold: 0
+  attackLevel: 5
+  defenseLevel: 5
+  prefabAddress: Enemies/SpiderNest
+  iconAddress: GeneratedIcons/Other/GeneratedIcons/Other/Animals/SpiderNest

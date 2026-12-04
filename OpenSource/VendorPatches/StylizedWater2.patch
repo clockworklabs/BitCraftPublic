@@ -1,0 +1,262 @@
+diff --git a/Assets/StylizedWater2/Editor/MaterialUI.cs b/Assets/StylizedWater2/Editor/MaterialUI.cs
+index 3808472..0029375 100644
+--- a/Assets/StylizedWater2/Editor/MaterialUI.cs
++++ b/Assets/StylizedWater2/Editor/MaterialUI.cs
+@@ -31,6 +31,7 @@ namespace StylizedWater2
+         private MaterialProperty _ShadingMode;
+         private MaterialProperty _AnimationParams;
+         private MaterialProperty _SlopeParams;
++        private MaterialProperty _PositionVerticalOffset; //Bitcraft
+ 
+         private MaterialProperty _BaseColor;
+         private MaterialProperty _ShallowColor;
+@@ -196,7 +197,8 @@ namespace StylizedWater2
+             _ShadowStrength = FindProperty("_ShadowStrength", props);
+             _AnimationParams = FindProperty("_AnimationParams", props);
+             _SlopeParams = FindProperty("_SlopeParams", props);
+-            
++            _PositionVerticalOffset = FindProperty("_PositionVerticalOffset", props); //Bitcraft
++
+             _DisableDepthTexture = FindProperty("_DisableDepthTexture", props);
+             _RefractionOn = FindProperty("_RefractionOn", props);
+ 
+@@ -484,6 +486,10 @@ namespace StylizedWater2
+                 
+                 EditorGUILayout.Space();
+ 
++                //Bitcraft
++                _PositionVerticalOffset.floatValue = UI.Material.DrawFloatTicker(_PositionVerticalOffset.floatValue, "Position vertical offset");
++                EditorGUILayout.Space();
++
+                 enableRiverMode = UI.Material.Toggle(enableRiverMode, "River mode",
+                     "When enabled, all animations flow in the vertical UV direction and stretch on slopes, creating faster flowing water." +
+                     " \n\nSurface foam also draws on slopes");
+diff --git a/Assets/StylizedWater2/Shaders/Libraries/Features.hlsl b/Assets/StylizedWater2/Shaders/Libraries/Features.hlsl
+index 3557d6e..2e6f8c6 100644
+--- a/Assets/StylizedWater2/Shaders/Libraries/Features.hlsl
++++ b/Assets/StylizedWater2/Shaders/Libraries/Features.hlsl
+@@ -95,7 +95,7 @@ float SampleIntersection(float2 uv, float gradient, float2 time)
+ 	return saturate(inter);
+ }
+ 
+-float SampleFoam(float2 uv, float2 time, float2 flowmap, float clipping, float mask, float slope)
++float SampleFoam(float2 uv, float2 time, float2 flowmap, float clipping, float mask, float slope, float3 normalWS)
+ {
+ #if _FOAM
+ 	float4 uvs = PackedUV(uv, time, flowmap, _FoamSpeed);
+@@ -129,6 +129,10 @@ float SampleFoam(float2 uv, float2 time, float2 flowmap, float clipping, float m
+ 	
+ 	foam = smoothstep(clipping, 1.0, foam);
+ 
++	// BitCraft specific: Don't show foam on sloped water:
++	float slopeFactor = smoothstep(0.6f, 1.0f, normalWS.y);
++	foam *= slopeFactor;
++
+ 	return foam;
+ #else
+ 	return 0;
+diff --git a/Assets/StylizedWater2/Shaders/Libraries/Fog.hlsl b/Assets/StylizedWater2/Shaders/Libraries/Fog.hlsl
+index cf2e248..f7551cd 100644
+--- a/Assets/StylizedWater2/Shaders/Libraries/Fog.hlsl
++++ b/Assets/StylizedWater2/Shaders/Libraries/Fog.hlsl
+@@ -1,4 +1,4 @@
+-/* Configuration: AtmosphericHeightFog */
++/* Configuration: UnityFog */
+ 
+ //Set this to value to 1 through Shader.SetGlobalFloat to temporarily disable fog for water
+ float _WaterFogDisabled;
+@@ -6,7 +6,7 @@ float _WaterFogDisabled;
+ //Authors of third-party fog solutions can reach out to have their method integrated here
+ 
+ /* start UnityFog */
+-//#define UnityFog
++#define UnityFog
+ /* end UnityFog */
+ 
+ /* start Colorful */
+@@ -22,7 +22,7 @@ float _WaterFogDisabled;
+ /* end Azure */
+ 
+ /* start AtmosphericHeightFog */
+-#define AtmosphericHeightFog
++//#define AtmosphericHeightFog
+ /* end AtmosphericHeightFog */
+ 
+ /* start SCPE */
+diff --git a/Assets/StylizedWater2/Shaders/Libraries/ForwardPass.hlsl b/Assets/StylizedWater2/Shaders/Libraries/ForwardPass.hlsl
+index 8a8f8fa..6f8b73a 100644
+--- a/Assets/StylizedWater2/Shaders/Libraries/ForwardPass.hlsl
++++ b/Assets/StylizedWater2/Shaders/Libraries/ForwardPass.hlsl
+@@ -40,6 +40,7 @@ half4 ForwardPassFragment(Varyings input) : SV_Target
+ 
+ 	//Vertex normal in world-space
+ 	float3 normalWS = normalize(input.normalWS.xyz);
++	
+ #if _NORMALMAP
+ 	float3 WorldTangent = input.tangent.xyz;
+ 	float3 WorldBiTangent = input.bitangent.xyz;
+@@ -47,10 +48,20 @@ half4 ForwardPassFragment(Varyings input) : SV_Target
+ #else
+ 	float3 wPos = input.wPos;
+ #endif
++
++	
++	// Bitcraft edit: The vertex shader has offset normals, so recalculate them here.
++	float3 dx = ddx(wPos.xyz);
++	float3 dy = ddy(wPos.xyz);
++	float3 calculatedNormalWS = normalize(cross(dy, dx));
++	
+ 	//Not normalized for depth-pos reconstruction. Normalization required for lighting (otherwise breaks on mobile)
+ 	float3 viewDir = (_WorldSpaceCameraPos - wPos);
+ 	float3 viewDirNorm = SafeNormalize(viewDir);
+ 	//return float4(viewDir, 1);
++
++	//Don't put this any higher
++	wPos -= _FloatingOriginOffset;
+ 	
+ 	half VdotN = 1.0 - saturate(dot(viewDirNorm, normalWS));
+ 	
+@@ -226,7 +237,7 @@ half4 ForwardPassFragment(Varyings input) : SV_Target
+ 		
+ 		if(_WorldSpaceSampling != 0)
+ 		{
+-			distanceFromShore_float(input.positionWS + samplingOffset, outputValue);
++			distanceFromShore_float(input.positionWS + samplingOffset - _FloatingOriginOffset, outputValue);
+ 			interSecGradient = 1.0 - outputValue;
+ 		} else
+ 		{
+@@ -262,16 +273,15 @@ half4 ForwardPassFragment(Varyings input) : SV_Target
+ 	#else
+ 	float foamMask = 1;
+ 	#endif
+-
+-	foam = SampleFoam(uv * _FoamTiling, TIME, flowMap, _FoamSize, foamMask, slope);
++	
++	foam = SampleFoam(uv * _FoamTiling, TIME, flowMap, _FoamSize, foamMask, slope, calculatedNormalWS);
+ 
+ 	#if _RIVER
+ 	foam *= saturate(_FoamColor.a + 1-slope + vertexColor.a);
+ 	#else
+ 	foam *= saturate(_FoamColor.a + vertexColor.a);
+ 	#endif
+-	
+-	//return float4(foam, foam, foam, 1);
++
+ 	#endif
+ 
+ 	#if WAVE_SIMULATION
+diff --git a/Assets/StylizedWater2/Shaders/Libraries/Input.hlsl b/Assets/StylizedWater2/Shaders/Libraries/Input.hlsl
+index 7b814ff..7362d50 100644
+--- a/Assets/StylizedWater2/Shaders/Libraries/Input.hlsl
++++ b/Assets/StylizedWater2/Shaders/Libraries/Input.hlsl
+@@ -102,4 +102,6 @@ CBUFFER_START(UnityPerMaterial)
+ 	float4 _HexHeightMap_TexelSize;
+ 	float _WorldSpaceSampling;
+ 	float4 _SamplingOffset;
++	float _PositionVerticalOffset;
++	float3 _FloatingOriginOffset;
+ CBUFFER_END
+\ No newline at end of file
+diff --git a/Assets/StylizedWater2/Shaders/Libraries/Lighting.hlsl b/Assets/StylizedWater2/Shaders/Libraries/Lighting.hlsl
+index ca0bc61..56e25af 100644
+--- a/Assets/StylizedWater2/Shaders/Libraries/Lighting.hlsl
++++ b/Assets/StylizedWater2/Shaders/Libraries/Lighting.hlsl
+@@ -100,6 +100,7 @@ void ApplyTranslucency(float3 subsurfaceColor, float3 lightDir, float3 lightColo
+ 
+ 	//Perturb the light vector towards the normal. Pushes the effect towards the rim of the surface
+ 	const float3 lightHalfVec = normalize(lightDir + (normal * CURVATURE_OFFSET));
++	const float3 lightHalfVec = normalize(lightDir + (normal * CURVATURE_OFFSET * 1) - (normal * CURVATURE_OFFSET * 2));
+ 	//Coefficient describing how much the surface orientation is between the camera and the direction of/to the light  
+ 	float VdotL = saturate(dot(-viewDir, lightHalfVec));
+ 	//Exponentiate to tighten the falloff
+diff --git a/Assets/StylizedWater2/Shaders/Libraries/Vertex.hlsl b/Assets/StylizedWater2/Shaders/Libraries/Vertex.hlsl
+index 832f0f3..7007e95 100644
+--- a/Assets/StylizedWater2/Shaders/Libraries/Vertex.hlsl
++++ b/Assets/StylizedWater2/Shaders/Libraries/Vertex.hlsl
+@@ -94,11 +94,11 @@ Varyings LitPassVertex(Attributes input)
+ 	
+ 	if(_WorldSpaceSampling != 0)
+ 	{
+-		positionWS.y = sampleWaterHeightMap_float(positionWS + samplingOffset, sampler_ClampPoint) - 0.5;
++		positionWS.y = sampleWaterHeightMap_float(positionWS + samplingOffset - _FloatingOriginOffset, sampler_ClampPoint) + _PositionVerticalOffset;
+ 	}
+ 	else
+ 	{
+-		positionWS.y = sampleWaterHeightMap_float(input.positionOS.xyz + samplingOffset, sampler_ClampPoint) - 0.5;	
++		positionWS.y = sampleWaterHeightMap_float(input.positionOS.xyz + samplingOffset, sampler_ClampPoint) + _PositionVerticalOffset;	
+ 	}
+ 
+ 	VertexNormalInputs normalInput = GetVertexNormalInputs(input.normalOS.xyz, input.tangentOS);
+diff --git a/Assets/StylizedWater2/Shaders/StylizedWater2.shader b/Assets/StylizedWater2/Shaders/StylizedWater2.shader
+index 33e2aa2..81002ef 100644
+--- a/Assets/StylizedWater2/Shaders/StylizedWater2.shader
++++ b/Assets/StylizedWater2/Shaders/StylizedWater2.shader
+@@ -124,6 +124,7 @@ Shader "Universal Render Pipeline/FX/Stylized Water 2"
+ 		[NoScaleOffset][SingleLineTexture]_HexHeightMap("Hex Height Map", 2D) = "white" {}
+ 		_WorldSpaceSampling("World Space Sampling", Float) = 0
+ 		_SamplingOffset("Sampling Offset", vector) = (0,0,0,0)
++		_PositionVerticalOffset("Vertical Offset", Float) = -0.5
+ 
+ 		/* start Tessellation */
+ 		//_TessValue("Max subdivisions", Range(1, 32)) = 16
+@@ -152,7 +153,7 @@ Shader "Universal Render Pipeline/FX/Stylized Water 2"
+ 
+ 			#pragma multi_compile_instancing
+ 			/* start UnityFog */
+-//			#pragma multi_compile_fog
++			#pragma multi_compile_fog
+ 			/* end UnityFog */
+ 
+ 			#pragma target 3.0
+@@ -205,8 +206,7 @@ Shader "Universal Render Pipeline/FX/Stylized Water 2"
+ 			#endif
+ 			
+ 			//Unity global keywords
+-			#pragma multi_compile _ _MAIN_LIGHT_SHADOWS
+-			#pragma multi_compile _ _MAIN_LIGHT_SHADOWS_CASCADE
++			#pragma multi_compile  _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
+ 			#pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS
+ 			#pragma multi_compile _ _SHADOWS_SOFT
+ 			
+@@ -225,7 +225,7 @@ Shader "Universal Render Pipeline/FX/Stylized Water 2"
+ 			#include "Libraries/URP.hlsl"
+ 
+ 			/* start AtmosphericHeightFog */
+-			#pragma multi_compile AHF_NOISEMODE_OFF AHF_NOISEMODE_PROCEDURAL3D
++//			#pragma multi_compile AHF_NOISEMODE_OFF AHF_NOISEMODE_PROCEDURAL3D
+ 			/* end AtmosphericHeightFog */
+ 
+ 			
+@@ -261,8 +261,8 @@ Shader "Universal Render Pipeline/FX/Stylized Water 2"
+ 			#include "Libraries/Lighting.hlsl"
+ 
+ 			#ifdef UNDERWATER_ENABLED
+-			#include "Underwater/UnderwaterFog.hlsl"
+-			#include "Underwater/UnderwaterShading.hlsl"
++			// #include "Underwater/UnderwaterFog.hlsl"
++			// #include "Underwater/UnderwaterShading.hlsl"
+ 			#endif
+ 
+ 			#ifdef WAVE_SIMULATION
+diff --git a/Assets/StylizedWater2/Shaders/StylizedWater2_Tessellation.shader b/Assets/StylizedWater2/Shaders/StylizedWater2_Tessellation.shader
+index d8b36dc..0982aef 100644
+--- a/Assets/StylizedWater2/Shaders/StylizedWater2_Tessellation.shader
++++ b/Assets/StylizedWater2/Shaders/StylizedWater2_Tessellation.shader
+@@ -147,7 +147,7 @@ Shader "Universal Render Pipeline/FX/Stylized Water 2 (Tessellation)"
+ 
+ 			#pragma multi_compile_instancing
+ 			/* start UnityFog */
+-//			#pragma multi_compile_fog
++			#pragma multi_compile_fog
+ 			/* end UnityFog */
+ 
+ 			#pragma target 4.6
+@@ -220,7 +220,7 @@ Shader "Universal Render Pipeline/FX/Stylized Water 2 (Tessellation)"
+ 			#include "Libraries/URP.hlsl"
+ 
+ 			/* start AtmosphericHeightFog */
+-			#pragma multi_compile AHF_NOISEMODE_OFF AHF_NOISEMODE_PROCEDURAL3D
++//			#pragma multi_compile AHF_NOISEMODE_OFF AHF_NOISEMODE_PROCEDURAL3D
+ 			/* end AtmosphericHeightFog */
+ 
+ 			//Defines

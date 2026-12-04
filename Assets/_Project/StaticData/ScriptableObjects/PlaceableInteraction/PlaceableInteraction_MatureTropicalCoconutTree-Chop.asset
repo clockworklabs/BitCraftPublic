@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e40de6d0c2448d1ae4d9178ab0d621a, type: 3}
+  m_Name: PlaceableInteraction_MatureTropicalCoconutTree-Chop
+  m_EditorClassIdentifier: 
+  id: 1358423488
+  placeable: {fileID: 11400000, guid: ca186d7c5f80d4549963b8755d3be21f, type: 2}
+  verbPhrase: Chop
+  requiredKnowledges: []
+  blockingKnowledges: []
+  consumedStacks: []
+  outputStacks:
+  - quantity: 15
+    type: 1
+    item: {fileID: 0}
+    cargo: {fileID: 11400000, guid: 5dd63de3819b4ca42a2f981960c2f9fe, type: 2}
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: 9b9c066ef578ed54b9e097e9bd62fcc4, type: 2}
+    cargo: {fileID: 0}
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: 541edcf18d4e6b14bb08aec45f08406e, type: 2}
+    cargo: {fileID: 0}
+  toolRequirements:
+  - tool: {fileID: 11400000, guid: 3112055a50de0ba48953f2e2bd3eb265, type: 2}
+    tier: 4
+  levelRequirements:
+  - skill: {fileID: 11400000, guid: 8412c5a1c1fbb0743835fe07d1e67740, type: 2}
+    level: 42
+  experiencePerProgress:
+    manualMode: 1
+    skill: {fileID: 11400000, guid: 8412c5a1c1fbb0743835fe07d1e67740, type: 2}
+    manualExp:
+    - skill: {fileID: 11400000, guid: 8412c5a1c1fbb0743835fe07d1e67740, type: 2}
+      picker:
+        obj: {fileID: 11400000, guid: f6ac447b776b69d4db1921f7507e12ee, type: 2}
+    autoCalc:
+      obj: {fileID: 0}
+  timeRequirement: 3
+  staminaRequirement:
+    obj: {fileID: 11400000, guid: 8ce9720085ee9fd479fadc56f2be1ac3, type: 2}
+  toolDurabilityLost: 0
+  range: 1
+  allowUseHands: 0
+  powerMultiplier: 1
+  recipePerformance:
+    obj: {fileID: 11400000, guid: d858aaccfb5b0804887ebff4af25b7ed, type: 2}
+  onDestroyOutcomes: []

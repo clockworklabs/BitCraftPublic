@@ -1,0 +1,97 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e16c4af4c6b4e288937f52c0900d579, type: 3}
+  m_Name: QuestChain_Level70ConstructionExpQuest
+  m_EditorClassIdentifier: 
+  id: 1268807347
+  QuestChainNameInternal: Level 70 Construction Exp Quest
+  QuestChainName: Brick by Brick (VI)
+  description: Brico is always in need of more construction materials for his projects.
+    Talk to him and see what he needs from you.
+  shortDescription: Help Brico restock his stores.
+  questGroup:
+    obj: {fileID: 11400000, guid: ad3d0727f6fe58d488d08d52c31edcf2, type: 2}
+  isHint: 0
+  isSecret: 0
+  recommendedPriority: 0
+  onboardingEvent:
+    rid: -2
+  <HintPopup>k__BackingField:
+    waitForClose: 1
+    windowTitle: 
+    text:
+      text: 
+    spriteAddress: 
+  unstartable: 0
+  requirements:
+  - type: 0
+    questChain: {fileID: 11400000, guid: 0f6e6de2787de9a40ab0a0a083c64fcd, type: 2}
+    skillAndLevel:
+      skill: {fileID: 0}
+      level: 0
+    achievement: {fileID: 0}
+    itemStack:
+      quantity: 0
+      type: 0
+      item: {fileID: 0}
+      cargo: {fileID: 0}
+    collectible: {fileID: 0}
+    knowledge: {fileID: 0}
+  - type: 1
+    questChain: {fileID: 0}
+    skillAndLevel:
+      skill: {fileID: 11400000, guid: b41d4c01158cbab4584cf46dc081568c, type: 2}
+      level: 70
+    achievement: {fileID: 0}
+    itemStack:
+      quantity: 0
+      type: 0
+      item: {fileID: 0}
+      cargo: {fileID: 0}
+    collectible: {fileID: 0}
+    knowledge: {fileID: 0}
+  rewards:
+  - type: 1
+    itemStack:
+      quantity: 0
+      type: 0
+      item: {fileID: 0}
+      cargo: {fileID: 0}
+    experience:
+      skill: {fileID: 11400000, guid: b41d4c01158cbab4584cf46dc081568c, type: 2}
+      experience: 99500
+    achievement: {fileID: 0}
+    collectible: {fileID: 0}
+    knowledge: {fileID: 0}
+  - type: 0
+    itemStack:
+      quantity: 1
+      type: 0
+      item: {fileID: 11400000, guid: e11485c9812d52949903f9a54f0ee0af, type: 2}
+      cargo: {fileID: 0}
+    experience:
+      skill: {fileID: 0}
+      experience: 0
+    achievement: {fileID: 0}
+    collectible: {fileID: 0}
+    knowledge: {fileID: 0}
+  implicitRewards: []
+  questStages:
+  - {fileID: 11400000, guid: 32b65e52fa803fa44b79a088509666c9, type: 2}
+  - {fileID: 11400000, guid: 6377701793e852d40a17a022dd3536cb, type: 2}
+  - {fileID: 11400000, guid: 1f928ecbccd20904ba5147cd9284371a, type: 2}
+  - {fileID: 11400000, guid: 8905195597c5958408d3cb754fb97d3d, type: 2}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

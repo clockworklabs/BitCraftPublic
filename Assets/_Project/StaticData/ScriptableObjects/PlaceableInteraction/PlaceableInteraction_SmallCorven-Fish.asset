@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e40de6d0c2448d1ae4d9178ab0d621a, type: 3}
+  m_Name: PlaceableInteraction_SmallCorven-Fish
+  m_EditorClassIdentifier: 
+  id: 1363383345
+  placeable: {fileID: 11400000, guid: 00f5df40da5747ee9f1536ac4a3a234d, type: 2}
+  verbPhrase: Fish
+  requiredKnowledges: []
+  blockingKnowledges: []
+  consumedStacks: []
+  outputStacks: []
+  toolRequirements:
+  - tool: {fileID: 11400000, guid: a5e39699c942c6248ba652da280d0f3c, type: 2}
+    tier: 6
+  levelRequirements:
+  - skill: {fileID: 11400000, guid: 015f9d541cc057940aa365254d1dfaa6, type: 2}
+    level: 68
+  experiencePerProgress:
+    manualMode: 1
+    skill: {fileID: 0}
+    manualExp:
+    - skill: {fileID: 11400000, guid: 015f9d541cc057940aa365254d1dfaa6, type: 2}
+      picker:
+        obj: {fileID: 11400000, guid: c78766128c9b4d8694f9990e1dfee34f, type: 2}
+    autoCalc:
+      obj: {fileID: 0}
+  timeRequirement: 1.6
+  staminaRequirement:
+    obj: {fileID: 11400000, guid: 8ce9720085ee9fd479fadc56f2be1ac3, type: 2}
+  toolDurabilityLost: 0
+  range: 5
+  allowUseHands: 0
+  powerMultiplier: 1
+  recipePerformance:
+    obj: {fileID: 11400000, guid: f3a9124cf16853642b0262f50fc9497f, type: 2}
+  onDestroyOutcomes:
+  - probabilityWeight: 1
+    placeable: {fileID: 11400000, guid: dbb65d893131439b9f4f6ece823fa44e, type: 2}
+    radius: {x: 0, y: 0}
+  selfBuffs:
+  - buff: {fileID: 11400000, guid: ff7b96f2a97e4144b8d7ad36e9b5d754, type: 2}
+    chance: 0.07
+    duration: 0
+  - buff: {fileID: 11400000, guid: 82eac850dc1a46f197d114a6763ee89b, type: 2}
+    chance: 0.07
+    duration: 0

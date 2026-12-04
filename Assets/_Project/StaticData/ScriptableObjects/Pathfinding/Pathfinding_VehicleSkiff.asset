@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ab8fb3503926bc46978698e13b4af84, type: 3}
+  m_Name: Pathfinding_VehicleSkiff
+  m_EditorClassIdentifier: 
+  id: 865980458
+  pathfindingName: Vehicle Skiff
+  canWalkOnLand: 0
+  canWalkInShallowWater: 1
+  canSwim: 1
+  requiresTransitions: 0
+  minWaterDepth: 1
+  maxWaterDepth: -1
+  maxSwimHeightDelta: 5
+  avoidLight: 0
+  climbUpOptions:
+  - maxElevationDifference: 5
+    moveType: 2
+  climbDownOptions:
+  - maxElevationDifference: -5
+    moveType: 2

@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 357d01800ff148a6a5873aba246eb88e, type: 3}
+  m_Name: Building_PeerlessFishingStockpile
+  m_EditorClassIdentifier: 
+  id: 125
+  buildingName: Peerless Fishing Stockpile
+  description: An area to store fish cargo.
+  functions:
+  - buildingType: {fileID: 11400000, guid: 6638397af8bb4494eb7b2dc2b2ab9b21, type: 2}
+    tier: 6
+    craftingSlots: 0
+    storageSlots: 0
+    itemSlotSize: 0
+    cargoSlots: 6
+    cargoSlotSize: 1800000
+    onlyCertainCargoAllowed: 1
+    allowedCargoPerSlot:
+    - {fileID: 11400000, guid: b274c57b5540b1f4e8096d653655649b, type: 2}
+    - {fileID: 11400000, guid: 0d8d28c3b37177745b53cde7d8ed3bae, type: 2}
+    - {fileID: 11400000, guid: 3c2b0736771fac543b673365ca49e2a0, type: 2}
+    - {fileID: 11400000, guid: 2f920848ab1752e4f8665f4d0c474d57, type: 2}
+    - {fileID: 11400000, guid: eb3705c6a61ae7f42a43dd7582338db5, type: 2}
+    - {fileID: 11400000, guid: 07322e69202b45d4fb6565a611315e62, type: 2}
+    refiningSlots: 0
+    refiningCargoSlots: 0
+    concurrentCraftsPerPlayer: 0
+    tradeOrders: 0
+    terraform: 0
+    housingSlots: 0
+    housingIncome: 0
+  buildPermission: 1
+  interactPermission: 1
+  modelAssetName: Buildings/TypedStockpile
+  iconAssetName: GeneratedIcons/Other/Buildings/Stockpile/StockpileTyped
+  hasAction: 1
+  enterable: 1
+  wilderness: 1
+  isRuins: 0
+  showInCompendium: 1
+  maxHealth: 120
+  ignoreDamage: 0
+  defenseLevel: 10000
+  decay: 1
+  maintenance: 0
+  restedBuffDuration: 0
+  lightRadius: 0
+  footprint:
+    tiles:
+    - x: 0
+      z: 0
+      type: 0
+    - x: -1
+      z: 1
+      type: 0
+    - x: -1
+      z: 0
+      type: 0
+  notDeconstructible: 0
+  destroyOnUnclaim: 0

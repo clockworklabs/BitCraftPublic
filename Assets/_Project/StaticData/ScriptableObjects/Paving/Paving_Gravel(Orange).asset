@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 974697dc368648e5b18af34f49b105d6, type: 3}
+  m_Name: Paving_Gravel(Orange)
+  m_EditorClassIdentifier: 
+  id: 2062094708
+  pavingName: Gravel (Orange)
+  description: A road made from gravel.
+  tier: 2
+  input:
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: 822a0466b39a1a840aee5413ff711ae7, type: 2}
+    cargo: {fileID: 0}
+    discoveryScore: 1
+    hasConsumptionChance: 0
+    consumptionChance: 1
+  experiencePerProgress:
+  - skill: {fileID: 11400000, guid: b41d4c01158cbab4584cf46dc081568c, type: 2}
+    picker:
+      obj: {fileID: 11400000, guid: 4fef21ca47ae7f44788e06ad6689440c, type: 2}
+  discoveryTriggers: []
+  requiredKnowledges: []
+  stats:
+  - statType: 4
+    value: 0.35
+    isPercent: 1
+  fullDiscoveryScore: 1
+  pavingDuration: 1
+  prefabAddress: Paving/GravelT2
+  iconAddress: GeneratedIcons/Other/TieredPaving/Gravel(Orange)

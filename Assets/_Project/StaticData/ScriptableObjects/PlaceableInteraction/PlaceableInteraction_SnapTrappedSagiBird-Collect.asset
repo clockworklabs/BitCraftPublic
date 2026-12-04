@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e40de6d0c2448d1ae4d9178ab0d621a, type: 3}
+  m_Name: PlaceableInteraction_SnapTrappedSagiBird-Collect
+  m_EditorClassIdentifier: 
+  id: 819511494
+  placeable: {fileID: 11400000, guid: a953b2c6bea15364da97aef8acd46895, type: 2}
+  verbPhrase: Collect
+  requiredKnowledges: []
+  blockingKnowledges: []
+  consumedStacks: []
+  outputStacks:
+  - quantity: 1
+    type: 1
+    item: {fileID: 0}
+    cargo: {fileID: 11400000, guid: a695e60b38b6c734881b36afe71c324c, type: 2}
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: 67245f3cd016cda4ebfea03329604217, type: 2}
+    cargo: {fileID: 0}
+  toolRequirements: []
+  levelRequirements:
+  - skill: {fileID: 11400000, guid: 2bfd4bded5a417f41b120833384dc629, type: 2}
+    level: 3
+  experiencePerProgress:
+    manualMode: 1
+    skill: {fileID: 11400000, guid: 2bfd4bded5a417f41b120833384dc629, type: 2}
+    manualExp:
+    - skill: {fileID: 11400000, guid: 2bfd4bded5a417f41b120833384dc629, type: 2}
+      picker:
+        obj: {fileID: 11400000, guid: 8aac068242a20df418e5b87dfa34a23d, type: 2}
+    autoCalc:
+      obj: {fileID: 11400000, guid: 8aac068242a20df418e5b87dfa34a23d, type: 2}
+  timeRequirement: 1.6
+  staminaRequirement:
+    obj: {fileID: 11400000, guid: 8ce9720085ee9fd479fadc56f2be1ac3, type: 2}
+  toolDurabilityLost: 0
+  range: 1
+  allowUseHands: 1
+  powerMultiplier: 1
+  recipePerformance:
+    obj: {fileID: 11400000, guid: d719a8104c87af64ab85b22dd0a97f18, type: 2}
+  onDestroyOutcomes: []
+  selfBuffs: []

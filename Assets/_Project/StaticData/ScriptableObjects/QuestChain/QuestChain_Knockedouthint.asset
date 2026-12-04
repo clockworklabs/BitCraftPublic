@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e16c4af4c6b4e288937f52c0900d579, type: 3}
+  m_Name: QuestChain_Knockedouthint
+  m_EditorClassIdentifier: 
+  id: 679715144
+  QuestChainNameInternal: Knocked out hint
+  QuestChainName: Cargo
+  description: 
+  shortDescription: 
+  questGroup:
+    obj: {fileID: 0}
+  isHint: 1
+  isSecret: 0
+  recommendedPriority: 0
+  onboardingEvent:
+    rid: 899897975633608707
+  <HintPopup>k__BackingField:
+    waitForClose: 1
+    windowTitle: Knocked Out
+    text:
+      text: 'You were knocked out!
+
+
+        When you lose all of your health, you
+        will be knocked out and can choose to <style=highlight>get up</style> or
+        <style=highlight>teleport back</style> to your home location, which will
+        be wherever you last used the <b>Set Home</b> action. After losing your health,
+        you can be incapacitated or even concussed, which will negatively affect
+        your stats.
+
+
+        You lose health by being attacked by enemies, by starving,
+        or being exposed to harsh environments.
+
+
+        You can protect yourself
+        from enemies by equipping better <style=highlight>weapons</style> or <style=highlight>armor</style>,
+        and by travelling with other players. There''s always safety in numbers!
+
+
+        You
+        can prevent starving by making sure that you eat enough <style=highlight>food</style>,
+        with larger meals and higher quality food being more filling.
+
+
+        Harsh
+        environments such as the <style=highlight>Desert</style> and <style=highlight>Snowy
+        Peaks</style> will drain your health unless you wear protective equipment.
+        Certain foods such as {ItemName(1170021)} or {ItemName(1170022)} can help
+        too!'
+    spriteAddress: 
+  unstartable: 0
+  requirements: []
+  rewards: []
+  implicitRewards: []
+  questStages: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 899897975633608707
+      type: {class: OnKnockedOut, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 

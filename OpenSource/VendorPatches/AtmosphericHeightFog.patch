@@ -1,0 +1,229 @@
+diff --git a/Assets/BOXOPHOBIC/Atmospheric Height Fog/Core/Runtime/HeightFogGlobal.cs b/Assets/BOXOPHOBIC/Atmospheric Height Fog/Core/Runtime/HeightFogGlobal.cs
+index badb2b8..3bdc30f 100644
+--- a/Assets/BOXOPHOBIC/Atmospheric Height Fog/Core/Runtime/HeightFogGlobal.cs	
++++ b/Assets/BOXOPHOBIC/Atmospheric Height Fog/Core/Runtime/HeightFogGlobal.cs	
+@@ -54,17 +54,39 @@ namespace AtmosphericHeightFog
+ 
+         [Space(10)]
+         [FormerlySerializedAs("fogColor")]
++        public Gradient fogGradientMap;
++        public bool useUnityGradient = false;
++        private Texture2D gradientTexture;
++        public Texture2D startColorRamp;
++        public Texture2D startColorRampSecondary;
++        public Texture2D endColorRamp;
++        public Texture2D endColorRampSecondary;
++
+         [ColorUsage(false, true)]
+         public Color fogColorStart = new Color(0.5f, 0.75f, 1.0f, 1.0f);
++
++        [ColorUsage(false, true)]
++        public Color fogColorMiddle = new Color(0.75f, 1f, 1.25f, 1.0f);
++
+         [ColorUsage(false, true)]
+         public Color fogColorEnd = new Color(0.75f, 1f, 1.25f, 1.0f);
+-        [Range(0f, 1f)]
++
++        [Range(0, 1)]
+         public float fogColorDuo = 0;
+ 
++        [Range(0, 1)]
++        public float startColorRampBlend = 0;
++
++        [Range(0, 1)]
++        public float endColorRampBlend = 0;
++
++        [Range(0, 1)]
++        public float fogColorRampBlend = 0;
++
+         [Space(10)]
+         public float fogDistanceStart = -100;
+         public float fogDistanceEnd = 100;
+-        [Range(1, 8)]
++        [Range(0, 8)]
+         public float fogDistanceFalloff = 1;
+ 
+         [Space(10)]
+@@ -101,7 +123,7 @@ namespace AtmosphericHeightFog
+         [StyledCategory("Noise")]
+         public bool categoryNoise;
+ 
+-        [Range(0, 1)]
++        [Range(0, 2)]
+         public float noiseIntensity = 1;
+         public float noiseDistanceEnd = 50;
+         public float noiseScale = 30;
+@@ -131,6 +153,25 @@ namespace AtmosphericHeightFog
+         [HideInInspector]
+         public int version = 0;
+ 
++        void OnValidate()
++        {
++            if (useUnityGradient)
++            {
++                gradientTexture = GradientToTexture(fogGradientMap);
++                localMaterial.SetTexture("_StartColorRamp", gradientTexture);
++                localMaterial.SetTexture("_StartColorRampSecondary", gradientTexture);
++                localMaterial.SetTexture("_EndColorRamp", gradientTexture);
++                localMaterial.SetTexture("_EndColorRampSecondary", gradientTexture);
++            }
++            else if (localMaterial != null)
++            {
++                localMaterial.SetTexture("_StartColorRamp", gradientTexture);
++                localMaterial.SetTexture("_StartColorRampSecondary", gradientTexture);
++                localMaterial.SetTexture("_EndColorRamp", gradientTexture);
++                localMaterial.SetTexture("_EndColorRampSecondary", gradientTexture);
++            }
++        }
++
+         void Awake()
+         {
+             gameObject.name = "Height Fog Global";
+@@ -298,10 +339,30 @@ namespace AtmosphericHeightFog
+         {
+             localMaterial.SetFloat("_FogIntensity", fogIntensity);
+ 
+-            localMaterial.SetColor("_FogColorStart", fogColorStart);
+-            localMaterial.SetColor("_FogColorEnd", fogColorEnd);
+-            localMaterial.SetFloat("_FogColorDuo", fogColorDuo);
++            if(useUnityGradient)
++            {
++                localMaterial.SetTexture("_StartColorRamp", gradientTexture);
++                localMaterial.SetTexture("_StartColorRampSecondary", gradientTexture);
++                localMaterial.SetTexture("_EndColorRamp", gradientTexture);
++                localMaterial.SetTexture("_EndColorRampSecondary", gradientTexture);
++            }
++            else
++            {
++                localMaterial.SetTexture("_StartColorRamp", startColorRamp);
++                localMaterial.SetTexture("_StartColorRampSecondary", startColorRampSecondary);
++                localMaterial.SetTexture("_EndColorRamp", endColorRamp);
++                localMaterial.SetTexture("_EndColorRampSecondary", endColorRampSecondary);
++            }
++
++            //            localMaterial.SetColor("_FogColorStart", fogColorStart);
++            //            localMaterial.SetColor("_FogColorEnd", fogColorEnd);
++            //            localMaterial.SetColor("_FogColorMiddle", fogColorMiddle);
++            //            localMaterial.SetFloat("_FogColorDuo", fogColorDuo);
++            //            localMaterial.SetFloat("_FogColorFarStrength", fogColorFarStrength);
+ 
++            localMaterial.SetFloat("_StartColorRampBlend", startColorRampBlend);
++            localMaterial.SetFloat("_EndColorRampBlend", endColorRampBlend);
++            localMaterial.SetFloat("_FogColorRampBlend", fogColorRampBlend);
+             localMaterial.SetFloat("_FogDistanceStart", fogDistanceStart);
+             localMaterial.SetFloat("_FogDistanceEnd", fogDistanceEnd);
+             localMaterial.SetFloat("_FogDistanceFalloff", fogDistanceFalloff);
+@@ -360,9 +421,16 @@ namespace AtmosphericHeightFog
+             Shader.SetGlobalVector("AHF_FogAxisOption", blendMaterial.GetVector("_FogAxisOption"));
+             Shader.SetGlobalFloat("AHF_FogLayersMode", blendMaterial.GetFloat("_FogLayersMode"));
+ 
+-            Shader.SetGlobalColor("AHF_FogColorStart", blendMaterial.GetColor("_FogColorStart"));
+-            Shader.SetGlobalColor("AHF_FogColorEnd", blendMaterial.GetColor("_FogColorEnd"));
++            Shader.SetGlobalTexture("AHF_StartColorRamp", blendMaterial.GetTexture("_StartColorRamp"));
++            Shader.SetGlobalTexture("AHF_StartColorRampSecondary", blendMaterial.GetTexture("_StartColorRampSecondary"));
++            Shader.SetGlobalTexture("AHF_EndColorRamp", blendMaterial.GetTexture("_EndColorRamp"));
++            Shader.SetGlobalTexture("AHF_EndColorRampSecondary", blendMaterial.GetTexture("_EndColorRampSecondary"));
++
++
+             Shader.SetGlobalFloat("AHF_FogColorDuo", blendMaterial.GetFloat("_FogColorDuo"));
++            Shader.SetGlobalFloat("AHF_StartColorRampBlend", blendMaterial.GetFloat("_StartColorRampBlend"));
++            Shader.SetGlobalFloat("AHF_EndColorRampBlend", blendMaterial.GetFloat("_EndColorRampBlend"));
++            Shader.SetGlobalFloat("AHF_FogColorRampBlend", blendMaterial.GetFloat("_FogColorRampBlend"));
+ 
+             Shader.SetGlobalFloat("AHF_FogDistanceStart", blendMaterial.GetFloat("_FogDistanceStart"));
+             Shader.SetGlobalFloat("AHF_FogDistanceEnd", blendMaterial.GetFloat("_FogDistanceEnd"));
+@@ -404,6 +472,19 @@ namespace AtmosphericHeightFog
+         {
+             globalMaterial.renderQueue = 3000 + renderPriority;
+         }
++
++        Texture2D GradientToTexture(Gradient g)
++        {
++            Texture2D tex = new Texture2D(128, 1, TextureFormat.Alpha8, true);
++            for (int i = 0; i < 128; i++)
++            {
++                tex.SetPixel(i, 0, fogGradientMap.Evaluate(((float)i) / 128.0f));
++            }
++            tex.wrapMode = TextureWrapMode.Clamp;
++
++            tex.Apply();
++            return tex;
++        }
+     }
+ }
+ 
+diff --git a/Assets/BOXOPHOBIC/Atmospheric Height Fog/Core/Resources/Height Fog Global.shader b/Assets/BOXOPHOBIC/Atmospheric Height Fog/Core/Resources/Height Fog Global.shader
+index 8b95722..f972a4b 100644
+--- a/Assets/BOXOPHOBIC/Atmospheric Height Fog/Core/Resources/Height Fog Global.shader	
++++ b/Assets/BOXOPHOBIC/Atmospheric Height Fog/Core/Resources/Height Fog Global.shader	
+@@ -226,13 +226,23 @@ Shader "Hidden/BOXOPHOBIC/Atmospherics/Height Fog Global"
+ 				float _TessMaxDisp;
+ 			#endif
+ 			CBUFFER_END
++			sampler2D AHF_StartColorRamp;
++			sampler2D AHF_StartColorRampSecondary;
++			sampler2D AHF_EndColorRamp;
++			sampler2D AHF_EndColorRampSecondary;
+ 			half4 AHF_FogColorStart;
++			half4 AHF_FogColorMiddle;
+ 			half4 AHF_FogColorEnd;
+ 			uniform float4 _CameraDepthTexture_TexelSize;
+ 			half AHF_FogDistanceStart;
+ 			half AHF_FogDistanceEnd;
+ 			half AHF_FogDistanceFalloff;
+ 			half AHF_FogColorDuo;
++			half AHF_StartColorRampBlend;
++			half AHF_EndColorRampBlend;
++			half AHF_FogColorRampBlend;
++			half AHF_FogColorMiddleStrength;
++			half AHF_FogColorFarStrength;
+ 			half4 AHF_DirectionalColor;
+ 			half3 AHF_DirectionalDir;
+ 			half AHF_DirectionalIntensity;
+@@ -252,6 +262,7 @@ Shader "Hidden/BOXOPHOBIC/Atmospherics/Height Fog Global"
+ 			half AHF_SkyboxFogFill;
+ 			half AHF_SkyboxFogIntensity;
+ 			half AHF_FogIntensity;
++			                float2 uv : TEXCOORD0;
+ 
+ 
+ 			float4 mod289( float4 x )
+@@ -462,7 +473,16 @@ Shader "Hidden/BOXOPHOBIC/Atmospherics/Height Fog Global"
+ 				float3 WorldPosition2_g920 = WorldPositionFromDepth253_g920;
+ 				float temp_output_7_0_g939 = AHF_FogDistanceStart;
+ 				half FogDistanceMask12_g920 = pow( abs( saturate( ( ( distance( WorldPosition2_g920 , _WorldSpaceCameraPos ) - temp_output_7_0_g939 ) / ( AHF_FogDistanceEnd - temp_output_7_0_g939 ) ) ) ) , AHF_FogDistanceFalloff );
+-				float3 lerpResult258_g920 = lerp( (AHF_FogColorStart).rgb , (AHF_FogColorEnd).rgb , ( saturate( ( FogDistanceMask12_g920 - 0.5 ) ) * AHF_FogColorDuo ));
++
++				float gradientLerp = saturate(FogDistanceMask12_g920) * 0.5f;
++			  //Gradient color
++//				float4 gradient = lerp(tex2D(AHF_FogColorRamp, (float2(gradientLerp, 0))), (lerp((AHF_FogColorStart), (AHF_FogColorEnd), gradientLerp)), AHF_FogColorNearStrength);
++				float4 startGradient = lerp((tex2D(AHF_StartColorRamp, (float2(gradientLerp, 0)))), (tex2D(AHF_StartColorRampSecondary, (float2(gradientLerp, 0)))), AHF_StartColorRampBlend);
++				float4 endGradient = lerp((tex2D(AHF_EndColorRamp, (float2(gradientLerp, 0)))), (tex2D(AHF_EndColorRampSecondary, (float2(gradientLerp, 0)))), AHF_EndColorRampBlend);
++				float4 fogGradient = lerp(startGradient, endGradient, AHF_FogColorRampBlend);
++			  //Start/End color gradient
++			  //float4 gradient = lerp((AHF_FogColorStart), (AHF_FogColorEnd), gradientLerp);
++				float3 lerpResult258_g920 = fogGradient.rgb;
+ 				float3 normalizeResult318_g920 = normalize( ( WorldPosition2_g920 - _WorldSpaceCameraPos ) );
+ 				float dotResult145_g920 = dot( normalizeResult318_g920 , AHF_DirectionalDir );
+ 				float DirectionalMask30_g920 = pow( abs( ( (dotResult145_g920*0.5 + 0.5) * AHF_DirectionalIntensity ) ) , AHF_DirectionalFalloff );
+diff --git a/Assets/BOXOPHOBIC/Atmospheric Height Fog/Core/Resources/Height Fog Preset.shader b/Assets/BOXOPHOBIC/Atmospheric Height Fog/Core/Resources/Height Fog Preset.shader
+index 47a4d89..ab4a935 100644
+--- a/Assets/BOXOPHOBIC/Atmospheric Height Fog/Core/Resources/Height Fog Preset.shader	
++++ b/Assets/BOXOPHOBIC/Atmospheric Height Fog/Core/Resources/Height Fog Preset.shader	
+@@ -12,9 +12,16 @@ Shader "BOXOPHOBIC/Atmospherics/Height Fog Preset"
+ 		[Enum(X Axis,0,Y Axis,1,Z Axis,2)][Space(10)]_FogAxisMode("Fog Axis Mode", Float) = 1
+ 		[Enum(Multiply Distance And Height,0,Additive Distance And Height,1)]_FogLayersMode("Fog Layers Mode", Float) = 0
+ 		[HideInInspector]_FogAxisOption("_FogAxisOption", Vector) = (0,0,0,0)
++		_StartColorRamp("Start Color Ramp", 2D) = "white"{}
++		_StartColorRampSecondary("Start Color Ramp Secondary", 2D) = "white"{}
++		_EndColorRamp("End Color Ramp", 2D) = "white"{}
++		_EndColorRampSecondary("End Color Ramp Secondary", 2D) = "white"{}
+ 		[HDR][Space(10)]_FogColorStart("Fog Color Start", Color) = (0.4411765,0.722515,1,1)
+ 		[HDR]_FogColorEnd("Fog Color End", Color) = (0.8862745,1.443137,2,1)
+ 		_FogColorDuo("Fog Color Duo", Range( 0 , 1)) = 1
++		_StartColorRampBlend("Start Color Ramp Blend", Range( 0 , 1)) = 0
++		_EndColorRampBlend("End Color Ramp Blend", Range( 0 , 1)) = 0
++		_FogColorRampBlend("Fog Color Ramp Blend", Range( 0 , 1)) = 0
+ 		[Space(10)]_FogDistanceStart("Fog Distance Start", Float) = -200
+ 		_FogDistanceEnd("Fog Distance End", Float) = 200
+ 		_FogDistanceFalloff("Fog Distance Falloff", Range( 1 , 8)) = 2

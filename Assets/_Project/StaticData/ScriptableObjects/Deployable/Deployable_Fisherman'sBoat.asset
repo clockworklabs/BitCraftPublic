@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b68bd31f25ca49d49d25d44b0fbb06c1, type: 3}
+  m_Name: Deployable_Fisherman'sBoat
+  m_EditorClassIdentifier: 
+  id: 7
+  deployableName: Fisherman's Boat
+  deployFromCollectible: {fileID: 11400000, guid: 5120c46769d54224abdb7666b42ed4e3,
+    type: 2}
+  deployTime: 1
+  pathfinding: {fileID: 11400000, guid: 43e750c32dde4e14e96a4574d836f9b8, type: 2}
+  deployableType: 4
+  movementType: 2
+  canEnterPortals: 0
+  canAutoFollow: 0
+  speed:
+  - surfaceType: 0
+    speed: 0
+  - surfaceType: 1
+    speed: 30
+  - surfaceType: 2
+    speed: 30
+  - surfaceType: 3
+    speed: 30
+  - surfaceType: 4
+    speed: 30
+  - surfaceType: 5
+    speed: 30
+  usePlayerSpeedModifier: 0
+  placeableOnLand: 0
+  capacity: 4
+  storage: 40
+  stockpile: 6
+  barter: 0
+  itemSlotSize: 6000
+  cargoSlotSize: 180000
+  modelAddress: Vehicles/SmallVessel
+  allowDriverExtract: 1
+  allowPassengerExtract: 1
+  stats:
+  - statType: 15
+    value: 0.05
+    isPercent: 1
+  allowEmoteWhileDriver: 0
+  allowEmoteWhilePassenger: 0
+  allowHunting: 0
+  playerAnimationsInDeployableSlots: eb030000ec030000
+  showForSecsAfterOwnerLogout: 0
+  mountingRadius: 3
+  radius: 0
+  affectedByWind: 1
+  experiencePerProgress: []

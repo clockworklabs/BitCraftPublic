@@ -1,0 +1,81 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7349de6f76894b50969b24f0f5aea65e, type: 3}
+  m_Name: Crafting_HeatedCapacitor
+  m_EditorClassIdentifier: 
+  id: 1005
+  output:
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: 26d6b03b578ddbc44846ddf32b099b23, type: 2}
+    cargo: {fileID: 0}
+  discoveryTriggers:
+  - {fileID: 11400000, guid: fdbeae47222581d4ebe1579fe7fb2dd3, type: 2}
+  experiencePerProgress:
+    manualMode: 1
+    skill: {fileID: 11400000, guid: 6493bd5c56b90a64fbeeaa8f945994de, type: 2}
+    manualExp:
+    - skill: {fileID: 11400000, guid: 182717112d2ea6042ba7676a527e6718, type: 2}
+      picker:
+        obj: {fileID: 11400000, guid: 8b833c7432114db4b8530ab870e3a35f, type: 2}
+    autoCalc:
+      obj: {fileID: 11400000, guid: 6af411f9d1de89c49b91ccefcd7ebece, type: 2}
+  input:
+  - quantity: 2
+    type: 0
+    item: {fileID: 11400000, guid: 6ef411feadecffd48903f517f9792725, type: 2}
+    cargo: {fileID: 0}
+    discoveryScore: 0
+    hasConsumptionChance: 0
+    consumptionChance: 1
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: 0e93ae720d5cbcf42b55761357be524b, type: 2}
+    cargo: {fileID: 0}
+    discoveryScore: 1
+    hasConsumptionChance: 0
+    consumptionChance: 1
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: 869b6a3030a63f7429455691fab711d7, type: 2}
+    cargo: {fileID: 0}
+    discoveryScore: 1
+    hasConsumptionChance: 0
+    consumptionChance: 1
+  actionsRequired: 370
+  timeRequired: 1.6
+  staminaRequired:
+    obj: {fileID: 11400000, guid: 7d1c781bf23a75946bbb437316ad01bd, type: 2}
+  toolDurabilityLost: 0
+  buildingRequired:
+    building: {fileID: 11400000, guid: 28fbe69c40b912d419dc290642f27c99, type: 2}
+    tier: 6
+  levelsRequired:
+  - skill: {fileID: 11400000, guid: 182717112d2ea6042ba7676a527e6718, type: 2}
+    level: 60
+  toolsRequired:
+  - tool: {fileID: 11400000, guid: 41968ab99bbb1f34aa0214d62597c107, type: 2}
+    tier: 6
+  requiredClaimTech: {fileID: 11400000, guid: 6a79b3a0004249d409c38fa41e09d213, type: 2}
+  blockingKnowledges: []
+  hideWithBlockingKnowledges: 0
+  requiredKnowledges:
+  - {fileID: 11400000, guid: fdbeae47222581d4ebe1579fe7fb2dd3, type: 2}
+  hideWithoutRequiredKnowledge: 0
+  actionName: Forge {0}
+  isPassive: 0
+  allowUseHands: 0
+  fullDiscoveryScore: 1
+  recipePerformance:
+    obj: {fileID: 11400000, guid: 47001c653ae16e949b728271a8c0b386, type: 2}
+  editorDisplayName: 
+  showInProgression: 0

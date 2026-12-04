@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47b14aaaf262ae54d85a40f450803e34, type: 3}
+  m_Name: Prospecting_MagneticSearchforRathium_AutumnForest
+  m_EditorClassIdentifier: 
+  id: 1051596996
+  name: Magnetic Search for Rathium
+  description: Use the magnetic rock to search for a rich rathium deposit. One Magnetic
+    Rock is consumed per use.
+  rewardType: 0
+  resourceOutput: {fileID: 11400000, guid: b19c9a2568ef4a43b55ad27b69b77819, type: 2}
+  placeholderResource: {fileID: 11400000, guid: d7fe06e4ac381b3499d5781da1176df3,
+    type: 2}
+  isAquaticResource: 0
+  allowAquaticBreadCrumb: 0
+  allowAquaticProspecting: 0
+  herdOutput: {fileID: 0}
+  icon: 95
+  resourceUncoveredMessage: You see the rathium deposit in the distance
+  breadcrumbFoundMessage: You are getting nearer to your target
+  breadcrumbFoundBySomeoneElseMessage: You are able to follow someone else's trail
+  resourceUncoveredBySomeoneElseMessage: You are able to follow someone else's trail
+    to the target
+  actionDuration: 3
+  biomeRequirements:
+  - {fileID: 11400000, guid: 0ab002e1ec7b7424b8d3244eb98ca321, type: 2}
+  - {fileID: 11400000, guid: 87e832a2f3d745148b66467e7c5a9b61, type: 2}
+  equipmentRequirements: []
+  requiredItemsToStart:
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: 0a7d4d580cd645bc9bc13679c27b0f4d, type: 2}
+    cargo: {fileID: 0}
+    discoveryScore: 0
+    hasConsumptionChance: 0
+    consumptionChance: 0
+  requiredItemsToInteractWithReward: []
+  consumedItemsByAbilityTrigger:
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: 0a7d4d580cd645bc9bc13679c27b0f4d, type: 2}
+    cargo: {fileID: 0}
+    discoveryScore: 0
+    hasConsumptionChance: 0
+    consumptionChance: 0
+  breadcrumbCount: {x: 0, y: 0}
+  breadcrumbRadius: {x: 0, y: 0}
+  distanceBetweenBreadcrumbs: {x: 65, y: 80}
+  deadzoneAngleBetweenCrumbs: 0
+  pointerDuration: 0
+  joinRadius: 0
+  contributionPerVisitedBreadcrumb: 100
+  singleContributionOnly: 0
+  experiencePerNode:
+    skill: {fileID: 0}
+    picker:
+      obj: {fileID: 11400000, guid: 9253c8954e4d487a84677baa806d6228, type: 2}
+  stepItemStacks: []
+  pctNodesForMaxContribution: 0

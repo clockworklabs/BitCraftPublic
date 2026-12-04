@@ -1,0 +1,114 @@
+diff --git a/Assets/_Project/StaticAssets/Staggart Grass/Shaders/StylizedGrassShader.shader b/Assets/_Project/StaticAssets/Staggart Grass/Shaders/StylizedGrassShader.shader
+index da58128..7043f88 100644
+--- a/Assets/_Project/StaticAssets/Staggart Grass/Shaders/StylizedGrassShader.shader	
++++ b/Assets/_Project/StaticAssets/Staggart Grass/Shaders/StylizedGrassShader.shader	
+@@ -178,8 +178,8 @@ Shader "Universal Render Pipeline/Nature/Stylized Grass"
+ 			
+ 			// -------------------------------------
+             // Universal Pipeline keywords
+-            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS
+-            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
++			#pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE
++            #pragma multi_compile _ _MAIN_LIGHT_SHADOWS_SCREEN
+             #pragma multi_compile _ _ADDITIONAL_LIGHTS_VERTEX _ADDITIONAL_LIGHTS	
+             #pragma multi_compile_fragment _ _ADDITIONAL_LIGHT_SHADOWS
+             #pragma multi_compile_fragment _ _SHADOWS_SOFT
+@@ -207,10 +207,11 @@ Shader "Universal Render Pipeline/Nature/Stylized Grass"
+ 			#pragma multi_compile_fragment _ _DBUFFER_MRT1 _DBUFFER_MRT2 _DBUFFER_MRT3 
+             #pragma multi_compile_fragment _ _LIGHT_LAYERS 
+ 			#pragma multi_compile_fragment _ _LIGHT_COOKIES 
+-            #pragma multi_compile _ _MIXED_LIGHTING_SUBTRACTIVE //Deprecated?
+-			#pragma multi_compile _ _CLUSTERED_RENDERING 
+ 			#pragma multi_compile _ DYNAMICLIGHTMAP_ON
+ 			#pragma multi_compile_fragment _ DEBUG_DISPLAY
++			
++            // Outlines support
++            #pragma multi_compile _ _OUTLINE_COLOR
+ 
+ 			//URP 14+
+ 			#pragma multi_compile_fragment _ _FORWARD_PLUS
+diff --git a/Assets/_Project/StaticAssets/Staggart Grass/Shaders/Libraries/Color.hlsl b/Assets/_Project/StaticAssets/Staggart Grass/Shaders/Libraries/Color.hlsl
+index d256103..b8c4e01 100644
+--- a/Assets/_Project/StaticAssets/Staggart Grass/Shaders/Libraries/Color.hlsl	
++++ b/Assets/_Project/StaticAssets/Staggart Grass/Shaders/Libraries/Color.hlsl	
+@@ -43,7 +43,7 @@ float4 SampleTerrainColor(in float3 positionWS, Light mainLight)
+ 	float3 AbsoluteWorldSpacePosition = GetAbsolutePositionWS(positionWS).xyz;
+ 
+ 	interpolateHexTerrainLayers_float(
+-		float3(_HexTerrainSamplingOffset.x,0,_HexTerrainSamplingOffset.y) + AbsoluteWorldSpacePosition,
++		float3(_HexTerrainSamplingOffset.x,0,_HexTerrainSamplingOffset.y) + AbsoluteWorldSpacePosition - _FloatingOriginOffset,
+ 		_HexTerrainTextureMap,
+ 		1 / _HexTerrainTextureMap_TexelSize.zw,
+ 		s_point_repeat_sampler,
+diff --git a/Assets/_Project/StaticAssets/Staggart Grass/Shaders/Libraries/Input.hlsl b/Assets/_Project/StaticAssets/Staggart Grass/Shaders/Libraries/Input.hlsl
+index 3edf094..3e8d5f1 100644
+--- a/Assets/_Project/StaticAssets/Staggart Grass/Shaders/Libraries/Input.hlsl	
++++ b/Assets/_Project/StaticAssets/Staggart Grass/Shaders/Libraries/Input.hlsl	
+@@ -70,15 +70,19 @@ float _Seed;
+ 
+ //Terrain
+ bool _UseHexTerrainColor;
++
++CBUFFER_END
++
++// Hex terrain data is set globally (HexTerrain.cs, FloatingOriginManager.cs), not per material.
++// It must stay outside UnityPerMaterial or the shader loses SRP Batcher compatibility.
+ float3 _HexTerrainSamplingOffset;
++float3 _FloatingOriginOffset;
+ TEXTURE2D_ARRAY(_HexTerrainTextures); SAMPLER(sampler_HexTerrainTextures);
+ TEXTURE2D_ARRAY(_HexTerrainTextures2); SAMPLER(sampler_HexTerrainTextures2);
+ TEXTURE2D(_HexTerrainTextureMap); SAMPLER(sampler_HexTerrainTextureMap); float4 _HexTerrainTextureMap_TexelSize;
+ TEXTURE2D(_HexTerrainTextureParameters); SAMPLER(sampler_HexTerrainTextureParameters); float4 _HexTerrainTextureParameters_TexelSize;
+ SAMPLER(s_point_repeat_sampler);
+ 
+-CBUFFER_END
+-
+ #if defined(UNITY_DOTS_INSTANCING_ENABLED)
+ UNITY_DOTS_INSTANCING_START(MaterialPropertyMetadata)
+     UNITY_DOTS_INSTANCED_PROP(float4, _BaseColor)
+diff --git a/Assets/_Project/StaticAssets/Staggart Grass/Shaders/Libraries/Wind.hlsl b/Assets/_Project/StaticAssets/Staggart Grass/Shaders/Libraries/Wind.hlsl
+index ac5d6f0..ec1a990 100644
+--- a/Assets/_Project/StaticAssets/Staggart Grass/Shaders/Libraries/Wind.hlsl	
++++ b/Assets/_Project/StaticAssets/Staggart Grass/Shaders/Libraries/Wind.hlsl	
+@@ -117,7 +117,7 @@ float4 GetWindOffset(in float3 positionOS, in float3 positionWS, float rand, Win
+ 	sine = lerp(sine * 0.5 + 0.5, sine, windSettings.swinging);
+ 
+ 	//Apply gusting
+-	float2 gust = SampleGustMap(positionWS, windSettings).xx;
++	float2 gust = SampleGustMap(positionWS - _FloatingOriginOffset, windSettings).xx;
+ 
+ 	//Scale sine
+ 	sine = sine * strength;
+diff --git a/Assets/_Project/StaticAssets/Staggart Grass/Shaders/LightingPass.hlsl b/Assets/_Project/StaticAssets/Staggart Grass/Shaders/LightingPass.hlsl
+index 4d70bde..f7858f4 100644
+--- a/Assets/_Project/StaticAssets/Staggart Grass/Shaders/LightingPass.hlsl	
++++ b/Assets/_Project/StaticAssets/Staggart Grass/Shaders/LightingPass.hlsl	
+@@ -15,6 +15,8 @@
+ #define bakedLightmapUV lightmapUV
+ #endif
+ 
++float4 _BitcraftOutlineColor;
++
+ struct Varyings
+ {
+ 	float4 uv                       : TEXCOORD0;
+@@ -313,7 +315,7 @@ half4 LightingPassFragment(Varyings input) : SV_Target
+ 	{
+ 		float gustStrength = wind.gustStrength;
+ 		wind.gustStrength = 1;
+-		float gust = SampleGustMap(input.positionWS.xyz, wind);
++		float gust = SampleGustMap(input.positionWS.xyz - _FloatingOriginOffset, wind);
+ 		surfaceData.albedo += gust * _WindGustTint * gustStrength * (mainLight.shadowAttenuation) * saturate(input.color.a);
+ 		surfaceData.albedo = saturate(surfaceData.albedo);
+ 	}
+@@ -365,6 +367,10 @@ half4 LightingPassFragment(Varyings input) : SV_Target
+ 	float3 finalColor = ApplyLighting(surfaceData, inputData, tData);
+ 	finalColor = MixFog(finalColor, inputData.fogCoord);
+ 
++	#if _OUTLINE_COLOR
++	return _BitcraftOutlineColor;
++	#endif
++
+ // Wind pinning debug overwrite
+ 	if(_WindPinningDebug >= 1.0f)
+ 	{

@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47b14aaaf262ae54d85a40f450803e34, type: 3}
+  m_Name: Prospecting_TrackWindstreams_OpenOcean
+  m_EditorClassIdentifier: 
+  id: 1848550291
+  name: Track Windstreams
+  description: Search for windstreams in the ocean so that you can harvest Motes
+    of the Wind
+  rewardType: 0
+  resourceOutput: {fileID: 11400000, guid: 9d14f98a22111b943a00b79d17806b16, type: 2}
+  placeholderResource: {fileID: 11400000, guid: 82b198a28482b914f91f7b4abc0f3e0a,
+    type: 2}
+  isAquaticResource: 1
+  allowAquaticBreadCrumb: 1
+  allowAquaticProspecting: 1
+  herdOutput: {fileID: 0}
+  icon: 28
+  resourceUncoveredMessage: You see the windstream in the distance
+  breadcrumbFoundMessage: The windcatcher pulls you towards the windstream, you're
+    getting closer
+  breadcrumbFoundBySomeoneElseMessage: Someone else has found a clue to get closer
+    to the windstream, follow them!
+  resourceUncoveredBySomeoneElseMessage: Someone else found the windstream, follow
+    them to the windstream!
+  actionDuration: 3
+  biomeRequirements:
+  - {fileID: 11400000, guid: 75d06d14b7bc9fb48b6b5d6cd2becab6, type: 2}
+  equipmentRequirements: []
+  requiredItemsToStart: []
+  requiredItemsToInteractWithReward: []
+  consumedItemsByAbilityTrigger: []
+  breadcrumbCount: {x: 5, y: 5}
+  breadcrumbRadius: {x: 10, y: 12}
+  distanceBetweenBreadcrumbs: {x: 150, y: 180}
+  deadzoneAngleBetweenCrumbs: 90
+  pointerDuration: 4
+  joinRadius: 30
+  contributionPerVisitedBreadcrumb: 2
+  experiencePerNode:
+    skill: {fileID: 11400000, guid: 735248d1b3dc4a54fbd96c3914683cf2, type: 2}
+    picker:
+      obj: {fileID: 0}

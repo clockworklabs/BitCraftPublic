@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be2ed6a5a049407c80eb4fcd5ccc135b, type: 3}
+  m_Name: Extraction_ExposedPristineQuarryRock
+  m_EditorClassIdentifier: 
+  id: 594048661
+  target:
+    type: 0
+    resource: {fileID: 11400000, guid: c0090304dd0b6c34e86492a5eeb397c0, type: 2}
+    cargo: {fileID: 0}
+  discoveryTriggers: []
+  requiredKnowledges: []
+  extractedStacks:
+  - chance: 0.011375290950578944269804
+    stack:
+      quantity: 1
+      type: 1
+      item: {fileID: 11400000, guid: e9e13cded50066c41af165b12582a7c9, type: 2}
+      cargo: {fileID: 11400000, guid: 80f730d8b13fa89428d591bbeff52465, type: 2}
+  - chance: 0.0011375290950578944269804
+    stack:
+      quantity: 1
+      type: 0
+      item: {fileID: 11400000, guid: bb06805c590dd1644b94470a55ac195e, type: 2}
+      cargo: {fileID: 0}
+  timeRequirement: 1.6
+  staminaRequirement:
+    obj: {fileID: 11400000, guid: 8ce9720085ee9fd479fadc56f2be1ac3, type: 2}
+  toolDurabilityLost: 0
+  consumedStacks: []
+  toolRequirements:
+  - tool: {fileID: 11400000, guid: 33a4c103b423388498b9088ee988e178, type: 2}
+    tier: 8
+  levelRequirements:
+  - skill: {fileID: 11400000, guid: 735248d1b3dc4a54fbd96c3914683cf2, type: 2}
+    level: 86
+  blockingKnowledges: []
+  empirePermissionsRequired: 
+  experiencePerProgress:
+    manualMode: 1
+    skill: {fileID: 11400000, guid: 735248d1b3dc4a54fbd96c3914683cf2, type: 2}
+    manualExp:
+    - skill: {fileID: 11400000, guid: 735248d1b3dc4a54fbd96c3914683cf2, type: 2}
+      picker:
+        obj: {fileID: 11400000, guid: 9a0bfaf47c8c4662ac52bd5150c8eabd, type: 2}
+    autoCalc:
+      obj: {fileID: 11400000, guid: 093277a480f459b4c90b58ad679fce16, type: 2}
+  range: 1
+  allowUseHands: 0
+  verbPhrase: Mine
+  recipePerformance:
+    obj: {fileID: 11400000, guid: fd8327a424400354eaedef425f341c0f, type: 2}
+  showInProgression: 0
+  spawnedPlaceables:
+  - placeable: {fileID: 11400000, guid: 4924cbbd6ec4465992f57d339bf2ee71, type: 2}
+    chance: 0.000045501163802315777079216
+    spawnRadius: {x: 1, y: 3}
+  - placeable: {fileID: 11400000, guid: b55852c921114e0db703f340baa74860, type: 2}
+    chance: 0.00027300698281389467
+    spawnRadius: {x: 1, y: 3}
+  selfBuffs:
+  - buff: {fileID: 11400000, guid: 581064be83f04a5bb1674c2df5ceef3b, type: 2}
+    chance: 1
+    duration: 0

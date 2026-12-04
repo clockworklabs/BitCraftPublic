@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47b14aaaf262ae54d85a40f450803e34, type: 3}
+  m_Name: Prospecting_MagneticSearchforPyrelite_AutumnForest
+  m_EditorClassIdentifier: 
+  id: 635834362
+  name: Magnetic Search for Pyrelite
+  description: Use the magnetic rock to search for a rich pyrelite deposit. One Magnetic
+    Rock is consumed per use.
+  rewardType: 0
+  resourceOutput: {fileID: 11400000, guid: 4b985693f7284912b443b79a4e2fc891, type: 2}
+  placeholderResource: {fileID: 11400000, guid: d7fe06e4ac381b3499d5781da1176df3,
+    type: 2}
+  isAquaticResource: 0
+  allowAquaticBreadCrumb: 0
+  allowAquaticProspecting: 0
+  herdOutput: {fileID: 0}
+  icon: 95
+  resourceUncoveredMessage: You see the pyrelite deposit in the distance
+  breadcrumbFoundMessage: You are getting nearer to your target
+  breadcrumbFoundBySomeoneElseMessage: You are able to follow someone else's trail
+  resourceUncoveredBySomeoneElseMessage: You are able to follow someone else's trail
+    to the target
+  actionDuration: 3
+  biomeRequirements:
+  - {fileID: 11400000, guid: bd692710f7f54c846a0a26e11a507c58, type: 2}
+  - {fileID: 11400000, guid: 1381ef075ca35e748ae047f5a89a8dba, type: 2}
+  - {fileID: 11400000, guid: 0ab002e1ec7b7424b8d3244eb98ca321, type: 2}
+  - {fileID: 11400000, guid: d5a5e095e9ae8374b829c28641e2602e, type: 2}
+  - {fileID: 11400000, guid: e4a5bdfa60ab7b8448704155793f17da, type: 2}
+  equipmentRequirements: []
+  requiredItemsToStart:
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: 0de946a9ddb34875b742a487790f5299, type: 2}
+    cargo: {fileID: 0}
+    discoveryScore: 0
+    hasConsumptionChance: 0
+    consumptionChance: 0
+  requiredItemsToInteractWithReward: []
+  consumedItemsByAbilityTrigger:
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: 0de946a9ddb34875b742a487790f5299, type: 2}
+    cargo: {fileID: 0}
+    discoveryScore: 0
+    hasConsumptionChance: 0
+    consumptionChance: 0
+  breadcrumbCount: {x: 0, y: 0}
+  breadcrumbRadius: {x: 0, y: 0}
+  distanceBetweenBreadcrumbs: {x: 65, y: 80}
+  deadzoneAngleBetweenCrumbs: 0
+  pointerDuration: 0
+  joinRadius: 0
+  contributionPerVisitedBreadcrumb: 100
+  singleContributionOnly: 0
+  experiencePerNode:
+    skill: {fileID: 0}
+    picker:
+      obj: {fileID: 11400000, guid: 8eae859c1fce40308e1c6fac2c6d1d18, type: 2}
+  stepItemStacks: []
+  pctNodesForMaxContribution: 0

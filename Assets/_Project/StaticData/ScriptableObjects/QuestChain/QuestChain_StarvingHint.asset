@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e16c4af4c6b4e288937f52c0900d579, type: 3}
+  m_Name: QuestChain_StarvingHint
+  m_EditorClassIdentifier: 
+  id: 627872387
+  QuestChainNameInternal: Starving Hint
+  QuestChainName: Cargo
+  description: 
+  shortDescription: 
+  questGroup:
+    obj: {fileID: 0}
+  isHint: 1
+  isSecret: 0
+  recommendedPriority: 0
+  onboardingEvent:
+    rid: 899897975633608708
+  <HintPopup>k__BackingField:
+    waitForClose: 1
+    windowTitle: Starvation
+    text:
+      text: "Careful! You are beginning to starve! \n\nKeep an eye on your hunger
+        bar just above your health bar. If it runs out, you will begin to take damage.
+        Try finding something to eat, such as berries. Berries can be eaten raw in
+        a pinch, but cooking them is a lot more filling.\n\nGood meals make for smooth
+        adventures!"
+    spriteAddress: 
+  unstartable: 0
+  requirements: []
+  rewards: []
+  implicitRewards: []
+  questStages: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 899897975633608708
+      type: {class: OnSatiationReached, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        lessThan: 1
+        threshold: 10

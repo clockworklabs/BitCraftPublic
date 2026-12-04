@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47b14aaaf262ae54d85a40f450803e34, type: 3}
+  m_Name: Prospecting_SearchfortheAncientCargoHold_OpenOcean
+  m_EditorClassIdentifier: 
+  id: 2114508102
+  name: Search for the Ancient Cargo Hold
+  description: Use Svim's device to search for the Ancient Cargo Hold
+  rewardType: 0
+  resourceOutput: {fileID: 11400000, guid: 4298808f3b1a6b344a16f18979b7a12e, type: 2}
+  placeholderResource: {fileID: 11400000, guid: 82b198a28482b914f91f7b4abc0f3e0a,
+    type: 2}
+  isAquaticResource: 1
+  allowAquaticBreadCrumb: 1
+  allowAquaticProspecting: 1
+  herdOutput: {fileID: 0}
+  icon: 28
+  resourceUncoveredMessage: You can see the Ancient Cargo Hold in the distance
+  breadcrumbFoundMessage: The device glows, you're closer to the Ancient Cargo Hold
+  breadcrumbFoundBySomeoneElseMessage: Someone elses device in the area has made
+    a ringing sound, follow them to the next clue
+  resourceUncoveredBySomeoneElseMessage: Someone else uncovered the Ancient Cargo
+    Hold, follow their trail
+  actionDuration: 3
+  biomeRequirements:
+  - {fileID: 11400000, guid: 75d06d14b7bc9fb48b6b5d6cd2becab6, type: 2}
+  equipmentRequirements: []
+  requiredItemsToStart: []
+  requiredItemsToInteractWithReward: []
+  consumedItemsByAbilityTrigger: []
+  breadcrumbCount: {x: 8, y: 8}
+  breadcrumbRadius: {x: 10, y: 12}
+  distanceBetweenBreadcrumbs: {x: 110, y: 145}
+  deadzoneAngleBetweenCrumbs: 90
+  pointerDuration: 4
+  joinRadius: 30
+  contributionPerVisitedBreadcrumb: 1
+  experiencePerNode:
+    skill: {fileID: 11400000, guid: 735248d1b3dc4a54fbd96c3914683cf2, type: 2}
+    picker:
+      obj: {fileID: 0}

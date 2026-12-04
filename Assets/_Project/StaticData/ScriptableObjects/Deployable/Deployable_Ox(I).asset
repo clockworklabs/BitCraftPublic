@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b68bd31f25ca49d49d25d44b0fbb06c1, type: 3}
+  m_Name: Deployable_Ox(I)
+  m_EditorClassIdentifier: 
+  id: 872518914
+  deployableName: Ox (I)
+  deployFromCollectible: {fileID: 11400000, guid: a42dcf95d8146a54b92e8c7cf3b145c4,
+    type: 2}
+  deployTime: 1
+  pathfinding: {fileID: 11400000, guid: a95857c5fcff1234787e5684a442b7c2, type: 2}
+  deployableType: 1
+  movementType: 1
+  canEnterPortals: 1
+  canAutoFollow: 1
+  speed:
+  - surfaceType: 0
+    speed: 18
+  - surfaceType: 1
+    speed: 18
+  - surfaceType: 2
+    speed: 18
+  - surfaceType: 3
+    speed: 18
+  - surfaceType: 4
+    speed: 18
+  - surfaceType: 5
+    speed: 18
+  usePlayerSpeedModifier: 0
+  placeableOnLand: 1
+  capacity: 2
+  storage: 10
+  stockpile: 5
+  barter: 0
+  itemSlotSize: 600000
+  cargoSlotSize: 1500000
+  modelAddress: Vehicles/BisonMount
+  allowDriverExtract: 0
+  allowPassengerExtract: 0
+  stats: []
+  allowEmoteWhileDriver: 0
+  allowEmoteWhilePassenger: 0
+  allowHunting: 0
+  playerAnimationsInDeployableSlots: 0200000002000000
+  showForSecsAfterOwnerLogout: 0
+  mountingRadius: 3
+  radius: 0
+  affectedByWind: 0
+  experiencePerProgress:
+  - skill: {fileID: 11400000, guid: f0159022a2da9f042ab081f6e65de214, type: 2}
+    picker:
+      obj: {fileID: 11400000, guid: 6af411f9d1de89c49b91ccefcd7ebece, type: 2}

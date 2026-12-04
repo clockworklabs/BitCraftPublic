@@ -79,7 +79,7 @@ pub fn migrate_claim_tech_homestead_unlocks(ctx: &ReducerContext) -> Result<(), 
         if tech.tech_type == ClaimTechType::Homestead {
             if let Some(existing_id) = homestead_tech_by_tier.insert(tech.tier, tech.id) {
                 return Err(format!(
-                    "Multiple homestead claim techs exist for tier {{0}}: {{1}} and {{2}}|~{}|~{}|~{}",
+                    "Multiple homestead claim techs exist for tier {}: {} and {}",
                     tech.tier, existing_id, tech.id
                 ));
             }
@@ -109,7 +109,7 @@ pub fn migrate_claim_tech_homestead_unlocks(ctx: &ReducerContext) -> Result<(), 
             let homestead_tech_id = homestead_tech_by_tier
                 .get(&tier)
                 .copied()
-                .ok_or_else(|| format!("No homestead claim tech exists for tier {{0}}|~{tier}"))?;
+                .ok_or_else(|| format!("No homestead claim tech exists for tier {tier}"))?;
             if claim_tech.learned.contains(&homestead_tech_id) {
                 continue;
             }

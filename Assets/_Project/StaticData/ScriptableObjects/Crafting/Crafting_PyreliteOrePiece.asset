@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7349de6f76894b50969b24f0f5aea65e, type: 3}
+  m_Name: Crafting_PyreliteOrePiece
+  m_EditorClassIdentifier: 
+  id: 103005
+  output:
+  - quantity: 4
+    type: 0
+    item: {fileID: 11400000, guid: ad9b4f9d85e10cc4e9921732e7eaf801, type: 2}
+    cargo: {fileID: 0}
+  discoveryTriggers: []
+  experiencePerProgress:
+    manualMode: 0
+    skill: {fileID: 11400000, guid: 735248d1b3dc4a54fbd96c3914683cf2, type: 2}
+    manualExp: []
+    autoCalc:
+      obj: {fileID: 11400000, guid: 2450ee2e0a0a5fa458b9fc08aa60c890, type: 2}
+  input:
+  - quantity: 1
+    type: 1
+    item: {fileID: 0}
+    cargo: {fileID: 11400000, guid: 2db0935acf95517498918ec759f2724f, type: 2}
+    discoveryScore: 1
+    hasConsumptionChance: 0
+    consumptionChance: 1
+  actionsRequired: 50
+  timeRequired: 1.6
+  staminaRequired:
+    obj: {fileID: 11400000, guid: 8ce9720085ee9fd479fadc56f2be1ac3, type: 2}
+  toolDurabilityLost: 0
+  buildingRequired:
+    building: {fileID: 11400000, guid: 6d315768eea287c45b11c4fb40bda720, type: 2}
+    tier: 1
+  levelsRequired:
+  - skill: {fileID: 11400000, guid: 735248d1b3dc4a54fbd96c3914683cf2, type: 2}
+    level: 1
+  toolsRequired:
+  - tool: {fileID: 11400000, guid: 33a4c103b423388498b9088ee988e178, type: 2}
+    tier: 1
+  requiredClaimTech: {fileID: 0}
+  blockingKnowledges: []
+  hideWithBlockingKnowledges: 0
+  requiredKnowledges: []
+  hideWithoutRequiredKnowledge: 0
+  actionName: Extract {0}
+  isPassive: 0
+  allowUseHands: 0
+  fullDiscoveryScore: 1
+  recipePerformance:
+    obj: {fileID: 11400000, guid: fd8327a424400354eaedef425f341c0f, type: 2}
+  editorDisplayName: 
+  showInProgression: 0

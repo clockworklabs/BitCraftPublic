@@ -1,0 +1,95 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7349de6f76894b50969b24f0f5aea65e, type: 3}
+  m_Name: Crafting_GraftingMaterials
+  m_EditorClassIdentifier: 
+  id: 1873449771
+  output:
+  - quantity: 4
+    type: 1
+    item: {fileID: 0}
+    cargo: {fileID: 11400000, guid: 9c1561945cfd7af47b323bbd1bab37bb, type: 2}
+  discoveryTriggers:
+  - {fileID: 11400000, guid: eb131e61e80dc9c40843fa768f104b50, type: 2}
+  experiencePerProgress:
+    manualMode: 1
+    skill: {fileID: 11400000, guid: 182717112d2ea6042ba7676a527e6718, type: 2}
+    manualExp:
+    - skill: {fileID: 11400000, guid: b41d4c01158cbab4584cf46dc081568c, type: 2}
+      picker:
+        obj: {fileID: 11400000, guid: 693c0e1f2cb900b42b30b3afaa5945e3, type: 2}
+    autoCalc:
+      obj: {fileID: 11400000, guid: 05a53c1d4c11e2d4e9c8978a29975f29, type: 2}
+  input:
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: 86c3e02c276429540809f7a951c0ee4a, type: 2}
+    cargo: {fileID: 11400000, guid: 9d42c7520705f914da123d8c1fcecc73, type: 2}
+    discoveryScore: 1
+    hasConsumptionChance: 0
+    consumptionChance: 0
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: 8c46219bedd8db24caeec7fb4e7228b1, type: 2}
+    cargo: {fileID: 11400000, guid: f040b63cb0274f84e818f17de1ce1c91, type: 2}
+    discoveryScore: 1
+    hasConsumptionChance: 0
+    consumptionChance: 0
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: cb8940154481cd44291f5cd870b65736, type: 2}
+    cargo: {fileID: 11400000, guid: d2aae7e962bcb284aae0248442beb7a6, type: 2}
+    discoveryScore: 1
+    hasConsumptionChance: 0
+    consumptionChance: 0
+  - quantity: 5
+    type: 0
+    item: {fileID: 11400000, guid: 2e986abfc0191f94baefead288194a48, type: 2}
+    cargo: {fileID: 11400000, guid: d8980710f4d82a0449668e66444910df, type: 2}
+    discoveryScore: 1
+    hasConsumptionChance: 0
+    consumptionChance: 0
+  - quantity: 5
+    type: 0
+    item: {fileID: 11400000, guid: 425c8ca922fa6e845b83679d01a1888d, type: 2}
+    cargo: {fileID: 11400000, guid: d6b64e7860b8a63488f113ec1d868034, type: 2}
+    discoveryScore: 1
+    hasConsumptionChance: 0
+    consumptionChance: 0
+  actionsRequired: 50
+  timeRequired: 1.6
+  staminaRequired:
+    obj: {fileID: 11400000, guid: 8ce9720085ee9fd479fadc56f2be1ac3, type: 2}
+  toolDurabilityLost: 0
+  buildingRequired:
+    building: {fileID: 11400000, guid: 0aedd7aa51bcd4c42b867b32e8bb5a84, type: 2}
+    tier: 1
+  levelsRequired:
+  - skill: {fileID: 11400000, guid: b41d4c01158cbab4584cf46dc081568c, type: 2}
+    level: 35
+  toolsRequired:
+  - tool: {fileID: 11400000, guid: bdb183d46b281474ea05c98a48b84156, type: 2}
+    tier: 1
+  requiredClaimTech: {fileID: 0}
+  blockingKnowledges: []
+  hideWithBlockingKnowledges: 0
+  requiredKnowledges:
+  - {fileID: 11400000, guid: eb131e61e80dc9c40843fa768f104b50, type: 2}
+  hideWithoutRequiredKnowledge: 1
+  actionName: Graft {0}
+  isPassive: 0
+  allowUseHands: 0
+  fullDiscoveryScore: 0
+  recipePerformance:
+    obj: {fileID: 11400000, guid: 4b937158ba1e95a4a9f0dc8478a13ab3, type: 2}
+  editorDisplayName: 
+  showInProgression: 0

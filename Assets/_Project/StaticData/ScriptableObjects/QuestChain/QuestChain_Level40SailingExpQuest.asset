@@ -1,0 +1,97 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e16c4af4c6b4e288937f52c0900d579, type: 3}
+  m_Name: QuestChain_Level40SailingExpQuest
+  m_EditorClassIdentifier: 
+  id: 449494863
+  QuestChainNameInternal: Level 40 Sailing Exp Quest
+  QuestChainName: Keeping in Shipshape (III)
+  description: Svim is always in need of materials of materials to keep his ships
+    in shipshape. See what you can do to help him.
+  shortDescription: Help Svim restock his stores of ship materials
+  questGroup:
+    obj: {fileID: 11400000, guid: 048786eefbff34647bb9fbf3486bc546, type: 2}
+  isHint: 0
+  isSecret: 0
+  recommendedPriority: 0
+  onboardingEvent:
+    rid: -2
+  <HintPopup>k__BackingField:
+    waitForClose: 1
+    windowTitle: 
+    text:
+      text: 
+    spriteAddress: 
+  unstartable: 0
+  requirements:
+  - type: 0
+    questChain: {fileID: 11400000, guid: 3975dc267eecff04aa8f3c6c13283618, type: 2}
+    skillAndLevel:
+      skill: {fileID: 0}
+      level: 0
+    achievement: {fileID: 0}
+    itemStack:
+      quantity: 0
+      type: 0
+      item: {fileID: 0}
+      cargo: {fileID: 0}
+    collectible: {fileID: 0}
+    knowledge: {fileID: 0}
+  - type: 1
+    questChain: {fileID: 0}
+    skillAndLevel:
+      skill: {fileID: 11400000, guid: 2cb6371f134c39244ab00910adf2d10f, type: 2}
+      level: 40
+    achievement: {fileID: 0}
+    itemStack:
+      quantity: 0
+      type: 0
+      item: {fileID: 0}
+      cargo: {fileID: 0}
+    collectible: {fileID: 0}
+    knowledge: {fileID: 0}
+  rewards:
+  - type: 1
+    itemStack:
+      quantity: 0
+      type: 0
+      item: {fileID: 0}
+      cargo: {fileID: 0}
+    experience:
+      skill: {fileID: 11400000, guid: 2cb6371f134c39244ab00910adf2d10f, type: 2}
+      experience: 3200
+    achievement: {fileID: 0}
+    collectible: {fileID: 0}
+    knowledge: {fileID: 0}
+  - type: 0
+    itemStack:
+      quantity: 1
+      type: 0
+      item: {fileID: 11400000, guid: ae7c2e21d982d0d4182c6720062f23cc, type: 2}
+      cargo: {fileID: 0}
+    experience:
+      skill: {fileID: 0}
+      experience: 0
+    achievement: {fileID: 0}
+    collectible: {fileID: 0}
+    knowledge: {fileID: 0}
+  implicitRewards: []
+  questStages:
+  - {fileID: 11400000, guid: ccd848d15326a694681dfce5638b265a, type: 2}
+  - {fileID: 11400000, guid: 128b59da96e1fa943a51608562ef9af0, type: 2}
+  - {fileID: 11400000, guid: 1ca935f26968bd746b2793d175db792c, type: 2}
+  - {fileID: 11400000, guid: f7b79df61703da34ba5e11c73cb62295, type: 2}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

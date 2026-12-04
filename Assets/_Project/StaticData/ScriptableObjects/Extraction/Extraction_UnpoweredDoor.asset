@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be2ed6a5a049407c80eb4fcd5ccc135b, type: 3}
+  m_Name: Extraction_UnpoweredDoor
+  m_EditorClassIdentifier: 
+  id: 100036
+  target:
+    type: 0
+    resource: {fileID: 11400000, guid: da09bc4b0c3be314e9a455e096308d49, type: 2}
+    cargo: {fileID: 0}
+  discoveryTriggers: []
+  requiredKnowledges: []
+  extractedStacks: []
+  timeRequirement: 1.6
+  staminaRequirement:
+    obj: {fileID: 11400000, guid: 6af411f9d1de89c49b91ccefcd7ebece, type: 2}
+  consumedStacks:
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: 3e8d6c454b3ddab46b68c7187e0fa909, type: 2}
+    cargo: {fileID: 0}
+    discoveryScore: 0
+    hasConsumptionChance: 0
+    consumptionChance: 1
+  toolRequirements: []
+  levelRequirements:
+  - skill: {fileID: 11400000, guid: 529209149382be84697b9c9e14cd30cd, type: 2}
+    level: 1
+  experiencePerProgress:
+    manualMode: 0
+    skill: {fileID: 11400000, guid: 529209149382be84697b9c9e14cd30cd, type: 2}
+    manualExp: []
+    autoCalc:
+      obj: {fileID: 11400000, guid: 6af411f9d1de89c49b91ccefcd7ebece, type: 2}
+  range: 1
+  allowUseHands: 1
+  verbPhrase: Power
+  recipePerformance:
+    obj: {fileID: 11400000, guid: 3f2a72680111814488321ea224f79006, type: 2}

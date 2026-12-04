@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7349de6f76894b50969b24f0f5aea65e, type: 3}
+  m_Name: Crafting_LuminiteOrePiece
+  m_EditorClassIdentifier: 
+  id: 603005
+  output:
+  - quantity: 4
+    type: 0
+    item: {fileID: 11400000, guid: 6e44bb327691b2047b2b93d29d941cb7, type: 2}
+    cargo: {fileID: 0}
+  discoveryTriggers: []
+  experiencePerProgress:
+    manualMode: 0
+    skill: {fileID: 11400000, guid: 735248d1b3dc4a54fbd96c3914683cf2, type: 2}
+    manualExp: []
+    autoCalc:
+      obj: {fileID: 11400000, guid: dd473c2f24dcb964baeaa86926eba1f1, type: 2}
+  input:
+  - quantity: 1
+    type: 1
+    item: {fileID: 0}
+    cargo: {fileID: 11400000, guid: 012dfbe0849f2c640b99801cee5175d2, type: 2}
+    discoveryScore: 1
+    hasConsumptionChance: 0
+    consumptionChance: 1
+  actionsRequired: 185
+  timeRequired: 1.6
+  staminaRequired:
+    obj: {fileID: 11400000, guid: 7d1c781bf23a75946bbb437316ad01bd, type: 2}
+  toolDurabilityLost: 0
+  buildingRequired:
+    building: {fileID: 11400000, guid: 6d315768eea287c45b11c4fb40bda720, type: 2}
+    tier: 6
+  levelsRequired:
+  - skill: {fileID: 11400000, guid: 735248d1b3dc4a54fbd96c3914683cf2, type: 2}
+    level: 60
+  toolsRequired:
+  - tool: {fileID: 11400000, guid: 33a4c103b423388498b9088ee988e178, type: 2}
+    tier: 6
+  requiredClaimTech: {fileID: 11400000, guid: 6a79b3a0004249d409c38fa41e09d213, type: 2}
+  blockingKnowledges: []
+  hideWithBlockingKnowledges: 0
+  requiredKnowledges: []
+  hideWithoutRequiredKnowledge: 0
+  actionName: Extract {0}
+  isPassive: 0
+  allowUseHands: 0
+  fullDiscoveryScore: 1
+  recipePerformance:
+    obj: {fileID: 11400000, guid: fd8327a424400354eaedef425f341c0f, type: 2}
+  editorDisplayName: 
+  showInProgression: 0

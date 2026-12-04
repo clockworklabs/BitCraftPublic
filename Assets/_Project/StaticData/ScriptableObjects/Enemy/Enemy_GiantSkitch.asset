@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 318a38a15bbc423484854196e5251f71, type: 3}
+  m_Name: Enemy_GiantSkitch
+  m_EditorClassIdentifier: 
+  id: 1359279975
+  type: 36
+  enemyName: Giant Skitch
+  huntable: 0
+  description: This skitch has grown so massive that it can't fit out of the cave
+    anymore. Its shell is as hard as stone and your weapons will be weak against
+    it.
+  pathfinding: {fileID: 11400000, guid: 4af5075141c14e04f9034320aecd03b4, type: 2}
+  targetingMatrix: {fileID: 11400000, guid: 7e849b9e2c2b38b4aa5e0e219a08c420, type: 2}
+  combatActions:
+  - {fileID: 11400000, guid: 8f87ff3e9909a9e4bbe682005be7315a, type: 2}
+  - {fileID: 11400000, guid: 69fd69074221f0f4aa9a33eab6913d4c, type: 2}
+  - {fileID: 11400000, guid: be270a894a7e80848b46e29feb0abcda, type: 2}
+  tag: Monster
+  tier: 1
+  rarity: 1
+  extractedStacks: []
+  experiencePerDamageDealt:
+  - skill: {fileID: 11400000, guid: 29a8039f362314d4eb98c50b7b3d7f05, type: 2}
+    experience: 1.5
+  minSpeed: 10
+  maxSpeed: 14
+  radius: 1.5
+  awarenessDestinationThreshold: 0.5
+  minAwarenessTickSec: 1
+  maxAwarenessTickSec: 5
+  maxHealth: 800
+  ignoreDamage: 0
+  healthRegenQuantity: 100
+  armor: 375
+  strength: 100
+  accuracy: 235
+  evasion: 85
+  minDamage: 0
+  maxDamage: 1
+  cooldownMultiplier: 1
+  daytimeDetectRange: 25
+  daytimeAggroRange: 10
+  daytimeDeaggroRange: 50
+  nighttimeDetectRange: 25
+  nighttimeAggroRange: 10
+  nighttimeDeaggroRange: 50
+  evadeRange: 0
+  deaggroHealthThreshold: 0
+  attackLevel: 5
+  defenseLevel: 5
+  prefabAddress: Enemies/AncientCrab
+  iconAddress: GeneratedIcons/Other/GeneratedIcons/Other/Animals/GiantSkitch

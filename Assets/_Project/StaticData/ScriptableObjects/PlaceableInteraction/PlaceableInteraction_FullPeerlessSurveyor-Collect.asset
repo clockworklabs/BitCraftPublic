@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e40de6d0c2448d1ae4d9178ab0d621a, type: 3}
+  m_Name: PlaceableInteraction_FullPeerlessSurveyor-Collect
+  m_EditorClassIdentifier: 
+  id: 1680841133
+  placeable: {fileID: 11400000, guid: ddab11462563d62a1cce0859bc8c72e0, type: 2}
+  verbPhrase: Collect
+  requiredKnowledges: []
+  blockingKnowledges: []
+  consumedStacks: []
+  outputStacks:
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: a14ddb264ad54c74948a45158c0bcd0b, type: 2}
+    cargo: {fileID: 11400000, guid: aae7a0f9d09ca0541b088e4308ff08ed, type: 2}
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: 9d46e688d2d755a5b57a621cc88a5693, type: 2}
+    cargo: {fileID: 0}
+  toolRequirements: []
+  levelRequirements:
+  - skill: {fileID: 11400000, guid: 096df5cae5c7eda49805a54ef5d2ecf9, type: 2}
+    level: 63
+  experiencePerProgress:
+    manualMode: 1
+    skill: {fileID: 11400000, guid: 2bfd4bded5a417f41b120833384dc629, type: 2}
+    manualExp:
+    - skill: {fileID: 11400000, guid: 096df5cae5c7eda49805a54ef5d2ecf9, type: 2}
+      picker:
+        obj: {fileID: 11400000, guid: 128f3372ba7f2d35e23d6276415053fb, type: 2}
+    autoCalc:
+      obj: {fileID: 11400000, guid: cf981ffc89f34024b86fa6e4425a4d95, type: 2}
+  timeRequirement: 1.6
+  staminaRequirement:
+    obj: {fileID: 11400000, guid: 7d1c781bf23a75946bbb437316ad01bd, type: 2}
+  toolDurabilityLost: 0
+  range: 1
+  allowUseHands: 1
+  powerMultiplier: 1
+  recipePerformance:
+    obj: {fileID: 11400000, guid: 461648f80400cc44b8efc94e0c506e94, type: 2}
+  onDestroyOutcomes: []
+  selfBuffs: []

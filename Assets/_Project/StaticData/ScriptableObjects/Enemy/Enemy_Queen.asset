@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 318a38a15bbc423484854196e5251f71, type: 3}
+  m_Name: Enemy_Queen
+  m_EditorClassIdentifier: 
+  id: 371160147
+  type: 31
+  enemyName: Queen
+  huntable: 0
+  description: A vicious, insect like creature that will try to kill you. This creature
+    can fly up and down cliffs and will avoid light sources made in towns.
+  pathfinding: {fileID: 11400000, guid: facf80bbead805b4cbd3db2f7752186e, type: 2}
+  targetingMatrix: {fileID: 11400000, guid: 7e849b9e2c2b38b4aa5e0e219a08c420, type: 2}
+  combatActions:
+  - {fileID: 11400000, guid: 1e5768b533a139345a2fe39175a89901, type: 2}
+  tag: Monster
+  tier: 1
+  rarity: 1
+  extractedStacks:
+  - chance: 0.3
+    stack:
+      quantity: 1
+      type: 0
+      item: {fileID: 11400000, guid: 92a266dd0b53c614db7181b4b47a61f0, type: 2}
+      cargo: {fileID: 0}
+  - chance: 1
+    stack:
+      quantity: 1
+      type: 0
+      item: {fileID: 11400000, guid: 1561d5dce90894547897b333d75da432, type: 2}
+      cargo: {fileID: 0}
+  - chance: 0.001
+    stack:
+      quantity: 1
+      type: 0
+      item: {fileID: 11400000, guid: f60c4439b0fd22446af77b3ddd4ca1e5, type: 2}
+      cargo: {fileID: 0}
+  experiencePerDamageDealt:
+  - skill: {fileID: 11400000, guid: 29a8039f362314d4eb98c50b7b3d7f05, type: 2}
+    experience: 2.3
+  minSpeed: 14
+  maxSpeed: 24
+  radius: 1
+  awarenessDestinationThreshold: 0.5
+  minAwarenessTickSec: 1
+  maxAwarenessTickSec: 5
+  maxHealth: 600
+  ignoreDamage: 0
+  healthRegenQuantity: 0.1
+  armor: 1500
+  strength: 0
+  accuracy: 700
+  evasion: 360
+  minDamage: 32
+  maxDamage: 58
+  cooldownMultiplier: 1
+  daytimeDetectRange: 30
+  daytimeAggroRange: 15
+  daytimeDeaggroRange: 50
+  nighttimeDetectRange: 40
+  nighttimeAggroRange: 20
+  nighttimeDeaggroRange: 50
+  evadeRange: 0
+  deaggroHealthThreshold: 0
+  attackLevel: 5
+  defenseLevel: 5
+  prefabAddress: Enemies/WaspQueen
+  iconAddress: GeneratedIcons/Other/GeneratedIcons/Other/Animals/Wasp

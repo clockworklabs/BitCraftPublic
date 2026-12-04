@@ -103,7 +103,7 @@ pub fn equipment_remove(ctx: &ReducerContext, request: PlayerEquipmentRemoveRequ
                     if skill_name == "ANY" {
                         skill_name = "in any skill".into();
                     }
-                    return Err(format!("You need to be level {{0}} {{1}}|~{0}|~{1}", level_req.level, skill_name));
+                    return Err(format!("You need to be level {0} {1}", level_req.level, skill_name));
                 }
             }
 
@@ -120,7 +120,7 @@ pub fn equipment_remove(ctx: &ReducerContext, request: PlayerEquipmentRemoveRequ
             for slot in equipment_info.slots.iter() {
                 let equipment_slot = unwrap_or_err!(
                     equipment_slots.iter().find(|equipment_slot| equipment_slot.primary == *slot),
-                    "Unknown equipment slot '{{0}}'|~{:?}",
+                    "Unknown equipment slot '{:?}'",
                     *slot
                 );
                 if equipment_slot.item.is_some() {

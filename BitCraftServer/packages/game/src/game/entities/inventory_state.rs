@@ -1472,7 +1472,7 @@ impl InventoryState {
         //Create an item-pile for overflow items
         if !overflow_items.is_empty() {
             if !drop_overflow {
-                return Err("~Unable to drop overflow items".into());
+                return Err("You don't have enough space in your inventory".into());
             }
 
             let player_location = unwrap_or_err!(

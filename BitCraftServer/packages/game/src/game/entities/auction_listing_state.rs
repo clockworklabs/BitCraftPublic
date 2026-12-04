@@ -7,11 +7,22 @@ use crate::{
             building_state, buy_order_state, closed_listing_state, sell_order_state, AuctionListingState, BuildingState, ClosedListingState,
         },
         game_util::{ItemStack, ItemType},
-        static_data::{building_desc, BuildingCategory},
+        static_data::{building_desc, cargo_desc, item_desc, BuildingCategory},
     },
 };
 
 impl AuctionListingState {
+    pub fn validate_new_listing(ctx: &ReducerContext, item_id: i32, item_type: ItemType) -> Result<(), String> {
+        let cannot_list = match item_type {
+            ItemType::Item => ctx.db.item_desc().id().find(item_id).ok_or("Unknown item")?.cannot_list_on_marketplace,
+            ItemType::Cargo => ctx.db.cargo_desc().id().find(item_id).ok_or("Unknown cargo")?.cannot_list_on_marketplace,
+        };
+        if cannot_list {
+            return Err("This item or cargo cannot be listed on the marketplace".into());
+        }
+        Ok(())
+    }
+
     pub fn marketplace_for_action(
         ctx: &ReducerContext,
         actor_id: u64,

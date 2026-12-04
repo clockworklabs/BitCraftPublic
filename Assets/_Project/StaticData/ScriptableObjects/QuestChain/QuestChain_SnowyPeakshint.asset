@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e16c4af4c6b4e288937f52c0900d579, type: 3}
+  m_Name: QuestChain_SnowyPeakshint
+  m_EditorClassIdentifier: 
+  id: 290593440
+  QuestChainNameInternal: Snowy Peaks hint
+  QuestChainName: Cargo
+  description: 
+  shortDescription: 
+  questGroup:
+    obj: {fileID: 0}
+  isHint: 1
+  isSecret: 0
+  recommendedPriority: 0
+  onboardingEvent:
+    rid: 899897975633608706
+  <HintPopup>k__BackingField:
+    waitForClose: 1
+    windowTitle: 'Biome: Snowy Peaks'
+    text:
+      text: 'Careful, from this point onward the temperature drops!
+
+
+        You
+        won''t last long in the cold unless you''re wearing warm clothes.'
+    spriteAddress: 
+  unstartable: 0
+  requirements: []
+  rewards: []
+  implicitRewards: []
+  questStages: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 899897975633608706
+      type: {class: OnBiomeEntered, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        biomes: 03000000

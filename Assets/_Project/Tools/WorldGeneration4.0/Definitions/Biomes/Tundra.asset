@@ -1,0 +1,189 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 406cad3871e0f174f81575cafecd0ce7, type: 3}
+  m_Name: Tundra
+  m_EditorClassIdentifier: 
+  _debugColor: {r: 0.8392157, g: 0.44058824, b: 0.5985912, a: 1}
+  _layer: {fileID: 11400000, guid: 00580a05da88d5341be414c1dbd87ee3, type: 2}
+  _distanceToSeaCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0.01
+      inSlope: 1.9297154
+      outSlope: 1.9297154
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.018983154
+      value: 0.04663208
+      inSlope: 2.0423858
+      outSlope: 2.0423858
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.42030323
+      outWeight: 0.9560854
+    - serializedVersion: 3
+      time: 0.03
+      value: 150
+      inSlope: -0.3815455
+      outSlope: -0.3815455
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.048186228
+    - serializedVersion: 3
+      time: 0.061019156
+      value: 180
+      inSlope: -3.6315491
+      outSlope: -3.6315491
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.075453825
+    - serializedVersion: 3
+      time: 0.32765937
+      value: 64.86094
+      inSlope: -128.27264
+      outSlope: -128.27264
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.18137702
+    - serializedVersion: 3
+      time: 0.99853516
+      value: 30
+      inSlope: -20.470587
+      outSlope: -20.470587
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.09261602
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _distanceToBiomesCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _transitionLength: 30
+  _noiseSeaMultiplier:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0.0009328504
+      value: 0.08
+      inSlope: 1.4217525
+      outSlope: 1.4217525
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.015
+      value: 0.1
+      inSlope: 2.0423858
+      outSlope: 2.0423858
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.42030323
+      outWeight: 0.9560854
+    - serializedVersion: 3
+      time: 0.03
+      value: 1
+      inSlope: -0.010675814
+      outSlope: -0.010675814
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 1
+      outWeight: 0.06786092
+    - serializedVersion: 3
+      time: 0.055782214
+      value: 0.7
+      inSlope: -8.132384
+      outSlope: -8.132384
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.07103273
+    - serializedVersion: 3
+      time: 0.14544982
+      value: 0.18
+      inSlope: -0.08719994
+      outSlope: -0.08719994
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.1739921
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.9789429
+      value: 0.16
+      inSlope: -0.0077327676
+      outSlope: -0.0077327676
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.1082255
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _noiseBasedElevationLayers:
+  - _blendingMode: 1
+    _threshold: 0
+    _range: {x: 0, y: 220}
+    _noise:
+      _seed:
+        _fixed: 1
+        _value: -4200212
+      _scale: 0.027
+      _octaves: 3
+      _persistance: 0.223
+      _lacunarity: 5.39
+  _maxLakeDepth: 25
+  _terracing: 1
+  _lakeNoise:
+    _seed:
+      _fixed: 1
+      _value: 1265822
+    _scale: 0.045
+    _octaves: 3
+    _persistance: 0.5
+    _lacunarity: 2
+  _lakeNoiseThreshold: 0.729
+  _lakeDepthMultiplier: 25
+  _lakeDepthSmoothing: 0
+  _lakeSeaBarriers: 0
+  _riverGenerationSettings: {fileID: 11400000, guid: 2d9b4b6b28a863044808b05e19eb0409,
+    type: 2}

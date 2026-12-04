@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 463f5d53e4f0488f9ba480258ab6a4dd, type: 3}
+  m_Name: CombatAction_DaggersAutoattack
+  m_EditorClassIdentifier: 
+  id: 1022859057
+  actionName: Daggers Autoattack
+  description: A simple swing of a weapon
+  spriteAddress: UI/autottack-autottack
+  learnedByPlayer: 1
+  range: 1
+  maxRange: 4
+  autoCast: 1
+  requiredWeapons:
+  - {fileID: 11400000, guid: b8d7eb4242e3bd54f8cf8aec862152da, type: 2}
+  leadInTime: 0.7
+  inactionTime: 0
+  canMoveDuringLeadIn: 0
+  cooldown: 1.5
+  globalCooldown: 0
+  ignoreGlobalCooldown: 0
+  strengthMultiplier: 1.3
+  accuracyMultiplier: 1
+  staminaUse: 0
+  weaponDurabilityLost: 0
+  selfBuffEffects: []
+  targetBuffEffects: []
+  skillRequired: {fileID: 11400000, guid: 529209149382be84697b9c9e14cd30cd, type: 2}
+  skillLevelRequired: 1
+  attackAnimation:
+    isPlayerAnim: 1
+    npcAnimationName: 
+    playerAnimationStateName: DualBladeAttackAuto
+  hasProjectile: 0
+  projectileVfx:
+    key: 
+  projectileSpeed: 0
+  impactVfx:
+    key: GenericWeaponHit
+  selfThreatAgainstBuildings: 0
+  selfThreatAgainstEnemies: 0
+  baseThreat: 5
+  threatPerDamage: 1
+  isSelfTargeting: 0
+  isTauntAction: 0

@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 318a38a15bbc423484854196e5251f71, type: 3}
+  m_Name: Enemy_DistractedDesertTerrorbird
+  m_EditorClassIdentifier: 
+  id: 1915813545
+  type: 53
+  enemyName: Distracted Desert Terrorbird
+  huntable: 1
+  description: An animal which can be hunted by a hunter with the appropriate bow.
+    Once killed, the animal can be brought to a hunter's workstation where it can
+    be processed into hides, meat and rarely animal fur.
+  pathfinding: {fileID: 11400000, guid: f3b9dc2e59cff72498dec05b260b7d98, type: 2}
+  targetingMatrix: {fileID: 11400000, guid: ac207dbf3eaf85d4d942d7f493169d9c, type: 2}
+  combatActions: []
+  tag: Huntable Animal
+  tier: 10
+  rarity: 2
+  extractedStacks: []
+  experiencePerDamageDealt:
+  - skill: {fileID: 11400000, guid: 2bfd4bded5a417f41b120833384dc629, type: 2}
+    experience: 10.26
+  minSpeed: 7
+  maxSpeed: 11
+  radius: 0.5
+  awarenessDestinationThreshold: 0.001
+  minAwarenessTickSec: 10
+  maxAwarenessTickSec: 20
+  maxHealth: 795
+  ignoreDamage: 0
+  healthRegenQuantity: 0
+  armor: 6
+  strength: 0
+  accuracy: 100
+  evasion: 0
+  minDamage: 0
+  maxDamage: 0
+  cooldownMultiplier: 0.9
+  daytimeDetectRange: 30
+  daytimeAggroRange: 30
+  daytimeDeaggroRange: 0
+  nighttimeDetectRange: 30
+  nighttimeAggroRange: 30
+  nighttimeDeaggroRange: 0
+  evadeRange: 25
+  deaggroHealthThreshold: 0
+  attackLevel: 0
+  defenseLevel: 1
+  prefabAddress: Enemies/TerrorbirdDesert
+  iconAddress: GeneratedIcons/Other/GeneratedIcons/Other/Animals/Terrorbird

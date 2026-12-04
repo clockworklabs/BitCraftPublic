@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be2ed6a5a049407c80eb4fcd5ccc135b, type: 3}
+  m_Name: Extraction_LimestoneOutcrop
+  m_EditorClassIdentifier: 
+  id: 39
+  target:
+    type: 0
+    resource: {fileID: 11400000, guid: 4ce3b503e752fa94285d8c695e85b48a, type: 2}
+    cargo: {fileID: 0}
+  discoveryTriggers: []
+  requiredKnowledges: []
+  extractedStacks:
+  - chance: 0.01
+    stack:
+      quantity: 1
+      type: 1
+      item: {fileID: 11400000, guid: 07cef49b81ef88e409a50acdb0fc4c7a, type: 2}
+      cargo: {fileID: 11400000, guid: 8606767b6f63f5f4ca7f66d92d9a2790, type: 2}
+  - chance: 1
+    stack:
+      quantity: 1
+      type: 0
+      item: {fileID: 11400000, guid: 46600659a8cefef4bb814c6e1e995147, type: 2}
+      cargo: {fileID: 0}
+  timeRequirement: 1.6
+  staminaRequirement:
+    obj: {fileID: 11400000, guid: 8ce9720085ee9fd479fadc56f2be1ac3, type: 2}
+  toolDurabilityLost: 0
+  consumedStacks: []
+  toolRequirements:
+  - tool: {fileID: 11400000, guid: 33a4c103b423388498b9088ee988e178, type: 2}
+    tier: 1
+  levelRequirements:
+  - skill: {fileID: 11400000, guid: 735248d1b3dc4a54fbd96c3914683cf2, type: 2}
+    level: 1
+  blockingKnowledges: []
+  empirePermissionsRequired: 
+  experiencePerProgress:
+    manualMode: 0
+    skill: {fileID: 11400000, guid: 735248d1b3dc4a54fbd96c3914683cf2, type: 2}
+    manualExp: []
+    autoCalc:
+      obj: {fileID: 11400000, guid: b0046391df8608e479742d8bb42efb7c, type: 2}
+  range: 1
+  allowUseHands: 0
+  verbPhrase: Mine
+  recipePerformance:
+    obj: {fileID: 11400000, guid: fd8327a424400354eaedef425f341c0f, type: 2}
+  showInProgression: 0
+  spawnedPlaceables:
+  - placeable: {fileID: 11400000, guid: 09c57be642973c740aa00301743592a2, type: 2}
+    chance: 0.00007
+    spawnRadius: {x: 1, y: 3}
+  - placeable: {fileID: 11400000, guid: fbfce05ec7cb36b41a2b3768fa66ce13, type: 2}
+    chance: 0.0006
+    spawnRadius: {x: 1, y: 3}
+  selfBuffs: []

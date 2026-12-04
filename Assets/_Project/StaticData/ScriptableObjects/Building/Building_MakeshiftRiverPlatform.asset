@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 357d01800ff148a6a5873aba246eb88e, type: 3}
+  m_Name: Building_MakeshiftRiverPlatform
+  m_EditorClassIdentifier: 
+  id: 664939023
+  buildingName: Makeshift River Platform
+  description: A floating platform of lashed planks. Lets you walk over rivers and
+    lakes. These ignore claim permissions for deconstruction, meaning anyone can
+    deconstruct them on any claim. Ideal for making a quick river crossing. They
+    decay in a few hours. Boats can pass through these platforms.
+  functions:
+  - buildingType: {fileID: 11400000, guid: 8ee77b0f8febc274bbc3b82e9fdfff85, type: 2}
+    tier: -1
+    craftingSlots: 0
+    storageSlots: 0
+    itemSlotSize: 0
+    cargoSlots: 0
+    cargoSlotSize: 0
+    onlyCertainCargoAllowed: 0
+    allowedCargoPerSlot: []
+    refiningSlots: 0
+    refiningCargoSlots: 0
+    concurrentCraftsPerPlayer: 0
+    tradeOrders: 0
+    terraform: 0
+    housingSlots: 0
+    housingIncome: 0
+  buildPermission: 3
+  interactPermission: 3
+  modelAssetName: Buildings/RiverPlatform
+  iconAssetName: Buildings/RiverPlatform
+  hasAction: 1
+  enterable: 0
+  wilderness: 1
+  isRuins: 0
+  showInCompendium: 1
+  maxHealth: 2
+  ignoreDamage: 0
+  defenseLevel: 10000
+  decay: 1
+  maintenance: 0
+  restedBuffDuration: 0
+  lightRadius: 0
+  footprint:
+    tiles:
+    - x: 0
+      z: 0
+      type: 4
+    - x: -1
+      z: 0
+      type: 4
+    - x: 1
+      z: -1
+      type: 4
+    - x: 0
+      z: 1
+      type: 4
+    - x: 1
+      z: 0
+      type: 4
+    - x: -1
+      z: 1
+      type: 4
+    - x: 0
+      z: -1
+      type: 4
+  notDeconstructible: 0
+  destroyOnUnclaim: 0

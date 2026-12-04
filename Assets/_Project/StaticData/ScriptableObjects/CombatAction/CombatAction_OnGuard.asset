@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 463f5d53e4f0488f9ba480258ab6a4dd, type: 3}
+  m_Name: CombatAction_OnGuard
+  m_EditorClassIdentifier: 
+  id: 1834217105
+  actionName: On Guard
+  description: Swipe at the enemy with increase damage and accuracy and then enter
+    a defensive position that increases your chance to avoid incoming attacks for
+    some time.
+  spriteAddress: UI/shortsword-onguard
+  learnedByPlayer: 1
+  range: 1
+  maxRange: 4
+  autoCast: 0
+  requiredWeapons:
+  - {fileID: 11400000, guid: 3d65063d34f3ca44886a95c8f198bb92, type: 2}
+  leadInTime: 0.5
+  canMoveDuringLeadIn: 0
+  cooldown: 15
+  globalCooldown: 1
+  ignoreGlobalCooldown: 0
+  strengthMultiplier: 1.5
+  accuracyMultiplier: 1.5
+  staminaUse: 1
+  weaponDurabilityLost: 0
+  selfBuffEffects:
+  - buff: {fileID: 11400000, guid: 31c1284a9193fe949bb0d2665a5468f0, type: 2}
+    usePointGroup: 0
+    duration: 7
+    durationPointGroup:
+      obj: {fileID: 0}
+  targetBuffEffects: []
+  skillRequired: {fileID: 11400000, guid: 529209149382be84697b9c9e14cd30cd, type: 2}
+  skillLevelRequired: 1
+  attackAnimation:
+    isPlayerAnim: 1
+    npcAnimationName: 
+    playerAnimationStateName: 1HSwordAttackSlashDefend
+  hasProjectile: 0
+  projectileVfx:
+    key: 
+  projectileSpeed: 0
+  impactVfx:
+    key: GenericWeaponHit
+  selfThreatAgainstBuildings: 0
+  selfThreatAgainstEnemies: 0
+  baseThreat: 5
+  threatPerDamage: 1
+  isSelfTargeting: 0
+  isTauntAction: 0

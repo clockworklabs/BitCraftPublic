@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e40de6d0c2448d1ae4d9178ab0d621a, type: 3}
+  m_Name: PlaceableInteraction_OrnateTropicalRicePlant-Harvest
+  m_EditorClassIdentifier: 
+  id: 430191346
+  placeable: {fileID: 11400000, guid: 7a766d3240724927b8150a2a305eb819, type: 2}
+  verbPhrase: Harvest
+  requiredKnowledges: []
+  blockingKnowledges: []
+  consumedStacks: []
+  outputStacks:
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: 3f3ad8874c5f411a997c7fb115d4a54d, type: 2}
+    cargo: {fileID: 0}
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: 384b906bac59b5f41993d0e1c56fd3a1, type: 2}
+    cargo: {fileID: 0}
+  toolRequirements:
+  - tool: {fileID: 11400000, guid: 966517b4b6c85c7488e8a2c6eca72143, type: 2}
+    tier: 7
+  levelRequirements: []
+  experiencePerProgress:
+    manualMode: 1
+    skill: {fileID: 0}
+    manualExp:
+    - skill: {fileID: 11400000, guid: ec3b521651078d14b9c85d6cdb28d043, type: 2}
+      picker:
+        obj: {fileID: 11400000, guid: 38e7eb12804e3ad4caa00f35d09a8ea5, type: 2}
+    autoCalc:
+      obj: {fileID: 0}
+  timeRequirement: 1
+  staminaRequirement:
+    obj: {fileID: 11400000, guid: 8ce9720085ee9fd479fadc56f2be1ac3, type: 2}
+  toolDurabilityLost: 0
+  range: 1
+  allowUseHands: 0
+  powerMultiplier: 1
+  recipePerformance:
+    obj: {fileID: 11400000, guid: 0372fdf0051b6764dbd42090c2bc4185, type: 2}
+  onDestroyOutcomes: []

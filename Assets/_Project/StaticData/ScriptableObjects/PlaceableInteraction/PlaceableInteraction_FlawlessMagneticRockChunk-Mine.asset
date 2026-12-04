@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e40de6d0c2448d1ae4d9178ab0d621a, type: 3}
+  m_Name: PlaceableInteraction_FlawlessMagneticRockChunk-Mine
+  m_EditorClassIdentifier: 
+  id: 746996309
+  placeable: {fileID: 11400000, guid: b0ec08a21ebd4b708d493082e1f97e58, type: 2}
+  verbPhrase: Mine
+  requiredKnowledges: []
+  blockingKnowledges: []
+  consumedStacks: []
+  outputStacks:
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: 2e7cbf9e63d84f89b0c51db3f7c280b1, type: 2}
+    cargo: {fileID: 0}
+  toolRequirements:
+  - tool: {fileID: 11400000, guid: 33a4c103b423388498b9088ee988e178, type: 2}
+    tier: 10
+  levelRequirements:
+  - skill: {fileID: 11400000, guid: 735248d1b3dc4a54fbd96c3914683cf2, type: 2}
+    level: 100
+  experiencePerProgress:
+    manualMode: 1
+    skill: {fileID: 0}
+    manualExp:
+    - skill: {fileID: 11400000, guid: 735248d1b3dc4a54fbd96c3914683cf2, type: 2}
+      picker:
+        obj: {fileID: 11400000, guid: 4e7d0b7b52614e33a9431f5bc47279c1, type: 2}
+    autoCalc:
+      obj: {fileID: 0}
+  timeRequirement: 3
+  staminaRequirement:
+    obj: {fileID: 11400000, guid: 904a44144c323764f9495571c1466bb9, type: 2}
+  toolDurabilityLost: 0
+  range: 1
+  allowUseHands: 0
+  powerMultiplier: 1
+  recipePerformance:
+    obj: {fileID: 11400000, guid: fd8327a424400354eaedef425f341c0f, type: 2}
+  onDestroyOutcomes: []
+  selfBuffs: []

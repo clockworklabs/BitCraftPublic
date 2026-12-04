@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be2ed6a5a049407c80eb4fcd5ccc135b, type: 3}
+  m_Name: Extraction_MatureSpruceTree
+  m_EditorClassIdentifier: 
+  id: 27
+  target:
+    type: 0
+    resource: {fileID: 11400000, guid: 49a1864ad0a16104bab06c170321e20c, type: 2}
+    cargo: {fileID: 0}
+  discoveryTriggers: []
+  requiredKnowledges: []
+  extractedStacks:
+  - chance: 0.0035
+    stack:
+      quantity: 1
+      type: 0
+      item: {fileID: 11400000, guid: 2cea27da2e1f1064680c83c1f72dda5b, type: 2}
+      cargo: {fileID: 0}
+  - chance: 0.01021
+    stack:
+      quantity: 1
+      type: 0
+      item: {fileID: 11400000, guid: 5431915f13886c149a87661da4ee21fb, type: 2}
+      cargo: {fileID: 0}
+  - chance: 0.0016666
+    stack:
+      quantity: 1
+      type: 0
+      item: {fileID: 11400000, guid: 3bd374155cfa49942bc3b538a2d6833b, type: 2}
+      cargo: {fileID: 0}
+  - chance: 0.00875
+    stack:
+      quantity: 1
+      type: 0
+      item: {fileID: 11400000, guid: c8454d6c69efe764f8c71d5f0e6d6575, type: 2}
+      cargo: {fileID: 0}
+  timeRequirement: 1.6
+  staminaRequirement:
+    obj: {fileID: 11400000, guid: 8902cd4b0b4119a49a6ea895d0c332e4, type: 2}
+  toolDurabilityLost: 0
+  consumedStacks: []
+  toolRequirements:
+  - tool: {fileID: 11400000, guid: 3112055a50de0ba48953f2e2bd3eb265, type: 2}
+    tier: 3
+  levelRequirements:
+  - skill: {fileID: 11400000, guid: 8412c5a1c1fbb0743835fe07d1e67740, type: 2}
+    level: 30
+  blockingKnowledges: []
+  empireRankRequirement: {fileID: 0}
+  experiencePerProgress:
+    manualMode: 0
+    skill: {fileID: 11400000, guid: 8412c5a1c1fbb0743835fe07d1e67740, type: 2}
+    manualExp: []
+    autoCalc:
+      obj: {fileID: 11400000, guid: ef4311974595a64409663ed21b0281e5, type: 2}
+  range: 1
+  allowUseHands: 0
+  verbPhrase: Chop
+  recipePerformance:
+    obj: {fileID: 11400000, guid: d858aaccfb5b0804887ebff4af25b7ed, type: 2}
+  spawnedPlaceables:
+  - placeable: {fileID: 11400000, guid: cac101ff6108414c80b6c7d56b28124e, type: 2}
+    chance: 0.0036498
+    spawnRadius: {x: 1, y: 3}
+  - placeable: {fileID: 11400000, guid: 1be3651fa13b4c418d8779ebf08e78cc, type: 2}
+    chance: 0.00145992
+    spawnRadius: {x: 1, y: 3}

@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47b14aaaf262ae54d85a40f450803e34, type: 3}
+  m_Name: Prospecting_ArgentOreProspecting_PineWoods
+  m_EditorClassIdentifier: 
+  id: 126942728
+  name: Argent Ore Prospecting
+  description: Begin a hunt for Argent Ore or join a nearby hunt that's in progress.
+    Argent ore can be used to make special jewelry and also gives a lot of experience
+    when mined.
+  rewardType: 0
+  resourceOutput: {fileID: 11400000, guid: 0689902a93c46954e88b659e91998079, type: 2}
+  placeholderResource: {fileID: 11400000, guid: d7fe06e4ac381b3499d5781da1176df3,
+    type: 2}
+  isAquaticResource: 0
+  allowAquaticBreadCrumb: 0
+  allowAquaticProspecting: 0
+  herdOutput: {fileID: 0}
+  icon: 59
+  resourceUncoveredMessage: You found the argent ore!
+  breadcrumbFoundMessage: You're closer to the precious metal!
+  breadcrumbFoundBySomeoneElseMessage: You are able to follow someone else's trail
+  resourceUncoveredBySomeoneElseMessage: You are able to follow someone else's trail
+    to the argent ore!
+  actionDuration: 3
+  biomeRequirements:
+  - {fileID: 11400000, guid: 0ab002e1ec7b7424b8d3244eb98ca321, type: 2}
+  - {fileID: 11400000, guid: 1381ef075ca35e748ae047f5a89a8dba, type: 2}
+  equipmentRequirements: []
+  requiredItemsToStart: []
+  requiredItemsToInteractWithReward: []
+  consumedItemsByAbilityTrigger: []
+  breadcrumbCount: {x: 10, y: 12}
+  breadcrumbRadius: {x: 10, y: 12}
+  distanceBetweenBreadcrumbs: {x: 90, y: 105}
+  deadzoneAngleBetweenCrumbs: 90
+  pointerDuration: 4
+  joinRadius: 40
+  contributionPerVisitedBreadcrumb: 3
+  experiencePerNode:
+    skill: {fileID: 11400000, guid: 735248d1b3dc4a54fbd96c3914683cf2, type: 2}
+    picker:
+      obj: {fileID: 0}
+  pctNodesForMaxContribution: 0

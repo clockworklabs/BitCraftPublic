@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be2ed6a5a049407c80eb4fcd5ccc135b, type: 3}
+  m_Name: Extraction_BeachWhetstone
+  m_EditorClassIdentifier: 
+  id: 1776461690
+  target:
+    type: 0
+    resource: {fileID: 11400000, guid: 388cb421a9dace2429e7eb59646dfa15, type: 2}
+    cargo: {fileID: 0}
+  discoveryTriggers: []
+  requiredKnowledges: []
+  extractedStacks:
+  - chance: 1
+    stack:
+      quantity: 1
+      type: 0
+      item: {fileID: 11400000, guid: 04f5dc7b1fbd45e49a5971cbdaa49872, type: 2}
+      cargo: {fileID: 0}
+  timeRequirement: 3
+  staminaRequirement:
+    obj: {fileID: 11400000, guid: 8ce9720085ee9fd479fadc56f2be1ac3, type: 2}
+  toolDurabilityLost: 0
+  consumedStacks:
+  - quantity: 1
+    type: 1
+    item: {fileID: 11400000, guid: 59611f20bd68dcd478e57d31ffc0aa0f, type: 2}
+    cargo: {fileID: 11400000, guid: 958a8204994095045be2480f224abf53, type: 2}
+    discoveryScore: 0
+    hasConsumptionChance: 0
+    consumptionChance: 0
+  toolRequirements:
+  - tool: {fileID: 11400000, guid: 44c6b0f6b0e3c5e48b51bb2c788ee08f, type: 2}
+    tier: 3
+  levelRequirements:
+  - skill: {fileID: 11400000, guid: 6493bd5c56b90a64fbeeaa8f945994de, type: 2}
+    level: 33
+  blockingKnowledges: []
+  empirePermissionsRequired: 
+  experiencePerProgress:
+    manualMode: 1
+    skill: {fileID: 11400000, guid: 735248d1b3dc4a54fbd96c3914683cf2, type: 2}
+    manualExp:
+    - skill: {fileID: 11400000, guid: 6493bd5c56b90a64fbeeaa8f945994de, type: 2}
+      picker:
+        obj: {fileID: 11400000, guid: 634ea7b84dfa54145a0d1c6d674a3b1e, type: 2}
+    autoCalc:
+      obj: {fileID: 11400000, guid: 68b5c14320c615d4bbb512f051d53f4b, type: 2}
+  range: 1
+  allowUseHands: 0
+  verbPhrase: Reforge
+  recipePerformance:
+    obj: {fileID: 11400000, guid: 0dd2e5d403f330349a6c220e0418e82c, type: 2}
+  showInProgression: 0
+  spawnedPlaceables: []

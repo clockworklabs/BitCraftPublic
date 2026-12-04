@@ -1,0 +1,9 @@
+namespace BotClient.Bots;
+
+public static class NameGenerator
+{
+    private static readonly string[] Prefixes = { "Wild", "Ember", "Frost", "Iron", "Dark", "Stone", "Shade", "Ashen", "Flint", "Hollow", "Blaze", "Crimson", "Storm", "Silver", "Golden", "Night", "Bright", "Shadow", "Mist", "Glade", "Lunar", "Solar", "Rune", "Myth", "Thorn", "Gale", "Arc", "Flare", "Void", "Echo", "Cinder", "Feral", "Vivid", "Phantom", "Silent", "Dawn", "Twilight", "Obsidian", "Verdant", "Scarlet", "Azure", "Ivory", "Ebon", "Copper", "Gloom", "Tempest", "Spectral", "Infernal", "Celest", "Drift", "Pyre", "Rift", "Venom", "Blood", "Ethereal", "Dusk", "Wisp", "Pale", "Radiant", "Chill", "Brim", "Fury", "Zephyr", "Quartz", "Marble", "Steel", "Bronze", "Jet", "Granite", "Polar", "Nimbus", "Aether", "Titan", "Blight", "Shiver", "Umbral", "Arctic", "Flicker", "Kindle", "Ruin", "Specter", "Omen", "Forge", "Raven", "Craggy", "Prism", "Shard", "Howl", "Ebon", "Hearth", "Glacier", "Fallow", "Windy", "Cloud", "Dusken", "Whisper" };
+    private static readonly string[] Suffixes = { "Thorne", "Warden", "Talon", "Vine", "Riven", "Wolf", "Fall", "Lyra", "Spire", "Fang", "Hawk", "Blade", "Heart", "Dusk", "Bloom", "Frost", "Flame", "Hollow", "Crown", "Shade", "Claw", "Horn", "Veil", "Wing", "Drift", "Peak", "Ash", "Glow", "Bane", "Pulse", "Hunter", "Seeker", "Breaker", "Dancer", "Singer", "Walker", "Lance", "Shard", "Forge", "Howl", "Rage", "Chasm", "Mourn", "Depth", "Soul", "Storm", "Flare", "Vortex", "Echo", "Wisp", "Grove", "Crag", "Pyre", "Gust", "Haze", "Mist", "Rift", "Phantom", "Shiver", "Plume", "Fang", "Ruin", "Soul", "Blight", "Crest", "Raven", "Moon", "Iron", "Heart", "Wing", "Nether", "Cloud", "Sky", "Shade", "Frost", "Ash", "Light", "Silver", "Dusken", "Bright" };
+
+    public static string GenerateUsername() => Prefixes[Random.Shared.Next(Prefixes.Length)] + Suffixes[Random.Shared.Next(Suffixes.Length)];
+}

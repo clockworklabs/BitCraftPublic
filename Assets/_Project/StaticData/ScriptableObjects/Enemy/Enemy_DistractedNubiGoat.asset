@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 318a38a15bbc423484854196e5251f71, type: 3}
+  m_Name: Enemy_DistractedNubiGoat
+  m_EditorClassIdentifier: 
+  id: 527637172
+  type: 45
+  enemyName: Distracted Nubi Goat
+  huntable: 1
+  description: An animal which can be hunted by a hunter with the appropriate bow.
+    Once killed, the animal can be brought to a hunter's workstation where it can
+    be processed into hides, meat and rarely animal fur.
+  pathfinding: {fileID: 11400000, guid: 4025b837f9e82c040aa16bcbbf207cfe, type: 2}
+  targetingMatrix: {fileID: 11400000, guid: ac207dbf3eaf85d4d942d7f493169d9c, type: 2}
+  combatActions: []
+  tag: Huntable Animal
+  tier: 2
+  rarity: 1
+  extractedStacks:
+  - chance: 0.001
+    stack:
+      quantity: 1
+      type: 0
+      item: {fileID: 11400000, guid: c80c61f48a8706f438f88708ba31dc11, type: 2}
+      cargo: {fileID: 0}
+  experiencePerDamageDealt:
+  - skill: {fileID: 11400000, guid: 2bfd4bded5a417f41b120833384dc629, type: 2}
+    experience: 5.94
+  minSpeed: 5
+  maxSpeed: 8
+  radius: 0.5
+  awarenessDestinationThreshold: 0.001
+  minAwarenessTickSec: 10
+  maxAwarenessTickSec: 20
+  maxHealth: 100
+  ignoreDamage: 0
+  healthRegenQuantity: 0
+  armor: 6
+  strength: 0
+  accuracy: 100
+  evasion: 0
+  minDamage: 0
+  maxDamage: 0
+  cooldownMultiplier: 1
+  daytimeDetectRange: 15
+  daytimeAggroRange: 5
+  daytimeDeaggroRange: 0
+  nighttimeDetectRange: 15
+  nighttimeAggroRange: 5
+  nighttimeDeaggroRange: 0
+  evadeRange: 3
+  deaggroHealthThreshold: 0
+  attackLevel: 0
+  defenseLevel: 1
+  prefabAddress: Enemies/Goat
+  iconAddress: GeneratedIcons/Other/Animals/Goat

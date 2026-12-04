@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e40de6d0c2448d1ae4d9178ab0d621a, type: 3}
+  m_Name: PlaceableInteraction_SimpleFertileTreeSeed-Gather
+  m_EditorClassIdentifier: 
+  id: 554436567
+  placeable: {fileID: 11400000, guid: 8cb8099a53d4415c92d80ffb2d0167f5, type: 2}
+  verbPhrase: Gather
+  requiredKnowledges: []
+  blockingKnowledges: []
+  consumedStacks: []
+  outputStacks:
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: 9b716cfbce01c7d4c9295b7818a41a55, type: 2}
+    cargo: {fileID: 0}
+  toolRequirements: []
+  levelRequirements:
+  - skill: {fileID: 11400000, guid: 8412c5a1c1fbb0743835fe07d1e67740, type: 2}
+    level: 20
+  experiencePerProgress:
+    manualMode: 1
+    skill: {fileID: 11400000, guid: 8412c5a1c1fbb0743835fe07d1e67740, type: 2}
+    manualExp:
+    - skill: {fileID: 11400000, guid: 8412c5a1c1fbb0743835fe07d1e67740, type: 2}
+      picker:
+        obj: {fileID: 11400000, guid: 31b5bab6d797470594137ef0e3df59ab, type: 2}
+    autoCalc:
+      obj: {fileID: 0}
+  timeRequirement: 1.6
+  staminaRequirement:
+    obj: {fileID: 11400000, guid: 6af411f9d1de89c49b91ccefcd7ebece, type: 2}
+  toolDurabilityLost: 0
+  range: 1
+  allowUseHands: 1
+  powerMultiplier: 1
+  recipePerformance:
+    obj: {fileID: 11400000, guid: 461648f80400cc44b8efc94e0c506e94, type: 2}
+  onDestroyOutcomes: []
+  selfBuffs: []

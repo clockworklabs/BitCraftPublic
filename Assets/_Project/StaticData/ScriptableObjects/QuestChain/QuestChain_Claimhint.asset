@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e16c4af4c6b4e288937f52c0900d579, type: 3}
+  m_Name: QuestChain_Claimhint
+  m_EditorClassIdentifier: 
+  id: 1370444347
+  QuestChainNameInternal: Claim hint
+  QuestChainName: Cargo
+  description: 
+  shortDescription: 
+  questGroup:
+    obj: {fileID: 0}
+  isHint: 1
+  isSecret: 0
+  recommendedPriority: 0
+  onboardingEvent:
+    rid: 899897975633608705
+  <HintPopup>k__BackingField:
+    waitForClose: 1
+    windowTitle: Claim Tech & Supplies
+    text:
+      text: "Claims must be maintained through a continuous amount of supplies deposited
+        at the Claim Totem by any members of the claim.\n\nIn addition to being used
+        to upkeep the claim, supplies can also be used to upgrade the claim's membership
+        counts, supply pool, and maximum claimable terrain through upgrades found
+        in the Research tab.\n\nTo extend your claimed area open the <style=icon-2>\x1F</style>
+        Build menu and then go to the Claim tab while standing within the boundaries
+        of your claim."
+    spriteAddress: 
+  unstartable: 0
+  requirements: []
+  rewards: []
+  implicitRewards: []
+  questStages: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 899897975633608705
+      type: {class: OnClaimJoined, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 

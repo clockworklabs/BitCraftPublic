@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be2ed6a5a049407c80eb4fcd5ccc135b, type: 3}
+  m_Name: Extraction_CrackedSimpleQuarryRock
+  m_EditorClassIdentifier: 
+  id: 1073428193
+  target:
+    type: 0
+    resource: {fileID: 11400000, guid: 0a5ff555bd2baae4798780e409ce6a66, type: 2}
+    cargo: {fileID: 0}
+  discoveryTriggers: []
+  requiredKnowledges: []
+  extractedStacks:
+  - chance: 0.01092
+    stack:
+      quantity: 1
+      type: 1
+      item: {fileID: 11400000, guid: 950e819a5356e2841a38b910b8d81470, type: 2}
+      cargo: {fileID: 11400000, guid: b7cdeff8babc1ab42b2c5bc0f33ec482, type: 2}
+  timeRequirement: 1.6
+  staminaRequirement:
+    obj: {fileID: 11400000, guid: 8ce9720085ee9fd479fadc56f2be1ac3, type: 2}
+  toolDurabilityLost: 0
+  consumedStacks: []
+  toolRequirements:
+  - tool: {fileID: 11400000, guid: 33a4c103b423388498b9088ee988e178, type: 2}
+    tier: 2
+  levelRequirements:
+  - skill: {fileID: 11400000, guid: 735248d1b3dc4a54fbd96c3914683cf2, type: 2}
+    level: 26
+  blockingKnowledges: []
+  empirePermissionsRequired: 
+  experiencePerProgress:
+    manualMode: 1
+    skill: {fileID: 11400000, guid: 735248d1b3dc4a54fbd96c3914683cf2, type: 2}
+    manualExp:
+    - skill: {fileID: 11400000, guid: 735248d1b3dc4a54fbd96c3914683cf2, type: 2}
+      picker:
+        obj: {fileID: 11400000, guid: 81a3dce2c4234c7f8bae493efe084241, type: 2}
+    autoCalc:
+      obj: {fileID: 11400000, guid: ae930dd45883cd042bae01c5f1a17c31, type: 2}
+  range: 1
+  allowUseHands: 0
+  verbPhrase: Mine
+  recipePerformance:
+    obj: {fileID: 11400000, guid: fd8327a424400354eaedef425f341c0f, type: 2}
+  showInProgression: 0
+  spawnedPlaceables:
+  - placeable: {fileID: 11400000, guid: 80b2b5fd5e6d4766a0a40bda8fa50b2a, type: 2}
+    chance: 0.00007644
+    spawnRadius: {x: 1, y: 3}
+  - placeable: {fileID: 11400000, guid: fe874fabaf064b6aa45f0c3936c4a896, type: 2}
+    chance: 0.000504
+    spawnRadius: {x: 1, y: 3}

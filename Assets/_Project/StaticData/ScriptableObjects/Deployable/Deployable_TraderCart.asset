@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b68bd31f25ca49d49d25d44b0fbb06c1, type: 3}
+  m_Name: Deployable_TraderCart
+  m_EditorClassIdentifier: 
+  id: 13
+  deployableName: Trader Cart
+  deployFromCollectible: {fileID: 11400000, guid: 00a3cde39ab660e4d959cc1863abf8ad,
+    type: 2}
+  deployTime: 1
+  pathfinding: {fileID: 11400000, guid: 05c010e25accb43498a5d73c36e10035, type: 2}
+  deployableType: 0
+  movementType: 1
+  canEnterPortals: 1
+  canAutoFollow: 0
+  speed:
+  - surfaceType: 0
+    speed: 13
+  - surfaceType: 1
+    speed: 13
+  - surfaceType: 2
+    speed: 13
+  - surfaceType: 3
+    speed: 13
+  - surfaceType: 4
+    speed: 13
+  - surfaceType: 5
+    speed: 13
+  usePlayerSpeedModifier: 1
+  placeableOnLand: 1
+  capacity: 1
+  storage: 32
+  stockpile: 20
+  barter: 20
+  itemSlotSize: 6000
+  cargoSlotSize: 120000
+  modelAddress: Vehicles/Cart
+  allowDriverExtract: 1
+  allowPassengerExtract: 0
+  stats: []
+  allowEmoteWhileDriver: 0
+  allowEmoteWhilePassenger: 0
+  playerAnimationsInDeployableSlots: 01000000
+  showForSecsAfterOwnerLogout: 86400
+  mountingRadius: 3
+  radius: 1
+  affectedByWind: 0
+  experiencePerProgress: []

@@ -1,0 +1,87 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7349de6f76894b50969b24f0f5aea65e, type: 3}
+  m_Name: Crafting_RecreatedAncientCargoHold
+  m_EditorClassIdentifier: 
+  id: 216947250
+  output:
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: 7c10ba9e3c3a20a4e89973835dacb444, type: 2}
+    cargo: {fileID: 0}
+  discoveryTriggers:
+  - {fileID: 11400000, guid: 8a223120506c09247a45d712af0ca336, type: 2}
+  experiencePerProgress:
+    manualMode: 1
+    skill: {fileID: 11400000, guid: 2cb6371f134c39244ab00910adf2d10f, type: 2}
+    manualExp:
+    - skill: {fileID: 11400000, guid: 2cb6371f134c39244ab00910adf2d10f, type: 2}
+      picker:
+        obj: {fileID: 11400000, guid: f17cb8ca5998fed459fbd8917c241fcc, type: 2}
+    autoCalc:
+      obj: {fileID: 0}
+  input:
+  - quantity: 25
+    type: 1
+    item: {fileID: 0}
+    cargo: {fileID: 11400000, guid: 0bf133571ed064343b29ff6dc3d2d32c, type: 2}
+    discoveryScore: 1
+    hasConsumptionChance: 0
+    consumptionChance: 0
+  - quantity: 50
+    type: 0
+    item: {fileID: 11400000, guid: 2e986abfc0191f94baefead288194a48, type: 2}
+    cargo: {fileID: 0}
+    discoveryScore: 1
+    hasConsumptionChance: 0
+    consumptionChance: 0
+  - quantity: 50
+    type: 0
+    item: {fileID: 11400000, guid: 7197755d02dfa06429846679373dbd1a, type: 2}
+    cargo: {fileID: 0}
+    discoveryScore: 1
+    hasConsumptionChance: 0
+    consumptionChance: 0
+  - quantity: 50
+    type: 0
+    item: {fileID: 11400000, guid: 944db4941fc48b24784b5a986523d6b0, type: 2}
+    cargo: {fileID: 0}
+    discoveryScore: 1
+    hasConsumptionChance: 0
+    consumptionChance: 0
+  actionsRequired: 5
+  timeRequired: 1.6
+  staminaRequired:
+    obj: {fileID: 11400000, guid: 8902cd4b0b4119a49a6ea895d0c332e4, type: 2}
+  toolDurabilityLost: 0
+  buildingRequired:
+    building: {fileID: 11400000, guid: 0754371eefdc55a4d9d1514296876669, type: 2}
+    tier: 1
+  levelsRequired:
+  - skill: {fileID: 11400000, guid: 2cb6371f134c39244ab00910adf2d10f, type: 2}
+    level: 30
+  toolsRequired: []
+  requiredClaimTech: {fileID: 0}
+  blockingKnowledges:
+  - {fileID: 11400000, guid: c2505336ca7f8704e91c4a25af283c81, type: 2}
+  hideWithBlockingKnowledges: 1
+  requiredKnowledges:
+  - {fileID: 11400000, guid: 8a223120506c09247a45d712af0ca336, type: 2}
+  hideWithoutRequiredKnowledge: 1
+  actionName: Craft
+  isPassive: 0
+  allowUseHands: 1
+  fullDiscoveryScore: 1
+  recipePerformance:
+    obj: {fileID: 11400000, guid: 1f314ca83995bda4aac652c591f51f53, type: 2}
+  editorDisplayName: 
+  showInProgression: 0

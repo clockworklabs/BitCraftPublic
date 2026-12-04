@@ -19,6 +19,11 @@ pub fn order_post_sell_order(ctx: &ReducerContext, request: PlayerPostOrderReque
     let actor_id = game_state::actor_id(ctx, true)?;
     HealthState::check_incapacitated(ctx, actor_id, true)?;
 
+    // Instant sales only fill existing listings and remain allowed.
+    if request.persist_order {
+        AuctionListingState::validate_new_listing(ctx, request.item_id, request.item_type)?;
+    }
+
     if request.item_id == ItemStack::hex_coins(1).item_id && request.item_type == ItemType::Item {
         return Err("Invalid order".into());
     }

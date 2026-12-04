@@ -1,0 +1,97 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e16c4af4c6b4e288937f52c0900d579, type: 3}
+  m_Name: QuestChain_Level70MerchantingExperienceQuest
+  m_EditorClassIdentifier: 
+  id: 1794473731
+  QuestChainNameInternal: Level 70 Merchanting Experience Quest
+  QuestChainName: Documenting History (VI)
+  description: Rumbagh is always in need of help to share his knowledge. See what
+    you can do for him
+  shortDescription: Help Rumbagh restock his store of materials
+  questGroup:
+    obj: {fileID: 11400000, guid: 59f8c0326bb51bd468d1c6a7bbcf4fb9, type: 2}
+  isHint: 0
+  isSecret: 0
+  recommendedPriority: 0
+  onboardingEvent:
+    rid: -2
+  <HintPopup>k__BackingField:
+    waitForClose: 1
+    windowTitle: 
+    text:
+      text: 
+    spriteAddress: 
+  unstartable: 0
+  requirements:
+  - type: 0
+    questChain: {fileID: 11400000, guid: 41d4a5edac7329a4db40ac818e55065e, type: 2}
+    skillAndLevel:
+      skill: {fileID: 0}
+      level: 0
+    achievement: {fileID: 0}
+    itemStack:
+      quantity: 0
+      type: 0
+      item: {fileID: 0}
+      cargo: {fileID: 0}
+    collectible: {fileID: 0}
+    knowledge: {fileID: 0}
+  - type: 1
+    questChain: {fileID: 0}
+    skillAndLevel:
+      skill: {fileID: 11400000, guid: aeb49322be112964f873773ac7af7b68, type: 2}
+      level: 70
+    achievement: {fileID: 0}
+    itemStack:
+      quantity: 0
+      type: 0
+      item: {fileID: 0}
+      cargo: {fileID: 0}
+    collectible: {fileID: 0}
+    knowledge: {fileID: 0}
+  rewards:
+  - type: 1
+    itemStack:
+      quantity: 0
+      type: 0
+      item: {fileID: 0}
+      cargo: {fileID: 0}
+    experience:
+      skill: {fileID: 11400000, guid: aeb49322be112964f873773ac7af7b68, type: 2}
+      experience: 99500
+    achievement: {fileID: 0}
+    collectible: {fileID: 0}
+    knowledge: {fileID: 0}
+  - type: 0
+    itemStack:
+      quantity: 1
+      type: 0
+      item: {fileID: 11400000, guid: 52837203c898f1f4d82156345ed03c42, type: 2}
+      cargo: {fileID: 0}
+    experience:
+      skill: {fileID: 0}
+      experience: 0
+    achievement: {fileID: 0}
+    collectible: {fileID: 0}
+    knowledge: {fileID: 0}
+  implicitRewards: []
+  questStages:
+  - {fileID: 11400000, guid: 0ebec457bea7c6f41a3abea7320695cc, type: 2}
+  - {fileID: 11400000, guid: ca65f7d64b11b404abe577e8163d95f1, type: 2}
+  - {fileID: 11400000, guid: 7d58a4df6940d7c4aaf335ce3f04afb0, type: 2}
+  - {fileID: 11400000, guid: 8d316bee33e491249a927c84d9ab0553, type: 2}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

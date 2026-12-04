@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7349de6f76894b50969b24f0f5aea65e, type: 3}
+  m_Name: Crafting_FlintPickaxe
+  m_EditorClassIdentifier: 
+  id: 14003
+  output:
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: 8cff83ec44c13ed45987e31936b8d508, type: 2}
+    cargo: {fileID: 0}
+  discoveryTriggers: []
+  experiencePerProgress:
+    manualMode: 0
+    skill: {fileID: 11400000, guid: 29c99a577a943d547963211270f02237, type: 2}
+    manualExp: []
+    autoCalc:
+      obj: {fileID: 11400000, guid: a2792cfebe331d84297752008ad1889a, type: 2}
+  input:
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: d3c180701a5a81d4d832beddcf5cec72, type: 2}
+    cargo: {fileID: 0}
+    discoveryScore: 1
+    hasConsumptionChance: 0
+    consumptionChance: 1
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: d09b3ac4331efa041a1f287e4c6f0ab5, type: 2}
+    cargo: {fileID: 0}
+    discoveryScore: 1
+    hasConsumptionChance: 0
+    consumptionChance: 1
+  actionsRequired: 5
+  timeRequired: 1.6
+  staminaRequired:
+    obj: {fileID: 11400000, guid: 8ce9720085ee9fd479fadc56f2be1ac3, type: 2}
+  toolDurabilityLost: 0
+  buildingRequired:
+    building: {fileID: 11400000, guid: 2b5f6f0c72a7ead43ad61a4a5cd6adb6, type: 2}
+    tier: 0
+  levelsRequired:
+  - skill: {fileID: 11400000, guid: 29c99a577a943d547963211270f02237, type: 2}
+    level: 1
+  toolsRequired: []
+  requiredClaimTech: {fileID: 0}
+  blockingKnowledges: []
+  hideWithBlockingKnowledges: 0
+  requiredKnowledges:
+  - {fileID: 11400000, guid: 0094b450201f4dc48b5a1054f73c0878, type: 2}
+  hideWithoutRequiredKnowledge: 0
+  actionName: Craft {0}
+  isPassive: 0
+  allowUseHands: 1
+  fullDiscoveryScore: 1
+  recipePerformance:
+    obj: {fileID: 11400000, guid: 3f2a72680111814488321ea224f79006, type: 2}
+  editorDisplayName: 
+  showInProgression: 0

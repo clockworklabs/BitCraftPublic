@@ -42,8 +42,8 @@ pub fn validate_platform_limit(ctx: &ReducerContext, building_desc_id: i32, play
             .building_desc()
             .id()
             .find(building_desc_id)
-            .map_or("platforms".to_string(), |b| format!("{{0}}s|~{}", b.name));
-        return Err(format!("You can't have more than {{0}} {{1}} placed at once.|~{}|~{}", desc.max_per_player, name));
+            .map_or("platforms".to_string(), |b| format!("{}s", b.name));
+        return Err(format!("You can't have more than {} {} placed at once.", desc.max_per_player, name));
     }
     Ok(())
 }

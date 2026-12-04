@@ -1,0 +1,92 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e16c4af4c6b4e288937f52c0900d579, type: 3}
+  m_Name: QuestChain_TreePlantingTutorial
+  m_EditorClassIdentifier: 
+  id: 823788443
+  QuestChainNameInternal: Tree Planting Tutorial
+  QuestChainName: 'Forestry I: Planting Your Roots'
+  description: Alesi wishes to have you help replant the forest. By gathering the
+    fallen tree seeds and replanting them, you will be able to recieve more trunks
+    than you would otherwise from a tree.
+  shortDescription: Learn about tree planting
+  questGroup:
+    obj: {fileID: 11400000, guid: e9ba61c965163054baf4811954306737, type: 2}
+  isHint: 0
+  isSecret: 0
+  recommendedPriority: 0
+  onboardingEvent:
+    rid: 8277883880562753536
+  <HintPopup>k__BackingField:
+    waitForClose: 1
+    windowTitle: 
+    text:
+      text: 
+    spriteAddress: 
+  unstartable: 0
+  requirements:
+  - type: 0
+    questChain: {fileID: 11400000, guid: af4316633a3749a498a938762ec1abb7, type: 2}
+    skillAndLevel:
+      skill: {fileID: 0}
+      level: 0
+    achievement: {fileID: 0}
+    itemStack:
+      quantity: 0
+      type: 0
+      item: {fileID: 0}
+      cargo: {fileID: 0}
+    collectible: {fileID: 0}
+    knowledge: {fileID: 0}
+  - type: 1
+    questChain: {fileID: 0}
+    skillAndLevel:
+      skill: {fileID: 11400000, guid: 8412c5a1c1fbb0743835fe07d1e67740, type: 2}
+      level: 3
+    achievement: {fileID: 0}
+    itemStack:
+      quantity: 0
+      type: 0
+      item: {fileID: 0}
+      cargo: {fileID: 0}
+    collectible: {fileID: 0}
+    knowledge: {fileID: 0}
+  rewards:
+  - type: 1
+    itemStack:
+      quantity: 0
+      type: 0
+      item: {fileID: 0}
+      cargo: {fileID: 0}
+    experience:
+      skill: {fileID: 11400000, guid: 8412c5a1c1fbb0743835fe07d1e67740, type: 2}
+      experience: 500
+    achievement: {fileID: 0}
+    collectible: {fileID: 0}
+    knowledge: {fileID: 0}
+  implicitRewards: []
+  questStages:
+  - {fileID: 11400000, guid: 819897ce16936af4787963882842b2b8, type: 2}
+  - {fileID: 11400000, guid: 5e1c55f59ef002d4c98ebabe293097e4, type: 2}
+  - {fileID: 11400000, guid: 89fc706954d9b1846b1ab40301aafd42, type: 2}
+  - {fileID: 11400000, guid: 2239c5b15fca5f74bb694cfa0f29b0b6, type: 2}
+  - {fileID: 11400000, guid: 20e0b5f9d8aa36248971455e4d382d2a, type: 2}
+  - {fileID: 11400000, guid: 7cdd081ed456eee469fad01d1edbb96d, type: 2}
+  references:
+    version: 2
+    RefIds:
+    - rid: 8277883880562753536
+      type: {class: OnSkillLevelReached, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        level: 0
+        anySkill: 1
+        skill: {fileID: 0}

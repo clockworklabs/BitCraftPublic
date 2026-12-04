@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4390d5e4b3944c85ba0d7045eff2c442, type: 3}
+  m_Name: ClaimTech_Tier3Homestead
+  m_EditorClassIdentifier: 
+  id: 729161904
+  techName: Tier 3 Homestead
+  description: Upgrade your settlement to a Homestead. Homesteads are cheaper to
+    upgrade than Townships, however they cannot expand their claim and they cannot
+    build certain structures. Additionally, they require items from Settlements to
+    upgrade. Ideal for solo or small groups of players. Once you upgrade to a Homestead,
+    you can no longer research Township research.
+  tier: 3
+  techType: 22
+  suppliesCost: 1125
+  researchTime: 0
+  requirements:
+  - {fileID: 11400000, guid: eab233af03f1a574c90915353b42f4b2, type: 2}
+  input:
+  - quantity: 575
+    type: 0
+    item: {fileID: 11400000, guid: 11279f433b0ffd14d8f4cdfca45658a2, type: 2}
+    cargo: {fileID: 0}
+  - quantity: 2
+    type: 0
+    item: {fileID: 11400000, guid: 0ab0a0c1e234d4b4092f70abf95ed7a1, type: 2}
+    cargo: {fileID: 0}
+  - quantity: 2
+    type: 0
+    item: {fileID: 11400000, guid: 85e047a8d502a61478ec2de8ac3bc611, type: 2}
+    cargo: {fileID: 0}
+  members: 0
+  area: 0
+  supplies: 15000
+  xpToMintHexCoin: 0
+  unlocksTechs:
+  - {fileID: 11400000, guid: 595f90ff523afc64f88b49a7c0b9336c, type: 2}
+  - {fileID: 11400000, guid: c9abaf21124d1454b81dec9c1a8776f0, type: 2}
+  cannotBeResearched: 0
+  blockingClaimTechs:
+  - {fileID: 11400000, guid: f8a954773fd37054d9974453c223e956, type: 2}
+  notShownInUI: 0
+  destroyMultiplier: 5

@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be2ed6a5a049407c80eb4fcd5ccc135b, type: 3}
+  m_Name: Extraction_MineCart
+  m_EditorClassIdentifier: 
+  id: 2007433204
+  target:
+    type: 0
+    resource: {fileID: 11400000, guid: e46ca74a4f113da45aaeff976daf1699, type: 2}
+    cargo: {fileID: 0}
+  discoveryTriggers: []
+  requiredKnowledges: []
+  extractedStacks:
+  - chance: 1
+    stack:
+      quantity: 10
+      type: 0
+      item: {fileID: 11400000, guid: 123eebe5a5bde564cb0e60193411bd2e, type: 2}
+      cargo: {fileID: 0}
+  timeRequirement: 1.6
+  staminaRequirement:
+    obj: {fileID: 11400000, guid: 8ce9720085ee9fd479fadc56f2be1ac3, type: 2}
+  toolDurabilityLost: 0
+  consumedStacks:
+  - quantity: 1
+    type: 1
+    item: {fileID: 0}
+    cargo: {fileID: 11400000, guid: 6e213228eb2dc384cb24eaca6a19ddb2, type: 2}
+    discoveryScore: 1
+    hasConsumptionChance: 0
+    consumptionChance: 0
+  toolRequirements: []
+  levelRequirements:
+  - skill: {fileID: 11400000, guid: 29c99a577a943d547963211270f02237, type: 2}
+    level: 15
+  blockingKnowledges: []
+  empirePermissionsRequired: 
+  experiencePerProgress:
+    manualMode: 1
+    skill: {fileID: 11400000, guid: 182717112d2ea6042ba7676a527e6718, type: 2}
+    manualExp:
+    - skill: {fileID: 11400000, guid: 29c99a577a943d547963211270f02237, type: 2}
+      picker:
+        obj: {fileID: 11400000, guid: 732d02742314fc645bf8631e42825489, type: 2}
+    autoCalc:
+      obj: {fileID: 11400000, guid: 0d4ca6092be49ab429133019699eff1d, type: 2}
+  range: 1
+  allowUseHands: 1
+  verbPhrase: Deposit
+  recipePerformance:
+    obj: {fileID: 11400000, guid: b6f9d53fe70c1f74f830ba691a988628, type: 2}
+  showInProgression: 0

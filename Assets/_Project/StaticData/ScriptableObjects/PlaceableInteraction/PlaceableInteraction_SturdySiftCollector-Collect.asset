@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e40de6d0c2448d1ae4d9178ab0d621a, type: 3}
+  m_Name: PlaceableInteraction_SturdySiftCollector-Collect
+  m_EditorClassIdentifier: 
+  id: 144210861
+  placeable: {fileID: 11400000, guid: ce52b3a98a7d490aa2da69bda6ba5c4f, type: 2}
+  verbPhrase: Collect
+  requiredKnowledges: []
+  blockingKnowledges: []
+  consumedStacks: []
+  outputStacks:
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: b9ee2f34ad804331bac99ce4899ed098, type: 2}
+    cargo: {fileID: 0}
+  toolRequirements: []
+  levelRequirements: []
+  experiencePerProgress:
+    manualMode: 1
+    skill: {fileID: 0}
+    manualExp:
+    - skill: {fileID: 11400000, guid: 735248d1b3dc4a54fbd96c3914683cf2, type: 2}
+      picker:
+        obj: {fileID: 11400000, guid: 6af411f9d1de89c49b91ccefcd7ebece, type: 2}
+    autoCalc:
+      obj: {fileID: 0}
+  timeRequirement: 1.6
+  staminaRequirement:
+    obj: {fileID: 11400000, guid: 8902cd4b0b4119a49a6ea895d0c332e4, type: 2}
+  toolDurabilityLost: 0
+  range: 1
+  allowUseHands: 1
+  powerMultiplier: 1
+  recipePerformance:
+    obj: {fileID: 11400000, guid: 461648f80400cc44b8efc94e0c506e94, type: 2}
+  onDestroyOutcomes: []
+  selfBuffs: []

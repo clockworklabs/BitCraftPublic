@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47b14aaaf262ae54d85a40f450803e34, type: 3}
+  m_Name: Prospecting_SearchforaFuturemaker'sRuinT4_CalmForest
+  m_EditorClassIdentifier: 
+  id: 433482184
+  name: Search for a Futuremaker's Ruin T4
+  description: Begin a hunt to find an ancient Futuremaker's ruin. Hopefully they're
+    hoarding lots of knowledge down there!
+  rewardType: 0
+  resourceOutput: {fileID: 11400000, guid: 3243fc6651dc95095012df0cddfe3d06, type: 2}
+  placeholderResource: {fileID: 11400000, guid: 82b198a28482b914f91f7b4abc0f3e0a,
+    type: 2}
+  isAquaticResource: 0
+  allowAquaticBreadCrumb: 0
+  allowAquaticProspecting: 0
+  herdOutput: {fileID: 0}
+  icon: 53
+  resourceUncoveredMessage: You've found a suspicious looking dirt pile. Maybe there's
+    something under it?
+  breadcrumbFoundMessage: You've found a clue to the ancient Futuremaker's ruin.
+  breadcrumbFoundBySomeoneElseMessage: You are able to follow someone else's trail
+  resourceUncoveredBySomeoneElseMessage: You are able to follow someone else's trail
+    to the ruin!
+  actionDuration: 3
+  biomeRequirements:
+  - {fileID: 11400000, guid: d5a5e095e9ae8374b829c28641e2602e, type: 2}
+  - {fileID: 11400000, guid: 87e832a2f3d745148b66467e7c5a9b61, type: 2}
+  - {fileID: 11400000, guid: d2dfc44d181c2574b864d4ca89588a3f, type: 2}
+  - {fileID: 11400000, guid: 600c27ec313f44dd82ae422fcf91f136, type: 2}
+  equipmentRequirements: []
+  requiredItemsToStart:
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: 6b76d6f335967ffdbd89d49c61cd31e3, type: 2}
+    cargo: {fileID: 0}
+    discoveryScore: 0
+    hasConsumptionChance: 0
+    consumptionChance: 0
+  requiredItemsToInteractWithReward: []
+  consumedItemsByAbilityTrigger: []
+  breadcrumbCount: {x: 3, y: 4}
+  breadcrumbRadius: {x: 6, y: 8}
+  distanceBetweenBreadcrumbs: {x: 60, y: 80}
+  deadzoneAngleBetweenCrumbs: 200
+  pointerDuration: 4
+  joinRadius: 40
+  contributionPerVisitedBreadcrumb: 4
+  singleContributionOnly: 0
+  experiencePerNode:
+    skill: {fileID: 11400000, guid: 096df5cae5c7eda49805a54ef5d2ecf9, type: 2}
+    picker:
+      obj: {fileID: 11400000, guid: 36e79507de9b2d59c185f1ef24530924, type: 2}
+  stepItemStacks: []
+  pctNodesForMaxContribution: 0

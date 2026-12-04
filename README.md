@@ -36,18 +36,18 @@
     &nbsp;
 </p>
 
-This repository contains the **server-side code** for **BitCraft**, a community sandbox MMORPG developed by Clockwork Labs.
+This repository contains the source code and content for **BitCraft**, a community sandbox MMORPG developed by Clockwork Labs: the Unity client, the SpacetimeDB server modules, and the services needed to run the game on your own machine.
 
-BitCraft blends cooperative gameplay, city-building, crafting, exploration, and survival — all in a single seamless world shared by players around the globe.
-This repository represents the first phase of our open source initiative. It is being made available for public inspection, experimentation, and contribution.
+BitCraft blends cooperative gameplay, city-building, crafting, exploration, and survival all in a single seamless world shared by players around the globe.
+It is being made available for public inspection, experimentation, and contribution.
 
-In this first phase we are only open sourcing the server side code. You can read more about our decision to open source the game here:
+We first open sourced the server code; this repository now contains the full game. You can read more about our decision to open source the game here:
 - [Open Sourcing BitCraft Online](https://bitcraftonline.com/news/open-sourcing-bitcraft-online)
 - [BitCraft Open Sourcing Update](https://bitcraftonline.com/news/bitcraft-open-sourcing-update)
 
 ## About BitCraft
 
-BitCraft is a community-driven MMORPG where players collaborate to shape a procedurally generated world. There are no fixed classes or roles — instead, players build, craft, explore, trade,
+BitCraft is a community-driven MMORPG where players collaborate to shape a procedurally generated world. There are no fixed classes or roles, instead, players build, craft, explore, trade,
 and govern together to shape their civilizations.
 
 - Game website: [https://bitcraftonline.com](https://bitcraftonline.com)  
@@ -55,16 +55,21 @@ and govern together to shape their civilizations.
 
 ## About This Repository
 
-This repository contains the code for running a BitCraft server. It includes game logic, state management, and server-side systems, but does not yet include the client or tools required to connect to the official game.
+| Folder | Contents |
+|---|---|
+| `Assets/`, `Packages/`, `ProjectSettings/`, `AudioBanks/` | The Unity client (Unity 2022.3.62f2) |
+| `BitCraftServer/` | The server: SpacetimeDB modules written in Rust |
+| `ApiServer/`, `RelayServer/`, `WorldMapClient/`, `MobMonitorClient/`, `BotClient/` | Services the game uses (authentication, inter-module relay, world map, NPC behaviour, test bots) |
 
 The server for BitCraft is built on [SpacetimeDB](https://spacetimedb.com), a real-time, reactive, backend platform designed for multiplayer game development.
-The BitCraft server is structured as a SpacetimeDB module, all the data is stored in spacetimeDB `tables` and all the logic runs inside `reducers`.
+The BitCraft server is structured as SpacetimeDB modules: all the data is stored in SpacetimeDB `tables` and all the logic runs inside `reducers`.
+The source code for SpacetimeDB itself is also [available on GitHub](https://github.com/clockworklabs/SpacetimeDB). If you're interested in learning about SpacetimeDB, please give the repo a star!
 
-The source code for SpacetimeDB itself is also [available on GitHub](https://github.com/clockworklabs/SpacetimeDB). If you're interested in learning bout SpacetimeDB, please give the repo a star!
+A few paid third-party Unity packages that the game uses cannot be redistributed and are not included. The game builds and runs without them, with open fallbacks for the visuals they provide; if you own them, you can add them back.
 
-If you're interested in exploring the server or trying to run a minimal version locally, start with the spacetimeDB documentation:
+**To run the game locally, see [DEVELOP.md](./DEVELOP.md).** It lists the closed-source dependencies, the prerequisites, and step-by-step instructions with and without the third-party packages. Third-party code that is included is listed in [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md).
 
-- [SpacetimeDB Docs](https://spacetimedb.com/docs)
+This repository is not connected to the live game infrastructure, and nothing in it connects to the official BitCraft servers.
 
 ## Contributing
 
@@ -74,35 +79,40 @@ Please see [CONTRIBUTING.md](./CONTRIBUTING.md) for details on contribution scop
 
 ## Reporting Exploits
 
-We truly appreciate any reporting of in game exploits. To ensure that exploits are addressed quickly and not abused by other players, we ask that you submit them to us privately using 
-[**this form**](https://docs.google.com/forms/d/e/1FAIpQLSdlQMdxjTmUScKeVL9T-rs7lZOU4VrYl80ida0Kb0d38Nah8w/viewform?usp=sharing&ouid=112232658922648279400).
-
-Accounts that report meaningful, previously unreported, and verified exploits will receive a unique in-game reward that cannot be obtained through normal gameplay.
+If you find an exploit that affects the official game, please report it to us privately. See
+[SECURITY.md](./SECURITY.md) for how, and for the in-game reward for verified reports.
 
 ## License
 
-The BitCraft source code is licensed under the Apache 2.0 license. See [LICENSE](./LICENSE) for license details. The license applies only to the contents of this repository. It doesn't extend to any other assets or code that is not part of BitCraftPublic. For more information see [NOTICE](./NOTICE).
+The BitCraft source code is licensed under the [Apache License 2.0](./LICENSE). The assets (art,
+models, audio, music, static data, world data and text) are not open source: they are covered by the
+[BitCraft Community License](./BITCRAFT-COMMUNITY-LICENSE.md), as are the BitCraft name and logos.
+The official game and its servers are governed by the [BitCraft EULA](https://bitcraftonline.com/eula).
+Third-party components keep their own licenses, see
+[THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md). For which files are code and which are assets,
+see [NOTICE](./NOTICE).
 
 ## What you can and cannot do
 
-To avoid any confusion, here is a clear summary what is allowed and what is not allowed:
+To avoid any confusion, here is a clear summary of what is allowed and what is not allowed:
 
 You can:
 - Read and study the code to better understand how the game works
 - Modify and experiment with the code locally
-- Run your own servers for experimentation
+- Run the game on your own machine for development and testing
 - Use it as a reference for building your own projects
-- Make a game similar to BitCraft with your own IP (art and themes) using our code as a basis
+- Make (and sell) a game similar to BitCraft with your own IP (art and themes) using our code as a basis
+- Use BitCraft's art and assets for personal, non-commercial projects, such as learning, 3D modeling and animation practice, and fan art (see the [BitCraft Community License](./BITCRAFT-COMMUNITY-LICENSE.md) for the conditions)
 
 You cannot:
-- Use BitCraft’s art, game content, music, or other protected assets
-- Use BitCraft’s IP or present forks as official
-- Share information about any discovered exploits in the game with anyone other than us
+- Use BitCraft's art, game content, music, or other protected assets commercially, redistribute the asset files, or include them in a game or other product you distribute
+- Use BitCraft's IP or present forks as official
+- Use modified clients, mods or other third-party software with the official game or servers
+- Share information about any discovered exploits in the game with anyone other than us (see [SECURITY.md](./SECURITY.md))
 - Operate official, unofficial, private or any otherwise competing BitCraft servers
 - Do anything that violates the open source license
 
-The game’s assets and IP remain protected, and the official BitCraft servers will continue to be operated by us.
+The game's assets and IP remain protected, and the official BitCraft servers will continue to be
+operated by us.
 
-For more information see [NOTICE](./NOTICE).
-
-This repository is released as part of our commitment to openness and long-term collaboration with the community. It is not connected to the live game infrastructure, and any changes here will not affect the official BitCraft servers.
+This repository is not connected to the live game infrastructure, and any changes here will not affect the official BitCraft servers.

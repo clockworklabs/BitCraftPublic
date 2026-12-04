@@ -1,0 +1,210 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 406cad3871e0f174f81575cafecd0ce7, type: 3}
+  m_Name: Sapwoods
+  m_EditorClassIdentifier: 
+  _debugColor: {r: 0.41207674, g: 0.23389105, b: 0.6792453, a: 1}
+  _layer: {fileID: 11400000, guid: 9158932ae8d002a4180029092c0ff1e0, type: 2}
+  _distanceToSeaCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0.01
+      inSlope: 4.9
+      outSlope: 4.9
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.1
+      value: 0.5
+      inSlope: 2.0423858
+      outSlope: 2.0423858
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.42030323
+      outWeight: 0.9560854
+    - serializedVersion: 3
+      time: 0.11947754
+      value: 78.652596
+      inSlope: -0.3815455
+      outSlope: -0.3815455
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.048186228
+    - serializedVersion: 3
+      time: 0.18004332
+      value: 85.951164
+      inSlope: -3.6315491
+      outSlope: -3.6315491
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.075453825
+    - serializedVersion: 3
+      time: 0.3572309
+      value: 31.457405
+      inSlope: -128.27264
+      outSlope: -128.27264
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.18137702
+    - serializedVersion: 3
+      time: 1
+      value: 5
+      inSlope: -20.470587
+      outSlope: -20.470587
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.09261602
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _distanceToBiomesCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _transitionLength: 6
+  _noiseSeaMultiplier:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0.0009328504
+      value: 0.08
+      inSlope: 0.53688645
+      outSlope: 0.53688645
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.075245515
+      value: 0.11989746
+      inSlope: 2.0423858
+      outSlope: 2.0423858
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.42030323
+      outWeight: 0.9560854
+    - serializedVersion: 3
+      time: 0.091810465
+      value: 0.85246795
+      inSlope: -0.010675814
+      outSlope: -0.010675814
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 1
+      outWeight: 0.06786092
+    - serializedVersion: 3
+      time: 0.16923131
+      value: 0.5789978
+      inSlope: -8.132384
+      outSlope: -8.132384
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.07103273
+    - serializedVersion: 3
+      time: 0.26672667
+      value: 0.20819825
+      inSlope: -0.08719994
+      outSlope: -0.08719994
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.1739921
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.9789429
+      value: 0.16
+      inSlope: -0.0077327676
+      outSlope: -0.0077327676
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.1082255
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _noiseBasedElevationLayers:
+  - _blendingMode: 1
+    _threshold: 0
+    _range: {x: 0, y: 0}
+    _noise:
+      _seed:
+        _fixed: 0
+        _value: 0
+      _scale: 0.02
+      _octaves: 3
+      _persistance: 0.5
+      _lacunarity: 2
+  - _blendingMode: 0
+    _threshold: 0.55
+    _range: {x: 0, y: 30}
+    _noise:
+      _seed:
+        _fixed: 0
+        _value: -2583573
+      _scale: 0.104
+      _octaves: 2
+      _persistance: 0.8
+      _lacunarity: 1.3
+  - _blendingMode: 0
+    _threshold: 0.65
+    _range: {x: 0, y: 100}
+    _noise:
+      _seed:
+        _fixed: 0
+        _value: 1414118
+      _scale: 0.104
+      _octaves: 2
+      _persistance: 0.8
+      _lacunarity: 1.3
+  _maxLakeDepth: 25
+  _terracing: 1
+  _lakeNoise:
+    _seed:
+      _fixed: 1
+      _value: 811078
+    _scale: 0.04
+    _octaves: 1
+    _persistance: 0
+    _lacunarity: 0
+  _lakeNoiseThreshold: 0.88
+  _lakeDepthMultiplier: 25
+  _lakeDepthSmoothing: 0.785
+  _lakeSeaBarriers: 0
+  _riverGenerationSettings: {fileID: 0}

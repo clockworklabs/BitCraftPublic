@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be2ed6a5a049407c80eb4fcd5ccc135b, type: 3}
+  m_Name: Extraction_RumbaghsMistyTundraDropoff
+  m_EditorClassIdentifier: 
+  id: 1874531006
+  target:
+    type: 0
+    resource: {fileID: 11400000, guid: 001156ac32fc44f6ba2aca9146c78b80, type: 2}
+    cargo: {fileID: 0}
+  discoveryTriggers: []
+  requiredKnowledges: []
+  extractedStacks:
+  - chance: 1
+    stack:
+      quantity: 2081
+      type: 0
+      item: {fileID: 11400000, guid: 79cce985f2dbc0f48bdec4f01d778c85, type: 2}
+      cargo: {fileID: 0}
+  - chance: 0.01
+    stack:
+      quantity: 1
+      type: 0
+      item: {fileID: 11400000, guid: c4e2bfaccdeb45b19165bfe732c01c6a, type: 2}
+      cargo: {fileID: 0}
+  timeRequirement: 1.5
+  staminaRequirement:
+    obj: {fileID: 11400000, guid: 6af411f9d1de89c49b91ccefcd7ebece, type: 2}
+  toolDurabilityLost: 0
+  consumedStacks:
+  - quantity: 1
+    type: 1
+    item: {fileID: 0}
+    cargo: {fileID: 11400000, guid: 0228944cee6943069d7c5140d13cd4c3, type: 2}
+    discoveryScore: 0
+    hasConsumptionChance: 0
+    consumptionChance: 0
+  toolRequirements: []
+  levelRequirements:
+  - skill: {fileID: 11400000, guid: aeb49322be112964f873773ac7af7b68, type: 2}
+    level: 40
+  blockingKnowledges: []
+  empirePermissionsRequired: []
+  experiencePerProgress:
+    manualMode: 1
+    skill: {fileID: 11400000, guid: aeb49322be112964f873773ac7af7b68, type: 2}
+    manualExp:
+    - skill: {fileID: 11400000, guid: aeb49322be112964f873773ac7af7b68, type: 2}
+      picker:
+        obj: {fileID: 11400000, guid: 971f48dbe2d94d81b400d47cee8868a9, type: 2}
+    autoCalc:
+      obj: {fileID: 11400000, guid: 971f48dbe2d94d81b400d47cee8868a9, type: 2}
+  range: 1
+  allowUseHands: 1
+  verbPhrase: Deliver
+  recipePerformance:
+    obj: {fileID: 11400000, guid: 461648f80400cc44b8efc94e0c506e94, type: 2}
+  showInProgression: 1
+  spawnedPlaceables: []
+  selfBuffs: []
+  requiredBuffs:
+  - buff: {fileID: 11400000, guid: 836e13bc1d8a44c9be4051aa6a690ead, type: 2}
+    consume: 1

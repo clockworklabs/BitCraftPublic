@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47b14aaaf262ae54d85a40f450803e34, type: 3}
+  m_Name: Prospecting_PresentHunt_AutumnForest
+  m_EditorClassIdentifier: 
+  id: 1134246347
+  name: Present Hunt
+  description: Begin a hunt for a lost gift or join a nearby hunt that's in progress.
+    Lost Gifts contain special holiday cloth to make decorations for your town or
+    house. Can also contain holiday food or cosmetic clothing.
+  rewardType: 0
+  resourceOutput: {fileID: 11400000, guid: 65e206c948afa1e49a368421505c9bd2, type: 2}
+  placeholderResource: {fileID: 11400000, guid: 82b198a28482b914f91f7b4abc0f3e0a,
+    type: 2}
+  isAquaticResource: 0
+  allowAquaticBreadCrumb: 0
+  allowAquaticProspecting: 0
+  herdOutput: {fileID: 0}
+  icon: 54
+  resourceUncoveredMessage: Gift Found!
+  breadcrumbFoundMessage: You're one step closer to finding the gift!
+  breadcrumbFoundBySomeoneElseMessage: You are able to follow someone else's trail
+  resourceUncoveredBySomeoneElseMessage: You are able to follow someone else's trail
+    to the gift!
+  actionDuration: 3
+  biomeRequirements:
+  - {fileID: 11400000, guid: bd692710f7f54c846a0a26e11a507c58, type: 2}
+  - {fileID: 11400000, guid: 1381ef075ca35e748ae047f5a89a8dba, type: 2}
+  - {fileID: 11400000, guid: 7ac1484895c7cd748a30a9232d8d547a, type: 2}
+  - {fileID: 11400000, guid: 1643f7c2737ae8c4baf24a3cd80cf99e, type: 2}
+  equipmentRequirements: []
+  requiredItemsToStart: []
+  requiredItemsToInteractWithReward: []
+  consumedItemsByAbilityTrigger: []
+  breadcrumbCount: {x: 3, y: 4}
+  breadcrumbRadius: {x: 10, y: 12}
+  distanceBetweenBreadcrumbs: {x: 80, y: 100}
+  deadzoneAngleBetweenCrumbs: 90
+  pointerDuration: 4
+  joinRadius: 30
+  contributionPerVisitedBreadcrumb: 3
+  experiencePerNode:
+    skill: {fileID: 11400000, guid: 735248d1b3dc4a54fbd96c3914683cf2, type: 2}
+    picker:
+      obj: {fileID: 0}

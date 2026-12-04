@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be2ed6a5a049407c80eb4fcd5ccc135b, type: 3}
+  m_Name: Extraction_RichBrinyArgusNode
+  m_EditorClassIdentifier: 
+  id: 328711500
+  target:
+    type: 0
+    resource: {fileID: 11400000, guid: 89c5b976f3637344b90d177891963a98, type: 2}
+    cargo: {fileID: 0}
+  discoveryTriggers: []
+  requiredKnowledges: []
+  extractedStacks:
+  - chance: 0.03
+    stack:
+      quantity: 1
+      type: 0
+      item: {fileID: 11400000, guid: b7604ddef6061f444a928ccdc441b398, type: 2}
+      cargo: {fileID: 0}
+  timeRequirement: 1.6
+  staminaRequirement:
+    obj: {fileID: 11400000, guid: 8ce9720085ee9fd479fadc56f2be1ac3, type: 2}
+  toolDurabilityLost: 0
+  consumedStacks: []
+  toolRequirements:
+  - tool: {fileID: 11400000, guid: a5e39699c942c6248ba652da280d0f3c, type: 2}
+    tier: 1
+  levelRequirements:
+  - skill: {fileID: 11400000, guid: 015f9d541cc057940aa365254d1dfaa6, type: 2}
+    level: 2
+  blockingKnowledges: []
+  empirePermissionsRequired: 
+  experiencePerProgress:
+    manualMode: 1
+    skill: {fileID: 11400000, guid: 015f9d541cc057940aa365254d1dfaa6, type: 2}
+    manualExp:
+    - skill: {fileID: 11400000, guid: 015f9d541cc057940aa365254d1dfaa6, type: 2}
+      picker:
+        obj: {fileID: 11400000, guid: 920708491e9d85e478e19acc7ca749ac, type: 2}
+    autoCalc:
+      obj: {fileID: 11400000, guid: 39d0702981dbb164c9276471a7212e2e, type: 2}
+  range: 5
+  allowUseHands: 0
+  verbPhrase: Fish
+  recipePerformance:
+    obj: {fileID: 11400000, guid: f3a9124cf16853642b0262f50fc9497f, type: 2}
+  showInProgression: 1
+  spawnedPlaceables: []

@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47b14aaaf262ae54d85a40f450803e34, type: 3}
+  m_Name: Prospecting_SurveytheLake_CalmForest
+  m_EditorClassIdentifier: 
+  id: 1249466124
+  name: Survey the Lake
+  description: Survey a lake in the calm forest to find a Lake Point of Interest
+  rewardType: 0
+  resourceOutput: {fileID: 11400000, guid: 9de2d7ed67126ab4bbb6619b637df1d9, type: 2}
+  placeholderResource: {fileID: 11400000, guid: 82b198a28482b914f91f7b4abc0f3e0a,
+    type: 2}
+  isAquaticResource: 1
+  allowAquaticBreadCrumb: 1
+  allowAquaticProspecting: 1
+  herdOutput: {fileID: 0}
+  icon: 28
+  resourceUncoveredMessage: You've surveyed the lake! Interact with the nearby point
+    of interest
+  breadcrumbFoundMessage: You've found the point of interest
+  breadcrumbFoundBySomeoneElseMessage: Somebody else has found the point of interest.
+    Follow the trial to it
+  resourceUncoveredBySomeoneElseMessage: Somebody else has found the point of interest.
+    Follow the trail to it
+  actionDuration: 3
+  biomeRequirements:
+  - {fileID: 11400000, guid: 1381ef075ca35e748ae047f5a89a8dba, type: 2}
+  equipmentRequirements: []
+  requiredItemsToStart: []
+  requiredItemsToInteractWithReward: []
+  consumedItemsByAbilityTrigger: []
+  breadcrumbCount: {x: 1, y: 1}
+  breadcrumbRadius: {x: 10, y: 12}
+  distanceBetweenBreadcrumbs: {x: 10, y: 20}
+  deadzoneAngleBetweenCrumbs: 90
+  pointerDuration: 4
+  joinRadius: 50
+  contributionPerVisitedBreadcrumb: 1
+  experiencePerNode:
+    skill: {fileID: 11400000, guid: 735248d1b3dc4a54fbd96c3914683cf2, type: 2}
+    picker:
+      obj: {fileID: 0}

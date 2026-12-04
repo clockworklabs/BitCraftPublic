@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4390d5e4b3944c85ba0d7045eff2c442, type: 3}
+  m_Name: ClaimTech_Tier3Township
+  m_EditorClassIdentifier: 
+  id: 1300921803
+  techName: Tier 3 Township
+  description: Upgrade your settlement to a Township, allowing you to construct the
+    next tier of buildings and crafts. Townships are more expensive than Homesteads,
+    however they can build structures that homesteads can't and they can be expanded
+    to control more land. Ideal for medium to large groups. Once you upgrade to a
+    Township, you can no longer research Homestead tech.
+  tier: 3
+  techType: 5
+  suppliesCost: 4500
+  researchTime: 0
+  requirements:
+  - {fileID: 11400000, guid: eab233af03f1a574c90915353b42f4b2, type: 2}
+  input:
+  - quantity: 2250
+    type: 0
+    item: {fileID: 11400000, guid: 11279f433b0ffd14d8f4cdfca45658a2, type: 2}
+    cargo: {fileID: 0}
+  - quantity: 10
+    type: 0
+    item: {fileID: 11400000, guid: 0ab0a0c1e234d4b4092f70abf95ed7a1, type: 2}
+    cargo: {fileID: 0}
+  members: 0
+  area: 3300
+  supplies: 54000
+  xpToMintHexCoin: 400
+  unlocksTechs:
+  - {fileID: 11400000, guid: 595f90ff523afc64f88b49a7c0b9336c, type: 2}
+  - {fileID: 11400000, guid: c9abaf21124d1454b81dec9c1a8776f0, type: 2}
+  cannotBeResearched: 0
+  blockingClaimTechs:
+  - {fileID: 11400000, guid: 844301be587429b429065edfec3d4547, type: 2}
+  notShownInUI: 0
+  destroyMultiplier: 5

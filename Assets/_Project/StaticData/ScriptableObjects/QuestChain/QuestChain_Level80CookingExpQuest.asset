@@ -1,0 +1,97 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e16c4af4c6b4e288937f52c0900d579, type: 3}
+  m_Name: QuestChain_Level80CookingExpQuest
+  m_EditorClassIdentifier: 
+  id: 315978683
+  QuestChainNameInternal: Level 80 Cooking Exp Quest
+  QuestChainName: The Best Ingredients (VII)
+  description: Heimlich is constantly tinkering with new ingredients to make new
+    recipes. Maybe you should see what he needs?
+  shortDescription: Help Heimlich restock his stores of ingredients
+  questGroup:
+    obj: {fileID: 11400000, guid: ecde2e4a2ae856248b45736fde6ba4b0, type: 2}
+  isHint: 0
+  isSecret: 0
+  recommendedPriority: 0
+  onboardingEvent:
+    rid: -2
+  <HintPopup>k__BackingField:
+    waitForClose: 1
+    windowTitle: 
+    text:
+      text: 
+    spriteAddress: 
+  unstartable: 0
+  requirements:
+  - type: 0
+    questChain: {fileID: 11400000, guid: e6ea15327723f99469f238f8372dcd84, type: 2}
+    skillAndLevel:
+      skill: {fileID: 0}
+      level: 0
+    achievement: {fileID: 0}
+    itemStack:
+      quantity: 0
+      type: 0
+      item: {fileID: 0}
+      cargo: {fileID: 0}
+    collectible: {fileID: 0}
+    knowledge: {fileID: 0}
+  - type: 1
+    questChain: {fileID: 0}
+    skillAndLevel:
+      skill: {fileID: 11400000, guid: c3f9db5369ab8b348bc9fe2b26eb7e53, type: 2}
+      level: 80
+    achievement: {fileID: 0}
+    itemStack:
+      quantity: 0
+      type: 0
+      item: {fileID: 0}
+      cargo: {fileID: 0}
+    collectible: {fileID: 0}
+    knowledge: {fileID: 0}
+  rewards:
+  - type: 0
+    itemStack:
+      quantity: 1
+      type: 0
+      item: {fileID: 11400000, guid: d295303b0762ac642b532f8f38054434, type: 2}
+      cargo: {fileID: 0}
+    experience:
+      skill: {fileID: 0}
+      experience: 0
+    achievement: {fileID: 0}
+    collectible: {fileID: 0}
+    knowledge: {fileID: 0}
+  - type: 1
+    itemStack:
+      quantity: 0
+      type: 0
+      item: {fileID: 0}
+      cargo: {fileID: 0}
+    experience:
+      skill: {fileID: 11400000, guid: c3f9db5369ab8b348bc9fe2b26eb7e53, type: 2}
+      experience: 297400
+    achievement: {fileID: 0}
+    collectible: {fileID: 0}
+    knowledge: {fileID: 0}
+  implicitRewards: []
+  questStages:
+  - {fileID: 11400000, guid: 40ca618c419d4a544976ad8977f833ce, type: 2}
+  - {fileID: 11400000, guid: 73e1575835d50bd4fade6ab6317c1c9c, type: 2}
+  - {fileID: 11400000, guid: bc74dc8127a57164fa1e91409c786013, type: 2}
+  - {fileID: 11400000, guid: 3361df3ac652fb84f844d74af48aba9f, type: 2}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

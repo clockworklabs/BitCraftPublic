@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 463f5d53e4f0488f9ba480258ab6a4dd, type: 3}
+  m_Name: CombatAction_CrabSmash
+  m_EditorClassIdentifier: 
+  id: 230617850
+  actionName: Crab Smash
+  description: The crab smashes the ground, dealing some damage to enemy players
+    and lowering the accuracy of everyone hit.
+  spriteAddress: ""
+  learnedByPlayer: 0
+  range: 1
+  maxRange: 5
+  autoCast: 0
+  requiredWeapons: []
+  leadInTime: 4
+  inactionTime: 0
+  canMoveDuringLeadIn: 0
+  cooldown: 15
+  globalCooldown: 5
+  ignoreGlobalCooldown: 0
+  strengthMultiplier: 5
+  accuracyMultiplier: 1
+  staminaUse: 1
+  weaponDurabilityLost: 0
+  selfBuffEffects: []
+  targetBuffEffects:
+  - buff: {fileID: 11400000, guid: 16bbcda359b11f049a050f6ab2a9e7c8, type: 2}
+    usePointGroup: 0
+    duration: 0
+    durationPointGroup:
+      obj: {fileID: 0}
+  skillRequired: {fileID: 11400000, guid: 7176381371321d84bb74040d3c782ac1, type: 2}
+  skillLevelRequired: 1
+  attackAnimation:
+    isPlayerAnim: 0
+    npcAnimationName: ATTACK SLAM
+    playerAnimationStateName: 
+  hasProjectile: 1
+  projectileVfx:
+    key: ToadAttack
+  projectileSpeed: 0
+  impactVfx:
+    key: 
+  selfThreatAgainstBuildings: 0
+  selfThreatAgainstEnemies: 5
+  baseThreat: 0
+  threatPerDamage: 0
+  isSelfTargeting: 0
+  isTauntAction: 0

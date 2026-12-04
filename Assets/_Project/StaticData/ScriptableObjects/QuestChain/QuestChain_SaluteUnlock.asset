@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e16c4af4c6b4e288937f52c0900d579, type: 3}
+  m_Name: QuestChain_SaluteUnlock
+  m_EditorClassIdentifier: 
+  id: 970445302
+  QuestChainNameInternal: Salute Unlock
+  QuestChainName: A Salute to Your Empire
+  description: Wisp mentioned that some Automata's have built buildings that you
+    could infuse with Hexite Energy to empower yourself. You should track one down
+    and gain its power.
+  shortDescription: Find a Mechanism of Stamina and gain its power.
+  questGroup:
+    obj: {fileID: 11400000, guid: c1a3c65f6497cc849b253d0fc0923fea, type: 2}
+  isHint: 0
+  isSecret: 0
+  recommendedPriority: 0
+  onboardingEvent:
+    rid: -2
+  <HintPopup>k__BackingField:
+    waitForClose: 1
+    windowTitle: 
+    text:
+      text: 
+    spriteAddress: 
+  unstartable: 0
+  requirements:
+  - type: 0
+    questChain: {fileID: 11400000, guid: 53cac4e3b036b824baa226c822051205, type: 2}
+    skillAndLevel:
+      skill: {fileID: 0}
+      level: 0
+    achievement: {fileID: 0}
+    itemStack:
+      quantity: 0
+      type: 0
+      item: {fileID: 0}
+      cargo: {fileID: 0}
+    collectible: {fileID: 0}
+    knowledge: {fileID: 0}
+  rewards:
+  - type: 0
+    itemStack:
+      quantity: 1
+      type: 0
+      item: {fileID: 11400000, guid: 5c41490aeff3db543bf189d9803e9cf7, type: 2}
+      cargo: {fileID: 0}
+    experience:
+      skill: {fileID: 0}
+      experience: 0
+    achievement: {fileID: 0}
+    collectible: {fileID: 0}
+    knowledge: {fileID: 0}
+  implicitRewards: []
+  questStages:
+  - {fileID: 11400000, guid: b634e62d44b21024abdc67256e6f0918, type: 2}
+  - {fileID: 11400000, guid: 4c8ee1d524dff48468493639d2df9243, type: 2}
+  - {fileID: 11400000, guid: 93aab46a80167184685ae7ef06fbdf76, type: 2}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

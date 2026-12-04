@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b3a07c69c0943f68e933c75c03e3a53, type: 3}
+  m_Name: Perf_Craft_Sickle_Plant_Audio
+  m_EditorClassIdentifier: 
+  entries: []
+  RecipePerformance: {fileID: 11400000, guid: 331edadfa7b6544418c6cbc112d57866, type: 2}
+  loopingAudio:
+    Event:
+      Guid:
+        Data1: 1702462165
+        Data2: 1202605608
+        Data3: -72428102
+        Data4: -969815710
+      Path: event:/SFX/Hero/Craft/SFX_Hero_Craft_Sickle_Plant_LP
+    Params:
+    - ParamName: ExtractionMaterial
+      Provider:
+        rid: 5698834840895356935
+      ParamType: 1
+    ParamsEnabled: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 5698834840895356935
+      type: {class: ConstParameter, ns: BitCraft.Audio.Params, asm: Assembly-CSharp}
+      data:
+        ParamName: ExtractionMaterial
+        ParamType: 1
+        tickInterval: 0
+        outputFloat: 0
+        outputString: Plant

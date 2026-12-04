@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e40de6d0c2448d1ae4d9178ab0d621a, type: 3}
+  m_Name: PlaceableInteraction_SnapTrappedElderScrofa-Collect
+  m_EditorClassIdentifier: 
+  id: 2115771940
+  placeable: {fileID: 11400000, guid: baa6f915a58f89847a64a54922c417a5, type: 2}
+  verbPhrase: Collect
+  requiredKnowledges: []
+  blockingKnowledges: []
+  consumedStacks: []
+  outputStacks:
+  - quantity: 1
+    type: 1
+    item: {fileID: 0}
+    cargo: {fileID: 11400000, guid: 6b78c07a77a146e47ad4d59076c70a78, type: 2}
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: 0b436fef0f63a504f9e540752e88af96, type: 2}
+    cargo: {fileID: 0}
+  toolRequirements: []
+  levelRequirements:
+  - skill: {fileID: 11400000, guid: 2bfd4bded5a417f41b120833384dc629, type: 2}
+    level: 83
+  experiencePerProgress:
+    manualMode: 1
+    skill: {fileID: 11400000, guid: 2bfd4bded5a417f41b120833384dc629, type: 2}
+    manualExp:
+    - skill: {fileID: 11400000, guid: 2bfd4bded5a417f41b120833384dc629, type: 2}
+      picker:
+        obj: {fileID: 11400000, guid: 57b5e645aa3942869ae4ad939ce104b3, type: 2}
+    autoCalc:
+      obj: {fileID: 11400000, guid: 57b5e645aa3942869ae4ad939ce104b3, type: 2}
+  timeRequirement: 1.6
+  staminaRequirement:
+    obj: {fileID: 11400000, guid: 0380409a60114d54a8c7b66b8423660c, type: 2}
+  toolDurabilityLost: 0
+  range: 1
+  allowUseHands: 1
+  powerMultiplier: 1
+  recipePerformance:
+    obj: {fileID: 11400000, guid: d719a8104c87af64ab85b22dd0a97f18, type: 2}
+  onDestroyOutcomes: []
+  selfBuffs: []

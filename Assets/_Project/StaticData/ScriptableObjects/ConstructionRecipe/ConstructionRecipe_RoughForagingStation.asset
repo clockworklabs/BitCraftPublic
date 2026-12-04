@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb1a71d603704b34a4acdf400ee2c6da, type: 3}
+  m_Name: ConstructionRecipe_RoughForagingStation
+  m_EditorClassIdentifier: 
+  id: 1906563215
+  recipeName: Rough Foraging Station
+  builtBuilding: {fileID: 11400000, guid: e6e58cc1fd9565b4ea5ffca63544596a, type: 2}
+  timeRequirement: 2
+  staminaRequirement:
+    obj: {fileID: 11400000, guid: 8ce9720085ee9fd479fadc56f2be1ac3, type: 2}
+  actionsRequired: 50
+  requiredInteriorTier: -1
+  inputStacks:
+  - quantity: 2
+    type: 1
+    item: {fileID: 11400000, guid: f06d9e2e6e0ab9946b741991aa322a09, type: 2}
+    cargo: {fileID: 11400000, guid: 3c878a5a2a914c944be6b9ffc2ba94f5, type: 2}
+    discoveryScore: 1
+    hasConsumptionChance: 0
+    consumptionChance: 0
+  - quantity: 2
+    type: 1
+    item: {fileID: 0}
+    cargo: {fileID: 11400000, guid: 76f31cc045b24b24e8a0e185225f0655, type: 2}
+    discoveryScore: 1
+    hasConsumptionChance: 0
+    consumptionChance: 0
+  consumedEmpireCurrency: 0
+  skillRequirements:
+  - skill: {fileID: 11400000, guid: b41d4c01158cbab4584cf46dc081568c, type: 2}
+    level: 1
+  toolRequirements:
+  - tool: {fileID: 11400000, guid: bdb183d46b281474ea05c98a48b84156, type: 2}
+    tier: 1
+  experiencePerProgress:
+  - skill: {fileID: 11400000, guid: b41d4c01158cbab4584cf46dc081568c, type: 2}
+    picker:
+      obj: {fileID: 11400000, guid: 3c235251c472566409b3206351a789d2, type: 2}
+  discoveryTriggers: []
+  requiredKnowledges:
+  - {fileID: 11400000, guid: b5ba66583a65ae442a7ef8144b462c0e, type: 2}
+  - {fileID: 11400000, guid: 855ecaecaef272541a1523da2b827a32, type: 2}
+  requiredClaimTechs: []
+  fullDiscoveryScore: 1
+  recipePerformance:
+    obj: {fileID: 11400000, guid: 4b937158ba1e95a4a9f0dc8478a13ab3, type: 2}
+  requiredPavingTier: 0
+  consumedBuilding: {fileID: 0}
+  instantlyBuilt: 0

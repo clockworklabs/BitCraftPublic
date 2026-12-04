@@ -246,7 +246,7 @@ fn reduce(
                 contribution: 0,
                 to_next_node: 0.0, // this will be updated below
             });
-            log!("* Joining existing CrumbTrail {{0}}|~{}", trail.entity_id);
+            log!("* Joining existing CrumbTrail {}", trail.entity_id);
         } else {
             if let Some(mut new_trail) = CrumbTrailState::create(ctx, player_location, prospecting_id) {
                 let mut contribution = 0;
@@ -316,21 +316,21 @@ fn reduce(
     let is_heading_torwards_reward = step >= num_crumbs;
 
     log!("* PROSPECTING RESULT");
-    log!("* Step # {{0}} / {{1}}|~{}|~{}", step, num_crumbs);
+    log!("* Step # {} / {}", step, num_crumbs);
     if is_heading_torwards_reward {
-        log!("* Target Location: {{0}}|~{:?}", target_location,);
+        log!("* Target Location: {:?}", target_location,);
     } else {
         log!(
-            "* Target Location: {{0}} Radius: {{1}}|~{:?}|~{}",
+            "* Target Location: {:?} Radius: {}",
             target_location,
             crumb_trail.crumb_radiuses[step]
         );
     }
-    log!("* Player Location: {{0}}|~{:?}", player_location);
-    log!("* Distance: {{0}}|~{:?}", target_location.distance_to(player_location));
+    log!("* Player Location: {:?}", player_location);
+    log!("* Distance: {:?}", target_location.distance_to(player_location));
     if !is_heading_torwards_reward {
         log!(
-            "* Success => {{0}}|~{}",
+            "* Success => {}",
             target_location.distance_to(player_location) < crumb_trail.crumb_radiuses[step]
         );
     }

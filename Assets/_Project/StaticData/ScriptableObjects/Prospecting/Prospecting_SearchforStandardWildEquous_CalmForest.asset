@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47b14aaaf262ae54d85a40f450803e34, type: 3}
+  m_Name: Prospecting_SearchforStandardWildEquous_CalmForest
+  m_EditorClassIdentifier: 
+  id: 81695584
+  name: Search for Standard Wild Equous
+  description: Begin a for a stadard breed wild equous or join a nearby search that's
+    in progress. Equous are majestic beasts often ridden as mounts. Befriending a
+    wild equous would offer good taming training. You'll need a lump of sugar to
+    approach it. If you additionally bring Standard Equous Food you'll be able to
+    gain even more training by feeding it.
+  rewardType: 0
+  resourceOutput: {fileID: 11400000, guid: 4abacfccdcaab2e488aa5adfd69c6baf, type: 2}
+  placeholderResource: {fileID: 11400000, guid: 82b198a28482b914f91f7b4abc0f3e0a,
+    type: 2}
+  isAquaticResource: 0
+  allowAquaticBreadCrumb: 0
+  allowAquaticProspecting: 0
+  herdOutput: {fileID: 0}
+  icon: 65453
+  resourceUncoveredMessage: You spot a wild equous, but it looks spooked!
+  breadcrumbFoundMessage: You're on the equous' trail
+  breadcrumbFoundBySomeoneElseMessage: You are able to follow someone else's trail
+  resourceUncoveredBySomeoneElseMessage: You are able to follow someone else's trail
+    to the wild equous!
+  actionDuration: 1.8
+  biomeRequirements:
+  - {fileID: 11400000, guid: 1381ef075ca35e748ae047f5a89a8dba, type: 2}
+  - {fileID: 11400000, guid: 7ac1484895c7cd748a30a9232d8d547a, type: 2}
+  equipmentRequirements: []
+  requiredItemsToStart:
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: daef0ed606ef39c4480351e46b58640e, type: 2}
+    cargo: {fileID: 0}
+    discoveryScore: 0
+    hasConsumptionChance: 0
+    consumptionChance: 0
+  requiredItemsToInteractWithReward: []
+  consumedItemsByAbilityTrigger: []
+  breadcrumbCount: {x: 3, y: 3}
+  breadcrumbRadius: {x: 20, y: 20}
+  distanceBetweenBreadcrumbs: {x: 70, y: 90}
+  deadzoneAngleBetweenCrumbs: 180
+  pointerDuration: 4
+  joinRadius: 40
+  contributionPerVisitedBreadcrumb: 3
+  singleContributionOnly: 1
+  experiencePerNode:
+    skill: {fileID: 11400000, guid: f0159022a2da9f042ab081f6e65de214, type: 2}
+    picker:
+      obj: {fileID: 11400000, guid: 10e8b0854ff85e0428247a465de63e84, type: 2}
+  stepItemStacks: []
+  pctNodesForMaxContribution: 0

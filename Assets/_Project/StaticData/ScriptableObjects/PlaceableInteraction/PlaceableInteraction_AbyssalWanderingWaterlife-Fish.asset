@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e40de6d0c2448d1ae4d9178ab0d621a, type: 3}
+  m_Name: PlaceableInteraction_AbyssalWanderingWaterlife-Fish
+  m_EditorClassIdentifier: 
+  id: 253656224
+  placeable: {fileID: 11400000, guid: 56010acbfef24784b4c2d05123e26f50, type: 2}
+  verbPhrase: Fish
+  requiredKnowledges: []
+  blockingKnowledges: []
+  consumedStacks: []
+  outputStacks:
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: 3e9513bf7b01420e8757260afcbc0ddc, type: 2}
+    cargo: {fileID: 0}
+  toolRequirements:
+  - tool: {fileID: 11400000, guid: a5e39699c942c6248ba652da280d0f3c, type: 2}
+    tier: 9
+  levelRequirements:
+  - skill: {fileID: 11400000, guid: 015f9d541cc057940aa365254d1dfaa6, type: 2}
+    level: 97
+  experiencePerProgress:
+    manualMode: 1
+    skill: {fileID: 11400000, guid: 015f9d541cc057940aa365254d1dfaa6, type: 2}
+    manualExp:
+    - skill: {fileID: 11400000, guid: 015f9d541cc057940aa365254d1dfaa6, type: 2}
+      picker:
+        obj: {fileID: 11400000, guid: 305862408cc04f249505b2ba6bd10e6a, type: 2}
+    autoCalc:
+      obj: {fileID: 0}
+  timeRequirement: 1.6
+  staminaRequirement:
+    obj: {fileID: 11400000, guid: 6af411f9d1de89c49b91ccefcd7ebece, type: 2}
+  toolDurabilityLost: 0
+  range: 5
+  allowUseHands: 0
+  powerMultiplier: 1
+  recipePerformance:
+    obj: {fileID: 11400000, guid: f3a9124cf16853642b0262f50fc9497f, type: 2}
+  onDestroyOutcomes:
+  - probabilityWeight: 1
+    placeable: {fileID: 11400000, guid: 64cc6fbb24904c3b812c6d558abf513f, type: 2}
+    radius: {x: 10, y: 15}
+  - probabilityWeight: 1
+    placeable: {fileID: 0}
+    radius: {x: 0, y: 0}
+  selfBuffs: []

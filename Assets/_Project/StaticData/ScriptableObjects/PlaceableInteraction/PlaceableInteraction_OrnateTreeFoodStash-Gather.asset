@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e40de6d0c2448d1ae4d9178ab0d621a, type: 3}
+  m_Name: PlaceableInteraction_OrnateTreeFoodStash-Gather
+  m_EditorClassIdentifier: 
+  id: 502912091
+  placeable: {fileID: 11400000, guid: e67a619c2e0d47a89dddaa8a7208b07a, type: 2}
+  verbPhrase: Gather
+  requiredKnowledges: []
+  blockingKnowledges: []
+  consumedStacks: []
+  outputStacks:
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: f01389f7254c4ed2bdf5953e84e513bd, type: 2}
+    cargo: {fileID: 0}
+  toolRequirements: []
+  levelRequirements:
+  - skill: {fileID: 11400000, guid: 8412c5a1c1fbb0743835fe07d1e67740, type: 2}
+    level: 70
+  experiencePerProgress:
+    manualMode: 1
+    skill: {fileID: 11400000, guid: 8412c5a1c1fbb0743835fe07d1e67740, type: 2}
+    manualExp:
+    - skill: {fileID: 11400000, guid: 8412c5a1c1fbb0743835fe07d1e67740, type: 2}
+      picker:
+        obj: {fileID: 11400000, guid: 9a9c385fb7a94c8ea7c888967bfb9af3, type: 2}
+    autoCalc:
+      obj: {fileID: 0}
+  timeRequirement: 1.6
+  staminaRequirement:
+    obj: {fileID: 11400000, guid: 6af411f9d1de89c49b91ccefcd7ebece, type: 2}
+  toolDurabilityLost: 0
+  range: 1
+  allowUseHands: 1
+  powerMultiplier: 1
+  recipePerformance:
+    obj: {fileID: 11400000, guid: 461648f80400cc44b8efc94e0c506e94, type: 2}
+  onDestroyOutcomes:
+  - probabilityWeight: 0.33
+    placeable: {fileID: 11400000, guid: 567221de40c24d5483d7944957971990, type: 2}
+    radius: {x: 2, y: 3}
+  - probabilityWeight: 0.66
+    placeable: {fileID: 0}
+    radius: {x: 0, y: 0}
+  selfBuffs: []

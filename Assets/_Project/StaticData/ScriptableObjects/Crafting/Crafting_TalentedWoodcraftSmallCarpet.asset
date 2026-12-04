@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7349de6f76894b50969b24f0f5aea65e, type: 3}
+  m_Name: Crafting_TalentedWoodcraftSmallCarpet
+  m_EditorClassIdentifier: 
+  id: 1288209211
+  output:
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: 0ffd1760f1a651445929ddfd18fd96f7, type: 2}
+    cargo: {fileID: 0}
+  discoveryTriggers:
+  - {fileID: 11400000, guid: 7f50bc80aaa495f42a66d016a368b03e, type: 2}
+  experiencePerProgress:
+    manualMode: 1
+    skill: {fileID: 11400000, guid: b41d4c01158cbab4584cf46dc081568c, type: 2}
+    manualExp:
+    - skill: {fileID: 11400000, guid: b41d4c01158cbab4584cf46dc081568c, type: 2}
+      picker:
+        obj: {fileID: 11400000, guid: 3c235251c472566409b3206351a789d2, type: 2}
+    autoCalc:
+      obj: {fileID: 11400000, guid: 6af411f9d1de89c49b91ccefcd7ebece, type: 2}
+  input:
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: cb8940154481cd44291f5cd870b65736, type: 2}
+    cargo: {fileID: 0}
+    discoveryScore: 1
+    hasConsumptionChance: 0
+    consumptionChance: 0
+  actionsRequired: 85
+  timeRequired: 1.6
+  staminaRequired:
+    obj: {fileID: 11400000, guid: 8ce9720085ee9fd479fadc56f2be1ac3, type: 2}
+  toolDurabilityLost: 0
+  buildingRequired:
+    building: {fileID: 11400000, guid: 0aedd7aa51bcd4c42b867b32e8bb5a84, type: 2}
+    tier: 1
+  levelsRequired:
+  - skill: {fileID: 11400000, guid: b41d4c01158cbab4584cf46dc081568c, type: 2}
+    level: 30
+  toolsRequired:
+  - tool: {fileID: 11400000, guid: bdb183d46b281474ea05c98a48b84156, type: 2}
+    tier: 1
+  requiredClaimTech: {fileID: 0}
+  blockingKnowledges: []
+  hideWithBlockingKnowledges: 0
+  requiredKnowledges:
+  - {fileID: 11400000, guid: 7f50bc80aaa495f42a66d016a368b03e, type: 2}
+  hideWithoutRequiredKnowledge: 1
+  actionName: Craft {0}
+  isPassive: 0
+  allowUseHands: 0
+  fullDiscoveryScore: 1
+  recipePerformance:
+    obj: {fileID: 11400000, guid: 4b937158ba1e95a4a9f0dc8478a13ab3, type: 2}
+  editorDisplayName: 
+  showInProgression: 0

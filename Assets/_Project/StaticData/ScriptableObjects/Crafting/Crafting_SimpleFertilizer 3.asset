@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7349de6f76894b50969b24f0f5aea65e, type: 3}
+  m_Name: Crafting_SimpleFertilizer 3
+  m_EditorClassIdentifier: 
+  id: 324904417
+  output:
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: bbbe837e444368a4aaa404cf8354d1e0, type: 2}
+    cargo: {fileID: 0}
+  discoveryTriggers:
+  - {fileID: 11400000, guid: 34000837334339541b665ee36e5c3dc5, type: 2}
+  experiencePerProgress:
+    manualMode: 0
+    skill: {fileID: 11400000, guid: ec3b521651078d14b9c85d6cdb28d043, type: 2}
+    manualExp: []
+    autoCalc:
+      obj: {fileID: 11400000, guid: ef644a8c51474284c98795212d34703b, type: 2}
+  input:
+  - quantity: 2
+    type: 0
+    item: {fileID: 11400000, guid: cd03da276de16e245b35a06303343e78, type: 2}
+    cargo: {fileID: 0}
+    discoveryScore: 0
+    hasConsumptionChance: 0
+    consumptionChance: 1
+  actionsRequired: 30
+  timeRequired: 1.6
+  staminaRequired:
+    obj: {fileID: 11400000, guid: 6bbf9bdcc441b21408b1fc821dacf6bf, type: 2}
+  toolDurabilityLost: 0
+  buildingRequired:
+    building: {fileID: 11400000, guid: 6b210448d3a8d1c4ca857980ae083571, type: 2}
+    tier: 2
+  levelsRequired:
+  - skill: {fileID: 11400000, guid: ec3b521651078d14b9c85d6cdb28d043, type: 2}
+    level: 20
+  toolsRequired:
+  - tool: {fileID: 11400000, guid: 966517b4b6c85c7488e8a2c6eca72143, type: 2}
+    tier: 2
+  requiredClaimTech: {fileID: 11400000, guid: 78d927e487ab80d4fb1836997ed14c1e, type: 2}
+  blockingKnowledges: []
+  hideWithBlockingKnowledges: 0
+  requiredKnowledges: []
+  hideWithoutRequiredKnowledge: 0
+  actionName: Make {0}
+  isPassive: 0
+  allowUseHands: 0
+  fullDiscoveryScore: 0
+  recipePerformance:
+    obj: {fileID: 11400000, guid: 8066f42f613368b47badb9a60e43ea6b, type: 2}
+  editorDisplayName: 
+  showInProgression: 0

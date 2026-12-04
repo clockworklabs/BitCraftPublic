@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47b14aaaf262ae54d85a40f450803e34, type: 3}
+  m_Name: Prospecting_MagneticSearchforLuminite_AutumnForest
+  m_EditorClassIdentifier: 
+  id: 210654726
+  name: Magnetic Search for Luminite
+  description: Use the magnetic rock to search for a rich luminite deposit. One Magnetic
+    Rock is consumed per use.
+  rewardType: 0
+  resourceOutput: {fileID: 11400000, guid: bfdae0432b6740e8b4654cea1057c114, type: 2}
+  placeholderResource: {fileID: 11400000, guid: d7fe06e4ac381b3499d5781da1176df3,
+    type: 2}
+  isAquaticResource: 0
+  allowAquaticBreadCrumb: 0
+  allowAquaticProspecting: 0
+  herdOutput: {fileID: 0}
+  icon: 95
+  resourceUncoveredMessage: You see the luminite deposit in the distance
+  breadcrumbFoundMessage: You are getting nearer to your target
+  breadcrumbFoundBySomeoneElseMessage: You are able to follow someone else's trail
+  resourceUncoveredBySomeoneElseMessage: You are able to follow someone else's trail
+    to the target
+  actionDuration: 3
+  biomeRequirements:
+  - {fileID: 11400000, guid: d5a5e095e9ae8374b829c28641e2602e, type: 2}
+  - {fileID: 11400000, guid: b216f7457c1ad5545959d3ef10e33f99, type: 2}
+  - {fileID: 11400000, guid: e1df75a73ce444549a14fe8825160849, type: 2}
+  equipmentRequirements: []
+  requiredItemsToStart:
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: e6ab2ce6ae454ecabf330255cb4887cc, type: 2}
+    cargo: {fileID: 0}
+    discoveryScore: 0
+    hasConsumptionChance: 0
+    consumptionChance: 0
+  requiredItemsToInteractWithReward: []
+  consumedItemsByAbilityTrigger:
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: e6ab2ce6ae454ecabf330255cb4887cc, type: 2}
+    cargo: {fileID: 0}
+    discoveryScore: 0
+    hasConsumptionChance: 0
+    consumptionChance: 0
+  breadcrumbCount: {x: 0, y: 0}
+  breadcrumbRadius: {x: 0, y: 0}
+  distanceBetweenBreadcrumbs: {x: 65, y: 80}
+  deadzoneAngleBetweenCrumbs: 0
+  pointerDuration: 0
+  joinRadius: 0
+  contributionPerVisitedBreadcrumb: 100
+  singleContributionOnly: 0
+  experiencePerNode:
+    skill: {fileID: 0}
+    picker:
+      obj: {fileID: 11400000, guid: d4cc1402f2414478b0b9a9610f7bcbab, type: 2}
+  stepItemStacks: []
+  pctNodesForMaxContribution: 0

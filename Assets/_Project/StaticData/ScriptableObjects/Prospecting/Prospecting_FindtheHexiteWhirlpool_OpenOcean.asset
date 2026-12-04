@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47b14aaaf262ae54d85a40f450803e34, type: 3}
+  m_Name: Prospecting_FindtheHexiteWhirlpool_OpenOcean
+  m_EditorClassIdentifier: 
+  id: 1754161348
+  name: Find the Hexite Whirlpool
+  description: Follow the water currents to the hexite whirlpool
+  rewardType: 0
+  resourceOutput: {fileID: 11400000, guid: 5ea6d0c8b3766b143a4eb40e146f6be7, type: 2}
+  placeholderResource: {fileID: 11400000, guid: 82b198a28482b914f91f7b4abc0f3e0a,
+    type: 2}
+  isAquaticResource: 1
+  allowAquaticBreadCrumb: 1
+  allowAquaticProspecting: 1
+  herdOutput: {fileID: 0}
+  icon: 28
+  resourceUncoveredMessage: The waters teem with hexite energy, you think you can
+    see the Whirlpool in the distance
+  breadcrumbFoundMessage: The waters have shifted direction, keep following them
+    to find the whirlpool
+  breadcrumbFoundBySomeoneElseMessage: Someone else has found a clue to the whirlpool,
+    follow their trail!
+  resourceUncoveredBySomeoneElseMessage: Someone else uncovered the Whirlpool, follow
+    their trail
+  actionDuration: 3
+  biomeRequirements:
+  - {fileID: 11400000, guid: 75d06d14b7bc9fb48b6b5d6cd2becab6, type: 2}
+  equipmentRequirements: []
+  requiredItemsToStart: []
+  requiredItemsToInteractWithReward: []
+  consumedItemsByAbilityTrigger: []
+  breadcrumbCount: {x: 10, y: 10}
+  breadcrumbRadius: {x: 10, y: 12}
+  distanceBetweenBreadcrumbs: {x: 80, y: 145}
+  deadzoneAngleBetweenCrumbs: 90
+  pointerDuration: 4
+  joinRadius: 30
+  contributionPerVisitedBreadcrumb: 1
+  experiencePerNode:
+    skill: {fileID: 11400000, guid: 735248d1b3dc4a54fbd96c3914683cf2, type: 2}
+    picker:
+      obj: {fileID: 0}

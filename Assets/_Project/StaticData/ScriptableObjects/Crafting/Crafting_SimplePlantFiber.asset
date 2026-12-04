@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7349de6f76894b50969b24f0f5aea65e, type: 3}
+  m_Name: Crafting_SimplePlantFiber
+  m_EditorClassIdentifier: 
+  id: 56062210
+  output:
+  - quantity: 100
+    type: 0
+    item: {fileID: 11400000, guid: 52ddbc2710500bb4ba2b19ca5d5cc61c, type: 2}
+    cargo: {fileID: 0}
+  discoveryTriggers: []
+  experiencePerProgress:
+    manualMode: 0
+    skill: {fileID: 11400000, guid: b6c68188562024d4f972377672f32b35, type: 2}
+    manualExp: []
+    autoCalc:
+      obj: {fileID: 11400000, guid: 91e26194464a05e408a3e0c1699e4f6b, type: 2}
+  input:
+  - quantity: 1
+    type: 1
+    item: {fileID: 0}
+    cargo: {fileID: 11400000, guid: 6c2a9ccbd13c78a4d820a8eaeabe434e, type: 2}
+    discoveryScore: 1
+    hasConsumptionChance: 0
+    consumptionChance: 1
+  actionsRequired: 65
+  timeRequired: 1.6
+  staminaRequired:
+    obj: {fileID: 11400000, guid: 6bbf9bdcc441b21408b1fc821dacf6bf, type: 2}
+  toolDurabilityLost: 0
+  buildingRequired:
+    building: {fileID: 11400000, guid: 4ce65d60df3dd014ba583f3013430e4a, type: 2}
+    tier: 2
+  levelsRequired:
+  - skill: {fileID: 11400000, guid: b6c68188562024d4f972377672f32b35, type: 2}
+    level: 20
+  toolsRequired:
+  - tool: {fileID: 11400000, guid: 2753b6f61c09a6a46be9f1644dfe844c, type: 2}
+    tier: 2
+  requiredClaimTech: {fileID: 11400000, guid: 78d927e487ab80d4fb1836997ed14c1e, type: 2}
+  blockingKnowledges: []
+  hideWithBlockingKnowledges: 0
+  requiredKnowledges: []
+  hideWithoutRequiredKnowledge: 0
+  actionName: Extract {0}
+  isPassive: 0
+  allowUseHands: 0
+  fullDiscoveryScore: 1
+  recipePerformance:
+    obj: {fileID: 11400000, guid: 2d42d9a26ca5a034c9c30e6bddeb6e66, type: 2}
+  editorDisplayName: 
+  showInProgression: 0

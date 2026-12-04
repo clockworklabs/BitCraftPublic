@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be2ed6a5a049407c80eb4fcd5ccc135b, type: 3}
+  m_Name: Extraction_SilkmothSwarm
+  m_EditorClassIdentifier: 
+  id: 942724592
+  target:
+    type: 0
+    resource: {fileID: 11400000, guid: 3a4f6e75751752640acc9d7ea0a9dd32, type: 2}
+    cargo: {fileID: 0}
+  discoveryTriggers: []
+  requiredKnowledges: []
+  extractedStacks:
+  - chance: 0.25
+    stack:
+      quantity: 1
+      type: 0
+      item: {fileID: 11400000, guid: f21713240ae20c44c84d03168e821c9d, type: 2}
+      cargo: {fileID: 0}
+  timeRequirement: 1.6
+  staminaRequirement:
+    obj: {fileID: 11400000, guid: 8ce9720085ee9fd479fadc56f2be1ac3, type: 2}
+  toolDurabilityLost: 0
+  consumedStacks: []
+  toolRequirements: []
+  levelRequirements:
+  - skill: {fileID: 11400000, guid: e82756edac94cd74ab2e6eb3844905b7, type: 2}
+    level: 28
+  blockingKnowledges: []
+  empirePermissionsRequired: 
+  experiencePerProgress:
+    manualMode: 1
+    skill: {fileID: 11400000, guid: e82756edac94cd74ab2e6eb3844905b7, type: 2}
+    manualExp:
+    - skill: {fileID: 11400000, guid: e82756edac94cd74ab2e6eb3844905b7, type: 2}
+      picker:
+        obj: {fileID: 11400000, guid: 67a9919d5cda9e94dbffbd289e0636fa, type: 2}
+    autoCalc:
+      obj: {fileID: 11400000, guid: 3f3ca2f9723a00b41815a82a00326cb6, type: 2}
+  range: 1
+  allowUseHands: 1
+  verbPhrase: Catch
+  recipePerformance:
+    obj: {fileID: 11400000, guid: 18e435d29ff1c694eae3e88a15c74f7f, type: 2}
+  showInProgression: 0
+  spawnedPlaceables: []

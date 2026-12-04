@@ -812,6 +812,8 @@ pub struct CargoDesc {
     pub cannot_store_in_buildings: bool,
     #[default(false)]
     pub cannot_store_in_deployables: bool,
+    #[default(false)]
+    pub cannot_list_on_marketplace: bool,
 }
 
 #[static_data_staging_table(pillar_shaping_desc)]
@@ -938,6 +940,8 @@ pub struct ItemDesc {
     pub rarity: Rarity,
     pub compendium_entry: bool,
     pub item_list_id: i32,
+    #[default(false)]
+    pub cannot_list_on_marketplace: bool,
 }
 
 #[static_data_staging_table(collectible_desc)]
@@ -1208,6 +1212,14 @@ pub struct ExtractionRecipeDesc {
     pub spawned_placeables: Option<Vec<ExtractionSpawnedPlaceable>>,
     #[default(None::<Vec<PlaceableSelfBuffChance>>)]
     pub self_buffs: Option<Vec<PlaceableSelfBuffChance>>,
+    #[default(None::<Vec<ExtractionBuffRequirement>>)]
+    pub required_buffs: Option<Vec<ExtractionBuffRequirement>>,
+}
+
+#[derive(Clone, PartialEq, Debug, SpacetimeType)]
+pub struct ExtractionBuffRequirement {
+    pub buff_id: i32,
+    pub consume: bool,
 }
 
 #[static_data_staging_table(deconstruction_recipe_desc)]

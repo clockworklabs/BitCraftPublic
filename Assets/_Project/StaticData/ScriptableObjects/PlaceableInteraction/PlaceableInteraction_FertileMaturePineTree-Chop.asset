@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e40de6d0c2448d1ae4d9178ab0d621a, type: 3}
+  m_Name: PlaceableInteraction_FertileMaturePineTree-Chop
+  m_EditorClassIdentifier: 
+  id: 1470331104
+  placeable: {fileID: 11400000, guid: 243440c6ffe081e4aa687aae1941ac1f, type: 2}
+  verbPhrase: Chop
+  requiredKnowledges: []
+  blockingKnowledges: []
+  consumedStacks: []
+  outputStacks:
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: 4e4307b59c4da1f4a96449d768c72377, type: 2}
+    cargo: {fileID: 11400000, guid: 5dd63de3819b4ca42a2f981960c2f9fe, type: 2}
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: 4e4307b59c4da1f4a96449d768c72377, type: 2}
+    cargo: {fileID: 0}
+  toolRequirements:
+  - tool: {fileID: 11400000, guid: 3112055a50de0ba48953f2e2bd3eb265, type: 2}
+    tier: 4
+  levelRequirements:
+  - skill: {fileID: 11400000, guid: 8412c5a1c1fbb0743835fe07d1e67740, type: 2}
+    level: 43
+  experiencePerProgress:
+    manualMode: 1
+    skill: {fileID: 11400000, guid: 8412c5a1c1fbb0743835fe07d1e67740, type: 2}
+    manualExp:
+    - skill: {fileID: 11400000, guid: 8412c5a1c1fbb0743835fe07d1e67740, type: 2}
+      picker:
+        obj: {fileID: 11400000, guid: f729c33d1cca36a49b6ff89f4619f8ee, type: 2}
+    autoCalc:
+      obj: {fileID: 0}
+  timeRequirement: 1.6
+  staminaRequirement:
+    obj: {fileID: 11400000, guid: cdb9ac76208a8694fa502109f255ba3f, type: 2}
+  toolDurabilityLost: 0
+  range: 1
+  allowUseHands: 0
+  powerMultiplier: 1
+  recipePerformance:
+    obj: {fileID: 11400000, guid: d858aaccfb5b0804887ebff4af25b7ed, type: 2}
+  onDestroyOutcomes: []
+  selfBuffs: []

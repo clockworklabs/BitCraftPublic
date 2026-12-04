@@ -16,7 +16,7 @@ pub fn is_user_text_input_valid(user_input_source: &str, max_length: usize, allo
     // check length first for performance reasons
     if user_input.len() > max_length {
         return Err(format!(
-            "user_input is longer than expected: max_length: {{0}}, user_input.len(): {{1}}|~{}|~{}",
+            "user_input is longer than expected: max_length: {}, user_input.len(): {}",
             max_length,
             user_input.len()
         ));
@@ -24,16 +24,16 @@ pub fn is_user_text_input_valid(user_input_source: &str, max_length: usize, allo
 
     // probably will never happen because of trim()
     if user_input.chars().all(char::is_whitespace) {
-        return Err(format!("user_input contains white space only : '{{0}}'|~{}", user_input));
+        return Err(format!("user_input contains white space only : '{}'", user_input));
     }
 
     // pattern alphanumeric and space
     if allow_alphanumeric_only && !user_input.chars().all(|c| char::is_alphanumeric(c) || char::is_whitespace(c)) {
-        return Err(format!("user_input contains non-alphanumeric values : {{0}}|~{}", user_input));
+        return Err(format!("user_input contains non-alphanumeric values : {}", user_input));
     }
 
     if !i18n::is_sanitized(user_input) {
-        return Err(format!("user_input contains forbidden character sequence : '{{0}}'|~{}", user_input));
+        return Err(format!("user_input contains forbidden character sequence : '{}'", user_input));
     }
 
     Ok(())

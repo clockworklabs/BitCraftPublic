@@ -41,7 +41,7 @@ pub fn reduce(ctx: &ReducerContext, entity_id: u64, acceptor_entity_id: u64) -> 
         }
 
         if session.initiator_entity_id == acceptor_entity_id || session.acceptor_entity_id == acceptor_entity_id {
-            return Err(format!("{{0}} is currently trading|~{}", i18n::dont_localize(acceptor_username)));
+            return Err(format!("{} is currently trading", i18n::dont_localize(acceptor_username)));
         }
     }
 
@@ -50,7 +50,7 @@ pub fn reduce(ctx: &ReducerContext, entity_id: u64, acceptor_entity_id: u64) -> 
     }
 
     if ThreatState::in_combat(ctx, acceptor_entity_id) {
-        let error_string = format!("{{0}} cannot trade right now.|~{}", i18n::dont_localize(acceptor_username));
+        let error_string = format!("{} cannot trade right now.", i18n::dont_localize(acceptor_username));
         return Err(error_string);
     }
 

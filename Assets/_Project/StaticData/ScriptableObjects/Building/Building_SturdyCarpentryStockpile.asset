@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 357d01800ff148a6a5873aba246eb88e, type: 3}
+  m_Name: Building_SturdyCarpentryStockpile
+  m_EditorClassIdentifier: 
+  id: 112
+  buildingName: Sturdy Carpentry Stockpile
+  description: An area to store wood cargo.
+  functions:
+  - buildingType: {fileID: 11400000, guid: 6638397af8bb4494eb7b2dc2b2ab9b21, type: 2}
+    tier: 3
+    craftingSlots: 0
+    storageSlots: 0
+    itemSlotSize: 0
+    cargoSlots: 6
+    cargoSlotSize: 900000
+    onlyCertainCargoAllowed: 1
+    allowedCargoPerSlot:
+    - {fileID: 11400000, guid: 3c878a5a2a914c944be6b9ffc2ba94f5, type: 2}
+    - {fileID: 11400000, guid: f040b63cb0274f84e818f17de1ce1c91, type: 2}
+    - {fileID: 11400000, guid: b67ddcd9796e4ed498126329eee0c5bb, type: 2}
+    - {fileID: 11400000, guid: b2a70d3256b5cdb439103f56c0e7689e, type: 2}
+    - {fileID: 11400000, guid: 34fc97ad41b28d54c99529d348aa8d24, type: 2}
+    - {fileID: 11400000, guid: 0bf133571ed064343b29ff6dc3d2d32c, type: 2}
+    refiningSlots: 0
+    refiningCargoSlots: 0
+    concurrentCraftsPerPlayer: 0
+    tradeOrders: 0
+    terraform: 0
+    housingSlots: 0
+    housingIncome: 0
+  buildPermission: 1
+  interactPermission: 1
+  modelAssetName: Buildings/TypedStockpile
+  iconAssetName: GeneratedIcons/Other/Buildings/Stockpile/StockpileTyped
+  hasAction: 1
+  enterable: 1
+  wilderness: 1
+  isRuins: 0
+  showInCompendium: 1
+  maxHealth: 120
+  ignoreDamage: 0
+  defenseLevel: 10000
+  decay: 1
+  maintenance: 0
+  restedBuffDuration: 0
+  lightRadius: 0
+  footprint:
+    tiles:
+    - x: 0
+      z: 0
+      type: 0
+    - x: -1
+      z: 1
+      type: 0
+    - x: -1
+      z: 0
+      type: 0
+  notDeconstructible: 0
+  destroyOnUnclaim: 0

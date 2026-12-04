@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e40de6d0c2448d1ae4d9178ab0d621a, type: 3}
+  m_Name: PlaceableInteraction_AverageTiredGarbel-Fish
+  m_EditorClassIdentifier: 
+  id: 1895355576
+  placeable: {fileID: 11400000, guid: 4c5e1a64e921446ca7a2d77cebee47e0, type: 2}
+  verbPhrase: Fish
+  requiredKnowledges: []
+  blockingKnowledges: []
+  consumedStacks: []
+  outputStacks:
+  - quantity: 1
+    type: 1
+    item: {fileID: 0}
+    cargo: {fileID: 11400000, guid: be4b1c30433b4b50ba0472422478d5c2, type: 2}
+  toolRequirements:
+  - tool: {fileID: 11400000, guid: a5e39699c942c6248ba652da280d0f3c, type: 2}
+    tier: 7
+  levelRequirements:
+  - skill: {fileID: 11400000, guid: 015f9d541cc057940aa365254d1dfaa6, type: 2}
+    level: 78
+  experiencePerProgress:
+    manualMode: 1
+    skill: {fileID: 0}
+    manualExp:
+    - skill: {fileID: 11400000, guid: 015f9d541cc057940aa365254d1dfaa6, type: 2}
+      picker:
+        obj: {fileID: 11400000, guid: 6991e14d241b48d68cb8cf6e683449ab, type: 2}
+    autoCalc:
+      obj: {fileID: 0}
+  timeRequirement: 1.6
+  staminaRequirement:
+    obj: {fileID: 11400000, guid: 8ce9720085ee9fd479fadc56f2be1ac3, type: 2}
+  toolDurabilityLost: 0
+  range: 5
+  allowUseHands: 0
+  powerMultiplier: 1
+  recipePerformance:
+    obj: {fileID: 11400000, guid: f3a9124cf16853642b0262f50fc9497f, type: 2}
+  onDestroySpawnedPlaceable: {fileID: 0}
+  onDestroySpawnedPlaceableChance: 0

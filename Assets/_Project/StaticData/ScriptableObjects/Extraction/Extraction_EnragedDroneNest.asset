@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be2ed6a5a049407c80eb4fcd5ccc135b, type: 3}
+  m_Name: Extraction_EnragedDroneNest
+  m_EditorClassIdentifier: 
+  id: 951807369
+  target:
+    type: 0
+    resource: {fileID: 11400000, guid: 68cd6e600e8222f45b76700f25b18ad7, type: 2}
+    cargo: {fileID: 0}
+  discoveryTriggers: []
+  requiredKnowledges: []
+  extractedStacks:
+  - chance: 0.2
+    stack:
+      quantity: 1
+      type: 0
+      item: {fileID: 11400000, guid: a9265c965da384e47956f5ac82c169cd, type: 2}
+      cargo: {fileID: 0}
+  - chance: 0.001
+    stack:
+      quantity: 1
+      type: 0
+      item: {fileID: 11400000, guid: 6e019ea67ed52444591573db5dc11b60, type: 2}
+      cargo: {fileID: 0}
+  timeRequirement: 1.6
+  staminaRequirement:
+    obj: {fileID: 11400000, guid: 8ce9720085ee9fd479fadc56f2be1ac3, type: 2}
+  toolDurabilityLost: 0
+  consumedStacks: []
+  toolRequirements: []
+  levelRequirements:
+  - skill: {fileID: 11400000, guid: f0159022a2da9f042ab081f6e65de214, type: 2}
+    level: 1
+  blockingKnowledges: []
+  empirePermissionsRequired: 
+  experiencePerProgress:
+    manualMode: 1
+    skill: {fileID: 11400000, guid: 735248d1b3dc4a54fbd96c3914683cf2, type: 2}
+    manualExp:
+    - skill: {fileID: 11400000, guid: f0159022a2da9f042ab081f6e65de214, type: 2}
+      picker:
+        obj: {fileID: 11400000, guid: de03d1c7cc8cd4f43a3c0ac8269a5fff, type: 2}
+    autoCalc:
+      obj: {fileID: 11400000, guid: 6af411f9d1de89c49b91ccefcd7ebece, type: 2}
+  range: 1
+  allowUseHands: 1
+  verbPhrase: Gather
+  recipePerformance:
+    obj: {fileID: 11400000, guid: b5e9356440d964041ad8f69c027c3fbb, type: 2}
+  showInProgression: 0

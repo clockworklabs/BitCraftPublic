@@ -1,0 +1,446 @@
+diff --git a/Assets/GPUInstancer/Scripts/GPUInstancerPrefabRuntimeHandler.cs b/Assets/GPUInstancer/Scripts/GPUInstancerPrefabRuntimeHandler.cs
+index ae023db..c30c08b 100644
+--- a/Assets/GPUInstancer/Scripts/GPUInstancerPrefabRuntimeHandler.cs
++++ b/Assets/GPUInstancer/Scripts/GPUInstancerPrefabRuntimeHandler.cs
+@@ -9,14 +9,17 @@ namespace GPUInstancer
+         public GPUInstancerPrefab gpuiPrefab;
+ 
+         private GPUInstancerPrefabManager _prefabManager;
+-        private static Dictionary<GPUInstancerPrefabPrototype, GPUInstancerPrefabManager> _managerDictionary;
++        // [EDIT: Addressables aren't the same instance on a built client, therefore the previous [ScriptableObject->Manager] doesn't work.
++        //        The solution is to map the dictionary by name hashcode and keep a reference on the manager's scriptable object to use
++        //        for an override on the current model]
++        private static Dictionary<int, (GPUInstancerPrefabManager, GPUInstancerPrefabPrototype)> _managerDictionary;
+ 
+         private void Awake()
+         {
+             gpuiPrefab = GetComponent<GPUInstancerPrefab>();
+             if (_managerDictionary == null)
+             {
+-                _managerDictionary = new Dictionary<GPUInstancerPrefabPrototype, GPUInstancerPrefabManager>();
++                _managerDictionary = new Dictionary<int, (GPUInstancerPrefabManager, GPUInstancerPrefabPrototype)>();
+ 
+                 GPUInstancerPrefabManager[] prefabManagers = FindObjectsOfType<GPUInstancerPrefabManager>();
+                 if (prefabManagers != null && prefabManagers.Length > 0)
+@@ -25,8 +28,10 @@ namespace GPUInstancer
+                     {
+                         foreach (GPUInstancerPrefabPrototype prototype in pm.prototypeList)
+                         {
+-                            if (!_managerDictionary.ContainsKey(prototype))
+-                                _managerDictionary.Add(prototype, pm);
++                            if (!_managerDictionary.ContainsKey(prototype.name.GetHashCode()))
++                            {
++                                _managerDictionary.Add(prototype.name.GetHashCode(), (pm, prototype));
++                            }
+                         }
+                     }
+                 }
+@@ -41,6 +46,8 @@ namespace GPUInstancer
+                     _prefabManager = GetPrefabManager();
+                 if (_prefabManager != null)
+                 {
++                    // [EDIT: We do the current instance scriptable object override here.]
++                    gpuiPrefab.prefabPrototype = _managerDictionary[gpuiPrefab.prefabPrototype.name.GetHashCode()].Item2;
+                     if (!_prefabManager.isInitialized)
+                         _prefabManager.InitializeRuntimeDataAndBuffers();
+                     _prefabManager.AddPrefabInstance(gpuiPrefab, true);
+@@ -61,10 +68,12 @@ namespace GPUInstancer
+ 
+         private GPUInstancerPrefabManager GetPrefabManager()
+         {
++            (GPUInstancerPrefabManager, GPUInstancerPrefabPrototype) prefabManagerTuple = default;
+             GPUInstancerPrefabManager prefabManager = null;
++
+             if (GPUInstancerManager.activeManagerList != null)
+             {
+-                if (!_managerDictionary.TryGetValue(gpuiPrefab.prefabPrototype, out prefabManager))
++                if (!_managerDictionary.TryGetValue(gpuiPrefab.prefabPrototype.name.GetHashCode(), out prefabManagerTuple))
+                 {
+                     prefabManager = (GPUInstancerPrefabManager)GPUInstancerManager.activeManagerList.Find(manager => manager.prototypeList.Contains(gpuiPrefab.prefabPrototype));
+                     if (prefabManager == null)
+@@ -72,14 +81,14 @@ namespace GPUInstancer
+                         Debug.LogWarning("Can not find GPUI Prefab Manager for prototype: " + gpuiPrefab.prefabPrototype);
+                         return null;
+                     }
+-                    _managerDictionary.Add(gpuiPrefab.prefabPrototype, prefabManager);
++                    _managerDictionary.Add(gpuiPrefab.prefabPrototype.name.GetHashCode(), (prefabManager, gpuiPrefab.prefabPrototype));
+                 }
+                 if (prefabManager == null)
+                 {
+                     prefabManager = (GPUInstancerPrefabManager)GPUInstancerManager.activeManagerList.Find(manager => manager.prototypeList.Contains(gpuiPrefab.prefabPrototype));
+                     if (prefabManager == null)
+                         return null;
+-                    _managerDictionary[gpuiPrefab.prefabPrototype] = prefabManager;
++                    _managerDictionary[gpuiPrefab.prefabPrototype.name.GetHashCode()] = (prefabManager, gpuiPrefab.prefabPrototype);
+                 }
+             }
+             return prefabManager;
+diff --git a/Assets/GPUInstancer/Scripts/GPUInstancerPrefabManager.cs b/Assets/GPUInstancer/Scripts/GPUInstancerPrefabManager.cs
+index fc45dd1..d9d2d94 100644
+--- a/Assets/GPUInstancer/Scripts/GPUInstancerPrefabManager.cs
++++ b/Assets/GPUInstancer/Scripts/GPUInstancerPrefabManager.cs
+@@ -1237,7 +1237,7 @@ namespace GPUInstancer
+             }
+             if (isActiveAndEnabled)
+             {
+-                _registeredPrefabsRuntimeData.Remove(prefabPrototype);
++                _registeredPrefabsRuntimeData?.Remove(prefabPrototype);
+             }
+             else if (registeredPrefabs != null)
+             {
+@@ -1255,8 +1255,9 @@ namespace GPUInstancer
+             }
+             if (prototypeList.Contains(prefabPrototype))
+                 prototypeList.Remove(prefabPrototype);
+-            if (prefabPrototype.prefabObject && prefabList.Contains(prefabPrototype.prefabObject))
+-                prefabList.Remove(prefabPrototype.prefabObject);
++            if (prefabPrototype.prefabObject && !prototypeList.Any(prototype =>
++                    prototype is GPUInstancerPrefabPrototype other && other.prefabObject == prefabPrototype.prefabObject))
++                prefabList?.Remove(prefabPrototype.prefabObject);
+         }
+         #endregion API Methods
+ 
+@@ -1471,4 +1472,4 @@ namespace GPUInstancer
+             dataArray = null;
+         }
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/Assets/GPUInstancer/Scripts/API/GPUInstancerAPI.cs b/Assets/GPUInstancer/Scripts/API/GPUInstancerAPI.cs
+index 52c5f7a..a8be6c0 100644
+--- a/Assets/GPUInstancer/Scripts/API/GPUInstancerAPI.cs
++++ b/Assets/GPUInstancer/Scripts/API/GPUInstancerAPI.cs
+@@ -9,6 +9,9 @@ namespace GPUInstancer
+ {
+     public static class GPUInstancerAPI
+     {
++        // Offset applied to world positions by an application's floating origin.
++        public static Vector3 DistanceDensityOriginOffset { get; set; }
++
+         #region Global
+ 
+         /// <summary>
+diff --git a/Assets/GPUInstancer/Scripts/Core/DataModel/GPUInstancerConstants.cs b/Assets/GPUInstancer/Scripts/Core/DataModel/GPUInstancerConstants.cs
+index cd93653..dbe08a8 100644
+--- a/Assets/GPUInstancer/Scripts/Core/DataModel/GPUInstancerConstants.cs
++++ b/Assets/GPUInstancer/Scripts/Core/DataModel/GPUInstancerConstants.cs
+@@ -115,6 +115,9 @@ namespace GPUInstancer
+             public static readonly int BUFFER_PARAMETER_MIN_CULLING_DISTANCE = Shader.PropertyToID("minCullingDistance");
+             public static readonly int BUFFER_PARAMETER_SHADOW_LOD_MAP = Shader.PropertyToID("shadowLODMap");
+             public static readonly int BUFFER_PARAMETER_CULL_SHADOW = Shader.PropertyToID("cullShadows");
++            public static readonly int DISTANCE_DENSITY_PARAMETERS = Shader.PropertyToID("distanceDensityParameters");
++            public static readonly int DISTANCE_DENSITY_FAR_FRACTION = Shader.PropertyToID("distanceDensityFarFraction");
++            public static readonly int DISTANCE_DENSITY_ORIGIN_OFFSET = Shader.PropertyToID("distanceDensityOriginOffset");
+ 
+             public static readonly int ARGS_BUFFER = Shader.PropertyToID("argsBuffer");
+             public static readonly int COUNT = Shader.PropertyToID("count");
+@@ -430,4 +433,4 @@ namespace GPUInstancer
+ 
+         #endregion Texts
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/Assets/GPUInstancer/Scripts/Core/DataModel/GPUInstancerPrefabPrototype.cs b/Assets/GPUInstancer/Scripts/Core/DataModel/GPUInstancerPrefabPrototype.cs
+index 7f4ff7a..46a6ab0 100644
+--- a/Assets/GPUInstancer/Scripts/Core/DataModel/GPUInstancerPrefabPrototype.cs
++++ b/Assets/GPUInstancer/Scripts/Core/DataModel/GPUInstancerPrefabPrototype.cs
+@@ -18,6 +18,9 @@ namespace GPUInstancer
+         public bool isTransformsSerialized;
+         public TextAsset serializedTransformData;
+         public int serializedTransformDataCount;
++        // Grid spacing (xy) and near/far distances (zw), configured by the terrain builder.
++        [NonSerialized] public Vector4 distanceDensityParameters;
++        [NonSerialized] public float distanceDensityFarFraction = 1f;
+ 
+         [Serializable]
+         public class RigidbodyData
+diff --git a/Assets/GPUInstancer/Scripts/Core/Static/GPUInstancerUtility.cs b/Assets/GPUInstancer/Scripts/Core/Static/GPUInstancerUtility.cs
+index 207b0e3..4493603 100644
+--- a/Assets/GPUInstancer/Scripts/Core/Static/GPUInstancerUtility.cs
++++ b/Assets/GPUInstancer/Scripts/Core/Static/GPUInstancerUtility.cs
+@@ -530,6 +530,20 @@ namespace GPUInstancer
+             cameraComputeShader.SetFloat(GPUInstancerConstants.VisibilityKernelPoperties.BUFFER_PARAMETER_SHADOW_DISTANCE,
+                 shadowDistance);
+ 
++            float farDensity = 1f;
++            if (runtimeData.prototype is GPUInstancerPrefabPrototype prefab && Application.isPlaying)
++            {
++                farDensity = prefab.distanceDensityFarFraction;
++                if (farDensity < 1f)
++                {
++                    cameraComputeShader.SetVector(GPUInstancerConstants.VisibilityKernelPoperties.DISTANCE_DENSITY_PARAMETERS,
++                        prefab.distanceDensityParameters);
++                    cameraComputeShader.SetVector(GPUInstancerConstants.VisibilityKernelPoperties.DISTANCE_DENSITY_ORIGIN_OFFSET,
++                        GPUInstancerAPI.DistanceDensityOriginOffset);
++                }
++            }
++            cameraComputeShader.SetFloat(GPUInstancerConstants.VisibilityKernelPoperties.DISTANCE_DENSITY_FAR_FRACTION, farDensity);
++
+             cameraComputeShader.SetFloats(GPUInstancerConstants.VisibilityKernelPoperties.BUFFER_PARAMETER_LOD_SIZES,
+                 runtimeData.lodSizes);
+             cameraComputeShader.SetInt(GPUInstancerConstants.VisibilityKernelPoperties.BUFFER_PARAMETER_LOD_COUNT,
+@@ -1850,8 +1864,8 @@ namespace GPUInstancer
+             string albedoAtlasPath = null;
+             string normalAtlasPath = null;
+ #endif
+-            int cachedMasterTextureLimit = QualitySettings.masterTextureLimit;
+-            QualitySettings.masterTextureLimit = 0;
++            int cachedMasterTextureLimit = QualitySettings.globalTextureMipmapLimit;
++            QualitySettings.globalTextureMipmapLimit = 0;
+ 
+             try
+             {
+@@ -2053,7 +2067,7 @@ namespace GPUInstancer
+             }
+ 
+             // clean up
+-            QualitySettings.masterTextureLimit = cachedMasterTextureLimit;
++            QualitySettings.globalTextureMipmapLimit = cachedMasterTextureLimit;
+             GameObject.DestroyImmediate(sample);
+             GameObject.DestroyImmediate(billboardCameraPivot); // this will also release the frameTarget RT
+         }
+@@ -4110,4 +4124,4 @@ namespace GPUInstancer
+ 
+         #endregion Platform Dependent
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/Assets/GPUInstancer/Resources/Compute/CSInstancedCameraCalculationKernel.compute b/Assets/GPUInstancer/Resources/Compute/CSInstancedCameraCalculationKernel.compute
+index 401b00e..1cf2273 100644
+--- a/Assets/GPUInstancer/Resources/Compute/CSInstancedCameraCalculationKernel.compute
++++ b/Assets/GPUInstancer/Resources/Compute/CSInstancedCameraCalculationKernel.compute
+@@ -22,6 +22,11 @@ void CSInstancedCameraCalculationKernel(uint3 id : SV_DispatchThreadID)
+     float4x4 instanceMatrix = gpuiInstanceData[id.x];
+     
+     CalculateDistanceAndSize(instanceMatrix, dist, size);
++    if (IsCulledByDistanceDensity(instanceMatrix, dist))
++    {
++        gpuiInstanceLODData[id.x] = lodData;
++        return;
++    }
+     IsCulled(instanceMatrix, dist, culled);
+     CalculateLODNo(size, dist, culled, lodData.x, lodData.y);
+ 
+@@ -42,6 +47,11 @@ void CSInstancedCameraCalculationKernelCrossFade(uint3 id : SV_DispatchThreadID)
+     float4x4 instanceMatrix = gpuiInstanceData[id.x];
+ 
+     CalculateDistanceAndSize(instanceMatrix, dist, size);
++    if (IsCulledByDistanceDensity(instanceMatrix, dist))
++    {
++        gpuiInstanceLODData[id.x] = lodData;
++        return;
++    }
+     IsCulled(instanceMatrix, dist, culled);
+     CalculateLODNo(size, dist, culled, lodData.x, lodData.y);
+     
+diff --git a/Assets/GPUInstancer/Resources/Compute/CSInstancedCameraCalculationKernelVR.compute b/Assets/GPUInstancer/Resources/Compute/CSInstancedCameraCalculationKernelVR.compute
+index 293e2f6..5ae59f7 100644
+--- a/Assets/GPUInstancer/Resources/Compute/CSInstancedCameraCalculationKernelVR.compute
++++ b/Assets/GPUInstancer/Resources/Compute/CSInstancedCameraCalculationKernelVR.compute
+@@ -22,6 +22,11 @@ void CSInstancedCameraCalculationKernel(uint3 id : SV_DispatchThreadID)
+     float4x4 instanceMatrix = gpuiInstanceData[id.x];
+ 
+     CalculateDistanceAndSize(instanceMatrix, dist, size);
++    if (IsCulledByDistanceDensity(instanceMatrix, dist))
++    {
++        gpuiInstanceLODData[id.x] = lodData;
++        return;
++    }
+     IsCulledVR(instanceMatrix, dist, culled);
+     CalculateLODNo(size, dist, culled, lodData.x, lodData.y);
+ 
+@@ -42,6 +47,11 @@ void CSInstancedCameraCalculationKernelCrossFade(uint3 id : SV_DispatchThreadID)
+     float4x4 instanceMatrix = gpuiInstanceData[id.x];
+ 
+     CalculateDistanceAndSize(instanceMatrix, dist, size);
++    if (IsCulledByDistanceDensity(instanceMatrix, dist))
++    {
++        gpuiInstanceLODData[id.x] = lodData;
++        return;
++    }
+     IsCulledVR(instanceMatrix, dist, culled);
+     CalculateLODNo(size, dist, culled, lodData.x, lodData.y);
+ #if !SHADER_API_GLCORE && !SHADER_API_GLES3 && !SHADER_API_VULKAN
+diff --git a/Assets/GPUInstancer/Resources/Compute/Include/Camera.hlsl b/Assets/GPUInstancer/Resources/Compute/Include/Camera.hlsl
+index da9b652..f2e58b7 100644
+--- a/Assets/GPUInstancer/Resources/Compute/Include/Camera.hlsl
++++ b/Assets/GPUInstancer/Resources/Compute/Include/Camera.hlsl
+@@ -3,6 +3,30 @@
+ 
+ #include "Params.hlsl"
+ 
++// Grid spacing in world units (xy), near and far distance (zw).
++uniform float4 distanceDensityParameters;
++uniform float distanceDensityFarFraction;
++uniform float3 distanceDensityOriginOffset;
++
++inline bool IsCulledByDistanceDensity(float4x4 instanceMatrix, float distance)
++{
++    if (distanceDensityFarFraction >= 1.0 || distance <= distanceDensityParameters.z)
++        return false;
++
++    float2 absolutePosition = instanceMatrix._14_34 - distanceDensityOriginOffset.xz;
++    uint2 cell = asuint(int2(round(absolutePosition / distanceDensityParameters.xy)));
++    uint hash = cell.x * 0x9E3779B9u ^ cell.y * 0x85EBCA6Bu;
++    hash ^= hash >> 16;
++    hash *= 0x7FEB352Du;
++    hash ^= hash >> 15;
++    hash *= 0x846CA68Bu;
++    hash ^= hash >> 16;
++
++    float threshold = lerp(1.0, distanceDensityFarFraction,
++        smoothstep(distanceDensityParameters.z, distanceDensityParameters.w, distance));
++    return (hash & 0xFFFFFFu) * (1.0 / 16777216.0) >= threshold;
++}
++
+ inline void CalculateDistanceAndSize(float4x4 instanceMatrix, out float dist, out float maxViewSize)
+ {
+     dist = 0;
+diff --git a/Assets/GPUInstancer/Shaders/Unlit_GPUI.shader b/Assets/GPUInstancer/Shaders/Unlit_GPUI.shader
+index f1d87a5..ff73adc 100644
+--- a/Assets/GPUInstancer/Shaders/Unlit_GPUI.shader
++++ b/Assets/GPUInstancer/Shaders/Unlit_GPUI.shader
+@@ -34,6 +34,7 @@ Shader "GPUInstancer/Universal Render Pipeline/Unlit"
+         {
+             "RenderType" = "Opaque"
+             "IgnoreProjector" = "True"
++            "UniversalMaterialType" = "Unlit"
+             "RenderPipeline" = "UniversalPipeline"
+         }
+         LOD 100
+@@ -92,6 +93,58 @@ Shader "GPUInstancer/Universal Render Pipeline/Unlit"
+             ENDHLSL
+         }
+ 
++        // Fill GBuffer data to prevent "holes", just in case someone wants to reuse GBuffer for non-lighting effects.
++        // Deferred lighting is stenciled out.
++        Pass
++        {
++            Name "GBuffer"
++            Tags
++            {
++                "LightMode" = "UniversalGBuffer"
++            }
++
++            HLSLPROGRAM
++#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
++
++#include "./Include/GPUInstancerInclude.cginc"
++#pragma instancing_options procedural:setupGPUI
++#pragma multi_compile_instancing
++
++            #pragma target 4.5
++
++            // Deferred Rendering Path does not support the OpenGL-based graphics API:
++            // Desktop OpenGL, OpenGL ES 3.0, WebGL 2.0.
++            #pragma exclude_renderers gles3 glcore
++
++            // -------------------------------------
++            // Shader Stages
++            #pragma vertex UnlitPassVertex
++            #pragma fragment UnlitPassFragment
++
++            // -------------------------------------
++            // Material Keywords
++            #pragma shader_feature_local_fragment _ALPHATEST_ON
++            #pragma shader_feature_local_fragment _ALPHAMODULATE_ON
++
++            // -------------------------------------
++            // Unity defined keywords
++            #pragma multi_compile_fragment _ _SCREEN_SPACE_OCCLUSION
++            #pragma multi_compile_fragment _ _DBUFFER_MRT1 _DBUFFER_MRT2 _DBUFFER_MRT3
++            #pragma multi_compile_fragment _ LOD_FADE_CROSSFADE
++            #pragma multi_compile_fragment _ _GBUFFER_NORMALS_OCT
++            #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/RenderingLayers.hlsl"
++
++            //--------------------------------------
++            // GPU Instancing
++            #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DOTS.hlsl"
++
++            // -------------------------------------
++            // Includes
++            #include "Packages/com.unity.render-pipelines.universal/Shaders/UnlitInput.hlsl"
++            #include "Packages/com.unity.render-pipelines.universal/Shaders/UnlitGBufferPass.hlsl"
++            ENDHLSL
++        }
++
+         Pass
+         {
+             Name "DepthOnly"
+@@ -121,7 +174,7 @@ Shader "GPUInstancer/Universal Render Pipeline/Unlit"
+ 
+             // -------------------------------------
+             // Material Keywords
+-            #pragma shader_feature_local_fragment _ALPHATEST_ON
++            #pragma shader_feature_local _ALPHATEST_ON
+ 
+             // -------------------------------------
+             // Unity defined keywords
+@@ -166,7 +219,7 @@ Shader "GPUInstancer/Universal Render Pipeline/Unlit"
+ 
+             // -------------------------------------
+             // Material Keywords
+-            #pragma shader_feature_local_fragment _ALPHATEST_ON
++            #pragma shader_feature_local _ALPHATEST_ON
+ 
+             // -------------------------------------
+             // Universal Pipeline keywords
+diff --git a/Assets/GPUInstancer/Shaders/Lit_GPUI.shader b/Assets/GPUInstancer/Shaders/Lit_GPUI.shader
+index c659b5d..d245973 100644
+--- a/Assets/GPUInstancer/Shaders/Lit_GPUI.shader
++++ b/Assets/GPUInstancer/Shaders/Lit_GPUI.shader
+@@ -145,12 +145,13 @@ Shader "GPUInstancer/Universal Render Pipeline/Lit"
+             #pragma multi_compile_fragment _ _ADDITIONAL_LIGHT_SHADOWS
+             #pragma multi_compile_fragment _ _REFLECTION_PROBE_BLENDING
+             #pragma multi_compile_fragment _ _REFLECTION_PROBE_BOX_PROJECTION
+-            #pragma multi_compile_fragment _ _SHADOWS_SOFT
++            #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
+             #pragma multi_compile_fragment _ _SCREEN_SPACE_OCCLUSION
+             #pragma multi_compile_fragment _ _DBUFFER_MRT1 _DBUFFER_MRT2 _DBUFFER_MRT3
+-            #pragma multi_compile_fragment _ _LIGHT_LAYERS
+             #pragma multi_compile_fragment _ _LIGHT_COOKIES
++            #pragma multi_compile _ _LIGHT_LAYERS
+             #pragma multi_compile _ _FORWARD_PLUS
++            #include_with_pragmas "Packages/com.unity.render-pipelines.core/ShaderLibrary/FoveatedRenderingKeywords.hlsl"
+             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/RenderingLayers.hlsl"
+ 
+ 
+@@ -205,7 +206,7 @@ Shader "GPUInstancer/Universal Render Pipeline/Lit"
+ 
+             // -------------------------------------
+             // Material Keywords
+-            #pragma shader_feature_local_fragment _ALPHATEST_ON
++            #pragma shader_feature_local _ALPHATEST_ON
+             #pragma shader_feature_local_fragment _SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A
+ 
+             //--------------------------------------
+@@ -287,7 +288,7 @@ Shader "GPUInstancer/Universal Render Pipeline/Lit"
+             //#pragma multi_compile _ _ADDITIONAL_LIGHT_SHADOWS
+             #pragma multi_compile_fragment _ _REFLECTION_PROBE_BLENDING
+             #pragma multi_compile_fragment _ _REFLECTION_PROBE_BOX_PROJECTION
+-            #pragma multi_compile_fragment _ _SHADOWS_SOFT
++            #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
+             #pragma multi_compile_fragment _ _DBUFFER_MRT1 _DBUFFER_MRT2 _DBUFFER_MRT3
+             #pragma multi_compile_fragment _ _RENDER_PASS_ENABLED
+             #include_with_pragmas "Packages/com.unity.render-pipelines.universal/ShaderLibrary/RenderingLayers.hlsl"
+@@ -343,7 +344,7 @@ Shader "GPUInstancer/Universal Render Pipeline/Lit"
+ 
+             // -------------------------------------
+             // Material Keywords
+-            #pragma shader_feature_local_fragment _ALPHATEST_ON
++            #pragma shader_feature_local _ALPHATEST_ON
+             #pragma shader_feature_local_fragment _SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A
+ 
+             // -------------------------------------
+@@ -394,7 +395,7 @@ Shader "GPUInstancer/Universal Render Pipeline/Lit"
+             #pragma shader_feature_local _NORMALMAP
+             #pragma shader_feature_local _PARALLAXMAP
+             #pragma shader_feature_local _ _DETAIL_MULX2 _DETAIL_SCALED
+-            #pragma shader_feature_local_fragment _ALPHATEST_ON
++            #pragma shader_feature_local _ALPHATEST_ON
+             #pragma shader_feature_local_fragment _SMOOTHNESS_TEXTURE_ALBEDO_CHANNEL_A
+ 
+             // -------------------------------------

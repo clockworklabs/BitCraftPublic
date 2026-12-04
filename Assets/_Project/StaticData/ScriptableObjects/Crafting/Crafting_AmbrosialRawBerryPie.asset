@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7349de6f76894b50969b24f0f5aea65e, type: 3}
+  m_Name: Crafting_AmbrosialRawBerryPie
+  m_EditorClassIdentifier: 
+  id: 612019
+  output:
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: b14486ca166120849af68d876c83406a, type: 2}
+    cargo: {fileID: 0}
+  discoveryTriggers:
+  - {fileID: 11400000, guid: 7905844ef0a4e014292c81ecc2f8aee5, type: 2}
+  experiencePerProgress:
+    manualMode: 0
+    skill: {fileID: 11400000, guid: c3f9db5369ab8b348bc9fe2b26eb7e53, type: 2}
+    manualExp: []
+    autoCalc:
+      obj: {fileID: 11400000, guid: 4a7ba7ffe5514ce498215362c38b8d71, type: 2}
+  input:
+  - quantity: 2
+    type: 0
+    item: {fileID: 11400000, guid: 29dacb63ca2f6264a8783645428fa137, type: 2}
+    cargo: {fileID: 0}
+    discoveryScore: 0
+    hasConsumptionChance: 0
+    consumptionChance: 1
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: 6077e636d7f5262498668155fc4108a9, type: 2}
+    cargo: {fileID: 0}
+    discoveryScore: 0
+    hasConsumptionChance: 0
+    consumptionChance: 1
+  actionsRequired: 75
+  timeRequired: 1.6
+  staminaRequired:
+    obj: {fileID: 11400000, guid: 7d1c781bf23a75946bbb437316ad01bd, type: 2}
+  toolDurabilityLost: 0
+  buildingRequired:
+    building: {fileID: 11400000, guid: 09b7da4cbce252342a0b2d559e86ffe7, type: 2}
+    tier: 1
+  levelsRequired:
+  - skill: {fileID: 11400000, guid: c3f9db5369ab8b348bc9fe2b26eb7e53, type: 2}
+    level: 60
+  toolsRequired:
+  - tool: {fileID: 11400000, guid: a924df4f4cc1b964fb21ea18ce673fff, type: 2}
+    tier: 1
+  requiredClaimTech: {fileID: 0}
+  blockingKnowledges: []
+  hideWithBlockingKnowledges: 0
+  requiredKnowledges: []
+  hideWithoutRequiredKnowledge: 0
+  actionName: Prepare {0}
+  isPassive: 0
+  allowUseHands: 0
+  fullDiscoveryScore: 0
+  recipePerformance:
+    obj: {fileID: 11400000, guid: a138f0082c9dc92439d54d3e7a10d816, type: 2}
+  editorDisplayName: 
+  showInProgression: 0

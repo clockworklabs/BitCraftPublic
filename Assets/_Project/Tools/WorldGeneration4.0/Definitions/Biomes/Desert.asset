@@ -1,0 +1,127 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 406cad3871e0f174f81575cafecd0ce7, type: 3}
+  m_Name: Desert
+  m_EditorClassIdentifier: 
+  _debugColor: {r: 0.6132076, g: 0.44393915, b: 0.00867745, a: 1}
+  _layer: {fileID: 11400000, guid: f13c98f7e83a77444b6347524ea24490, type: 2}
+  _distanceToSeaCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _distanceToBiomesCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _transitionLength: 1
+  _noiseSeaMultiplier:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 2
+      outSlope: 2
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _noiseBasedElevationLayers:
+  - _blendingMode: 0
+    _threshold: 0
+    _range: {x: -3, y: 0}
+    _noise:
+      _seed:
+        _fixed: 1
+        _value: 8199508
+      _scale: 0.1
+      _octaves: 2
+      _persistance: 0.8
+      _lacunarity: 2
+  - _blendingMode: 1
+    _threshold: 0.75
+    _range: {x: 0, y: 100}
+    _noise:
+      _seed:
+        _fixed: 1
+        _value: 8049061
+      _scale: 0.07
+      _octaves: 2
+      _persistance: 0.8
+      _lacunarity: 2
+  _maxLakeDepth: 25
+  _terracing: 1
+  _lakeNoise:
+    _seed:
+      _fixed: 0
+      _value: -9518193
+    _scale: 0.03
+    _octaves: 2
+    _persistance: 0.08
+    _lacunarity: 0
+  _lakeNoiseThreshold: 0.88
+  _lakeDepthMultiplier: 50
+  _lakeDepthSmoothing: 0.2
+  _lakeSeaBarriers: 0
+  _riverGenerationSettings: {fileID: 0}

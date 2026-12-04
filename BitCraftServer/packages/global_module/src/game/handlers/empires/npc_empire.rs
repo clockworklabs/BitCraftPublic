@@ -158,7 +158,7 @@ pub fn is_npc_empire(ctx: &ReducerContext, empire_entity_id: u64) -> bool {
 }
 
 /// Reducer to delete the NPC empire and all its global state (nodes, chunks, sieges).
-/// Building entities are NOT deleted here — the client must call
+/// Building entities are NOT deleted here; the client must call
 /// world_clear_npc_watchtowers on each region with the building entity IDs.
 #[spacetimedb::reducer]
 #[shared_table_reducer]
@@ -235,7 +235,7 @@ pub fn admin_change_empire_emblem(
         .empire_emblem_state()
         .entity_id()
         .find(empire_entity_id)
-        .ok_or_else(|| format!("Empire emblem not found for entity_id {{0}}|~{}", empire_entity_id))?;
+        .ok_or_else(|| format!("Empire emblem not found for entity_id {}", empire_entity_id))?;
 
     emblem.icon_id = icon_id;
     emblem.shape_id = shape_id;
@@ -268,7 +268,7 @@ pub fn admin_assign_empire_chunks(ctx: &ReducerContext, chunk_indexes: Vec<u64>,
         .empire_node_state()
         .entity_id()
         .find(watchtower_entity_id)
-        .ok_or_else(|| format!("Watchtower node {{0}} not found|~{}", watchtower_entity_id))?;
+        .ok_or_else(|| format!("Watchtower node {} not found", watchtower_entity_id))?;
 
     let empire_entity_id = node.empire_entity_id;
     let mut count = 0u64;
@@ -353,7 +353,7 @@ pub fn world_form_npc_empire(
     // Validate color IDs against the static data table (same check as empire_form)
     if ctx.db.empire_color_desc().id().find(color1_id).is_none() || ctx.db.empire_color_desc().id().find(color2_id).is_none() {
         return Err(format!(
-            "Invalid empire colors: color1_id={{0}}, color2_id={{1}}. Must be valid EmpireColorDesc IDs.|~{}|~{}",
+            "Invalid empire colors: color1_id={}, color2_id={}. Must be valid EmpireColorDesc IDs.",
             color1_id, color2_id
         ));
     }

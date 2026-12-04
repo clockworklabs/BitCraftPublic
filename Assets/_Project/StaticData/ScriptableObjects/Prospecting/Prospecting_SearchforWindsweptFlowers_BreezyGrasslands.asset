@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47b14aaaf262ae54d85a40f450803e34, type: 3}
+  m_Name: Prospecting_SearchforWindsweptFlowers_BreezyGrasslands
+  m_EditorClassIdentifier: 
+  id: 481302758
+  name: Search for Windswept Flowers
+  description: Search for the Windswept Flower in the Breezy Grassland
+  rewardType: 0
+  resourceOutput: {fileID: 11400000, guid: 7ed1e86ceff7287498fea851bab06940, type: 2}
+  placeholderResource: {fileID: 11400000, guid: 82b198a28482b914f91f7b4abc0f3e0a,
+    type: 2}
+  isAquaticResource: 0
+  allowAquaticBreadCrumb: 0
+  allowAquaticProspecting: 0
+  herdOutput: {fileID: 0}
+  icon: 65453
+  resourceUncoveredMessage: 'You see the windswept flower in the distance! '
+  breadcrumbFoundMessage: You can smell the windswept flower in the air
+  breadcrumbFoundBySomeoneElseMessage: Someone else found a clue to the flower, follow
+    them!
+  resourceUncoveredBySomeoneElseMessage: Someone found the Windswept flower! You
+    can follow them to it
+  actionDuration: 3
+  biomeRequirements:
+  - {fileID: 11400000, guid: 7ac1484895c7cd748a30a9232d8d547a, type: 2}
+  equipmentRequirements: []
+  requiredItemsToStart: []
+  requiredItemsToInteractWithReward: []
+  consumedItemsByAbilityTrigger: []
+  breadcrumbCount: {x: 3, y: 3}
+  breadcrumbRadius: {x: 10, y: 12}
+  distanceBetweenBreadcrumbs: {x: 200, y: 250}
+  deadzoneAngleBetweenCrumbs: 90
+  pointerDuration: 4
+  joinRadius: 30
+  contributionPerVisitedBreadcrumb: 1
+  experiencePerNode:
+    skill: {fileID: 11400000, guid: 735248d1b3dc4a54fbd96c3914683cf2, type: 2}
+    picker:
+      obj: {fileID: 0}

@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e40de6d0c2448d1ae4d9178ab0d621a, type: 3}
+  m_Name: PlaceableInteraction_GrownBasicWispweave-Harvest
+  m_EditorClassIdentifier: 
+  id: 1348234149
+  placeable: {fileID: 11400000, guid: 296de98166f741efbd1c639963ff7f08, type: 2}
+  verbPhrase: Harvest
+  requiredKnowledges: []
+  blockingKnowledges: []
+  consumedStacks: []
+  outputStacks: []
+  onDestroyYieldItems:
+  - quantity: 5
+    type: 0
+    item: {fileID: 11400000, guid: ab7f718dd075db14fa6a8bc4f9ae3a42, type: 2}
+    cargo: {fileID: 0}
+  toolRequirements:
+  - tool: {fileID: 11400000, guid: 966517b4b6c85c7488e8a2c6eca72143, type: 2}
+    tier: 1
+  levelRequirements:
+  - skill: {fileID: 11400000, guid: ec3b521651078d14b9c85d6cdb28d043, type: 2}
+    level: 1
+  experiencePerProgress:
+    manualMode: 1
+    skill: {fileID: 0}
+    manualExp:
+    - skill: {fileID: 11400000, guid: ec3b521651078d14b9c85d6cdb28d043, type: 2}
+      picker:
+        obj: {fileID: 11400000, guid: 13c560958cf7be1f308ac86a1793c764, type: 2}
+    autoCalc:
+      obj: {fileID: 0}
+  timeRequirement: 1.6
+  staminaRequirement:
+    obj: {fileID: 11400000, guid: 8ce9720085ee9fd479fadc56f2be1ac3, type: 2}
+  toolDurabilityLost: 0
+  range: 1
+  allowUseHands: 0
+  powerMultiplier: 1
+  recipePerformance:
+    obj: {fileID: 11400000, guid: f6dbb17e5d62e2d4ca05176255c9a38d, type: 2}
+  onDestroyOutcomes: []
+  selfBuffs: []

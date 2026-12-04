@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7349de6f76894b50969b24f0f5aea65e, type: 3}
+  m_Name: Crafting_ImprovedCartBed
+  m_EditorClassIdentifier: 
+  id: 165537802
+  output:
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: f86c3d9c1e8ed6142b898fb3518832ba, type: 2}
+    cargo: {fileID: 0}
+  discoveryTriggers:
+  - {fileID: 11400000, guid: ceec5f9392d01964c986c0d1f7e83166, type: 2}
+  experiencePerProgress:
+    manualMode: 1
+    skill: {fileID: 11400000, guid: 2cb6371f134c39244ab00910adf2d10f, type: 2}
+    manualExp:
+    - skill: {fileID: 11400000, guid: b41d4c01158cbab4584cf46dc081568c, type: 2}
+      picker:
+        obj: {fileID: 11400000, guid: 3c235251c472566409b3206351a789d2, type: 2}
+    autoCalc:
+      obj: {fileID: 0}
+  input:
+  - quantity: 5
+    type: 1
+    item: {fileID: 0}
+    cargo: {fileID: 11400000, guid: f040b63cb0274f84e818f17de1ce1c91, type: 2}
+    discoveryScore: 1
+    hasConsumptionChance: 0
+    consumptionChance: 0
+  - quantity: 5
+    type: 0
+    item: {fileID: 11400000, guid: 8d5536cd959a51d48b1364474af08249, type: 2}
+    cargo: {fileID: 0}
+    discoveryScore: 1
+    hasConsumptionChance: 0
+    consumptionChance: 0
+  actionsRequired: 100
+  timeRequired: 1.6
+  staminaRequired:
+    obj: {fileID: 11400000, guid: 8ce9720085ee9fd479fadc56f2be1ac3, type: 2}
+  toolDurabilityLost: 0
+  buildingRequired:
+    building: {fileID: 11400000, guid: 0aedd7aa51bcd4c42b867b32e8bb5a84, type: 2}
+    tier: 1
+  levelsRequired:
+  - skill: {fileID: 11400000, guid: b41d4c01158cbab4584cf46dc081568c, type: 2}
+    level: 10
+  toolsRequired:
+  - tool: {fileID: 11400000, guid: bdb183d46b281474ea05c98a48b84156, type: 2}
+    tier: 1
+  requiredClaimTech: {fileID: 0}
+  blockingKnowledges:
+  - {fileID: 11400000, guid: 28c18e022ed61d645a3f213b3b4bcaa9, type: 2}
+  hideWithBlockingKnowledges: 1
+  requiredKnowledges:
+  - {fileID: 11400000, guid: ceec5f9392d01964c986c0d1f7e83166, type: 2}
+  hideWithoutRequiredKnowledge: 1
+  actionName: Craft
+  isPassive: 0
+  allowUseHands: 1
+  fullDiscoveryScore: 1
+  recipePerformance:
+    obj: {fileID: 11400000, guid: 4b937158ba1e95a4a9f0dc8478a13ab3, type: 2}
+  editorDisplayName: 
+  showInProgression: 0

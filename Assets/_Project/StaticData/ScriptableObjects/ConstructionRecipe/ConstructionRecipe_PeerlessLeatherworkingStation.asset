@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb1a71d603704b34a4acdf400ee2c6da, type: 3}
+  m_Name: ConstructionRecipe_PeerlessLeatherworkingStation
+  m_EditorClassIdentifier: 
+  id: 6022
+  recipeName: Peerless Leatherworking Station
+  builtBuilding: {fileID: 11400000, guid: c580ef694178dd542bbc36359fe2ab37, type: 2}
+  timeRequirement: 2
+  staminaRequirement:
+    obj: {fileID: 11400000, guid: 7d1c781bf23a75946bbb437316ad01bd, type: 2}
+  actionsRequired: 750
+  requiredInteriorTier: -1
+  inputStacks:
+  - quantity: 2
+    type: 1
+    item: {fileID: 11400000, guid: 70cb70652339a24489067900cc93c68e, type: 2}
+    cargo: {fileID: 11400000, guid: 2229b3f363208184982cfdbe817656b4, type: 2}
+    discoveryScore: 1
+    hasConsumptionChance: 0
+    consumptionChance: 0
+  - quantity: 2
+    type: 1
+    item: {fileID: 11400000, guid: 1c9e34a4e124b4d439cc35eeb585fa20, type: 2}
+    cargo: {fileID: 11400000, guid: 5a720510e9261174c8f8361528217554, type: 2}
+    discoveryScore: 1
+    hasConsumptionChance: 0
+    consumptionChance: 0
+  - quantity: 5
+    type: 0
+    item: {fileID: 11400000, guid: b2864e2fff83a4943bcc1cb4f625ad35, type: 2}
+    cargo: {fileID: 0}
+    discoveryScore: 1
+    hasConsumptionChance: 0
+    consumptionChance: 0
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: e9e87750e9a86c545b1c4193e016d4eb, type: 2}
+    cargo: {fileID: 0}
+    discoveryScore: 0
+    hasConsumptionChance: 0
+    consumptionChance: 0
+  consumedEmpireCurrency: 0
+  skillRequirements:
+  - skill: {fileID: 11400000, guid: b41d4c01158cbab4584cf46dc081568c, type: 2}
+    level: 1
+  toolRequirements:
+  - tool: {fileID: 11400000, guid: bdb183d46b281474ea05c98a48b84156, type: 2}
+    tier: 1
+  experiencePerProgress:
+  - skill: {fileID: 11400000, guid: b41d4c01158cbab4584cf46dc081568c, type: 2}
+    picker:
+      obj: {fileID: 11400000, guid: 3c235251c472566409b3206351a789d2, type: 2}
+  discoveryTriggers: []
+  requiredKnowledges: []
+  requiredClaimTechs:
+  - {fileID: 11400000, guid: 6a79b3a0004249d409c38fa41e09d213, type: 2}
+  fullDiscoveryScore: 1
+  recipePerformance:
+    obj: {fileID: 11400000, guid: 4b937158ba1e95a4a9f0dc8478a13ab3, type: 2}
+  requiredPavingTier: 0
+  consumedBuilding: {fileID: 0}
+  instantlyBuilt: 0

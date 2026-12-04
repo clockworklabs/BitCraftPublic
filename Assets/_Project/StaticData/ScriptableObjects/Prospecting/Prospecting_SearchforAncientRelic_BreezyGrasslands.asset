@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47b14aaaf262ae54d85a40f450803e34, type: 3}
+  m_Name: Prospecting_SearchforAncientRelic_BreezyGrasslands
+  m_EditorClassIdentifier: 
+  id: 1100790073
+  name: Search for Ancient Relic
+  description: Begin a hunt for Ancient Relics or join a nearby hunt that's in progress.
+    Ancient Relics can be used to make research that grants the user a powerful,
+    long lasting buff. Ancient Relics give a lot of experience when gathered.
+  rewardType: 0
+  resourceOutput: {fileID: 11400000, guid: f7a001f683a94d3478f1f59729b3077b, type: 2}
+  placeholderResource: {fileID: 11400000, guid: 82b198a28482b914f91f7b4abc0f3e0a,
+    type: 2}
+  isAquaticResource: 0
+  allowAquaticBreadCrumb: 0
+  allowAquaticProspecting: 0
+  herdOutput: {fileID: 0}
+  icon: 53
+  resourceUncoveredMessage: You've uncovered debris and artifacts from the ancient
+    times.
+  breadcrumbFoundMessage: You've found a clue to lead you to some ancient artifacts.
+  breadcrumbFoundBySomeoneElseMessage: You are able to follow someone else's trail
+  resourceUncoveredBySomeoneElseMessage: You are able to follow someone else's trail
+    to the ancient debris!
+  actionDuration: 3
+  biomeRequirements:
+  - {fileID: 11400000, guid: 7ac1484895c7cd748a30a9232d8d547a, type: 2}
+  - {fileID: 11400000, guid: 1381ef075ca35e748ae047f5a89a8dba, type: 2}
+  equipmentRequirements: []
+  requiredItemsToStart: []
+  requiredItemsToInteractWithReward: []
+  consumedItemsByAbilityTrigger: []
+  breadcrumbCount: {x: 5, y: 6}
+  breadcrumbRadius: {x: 6, y: 8}
+  distanceBetweenBreadcrumbs: {x: 180, y: 220}
+  deadzoneAngleBetweenCrumbs: 90
+  pointerDuration: 4
+  joinRadius: 40
+  contributionPerVisitedBreadcrumb: 4
+  experiencePerNode:
+    skill: {fileID: 11400000, guid: 735248d1b3dc4a54fbd96c3914683cf2, type: 2}
+    picker:
+      obj: {fileID: 0}

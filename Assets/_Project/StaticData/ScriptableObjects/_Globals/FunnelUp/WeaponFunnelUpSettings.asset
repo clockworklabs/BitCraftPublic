@@ -1,0 +1,139 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22c340815b4840b3a26844e493db52df, type: 3}
+  m_Name: WeaponFunnelUpSettings
+  m_EditorClassIdentifier: 
+  baseItems:
+  - {fileID: 11400000, guid: 1873bbb25214e30469e7fee3c4fae402, type: 2}
+  - {fileID: 11400000, guid: 3c84ec3d3d94aa24184d568ed77f2d48, type: 2}
+  - {fileID: 11400000, guid: c28902576707c5d47aea27738764e769, type: 2}
+  - {fileID: 11400000, guid: f3f3e5ff48773b54293fc3669e04efba, type: 2}
+  - {fileID: 11400000, guid: 83358529f98cf7c45a4795ecf60e7d75, type: 2}
+  - {fileID: 11400000, guid: 9ef5ff5cc90b8c844bb33e6e8cf49d18, type: 2}
+  scrapRecipeTemplate: {fileID: 11400000, guid: 39b7e3b62fbd0054dbc03e0e534f243b,
+    type: 2}
+  rerollRecipeTemplate: {fileID: 11400000, guid: 0bd246648adc7e14990378cb4bb70e40,
+    type: 2}
+  rerollExtraCostItemTag: Reforging Solvent
+  tiers:
+  - metalName: Ferralith
+    fabricName: Rough
+    powerBonusAtCommon: 0
+    craftStaminaCost:
+      obj: {fileID: 11400000, guid: 8ce9720085ee9fd479fadc56f2be1ac3, type: 2}
+    actionsRequired: 200
+    scrapItem: {fileID: 11400000, guid: 7ebfcf7fbde92df4381956de1183d2d9, type: 2}
+  - metalName: Pyrelite
+    fabricName: Simple
+    powerBonusAtCommon: 0.1
+    craftStaminaCost:
+      obj: {fileID: 11400000, guid: 6bbf9bdcc441b21408b1fc821dacf6bf, type: 2}
+    actionsRequired: 260
+    scrapItem: {fileID: 11400000, guid: 299785397aa2d624bab9f56ce2f926ec, type: 2}
+  - metalName: Emarium
+    fabricName: Sturdy
+    powerBonusAtCommon: 0.2
+    craftStaminaCost:
+      obj: {fileID: 11400000, guid: 8902cd4b0b4119a49a6ea895d0c332e4, type: 2}
+    actionsRequired: 340
+    scrapItem: {fileID: 11400000, guid: e537a15606029d3469ac6755faff16a0, type: 2}
+  - metalName: Elenvar
+    fabricName: Fine
+    powerBonusAtCommon: 0.3
+    craftStaminaCost:
+      obj: {fileID: 11400000, guid: cdb9ac76208a8694fa502109f255ba3f, type: 2}
+    actionsRequired: 440
+    scrapItem: {fileID: 11400000, guid: d7a1aa1e16ab80042a52e893ca83dd3e, type: 2}
+  - metalName: Luminite
+    fabricName: Exquisite
+    powerBonusAtCommon: 0.4
+    craftStaminaCost:
+      obj: {fileID: 11400000, guid: 2882432ebcd5f1442b2c10bab09492f2, type: 2}
+    actionsRequired: 570
+    scrapItem: {fileID: 11400000, guid: cb295edfbcf258c45a332cf7e213537e, type: 2}
+  - metalName: Rathium
+    fabricName: Peerless
+    powerBonusAtCommon: 0.5
+    craftStaminaCost:
+      obj: {fileID: 11400000, guid: 7d1c781bf23a75946bbb437316ad01bd, type: 2}
+    actionsRequired: 745
+    scrapItem: {fileID: 11400000, guid: 63541997fed246e4a94b4d382420b686, type: 2}
+  - metalName: Aurumite
+    fabricName: Ornate
+    powerBonusAtCommon: 0.6
+    craftStaminaCost:
+      obj: {fileID: 11400000, guid: a6c9b226cc6dc8f4e95e8fce17399242, type: 2}
+    actionsRequired: 965
+    scrapItem: {fileID: 11400000, guid: 6f9b22fdf4ecb3f4282234144e8b45c9, type: 2}
+  - metalName: Celestium
+    fabricName: Pristine
+    powerBonusAtCommon: 0.7
+    craftStaminaCost:
+      obj: {fileID: 11400000, guid: 0380409a60114d54a8c7b66b8423660c, type: 2}
+    actionsRequired: 1255
+    scrapItem: {fileID: 11400000, guid: 48541083c2781f647becd3b076d67b27, type: 2}
+  - metalName: Umbracite
+    fabricName: Magnificent
+    powerBonusAtCommon: 0.8
+    craftStaminaCost:
+      obj: {fileID: 11400000, guid: c433cff9af5a2a843bb321d9feb7206b, type: 2}
+    actionsRequired: 1630
+    scrapItem: {fileID: 11400000, guid: 581e68237112caa4ea7a3e776f1eaaf9, type: 2}
+  - metalName: Astralite
+    fabricName: Flawless
+    powerBonusAtCommon: 0.9
+    craftStaminaCost:
+      obj: {fileID: 11400000, guid: 904a44144c323764f9495571c1466bb9, type: 2}
+    actionsRequired: 2120
+    scrapItem: {fileID: 11400000, guid: 9b63c9cfe4820a844b20d25f6930789f, type: 2}
+  upgrades:
+  - rarity: 2
+    chance: 0.3
+    powerIncrease: 0.3
+  - rarity: 3
+    chance: 0.15
+    powerIncrease: 0.4
+  - rarity: 4
+    chance: 0.075
+    powerIncrease: 0.5
+  - rarity: 5
+    chance: 0.0375
+    powerIncrease: 0.3
+  - rarity: 6
+    chance: 0.01875
+    powerIncrease: 0.2
+  rarityData:
+  - rarity: 1
+    scrapCount: 1
+    rerollScrapCost: 3
+    rerollExtraCostCount: 1
+  - rarity: 2
+    scrapCount: 3
+    rerollScrapCost: 5
+    rerollExtraCostCount: 1
+  - rarity: 3
+    scrapCount: 15
+    rerollScrapCost: 15
+    rerollExtraCostCount: 1
+  - rarity: 4
+    scrapCount: 50
+    rerollScrapCost: 30
+    rerollExtraCostCount: 1
+  - rarity: 5
+    scrapCount: 150
+    rerollScrapCost: 50
+    rerollExtraCostCount: 2
+  - rarity: 6
+    scrapCount: 500
+    rerollScrapCost: 0
+    rerollExtraCostCount: 0
+  generateUpToTier: 10

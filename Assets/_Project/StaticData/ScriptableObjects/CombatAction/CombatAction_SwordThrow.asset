@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 463f5d53e4f0488f9ba480258ab6a4dd, type: 3}
+  m_Name: CombatAction_SwordThrow
+  m_EditorClassIdentifier: 
+  id: 700277564
+  actionName: Sword Throw
+  description: The sentinel grabs swords from its back and throws them at players
+    around them, damaging them.
+  spriteAddress: ""
+  learnedByPlayer: 0
+  range: 30
+  maxRange: 30
+  autoCast: 0
+  requiredWeapons: []
+  leadInTime: 0.35
+  inactionTime: 0.85
+  canMoveDuringLeadIn: 0
+  cooldown: 5
+  globalCooldown: 3
+  ignoreGlobalCooldown: 0
+  strengthMultiplier: 0.15
+  accuracyMultiplier: 1
+  staminaUse: 1
+  weaponDurabilityLost: 0
+  selfBuffEffects: []
+  targetBuffEffects:
+  - buff: {fileID: 11400000, guid: 12b45df772aae5a408e123a83042f9ab, type: 2}
+    usePointGroup: 0
+    duration: 0
+    durationPointGroup:
+      obj: {fileID: 0}
+  skillRequired: {fileID: 11400000, guid: 7176381371321d84bb74040d3c782ac1, type: 2}
+  skillLevelRequired: 1
+  attackAnimation:
+    isPlayerAnim: 0
+    npcAnimationName: ATTACK_SWORDS_START
+    playerAnimationStateName: 
+  hasProjectile: 1
+  projectileVfx:
+    key: ThrownSwordProjectile
+  projectileSpeed: 25
+  impactVfx:
+    key: SwordThrowImpact
+  selfThreatAgainstBuildings: 0
+  selfThreatAgainstEnemies: 5
+  baseThreat: 0
+  threatPerDamage: 0
+  isSelfTargeting: 0
+  isTauntAction: 0

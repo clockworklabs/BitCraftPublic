@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47b14aaaf262ae54d85a40f450803e34, type: 3}
+  m_Name: Prospecting_BabyJakylSearchandRescue_CalmForest
+  m_EditorClassIdentifier: 
+  id: 1616120186
+  name: Baby Jakyl Search and Rescue
+  description: Somewhere out there is a Baby Jakyl that needs your help! Use your
+    Baby Jakyl Tracker with some Jakyl Fur to track it down. Each use of this ability
+    will consume a Jakyl Fur so bring lots of fur!
+  rewardType: 0
+  resourceOutput: {fileID: 11400000, guid: b232ac2cf4b812d41b734de54bd282b9, type: 2}
+  placeholderResource: {fileID: 11400000, guid: 82b198a28482b914f91f7b4abc0f3e0a,
+    type: 2}
+  isAquaticResource: 0
+  allowAquaticBreadCrumb: 0
+  allowAquaticProspecting: 0
+  herdOutput: {fileID: 0}
+  icon: 0
+  resourceUncoveredMessage: You've Found the Final Clue to the Baby Jakyl's Location
+  breadcrumbFoundMessage: You've Found a Baby Jakyl Track
+  breadcrumbFoundBySomeoneElseMessage: You are able to follow someone else's trail
+    to a new Baby Jakyl Track
+  resourceUncoveredBySomeoneElseMessage: You are able to follow someone else's trail
+    to the Baby Jakyl
+  actionDuration: 3
+  biomeRequirements:
+  - {fileID: 11400000, guid: 1381ef075ca35e748ae047f5a89a8dba, type: 2}
+  equipmentRequirements: []
+  requiredItemsToStart: []
+  requiredItemsToInteractWithReward: []
+  consumedItemsByAbilityTrigger:
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: 9764b545eef52624cb7ff831dcd84770, type: 2}
+    cargo: {fileID: 0}
+    discoveryScore: 0
+    hasConsumptionChance: 0
+    consumptionChance: 0
+  breadcrumbCount: {x: 3, y: 3}
+  breadcrumbRadius: {x: 15, y: 20}
+  distanceBetweenBreadcrumbs: {x: 120, y: 140}
+  deadzoneAngleBetweenCrumbs: 0
+  pointerDuration: 4
+  joinRadius: 40
+  contributionPerVisitedBreadcrumb: 1
+  experiencePerNode:
+    skill: {fileID: 11400000, guid: 735248d1b3dc4a54fbd96c3914683cf2, type: 2}
+    picker:
+      obj: {fileID: 0}

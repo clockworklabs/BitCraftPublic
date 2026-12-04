@@ -39,7 +39,7 @@ pub fn migrate_regional_banks(ctx: &ReducerContext) -> Result<(), String> {
         let inventories: Vec<_> = ctx.db.inventory_state().owner_entity_id().filter(building.entity_id).collect();
         for inventory in &inventories {
             if inventory.player_owner_entity_id == 0 || inventory.player_owner_entity_id == building.entity_id {
-                return Err(format!("Invalid personal inventory owner on bank {{0}}|~{}", building.entity_id));
+                return Err(format!("Invalid personal inventory owner on bank {}", building.entity_id));
             }
         }
         if !inventories.is_empty() {

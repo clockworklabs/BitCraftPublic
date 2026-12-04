@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be2ed6a5a049407c80eb4fcd5ccc135b, type: 3}
+  m_Name: Extraction_ArgentOre
+  m_EditorClassIdentifier: 
+  id: 1618295652
+  target:
+    type: 0
+    resource: {fileID: 11400000, guid: 524689097d8b99941ad6c52ddc7d8b47, type: 2}
+    cargo: {fileID: 0}
+  discoveryTriggers: []
+  requiredKnowledges: []
+  extractedStacks:
+  - chance: 0.01
+    stack:
+      quantity: 1
+      type: 0
+      item: {fileID: 11400000, guid: dc601b1c6d87aaf4099415f6e0032cd3, type: 2}
+      cargo: {fileID: 0}
+  timeRequirement: 1.6
+  staminaRequirement:
+    obj: {fileID: 11400000, guid: 6bbf9bdcc441b21408b1fc821dacf6bf, type: 2}
+  toolDurabilityLost: 0
+  consumedStacks: []
+  toolRequirements:
+  - tool: {fileID: 11400000, guid: 33a4c103b423388498b9088ee988e178, type: 2}
+    tier: 2
+  levelRequirements:
+  - skill: {fileID: 11400000, guid: 735248d1b3dc4a54fbd96c3914683cf2, type: 2}
+    level: 20
+  experiencePerProgress:
+    manualMode: 1
+    skill: {fileID: 11400000, guid: 735248d1b3dc4a54fbd96c3914683cf2, type: 2}
+    manualExp:
+    - skill: {fileID: 11400000, guid: 735248d1b3dc4a54fbd96c3914683cf2, type: 2}
+      picker:
+        obj: {fileID: 11400000, guid: bd9c4a909d3ea8946bcde09c4511c2ee, type: 2}
+    autoCalc:
+      obj: {fileID: 11400000, guid: ae930dd45883cd042bae01c5f1a17c31, type: 2}
+  range: 1
+  allowUseHands: 0
+  verbPhrase: Mine
+  recipePerformance:
+    obj: {fileID: 11400000, guid: fd8327a424400354eaedef425f341c0f, type: 2}

@@ -95,7 +95,7 @@ fn reduce(ctx: &ReducerContext, actor_id: u64, request: &PlayerItemConvertReques
             _default => ItemConversionLocationContext::None,
         };
 
-        return Err(format!("Cannot perform item conversion, you must be in {{0}}|~{:?}", location_context));
+        return Err(format!("Cannot perform item conversion, you must be in {:?}", location_context));
     }
 
     let player_large_tile = game_state_filters::coordinates_any(ctx, actor_id).parent_large_tile();

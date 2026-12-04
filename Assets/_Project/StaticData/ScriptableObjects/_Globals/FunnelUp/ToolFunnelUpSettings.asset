@@ -1,0 +1,438 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a11c8ed325e24a44b5883e0e073f3e15, type: 3}
+  m_Name: ToolFunnelUpSettings
+  m_EditorClassIdentifier: 
+  allowNewStaticData: 0
+  craftingRecipeTemplate: {fileID: 11400000, guid: 2eb4a0335135a4a4cb11332a0c9a9426,
+    type: 2}
+  scrapRecipeTemplate: {fileID: 11400000, guid: 39b7e3b62fbd0054dbc03e0e534f243b,
+    type: 2}
+  rerollRecipeTemplate: {fileID: 11400000, guid: 0bd246648adc7e14990378cb4bb70e40,
+    type: 2}
+  rerollExtraCostItemTag: Reforging Solvent
+  tiers:
+  - name: Ferralith
+    powerAtCommon: 12
+    damageAtCommon: {x: 10, y: 20}
+    actionsRequired: 200
+    staminaRequired:
+      obj: {fileID: 11400000, guid: 8ce9720085ee9fd479fadc56f2be1ac3, type: 2}
+    additionalCraftCost:
+    - quantity: 4
+      type: 0
+      item: {fileID: 11400000, guid: 9f6047155f29bba488813e6966f8a5ee, type: 2}
+      cargo: {fileID: 0}
+      discoveryScore: 1
+      hasConsumptionChance: 0
+      consumptionChance: 0
+    - quantity: 2
+      type: 0
+      item: {fileID: 11400000, guid: 825494d2e2a91594b9be44c72f29c659, type: 2}
+      cargo: {fileID: 0}
+      discoveryScore: 0
+      hasConsumptionChance: 0
+      consumptionChance: 0
+    - quantity: 2
+      type: 0
+      item: {fileID: 11400000, guid: 225be15b4c327114f8df59b1d69954cc, type: 2}
+      cargo: {fileID: 0}
+      discoveryScore: 0
+      hasConsumptionChance: 0
+      consumptionChance: 0
+    - quantity: 2
+      type: 0
+      item: {fileID: 11400000, guid: b5c25dcb99c92fd4ea4f21e1e804c72a, type: 2}
+      cargo: {fileID: 0}
+      discoveryScore: 0
+      hasConsumptionChance: 0
+      consumptionChance: 0
+    scrapItem: {fileID: 11400000, guid: b4caf743170b8424799724e73b88fd20, type: 2}
+  - name: Pyrelite
+    powerAtCommon: 13
+    damageAtCommon: {x: 11, y: 21}
+    actionsRequired: 260
+    staminaRequired:
+      obj: {fileID: 11400000, guid: 6bbf9bdcc441b21408b1fc821dacf6bf, type: 2}
+    additionalCraftCost:
+    - quantity: 4
+      type: 0
+      item: {fileID: 11400000, guid: 4718d7a41ea26274b90597d72022a953, type: 2}
+      cargo: {fileID: 0}
+      discoveryScore: 1
+      hasConsumptionChance: 0
+      consumptionChance: 0
+    - quantity: 2
+      type: 0
+      item: {fileID: 11400000, guid: 81f28dedc5549014fbd723f0cf3f6fd9, type: 2}
+      cargo: {fileID: 0}
+      discoveryScore: 0
+      hasConsumptionChance: 0
+      consumptionChance: 0
+    - quantity: 2
+      type: 0
+      item: {fileID: 11400000, guid: 27640d0aa294ea0428195f92f1723cfb, type: 2}
+      cargo: {fileID: 0}
+      discoveryScore: 0
+      hasConsumptionChance: 0
+      consumptionChance: 0
+    - quantity: 2
+      type: 0
+      item: {fileID: 11400000, guid: 2edccacfef3cfcd4cb01f51f9748ad22, type: 2}
+      cargo: {fileID: 0}
+      discoveryScore: 0
+      hasConsumptionChance: 0
+      consumptionChance: 0
+    scrapItem: {fileID: 11400000, guid: e759e6d245526914c92773b5401594a1, type: 2}
+  - name: Emarium
+    powerAtCommon: 14
+    damageAtCommon: {x: 12, y: 22}
+    actionsRequired: 340
+    staminaRequired:
+      obj: {fileID: 11400000, guid: 8902cd4b0b4119a49a6ea895d0c332e4, type: 2}
+    additionalCraftCost:
+    - quantity: 4
+      type: 0
+      item: {fileID: 11400000, guid: 0d2490786a4f364428cfaaa4e1b4bf29, type: 2}
+      cargo: {fileID: 0}
+      discoveryScore: 1
+      hasConsumptionChance: 0
+      consumptionChance: 0
+    - quantity: 2
+      type: 0
+      item: {fileID: 11400000, guid: 763f4bbfa6b2db540b558087e8ae9fc8, type: 2}
+      cargo: {fileID: 0}
+      discoveryScore: 0
+      hasConsumptionChance: 0
+      consumptionChance: 0
+    - quantity: 2
+      type: 0
+      item: {fileID: 11400000, guid: 86c3e02c276429540809f7a951c0ee4a, type: 2}
+      cargo: {fileID: 0}
+      discoveryScore: 0
+      hasConsumptionChance: 0
+      consumptionChance: 0
+    - quantity: 2
+      type: 0
+      item: {fileID: 11400000, guid: 67f1b7fa77fbe624997d883fc478007f, type: 2}
+      cargo: {fileID: 0}
+      discoveryScore: 0
+      hasConsumptionChance: 0
+      consumptionChance: 0
+    scrapItem: {fileID: 11400000, guid: c1e6daadee96b934d9814d75f49d0dc6, type: 2}
+  - name: Elenvar
+    powerAtCommon: 16
+    damageAtCommon: {x: 13, y: 23}
+    actionsRequired: 440
+    staminaRequired:
+      obj: {fileID: 11400000, guid: cdb9ac76208a8694fa502109f255ba3f, type: 2}
+    additionalCraftCost:
+    - quantity: 4
+      type: 0
+      item: {fileID: 11400000, guid: a2938982fb0ae594da616e78f9a9a037, type: 2}
+      cargo: {fileID: 0}
+      discoveryScore: 1
+      hasConsumptionChance: 0
+      consumptionChance: 0
+    - quantity: 2
+      type: 0
+      item: {fileID: 11400000, guid: 9dafb3112c9c9474ba5d983a376ec2c6, type: 2}
+      cargo: {fileID: 0}
+      discoveryScore: 0
+      hasConsumptionChance: 0
+      consumptionChance: 0
+    - quantity: 2
+      type: 0
+      item: {fileID: 11400000, guid: f260cfb034d3723438da9bcb00c4bd59, type: 2}
+      cargo: {fileID: 0}
+      discoveryScore: 0
+      hasConsumptionChance: 0
+      consumptionChance: 0
+    - quantity: 2
+      type: 0
+      item: {fileID: 11400000, guid: d28f27022f86c65428060f5a5029b21e, type: 2}
+      cargo: {fileID: 0}
+      discoveryScore: 0
+      hasConsumptionChance: 0
+      consumptionChance: 0
+    scrapItem: {fileID: 11400000, guid: 368cfad3a7a7acd4ea348f01b547cf7f, type: 2}
+  - name: Luminite
+    powerAtCommon: 18
+    damageAtCommon: {x: 14, y: 24}
+    actionsRequired: 570
+    staminaRequired:
+      obj: {fileID: 11400000, guid: 2882432ebcd5f1442b2c10bab09492f2, type: 2}
+    additionalCraftCost:
+    - quantity: 4
+      type: 0
+      item: {fileID: 11400000, guid: ded748c7925f63f43acd56bfc406f275, type: 2}
+      cargo: {fileID: 0}
+      discoveryScore: 1
+      hasConsumptionChance: 0
+      consumptionChance: 0
+    - quantity: 2
+      type: 0
+      item: {fileID: 11400000, guid: d10044a9a9873fa498e2db305dc38eea, type: 2}
+      cargo: {fileID: 0}
+      discoveryScore: 0
+      hasConsumptionChance: 0
+      consumptionChance: 0
+    - quantity: 2
+      type: 0
+      item: {fileID: 11400000, guid: 4e47e06124e4b7144966e782f5250d29, type: 2}
+      cargo: {fileID: 0}
+      discoveryScore: 0
+      hasConsumptionChance: 0
+      consumptionChance: 0
+    - quantity: 2
+      type: 0
+      item: {fileID: 11400000, guid: 254342dd080ca654e91b93249568a79a, type: 2}
+      cargo: {fileID: 0}
+      discoveryScore: 0
+      hasConsumptionChance: 0
+      consumptionChance: 0
+    scrapItem: {fileID: 11400000, guid: cd64a34c16495104ba7a495503009eca, type: 2}
+  - name: Rathium
+    powerAtCommon: 20
+    damageAtCommon: {x: 15, y: 25}
+    actionsRequired: 745
+    staminaRequired:
+      obj: {fileID: 11400000, guid: 7d1c781bf23a75946bbb437316ad01bd, type: 2}
+    additionalCraftCost:
+    - quantity: 4
+      type: 0
+      item: {fileID: 11400000, guid: a7dd6312241a8864a8ea6f8fb0f797c3, type: 2}
+      cargo: {fileID: 0}
+      discoveryScore: 1
+      hasConsumptionChance: 0
+      consumptionChance: 0
+    - quantity: 2
+      type: 0
+      item: {fileID: 11400000, guid: b2864e2fff83a4943bcc1cb4f625ad35, type: 2}
+      cargo: {fileID: 0}
+      discoveryScore: 0
+      hasConsumptionChance: 0
+      consumptionChance: 0
+    - quantity: 2
+      type: 0
+      item: {fileID: 11400000, guid: 70cb70652339a24489067900cc93c68e, type: 2}
+      cargo: {fileID: 0}
+      discoveryScore: 0
+      hasConsumptionChance: 0
+      consumptionChance: 0
+    - quantity: 2
+      type: 0
+      item: {fileID: 11400000, guid: c7455bd620e49774cb03374222b54511, type: 2}
+      cargo: {fileID: 0}
+      discoveryScore: 0
+      hasConsumptionChance: 0
+      consumptionChance: 0
+    scrapItem: {fileID: 11400000, guid: 3632fd0509621e44487f653743cf2892, type: 2}
+  - name: Aurumite
+    powerAtCommon: 23
+    damageAtCommon: {x: 16, y: 26}
+    actionsRequired: 965
+    staminaRequired:
+      obj: {fileID: 11400000, guid: a6c9b226cc6dc8f4e95e8fce17399242, type: 2}
+    additionalCraftCost:
+    - quantity: 4
+      type: 0
+      item: {fileID: 11400000, guid: 13595040c92a21a478e11147c4202707, type: 2}
+      cargo: {fileID: 0}
+      discoveryScore: 1
+      hasConsumptionChance: 0
+      consumptionChance: 0
+    - quantity: 2
+      type: 0
+      item: {fileID: 11400000, guid: bb82be34c48309e489fd147dfdcc4db3, type: 2}
+      cargo: {fileID: 0}
+      discoveryScore: 0
+      hasConsumptionChance: 0
+      consumptionChance: 0
+    - quantity: 2
+      type: 0
+      item: {fileID: 11400000, guid: af310931f92add044a169a08a94d6405, type: 2}
+      cargo: {fileID: 0}
+      discoveryScore: 0
+      hasConsumptionChance: 0
+      consumptionChance: 0
+    - quantity: 2
+      type: 0
+      item: {fileID: 11400000, guid: 265aa09363031944cb0f119c8ace2e23, type: 2}
+      cargo: {fileID: 0}
+      discoveryScore: 0
+      hasConsumptionChance: 0
+      consumptionChance: 0
+    scrapItem: {fileID: 11400000, guid: e6f316055be655440a4006ce01a20c63, type: 2}
+  - name: Celestium
+    powerAtCommon: 26
+    damageAtCommon: {x: 17, y: 27}
+    actionsRequired: 1255
+    staminaRequired:
+      obj: {fileID: 11400000, guid: 0380409a60114d54a8c7b66b8423660c, type: 2}
+    additionalCraftCost:
+    - quantity: 4
+      type: 0
+      item: {fileID: 11400000, guid: da777aa857cdf9a4fb332a1cdbd46ca8, type: 2}
+      cargo: {fileID: 0}
+      discoveryScore: 1
+      hasConsumptionChance: 0
+      consumptionChance: 0
+    - quantity: 2
+      type: 0
+      item: {fileID: 11400000, guid: 5b7fcb1aa2447c84c902730f61e77d8e, type: 2}
+      cargo: {fileID: 0}
+      discoveryScore: 0
+      hasConsumptionChance: 0
+      consumptionChance: 0
+    - quantity: 2
+      type: 0
+      item: {fileID: 11400000, guid: d4541409783660640870309ba9947260, type: 2}
+      cargo: {fileID: 0}
+      discoveryScore: 0
+      hasConsumptionChance: 0
+      consumptionChance: 0
+    - quantity: 2
+      type: 0
+      item: {fileID: 11400000, guid: aef357a59ce5ae84dafb43959904f439, type: 2}
+      cargo: {fileID: 0}
+      discoveryScore: 0
+      hasConsumptionChance: 0
+      consumptionChance: 0
+    scrapItem: {fileID: 11400000, guid: 482ce2688d1430447a302559ae3cebbe, type: 2}
+  - name: Umbracite
+    powerAtCommon: 29
+    damageAtCommon: {x: 18, y: 28}
+    actionsRequired: 1630
+    staminaRequired:
+      obj: {fileID: 11400000, guid: c433cff9af5a2a843bb321d9feb7206b, type: 2}
+    additionalCraftCost:
+    - quantity: 4
+      type: 0
+      item: {fileID: 11400000, guid: 520ced2ef5bac6943944be3d9aa2d1b7, type: 2}
+      cargo: {fileID: 0}
+      discoveryScore: 1
+      hasConsumptionChance: 0
+      consumptionChance: 0
+    - quantity: 2
+      type: 0
+      item: {fileID: 11400000, guid: 33c4a1f25a6a7ae4fa3a7fc1a870a63f, type: 2}
+      cargo: {fileID: 0}
+      discoveryScore: 0
+      hasConsumptionChance: 0
+      consumptionChance: 0
+    - quantity: 2
+      type: 0
+      item: {fileID: 11400000, guid: 94b4cf3042dab3541a2997ada1417356, type: 2}
+      cargo: {fileID: 0}
+      discoveryScore: 0
+      hasConsumptionChance: 0
+      consumptionChance: 0
+    - quantity: 2
+      type: 0
+      item: {fileID: 11400000, guid: 33807ac555a13f14cb9cd35db6e6f77f, type: 2}
+      cargo: {fileID: 0}
+      discoveryScore: 0
+      hasConsumptionChance: 0
+      consumptionChance: 0
+    scrapItem: {fileID: 11400000, guid: 149ba47f64303ce42a64284458c9e446, type: 2}
+  - name: Astralite
+    powerAtCommon: 32
+    damageAtCommon: {x: 19, y: 29}
+    actionsRequired: 2120
+    staminaRequired:
+      obj: {fileID: 11400000, guid: 904a44144c323764f9495571c1466bb9, type: 2}
+    additionalCraftCost:
+    - quantity: 4
+      type: 0
+      item: {fileID: 11400000, guid: 7a5e8f69c6e4f4649b98d87a633afbe3, type: 2}
+      cargo: {fileID: 0}
+      discoveryScore: 1
+      hasConsumptionChance: 0
+      consumptionChance: 0
+    - quantity: 2
+      type: 0
+      item: {fileID: 11400000, guid: c4059afa8f5597b4cbf03c356cc9a0bb, type: 2}
+      cargo: {fileID: 0}
+      discoveryScore: 0
+      hasConsumptionChance: 0
+      consumptionChance: 0
+    - quantity: 2
+      type: 0
+      item: {fileID: 11400000, guid: d342520ff1ff8944bae9d48aff063ad2, type: 2}
+      cargo: {fileID: 0}
+      discoveryScore: 0
+      hasConsumptionChance: 0
+      consumptionChance: 0
+    - quantity: 2
+      type: 0
+      item: {fileID: 11400000, guid: 79004875e76b52049a3bbb4e4f2b466c, type: 2}
+      cargo: {fileID: 0}
+      discoveryScore: 0
+      hasConsumptionChance: 0
+      consumptionChance: 0
+    scrapItem: {fileID: 11400000, guid: e59b1ea151c180b47b2b5988a5f8796f, type: 2}
+  upgrades:
+  - rarity: 2
+    chance: 0.3
+    powerIncrease: 3
+  - rarity: 3
+    chance: 0.15
+    powerIncrease: 3
+  - rarity: 4
+    chance: 0.075
+    powerIncrease: 3
+  - rarity: 5
+    chance: 0.0375
+    powerIncrease: 3
+  - rarity: 6
+    chance: 0.01875
+    powerIncrease: 3
+  rarityData:
+  - rarity: 1
+    scrapCount: 1
+    rerollScrapCost: 3
+    rerollExtraCostCount: 1
+  - rarity: 2
+    scrapCount: 3
+    rerollScrapCost: 5
+    rerollExtraCostCount: 1
+  - rarity: 3
+    scrapCount: 15
+    rerollScrapCost: 15
+    rerollExtraCostCount: 1
+  - rarity: 4
+    scrapCount: 50
+    rerollScrapCost: 30
+    rerollExtraCostCount: 1
+  - rarity: 5
+    scrapCount: 150
+    rerollScrapCost: 50
+    rerollExtraCostCount: 2
+  - rarity: 6
+    scrapCount: 500
+    rerollScrapCost: 0
+    rerollExtraCostCount: 0
+  generateUpToTier: 10
+  toolsToGenerate:
+  - {fileID: 11400000, guid: 3ba6a665005ff5c4bb9a488b61a0d58a, type: 2}
+  - {fileID: 11400000, guid: 41968ab99bbb1f34aa0214d62597c107, type: 2}
+  - {fileID: 11400000, guid: 44c6b0f6b0e3c5e48b51bb2c788ee08f, type: 2}
+  - {fileID: 11400000, guid: 966517b4b6c85c7488e8a2c6eca72143, type: 2}
+  - {fileID: 11400000, guid: b53a4471523039246ba45f178b317c06, type: 2}
+  - {fileID: 11400000, guid: 2753b6f61c09a6a46be9f1644dfe844c, type: 2}
+  - {fileID: 11400000, guid: 33a4c103b423388498b9088ee988e178, type: 2}
+  - {fileID: 11400000, guid: 01cbebb44886d7f4cae1a6209db5faa2, type: 2}
+  - {fileID: 11400000, guid: a5e39699c942c6248ba652da280d0f3c, type: 2}
+  - {fileID: 11400000, guid: 716ce579dfb318348a4d1cfd0166fe3a, type: 2}
+  - {fileID: 11400000, guid: 0a5f1902b31ba204f9fe9efe2b8a7b70, type: 2}
+  - {fileID: 11400000, guid: 3112055a50de0ba48953f2e2bd3eb265, type: 2}

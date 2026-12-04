@@ -18,5 +18,6 @@ if [[ "$confirm" != "y" ]]; then
 fi
 
 for i in {1..25}; do
+  echo "Region $i"
   spacetime call -s "$host" "$prefix-$i" #add reducer here
 done

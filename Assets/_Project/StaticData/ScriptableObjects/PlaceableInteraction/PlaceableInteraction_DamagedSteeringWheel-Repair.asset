@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e40de6d0c2448d1ae4d9178ab0d621a, type: 3}
+  m_Name: PlaceableInteraction_DamagedSteeringWheel-Repair
+  m_EditorClassIdentifier: 
+  id: 1606534161
+  placeable: {fileID: 11400000, guid: 41fa4b6b19fc2094390bd59777689064, type: 2}
+  verbPhrase: Repair
+  requiredKnowledges: []
+  blockingKnowledges: []
+  consumedStacks:
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: dae66f2d3426b9643a9d4c2e8f27efe4, type: 2}
+    cargo: {fileID: 0}
+    discoveryScore: 1
+    hasConsumptionChance: 0
+    consumptionChance: 0
+  outputStacks:
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: 2c5ca26384c04a647bfeedb486bccc12, type: 2}
+    cargo: {fileID: 0}
+  toolRequirements:
+  - tool: {fileID: 11400000, guid: 716ce579dfb318348a4d1cfd0166fe3a, type: 2}
+    tier: 3
+  levelRequirements: []
+  experiencePerProgress:
+    manualMode: 1
+    skill: {fileID: 11400000, guid: 29c99a577a943d547963211270f02237, type: 2}
+    manualExp:
+    - skill: {fileID: 11400000, guid: 29c99a577a943d547963211270f02237, type: 2}
+      picker:
+        obj: {fileID: 11400000, guid: 9e05398b427b19544b72ef2a8062f7d8, type: 2}
+    autoCalc:
+      obj: {fileID: 11400000, guid: 6af411f9d1de89c49b91ccefcd7ebece, type: 2}
+  timeRequirement: 1.6
+  staminaRequirement:
+    obj: {fileID: 11400000, guid: 8902cd4b0b4119a49a6ea895d0c332e4, type: 2}
+  toolDurabilityLost: 0
+  range: 1
+  allowUseHands: 0
+  powerMultiplier: 1
+  recipePerformance:
+    obj: {fileID: 11400000, guid: ef869494b82ee754e87dcfa17aa7e84f, type: 2}
+  onDestroyOutcomes:
+  - probabilityWeight: 1
+    placeable: {fileID: 11400000, guid: 067a0ca4309d4ef48bfa6924df695e23, type: 2}
+    radius: {x: 0, y: 0}

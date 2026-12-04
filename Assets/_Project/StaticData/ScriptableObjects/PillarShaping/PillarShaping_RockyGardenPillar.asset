@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b47bc1894f6b1bf449b27b605c83a30d, type: 3}
+  m_Name: PillarShaping_RockyGardenPillar
+  m_EditorClassIdentifier: 
+  id: 1728830976
+  pillarShapingName: Rocky Garden Pillar
+  description: Alter the terrain to look like the rocky garden biome
+  tier: 1
+  input:
+  - quantity: 1
+    type: 1
+    item: {fileID: 11400000, guid: afe9715eeeda74e4a97c3dea9df6a135, type: 2}
+    cargo: {fileID: 11400000, guid: f9d4edaec45a46f4e947bb45c35716c3, type: 2}
+    discoveryScore: 1
+    hasConsumptionChance: 0
+    consumptionChance: 1
+  experiencePerProgress:
+  - skill: {fileID: 11400000, guid: b41d4c01158cbab4584cf46dc081568c, type: 2}
+    picker:
+      obj: {fileID: 11400000, guid: 4fef21ca47ae7f44788e06ad6689440c, type: 2}
+  discoveryTriggers: []
+  requiredKnowledges:
+  - {fileID: 11400000, guid: b5ba66583a65ae442a7ef8144b462c0e, type: 2}
+  fullDiscoveryScore: 1
+  duration: 3
+  prefabAddress: HexTileTemplates/stackBasaltRockyGarden
+  iconAddress: Items/MudLump

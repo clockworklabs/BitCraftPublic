@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e40de6d0c2448d1ae4d9178ab0d621a, type: 3}
+  m_Name: PlaceableInteraction_FertilizedPlantedPristineStarbulb-Water
+  m_EditorClassIdentifier: 
+  id: 94320631
+  placeable: {fileID: 11400000, guid: 63c040566be14f5eb775bd5ce7be9166, type: 2}
+  verbPhrase: Water
+  requiredKnowledges: []
+  blockingKnowledges: []
+  consumedStacks:
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: ced636ca20fc19b4c83496e8352b642c, type: 2}
+    cargo: {fileID: 0}
+    discoveryScore: 0
+    hasConsumptionChance: 0
+    consumptionChance: 0
+  outputStacks: []
+  onDestroyYieldItems:
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: 59611f20bd68dcd478e57d31ffc0aa0f, type: 2}
+    cargo: {fileID: 0}
+  toolRequirements:
+  - tool: {fileID: 11400000, guid: 966517b4b6c85c7488e8a2c6eca72143, type: 2}
+    tier: 8
+  levelRequirements:
+  - skill: {fileID: 11400000, guid: ec3b521651078d14b9c85d6cdb28d043, type: 2}
+    level: 86
+  experiencePerProgress:
+    manualMode: 1
+    skill: {fileID: 0}
+    manualExp:
+    - skill: {fileID: 11400000, guid: ec3b521651078d14b9c85d6cdb28d043, type: 2}
+      picker:
+        obj: {fileID: 11400000, guid: 9e7c0cb056a8481dad80c00ad02a6489, type: 2}
+    autoCalc:
+      obj: {fileID: 0}
+  timeRequirement: 2
+  staminaRequirement:
+    obj: {fileID: 11400000, guid: 8ce9720085ee9fd479fadc56f2be1ac3, type: 2}
+  toolDurabilityLost: 0
+  range: 1
+  allowUseHands: 0
+  powerMultiplier: 1
+  recipePerformance:
+    obj: {fileID: 11400000, guid: 8066f42f613368b47badb9a60e43ea6b, type: 2}
+  onDestroyOutcomes:
+  - probabilityWeight: 1
+    placeable: {fileID: 11400000, guid: 87a1db5671c8415a8431d25400715772, type: 2}
+    radius: {x: 0, y: 0}
+  selfBuffs: []

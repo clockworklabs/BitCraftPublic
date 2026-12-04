@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b68bd31f25ca49d49d25d44b0fbb06c1, type: 3}
+  m_Name: Deployable_Equous(II)
+  m_EditorClassIdentifier: 
+  id: 1851331701
+  deployableName: Equous (II)
+  deployFromCollectible: {fileID: 11400000, guid: 2e42fa15af2fb65419cb2f0e2345c831,
+    type: 2}
+  deployTime: 1
+  pathfinding: {fileID: 11400000, guid: d9e5e0c4c4c9b4d44bb1bb5b02314e27, type: 2}
+  deployableType: 1
+  movementType: 1
+  canEnterPortals: 1
+  canAutoFollow: 1
+  speed:
+  - surfaceType: 0
+    speed: 28
+  - surfaceType: 1
+    speed: 28
+  - surfaceType: 2
+    speed: 28
+  - surfaceType: 3
+    speed: 28
+  - surfaceType: 4
+    speed: 28
+  - surfaceType: 5
+    speed: 28
+  usePlayerSpeedModifier: 0
+  placeableOnLand: 1
+  capacity: 1
+  storage: 16
+  stockpile: 4
+  barter: 0
+  itemSlotSize: 60000
+  cargoSlotSize: 600000
+  modelAddress: Vehicles/HorseMountT2
+  allowDriverExtract: 0
+  allowPassengerExtract: 0
+  stats: []
+  allowEmoteWhileDriver: 0
+  allowEmoteWhilePassenger: 0
+  allowHunting: 0
+  playerAnimationsInDeployableSlots: 02000000
+  showForSecsAfterOwnerLogout: 0
+  mountingRadius: 3
+  radius: 0
+  affectedByWind: 0
+  experiencePerProgress:
+  - skill: {fileID: 11400000, guid: f0159022a2da9f042ab081f6e65de214, type: 2}
+    picker:
+      obj: {fileID: 11400000, guid: 6af411f9d1de89c49b91ccefcd7ebece, type: 2}

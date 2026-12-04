@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e40de6d0c2448d1ae4d9178ab0d621a, type: 3}
+  m_Name: PlaceableInteraction_InfusedTreeTreasureStash-Gather
+  m_EditorClassIdentifier: 
+  id: 924089283
+  placeable: {fileID: 11400000, guid: f9e9ccc798e042a5a4658f16d64b6d40, type: 2}
+  verbPhrase: Gather
+  requiredKnowledges: []
+  blockingKnowledges: []
+  consumedStacks: []
+  outputStacks:
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: 14c7f7e1faee48ff80d34c8a6de5dc2e, type: 2}
+    cargo: {fileID: 0}
+  - quantity: 1
+    type: 1
+    item: {fileID: 11400000, guid: 0f5641a6c79bfd84596b27eda0e433ec, type: 2}
+    cargo: {fileID: 11400000, guid: 34fc97ad41b28d54c99529d348aa8d24, type: 2}
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: 173b4c3750097654eba1a0f2424ad68f, type: 2}
+    cargo: {fileID: 0}
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: 43d5ca62ad7156e4ea0df51a52a9f049, type: 2}
+    cargo: {fileID: 0}
+  toolRequirements: []
+  levelRequirements:
+  - skill: {fileID: 11400000, guid: 8412c5a1c1fbb0743835fe07d1e67740, type: 2}
+    level: 30
+  experiencePerProgress:
+    manualMode: 1
+    skill: {fileID: 11400000, guid: 8412c5a1c1fbb0743835fe07d1e67740, type: 2}
+    manualExp:
+    - skill: {fileID: 11400000, guid: 8412c5a1c1fbb0743835fe07d1e67740, type: 2}
+      picker:
+        obj: {fileID: 11400000, guid: 8b4166beeb844d3ead3114e1746bd2f1, type: 2}
+    autoCalc:
+      obj: {fileID: 0}
+  timeRequirement: 1.6
+  staminaRequirement:
+    obj: {fileID: 11400000, guid: 6af411f9d1de89c49b91ccefcd7ebece, type: 2}
+  toolDurabilityLost: 0
+  range: 1
+  allowUseHands: 1
+  powerMultiplier: 1
+  recipePerformance:
+    obj: {fileID: 11400000, guid: 461648f80400cc44b8efc94e0c506e94, type: 2}
+  onDestroyOutcomes: []
+  selfBuffs: []

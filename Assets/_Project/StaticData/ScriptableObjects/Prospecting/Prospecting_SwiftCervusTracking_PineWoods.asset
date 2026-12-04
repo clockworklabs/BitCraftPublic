@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47b14aaaf262ae54d85a40f450803e34, type: 3}
+  m_Name: Prospecting_SwiftCervusTracking_PineWoods
+  m_EditorClassIdentifier: 
+  id: 192697986
+  name: Swift Cervus Tracking
+  description: Begin a hunt for an elusive Swift Cervus. It may not yield a lot but
+    hunting it would bring excellent experience.
+  rewardType: 1
+  resourceOutput: {fileID: 11400000, guid: 0689902a93c46954e88b659e91998079, type: 2}
+  placeholderResource: {fileID: 11400000, guid: 82b198a28482b914f91f7b4abc0f3e0a,
+    type: 2}
+  isAquaticResource: 0
+  allowAquaticBreadCrumb: 0
+  allowAquaticProspecting: 0
+  herdOutput: {fileID: 11400000, guid: 0dc499016fbfc60409d0caff8266e2c7, type: 2}
+  icon: 65515
+  resourceUncoveredMessage: You see the Cervus
+  breadcrumbFoundMessage: You're hot on it's trail!
+  breadcrumbFoundBySomeoneElseMessage: You are able to follow someone else's tracks
+  resourceUncoveredBySomeoneElseMessage: You are able to follow someone else's tracks
+    to the swift cervus!
+  actionDuration: 3
+  biomeRequirements:
+  - {fileID: 11400000, guid: 0ab002e1ec7b7424b8d3244eb98ca321, type: 2}
+  - {fileID: 11400000, guid: bd692710f7f54c846a0a26e11a507c58, type: 2}
+  - {fileID: 11400000, guid: e1df75a73ce444549a14fe8825160849, type: 2}
+  equipmentRequirements: []
+  requiredItemsToStart: []
+  requiredItemsToInteractWithReward: []
+  consumedItemsByAbilityTrigger: []
+  breadcrumbCount: {x: 6, y: 6}
+  breadcrumbRadius: {x: 10, y: 20}
+  distanceBetweenBreadcrumbs: {x: 200, y: 240}
+  deadzoneAngleBetweenCrumbs: 90
+  pointerDuration: 4
+  joinRadius: 80
+  contributionPerVisitedBreadcrumb: 3
+  experiencePerNode:
+    skill: {fileID: 11400000, guid: 2bfd4bded5a417f41b120833384dc629, type: 2}
+    picker:
+      obj: {fileID: 11400000, guid: 6af411f9d1de89c49b91ccefcd7ebece, type: 2}
+  pctNodesForMaxContribution: 0.5

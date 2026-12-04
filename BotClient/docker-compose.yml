@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  botclient:
+    build:
+      context: ..
+      dockerfile: BotClient/Dockerfile
+      platforms:
+        - linux/amd64
+    platform: linux/amd64
+    restart: always
+    deploy:
+      replicas: 0
+#   environment:
+#     - ApiServerUri=http://localhost:8080
+#     - UseApiServer=true
+#     - GlobalModuleUri=http://localhost:8080
+#     - GlobalModuleName=bitcraft-global
+#     - WandererCount=32
+#     - GathererCount=0
+#     - CrafterCount=0
+#     - WildernessBuilderCount=0
+#     - CirclePaverCount=0
+#     - WaystoneTeleporterCount=0
+#     - MinConnectionDurationSeconds=-1
+#     - MaxConnectionDurationSeconds=0
+#     - ReconnectDelaySeconds=10

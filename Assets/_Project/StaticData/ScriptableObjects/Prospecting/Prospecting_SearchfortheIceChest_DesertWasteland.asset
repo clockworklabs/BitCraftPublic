@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47b14aaaf262ae54d85a40f450803e34, type: 3}
+  m_Name: Prospecting_SearchfortheIceChest_DesertWasteland
+  m_EditorClassIdentifier: 
+  id: 273164973
+  name: Search for the Ice Chest
+  description: Use a Map to the Ice Chest to search for a Lost Treasure.
+  rewardType: 0
+  resourceOutput: {fileID: 11400000, guid: 215ccd0ac9e8531478df5546c2822e33, type: 2}
+  placeholderResource: {fileID: 11400000, guid: 82b198a28482b914f91f7b4abc0f3e0a,
+    type: 2}
+  isAquaticResource: 0
+  allowAquaticBreadCrumb: 0
+  allowAquaticProspecting: 0
+  herdOutput: {fileID: 0}
+  icon: 21
+  resourceUncoveredMessage: You see the treasure in the distance.
+  breadcrumbFoundMessage: You've found a point of interest from the map.
+  breadcrumbFoundBySomeoneElseMessage: Someone else has found a point of interest
+    from the map.
+  resourceUncoveredBySomeoneElseMessage: You are able to follow someone else's trail
+    to the Ice Chest!
+  actionDuration: 3
+  biomeRequirements:
+  - {fileID: 11400000, guid: e4a5bdfa60ab7b8448704155793f17da, type: 2}
+  - {fileID: 11400000, guid: 916337bbfe3968c4495e24dceee4c1e2, type: 2}
+  - {fileID: 11400000, guid: d2dfc44d181c2574b864d4ca89588a3f, type: 2}
+  - {fileID: 11400000, guid: 1381ef075ca35e748ae047f5a89a8dba, type: 2}
+  equipmentRequirements: []
+  requiredItemsToStart:
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: 405da6f8b3b502544b9e4594c2238070, type: 2}
+    cargo: {fileID: 0}
+    discoveryScore: 0
+    hasConsumptionChance: 0
+    consumptionChance: 0
+  requiredItemsToInteractWithReward:
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: 405da6f8b3b502544b9e4594c2238070, type: 2}
+    cargo: {fileID: 0}
+    discoveryScore: 0
+    hasConsumptionChance: 0
+    consumptionChance: 0
+  consumedItemsByAbilityTrigger: []
+  breadcrumbCount: {x: 0, y: 0}
+  breadcrumbRadius: {x: 15, y: 20}
+  distanceBetweenBreadcrumbs: {x: 120, y: 180}
+  deadzoneAngleBetweenCrumbs: 90
+  pointerDuration: 4
+  joinRadius: 40
+  contributionPerVisitedBreadcrumb: 1
+  singleContributionOnly: 1
+  experiencePerNode:
+    skill: {fileID: 11400000, guid: 735248d1b3dc4a54fbd96c3914683cf2, type: 2}
+    picker:
+      obj: {fileID: 11400000, guid: 6af411f9d1de89c49b91ccefcd7ebece, type: 2}
+  pctNodesForMaxContribution: 0

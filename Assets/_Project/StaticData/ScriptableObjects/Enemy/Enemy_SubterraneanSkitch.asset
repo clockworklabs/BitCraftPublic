@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 318a38a15bbc423484854196e5251f71, type: 3}
+  m_Name: Enemy_SubterraneanSkitch
+  m_EditorClassIdentifier: 
+  id: 1720443022
+  type: 34
+  enemyName: Subterranean Skitch
+  huntable: 0
+  description: A skitch that has lived underground for quite some time. It seems
+    to have made itself some armor out of metal that was laying around.
+  pathfinding: {fileID: 11400000, guid: 4af5075141c14e04f9034320aecd03b4, type: 2}
+  targetingMatrix: {fileID: 11400000, guid: 7e849b9e2c2b38b4aa5e0e219a08c420, type: 2}
+  combatActions:
+  - {fileID: 11400000, guid: 1e5768b533a139345a2fe39175a89901, type: 2}
+  tag: Monster
+  tier: 1
+  rarity: 1
+  extractedStacks: []
+  experiencePerDamageDealt:
+  - skill: {fileID: 11400000, guid: 29a8039f362314d4eb98c50b7b3d7f05, type: 2}
+    experience: 1.66
+  minSpeed: 22
+  maxSpeed: 28
+  radius: 1
+  awarenessDestinationThreshold: 0.5
+  minAwarenessTickSec: 1
+  maxAwarenessTickSec: 5
+  maxHealth: 250
+  ignoreDamage: 0
+  healthRegenQuantity: 1000
+  armor: 2500
+  strength: 100
+  accuracy: 980
+  evasion: 168
+  minDamage: 7
+  maxDamage: 11
+  cooldownMultiplier: 1
+  daytimeDetectRange: 5
+  daytimeAggroRange: 5
+  daytimeDeaggroRange: 180
+  nighttimeDetectRange: 5
+  nighttimeAggroRange: 5
+  nighttimeDeaggroRange: 180
+  evadeRange: 0
+  deaggroHealthThreshold: 0
+  attackLevel: 5
+  defenseLevel: 5
+  prefabAddress: Enemies/SwarmCrabDungeon
+  iconAddress: GeneratedIcons/Other/GeneratedIcons/Other/Animals/SentinelDungeonSkitch

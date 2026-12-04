@@ -1,0 +1,88 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e16c4af4c6b4e288937f52c0900d579, type: 3}
+  m_Name: QuestChain_CraftingFood
+  m_EditorClassIdentifier: 
+  id: 1473099082
+  QuestChainNameInternal: Crafting Food
+  QuestChainName: Cooking Food
+  description: It's important to not starve out there while out on your adventures!
+    Wisp wants to make sure you know how to acquire food for yourself before they
+    let you lead.
+  shortDescription: Cook your first food item, and learn about crafting on the way.
+  questGroup:
+    obj: {fileID: 11400000, guid: df7c451949f911844963d4b8a096bd5f, type: 2}
+  isHint: 0
+  isSecret: 0
+  recommendedPriority: 2
+  onboardingEvent:
+    rid: -2
+  <HintPopup>k__BackingField:
+    waitForClose: 1
+    windowTitle: 
+    text:
+      text: 
+    spriteAddress: 
+  unstartable: 0
+  requirements:
+  - type: 0
+    questChain: {fileID: 11400000, guid: 95cef666482321f4ab00ee9f044fc7b3, type: 2}
+    skillAndLevel:
+      skill: {fileID: 0}
+      level: 0
+    achievement: {fileID: 0}
+    itemStack:
+      quantity: 0
+      type: 0
+      item: {fileID: 0}
+      cargo: {fileID: 0}
+    collectible: {fileID: 0}
+    knowledge: {fileID: 0}
+  rewards:
+  - type: 1
+    itemStack:
+      quantity: 0
+      type: 0
+      item: {fileID: 0}
+      cargo: {fileID: 0}
+    experience:
+      skill: {fileID: 11400000, guid: c3f9db5369ab8b348bc9fe2b26eb7e53, type: 2}
+      experience: 500
+    achievement: {fileID: 0}
+    collectible: {fileID: 0}
+    knowledge: {fileID: 0}
+  implicitRewards:
+  - type: 0
+    itemStack:
+      quantity: 1
+      type: 0
+      item: {fileID: 11400000, guid: 8757563ec2146bb45930d2b475a1956e, type: 2}
+      cargo: {fileID: 0}
+    experience:
+      skill: {fileID: 0}
+      experience: 0
+    achievement: {fileID: 0}
+    collectible: {fileID: 0}
+    knowledge: {fileID: 0}
+  questStages:
+  - {fileID: 11400000, guid: f953b323f379ff64483bdc5f2a6aa555, type: 2}
+  - {fileID: 11400000, guid: e0e5ea45d143843438ac60664a447098, type: 2}
+  - {fileID: 11400000, guid: 472e6dd3ba0886140a8801c1300f53f3, type: 2}
+  - {fileID: 11400000, guid: 99b57c174779cb74d87c1e84285ebc7e, type: 2}
+  - {fileID: 11400000, guid: 59a3e17fb9ef09c41ada6feafc070359, type: 2}
+  - {fileID: 11400000, guid: e7d8de6c2052a7b43988cefa5a2a90d2, type: 2}
+  - {fileID: 11400000, guid: dcb5fec4fe38a10438d53489b58a38b9, type: 2}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

@@ -20,7 +20,8 @@ pub fn admin_deduct_shards(ctx: &ReducerContext, identity: String, amount: u32) 
     let identity = Identity::from_str(identity.as_str()).map_err(|_| "Identity couldn't be parsed".to_string())?;
 
     let mut remaining = amount;
-if let Some(user_state) = ctx.db.user_state().identity().find(identity) {
+
+    if let Some(user_state) = ctx.db.user_state().identity().find(identity) {
         if let Some(mut player_shard_state) = ctx.db.player_shard_state().entity_id().find(user_state.entity_id) {
             let deducted = remaining.min(player_shard_state.shards);
             player_shard_state.shards -= deducted;

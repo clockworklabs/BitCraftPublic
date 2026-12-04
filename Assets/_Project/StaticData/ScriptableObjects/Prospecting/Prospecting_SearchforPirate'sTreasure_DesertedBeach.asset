@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47b14aaaf262ae54d85a40f450803e34, type: 3}
+  m_Name: Prospecting_SearchforPirate'sTreasure_DesertedBeach
+  m_EditorClassIdentifier: 
+  id: 823935719
+  name: Search for Pirate's Treasure
+  description: Use a Pirate's Map to search for a Lost Treasure.
+  rewardType: 0
+  resourceOutput: {fileID: 11400000, guid: f6608cb7c5e30b140b763d34dc05bab7, type: 2}
+  placeholderResource: {fileID: 11400000, guid: 82b198a28482b914f91f7b4abc0f3e0a,
+    type: 2}
+  isAquaticResource: 0
+  allowAquaticBreadCrumb: 0
+  allowAquaticProspecting: 0
+  herdOutput: {fileID: 0}
+  icon: 273
+  resourceUncoveredMessage: You see the treasure in the distance.
+  breadcrumbFoundMessage: You've found a point of interest from the map.
+  breadcrumbFoundBySomeoneElseMessage: Someone else has found a point of interest
+    from the map.
+  resourceUncoveredBySomeoneElseMessage: You are able to follow someone else's trail
+    to the Baby Jakyl
+  actionDuration: 3
+  biomeRequirements:
+  - {fileID: 11400000, guid: 3d9157f618204edd9cedd9851425ccfd, type: 2}
+  - {fileID: 11400000, guid: 600c27ec313f44dd82ae422fcf91f136, type: 2}
+  equipmentRequirements: []
+  requiredItemsToStart:
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: f20470212381f424e8d60915a0c3c0cc, type: 2}
+    cargo: {fileID: 0}
+    discoveryScore: 0
+    hasConsumptionChance: 0
+    consumptionChance: 0
+  requiredItemsToInteractWithReward:
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: f20470212381f424e8d60915a0c3c0cc, type: 2}
+    cargo: {fileID: 0}
+    discoveryScore: 0
+    hasConsumptionChance: 0
+    consumptionChance: 0
+  consumedItemsByAbilityTrigger: []
+  breadcrumbCount: {x: 0, y: 0}
+  breadcrumbRadius: {x: 15, y: 20}
+  distanceBetweenBreadcrumbs: {x: 350, y: 450}
+  deadzoneAngleBetweenCrumbs: 90
+  pointerDuration: 4
+  joinRadius: 40
+  contributionPerVisitedBreadcrumb: 1
+  singleContributionOnly: 1
+  experiencePerNode:
+    skill: {fileID: 11400000, guid: 735248d1b3dc4a54fbd96c3914683cf2, type: 2}
+    picker:
+      obj: {fileID: 11400000, guid: 6af411f9d1de89c49b91ccefcd7ebece, type: 2}
+  pctNodesForMaxContribution: 0

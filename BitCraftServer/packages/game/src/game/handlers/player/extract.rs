@@ -52,6 +52,23 @@ fn apply_self_buffs(ctx: &ReducerContext, actor_id: u64, self_buffs: &[Placeable
     Ok(())
 }
 
+// Pure validation also keeps duplicate requirements from consuming a buff twice.
+fn required_buffs_to_consume(
+    requirements: Option<&[ExtractionBuffRequirement]>,
+    mut has_buff: impl FnMut(i32) -> bool,
+) -> Result<Vec<i32>, i32> {
+    let mut consumed = Vec::new();
+    for requirement in requirements.unwrap_or_default() {
+        if !has_buff(requirement.buff_id) {
+            return Err(requirement.buff_id);
+        }
+        if requirement.consume && !consumed.contains(&requirement.buff_id) {
+            consumed.push(requirement.buff_id);
+        }
+    }
+    Ok(consumed)
+}
+
 fn format_missing_input_message(ctx: &ReducerContext, required_stack: &ItemStack) -> String {
     let item_name = match required_stack.item_type {
         ItemType::Item => ctx
@@ -70,7 +87,7 @@ fn format_missing_input_message(ctx: &ReducerContext, required_stack: &ItemStack
             .unwrap_or_else(|| "Unknown cargo".into()),
     };
 
-    format!("Requires {{0}} {{1}}|~{}|~{}", required_stack.quantity, item_name)
+    format!("Requires {} {}", required_stack.quantity, item_name)
 }
 
 fn event_delay_recipe_id(ctx: &ReducerContext, request: &PlayerExtractRequest, stats: &CharacterStatsState) -> (Duration, Option<i32>) {
@@ -427,6 +444,33 @@ fn reduce_with_options(
         }
     }
 
+    // Validate both when starting and completing a hit, including expiry during the action.
+    // Clearing a resource from a claim bypasses recipe inputs, including buffs.
+    let buffs_to_consume = if request.clear_from_claim {
+        Vec::new()
+    } else {
+        let requirements = recipe.required_buffs.as_deref();
+        let active = if requirements.is_some_and(|requirements| !requirements.is_empty()) {
+            ctx.db.active_buff_state().entity_id().find(actor_id)
+        } else {
+            None
+        };
+        required_buffs_to_consume(requirements, |buff_id| {
+            active.as_ref().is_some_and(|state| state.has_active_buff(buff_id, ctx.timestamp))
+        })
+        .map_err(|buff_id| {
+            let name = ctx
+                .db
+                .buff_desc()
+                .id()
+                .find(buff_id)
+                .and_then(|buff| ctx.db.buff_type_desc().id().find(buff.buff_type_id))
+                .map(|buff_type| buff_type.name)
+                .unwrap_or_else(|| "Unknown buff".into());
+            format!("Requires active buff: {name}")
+        })?
+    };
+
     // validation is complete
     if !dry_run {
         if profession_hit_bonus_damage.is_none() && !StaminaState::decrease_stamina(ctx, actor_id, recipe.stamina_requirement as f32) {
@@ -542,6 +586,9 @@ fn reduce_with_options(
             }
 
             if !request.clear_from_claim && damage_output > 0 {
+                for buff_id in &buffs_to_consume {
+                    buff::deactivate(ctx, actor_id, *buff_id)?;
+                }
                 if let Some(spawned_placeables) = &recipe.spawned_placeables {
                     for spawned_placeable in spawned_placeables {
                         let scaled_spawn_chance = (spawned_placeable.chance * damage_output as f32).clamp(0.0, 1.0);

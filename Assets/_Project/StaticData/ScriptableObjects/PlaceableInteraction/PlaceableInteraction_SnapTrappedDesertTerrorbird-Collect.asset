@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e40de6d0c2448d1ae4d9178ab0d621a, type: 3}
+  m_Name: PlaceableInteraction_SnapTrappedDesertTerrorbird-Collect
+  m_EditorClassIdentifier: 
+  id: 1962828742
+  placeable: {fileID: 11400000, guid: 02c5b2c9c1dda7e4d92673b5c2236619, type: 2}
+  verbPhrase: Collect
+  requiredKnowledges: []
+  blockingKnowledges: []
+  consumedStacks: []
+  outputStacks:
+  - quantity: 1
+    type: 1
+    item: {fileID: 0}
+    cargo: {fileID: 11400000, guid: ebdd8bd1d2ab75240910fca257338b43, type: 2}
+  - quantity: 1
+    type: 0
+    item: {fileID: 11400000, guid: ae092f8b080572d40b3aeaa112751e7a, type: 2}
+    cargo: {fileID: 0}
+  toolRequirements: []
+  levelRequirements:
+  - skill: {fileID: 11400000, guid: 2bfd4bded5a417f41b120833384dc629, type: 2}
+    level: 100
+  experiencePerProgress:
+    manualMode: 1
+    skill: {fileID: 11400000, guid: 2bfd4bded5a417f41b120833384dc629, type: 2}
+    manualExp:
+    - skill: {fileID: 11400000, guid: 2bfd4bded5a417f41b120833384dc629, type: 2}
+      picker:
+        obj: {fileID: 11400000, guid: f649d6048f4d431fa04caae8d5fc0372, type: 2}
+    autoCalc:
+      obj: {fileID: 11400000, guid: f649d6048f4d431fa04caae8d5fc0372, type: 2}
+  timeRequirement: 1.6
+  staminaRequirement:
+    obj: {fileID: 11400000, guid: 904a44144c323764f9495571c1466bb9, type: 2}
+  toolDurabilityLost: 0
+  range: 1
+  allowUseHands: 1
+  powerMultiplier: 1
+  recipePerformance:
+    obj: {fileID: 11400000, guid: d719a8104c87af64ab85b22dd0a97f18, type: 2}
+  onDestroyOutcomes: []
+  selfBuffs: []
+
