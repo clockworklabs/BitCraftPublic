@@ -123,13 +123,17 @@ public class AbilityDeployableMount : AbilityBase
 
     protected override bool Pathfind(Action atDestination)
     {
+        var deployable = MainSceneController.Shared.VisibleEntityManager.Deployables[DeployableEntityId];
+        var targetTile = deployable.Coordinates.ParentSmallTile;
+        var start = Player.Local.LocalFloatCoordinates;
+        if (start.ParentSmallTile == targetTile)
+        {
+            return false;
+        }
+
         PlayerActionController.Shared.CancelMoveInstant();
         PlayerActionController.Shared.SelectCell(null);
 
-        var start = Player.Local.LocalFloatCoordinates;
-        var startTile = start.ParentSmallTile;
-
-        var deployable = MainSceneController.Shared.VisibleEntityManager.Deployables[DeployableEntityId];
         var accessTiles = deployable.GetEntrancePoints(start.ToCenterPosition());
 
         if (accessTiles.Count == 0)
@@ -137,21 +141,7 @@ public class AbilityDeployableMount : AbilityBase
             // Will Error without pathfinding
             return false;
         }
-        var coord = accessTiles[0];
-
-        WorldPathFinder.PathfindingResult path;
-
-        var deployableDesc = deployable.Description;
-
-        if (startTile == coord.ParentSmallTile)
-        {
-            path = new WorldPathFinder.PathfindingResult()
-            {
-                FoundPathToTarget = true
-            };
-        }
-
-        path = WorldPathFinder.ShortestPathToOneOfNeighbors(start, deployable.Coordinates.ParentSmallTile, accessTiles.Select(t => t.ParentSmallTile).ToHashSet(), distanceFromTarget: 0);
+        var path = WorldPathFinder.ShortestPathToOneOfNeighbors(start, targetTile, accessTiles.Select(t => t.ParentSmallTile).ToHashSet(), distanceFromTarget: 0);
 
         LocalPlayerAction.FollowPath(path, atDestination);
         return true;
