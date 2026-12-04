@@ -1,0 +1,230 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8753ae610cd1ceb4c8c1ba1023f4f56c, type: 3}
+  m_Name: GlobalParamProviders
+  m_EditorClassIdentifier: 
+  Params:
+  - ParamName: RTPC_BED_Sand
+    Provider:
+      rid: 2939669831206567936
+    ParamType: 0
+  - ParamName: RTPC_BED_Grass
+    Provider:
+      rid: 2939669831206567937
+    ParamType: 0
+  - ParamName: RTPC_BED_Snow
+    Provider:
+      rid: 779292391973847040
+    ParamType: 0
+  - ParamName: RTPC_BED_Water
+    Provider:
+      rid: 6328925420211142664
+    ParamType: 0
+  - ParamName: RTPC_BED_PlayerStructure
+    Provider:
+      rid: 779292430085128194
+    ParamType: 0
+  - ParamName: RTPC_BED_Ruins
+    Provider:
+      rid: 779292570768637952
+    ParamType: 0
+  - ParamName: RTPC_BED_Trees
+    Provider:
+      rid: 2939669831206567938
+    ParamType: 0
+  - ParamName: RTPC_Camera_Height
+    Provider:
+      rid: 6328925420211142665
+    ParamType: 0
+  - ParamName: RTPC_Volume_MX
+    Provider:
+      rid: -2
+    ParamType: 0
+  - ParamName: RTPC_Volume_VO
+    Provider:
+      rid: -2
+    ParamType: 0
+  - ParamName: RTPC_Volume_SFX
+    Provider:
+      rid: -2
+    ParamType: 0
+  - ParamName: RTPC_Volume_Master
+    Provider:
+      rid: -2
+    ParamType: 0
+  - ParamName: RTPC_TimeOfDay
+    Provider:
+      rid: 5324952732503900161
+    ParamType: 0
+  - ParamName: RTPC_Reverb
+    Provider:
+      rid: 779292430085128193
+    ParamType: 0
+  - ParamName: RTPC_Reverb_Time
+    Provider:
+      rid: -2
+    ParamType: 0
+  - ParamName: Biome
+    Provider:
+      rid: 4829290560234192897
+    ParamType: 1
+  - ParamName: MemoryMoment
+    Provider:
+      rid: 5931491434120609792
+    ParamType: 1
+  - ParamName: MX_PlayerNear
+    Provider:
+      rid: -2
+    ParamType: 0
+  - ParamName: RTPC_MX_L4
+    Provider:
+      rid: -2
+    ParamType: 0
+  - ParamName: MusicPlayback
+    Provider:
+      rid: 3765788273686347776
+    ParamType: 1
+  - ParamName: Settlement_Tier
+    Provider:
+      rid: 3765788435160236032
+    ParamType: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 779292391973847040
+      type: {class: SurroundingTileTypes, ns: BitCraft.Audio.Params, asm: Assembly-CSharp}
+      data:
+        ParamName: RTPC_BED_Snow
+        ParamType: 0
+        tickInterval: 0.1
+        type: 4
+    - rid: 779292430085128193
+      type: {class: ReverbLevel, ns: BitCraft.Audio.Params, asm: Assembly-CSharp}
+      data:
+        ParamName: RTPC_Reverb
+        ParamType: 0
+        tickInterval: 1.5
+    - rid: 779292430085128194
+      type: {class: PlayerDimension, ns: BitCraft.Audio.Params, asm: Assembly-CSharp}
+      data:
+        ParamName: RTPC_BED_PlayerStructure
+        ParamType: 0
+        tickInterval: 0.5
+        type: 3
+    - rid: 779292570768637952
+      type: {class: PlayerDimension, ns: BitCraft.Audio.Params, asm: Assembly-CSharp}
+      data:
+        ParamName: RTPC_BED_Ruins
+        ParamType: 0
+        tickInterval: 0.5
+        type: 2
+    - rid: 2939669831206567936
+      type: {class: SurroundingTileTypes, ns: BitCraft.Audio.Params, asm: Assembly-CSharp}
+      data:
+        ParamName: RTPC_BED_Sand
+        ParamType: 0
+        tickInterval: 0.1
+        type: 2
+    - rid: 2939669831206567937
+      type: {class: SurroundingTileTypes, ns: BitCraft.Audio.Params, asm: Assembly-CSharp}
+      data:
+        ParamName: RTPC_BED_Grass
+        ParamType: 0
+        tickInterval: 0.1
+        type: 1
+    - rid: 2939669831206567938
+      type: {class: TreeCountNearPlayer, ns: BitCraft.Audio.Params, asm: Assembly-CSharp}
+      data:
+        ParamName: RTPC_BED_Trees
+        ParamType: 0
+        tickInterval: 2
+        normalizer:
+          NormalizationType: 1
+          LinearMin: 0
+          LinearMax: 10
+          Curve:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+        outputSmoothingSpeed: 0.05
+        saplingMultiplier: 0.4
+        youngTreeMultiplier: 0.8
+        matureTreeMultiplier: 1
+    - rid: 3765788273686347776
+      type: {class: MusicLoopType, ns: BitCraft.Audio.Params, asm: Assembly-CSharp}
+      data:
+        ParamName: MusicPlayback
+        ParamType: 1
+        tickInterval: 1
+        loopACooldown: 600
+        phaseTimeMin: 250
+        phaseTimeMax: 400
+        silencePhaseTimeMin: 20
+        silencePhaseTimeMax: 30
+    - rid: 3765788435160236032
+      type: {class: MusicSettlementTier, ns: BitCraft.Audio.Params, asm: Assembly-CSharp}
+      data:
+        ParamName: Settlement_Tier
+        ParamType: 1
+        tickInterval: 1
+        tierMappings: 01000000010000000200000002000000030000000400000005000000060000000600000006000000
+    - rid: 4829290560234192897
+      type: {class: BiomeMusic, ns: BitCraft.Audio.Params, asm: Assembly-CSharp}
+      data:
+        ParamName: Biome
+        ParamType: 1
+        tickInterval: 1
+        cooldown: 120
+        leaveBiomeDuration: 5
+        ruinedTownBuilding: {fileID: 11400000, guid: f6355ea127f8c3a4989c1bc90a8ef96f,
+          type: 2}
+        ruinedTownTier: 1
+        switchTime: 20
+    - rid: 5324952732503900161
+      type: {class: TimeOfDay, ns: BitCraft.Audio.Params, asm: Assembly-CSharp}
+      data:
+        ParamName: RTPC_TimeOfDay
+        ParamType: 0
+        tickInterval: 1
+    - rid: 5931491434120609792
+      type: {class: MusicMemoryMoment, ns: BitCraft.Audio.Params, asm: Assembly-CSharp}
+      data:
+        ParamName: MemoryMoment
+        ParamType: 1
+        tickInterval: 1
+    - rid: 6328925420211142664
+      type: {class: SurroundingTileTypes, ns: BitCraft.Audio.Params, asm: Assembly-CSharp}
+      data:
+        ParamName: RTPC_BED_Water
+        ParamType: 0
+        tickInterval: 0.1
+        type: 3
+    - rid: 6328925420211142665
+      type: {class: CameraHeight, ns: BitCraft.Audio.Params, asm: Assembly-CSharp}
+      data:
+        ParamName: RTPC_Camera_Height
+        ParamType: 0
+        tickInterval: 0.1
+        normalizer:
+          NormalizationType: 1
+          LinearMin: 5
+          LinearMax: 100
+          Curve:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4

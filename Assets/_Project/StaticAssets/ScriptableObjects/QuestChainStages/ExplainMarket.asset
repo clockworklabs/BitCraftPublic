@@ -1,0 +1,97 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: ExplainMarket
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: 
+  description:
+    text: Listen to Rumbagh
+  onboardingActions:
+  - rid: 9058357947429552139
+  - rid: 9058357947429552140
+  featuresToEnableWhenComplete: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 9058357947429552139
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9058357947429552140
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: Interrupting an archivist mid-thought is a bold move, little one...
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: But boldness does have its rewards. Your eyes linger on this aeon-marked
+              world. Have you come to learn more of this place?
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: Back in my day, the world was thriving with bustling <style=highlight>Settlements</style>.
+              People like you once called them home.
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: At some point you may find that the crafting stations and resources
+              in a Settlement too primitive for your needs. Should that arise, you
+              may need to seek out a more advanced Settlement.
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: Perhaps you could help bring this land back to its former glory?
+              Hmm, I wonder...
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: "Alas, I\u2019m too entangled in the endless pursuit of knowledge
+              to assist. But, I could share a few breadcrumbs of wisdom. Consider
+              it... a gift freely given."
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: Leaders are not made by their efforts alone, they gain strength
+              through <style=highlight>trade</style> and <style=highlight>socialization</style>.
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: It is often wiser to specialize in one or two <style=highlight>professions</style>.
+              Sell what you make, and trade with others for the items your own crafts
+              cannot provide.
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: Do you wish to seek trade of your own? You may trade with others
+              directly... though there are times where there may be none around.
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: Each <style=highlight>Region</style> has its own market. You must
+              visit distant Regions to see what they have available.
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: Goods plentiful in one Region may be scarce in another. Transporting
+              items between Regions can earn you <style=highlight>(item=1)</style>s.
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: "To see what others are buying and selling, open the <style=inline-icon-2>\a</style>
+              <style=highlight>Market Search</style>. There, you can browse the
+              buy and sell orders available in your Region."

@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: ExplainRecovery
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: Recovery Stations
+  description:
+    text: 
+  onboardingActions:
+  - rid: 3765788159217238019
+  - rid: 9071026618071515143
+  - rid: 9071026618071515148
+  featuresToEnableWhenComplete: 
+  Order: 24
+  <Collection>k__BackingField: Intro/Town Tour/RuinedTownPortion
+  references:
+    version: 2
+    RefIds:
+    - rid: 3765788159217238019
+      type: {class: CancelPlayerActions, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9071026618071515143
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 1
+        dialogueChain:
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Sometimes, your items in someone else's Settlement can go missing.
+              Maybe they deconstruct the Bank where your items were stored, or perhaps
+              they stop maintaining the station where you were crafting.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Whenever something like this happens, and it's outside of your
+              control, your missing belongings will appear in a <style=highlight>Recovery
+              Station</style> like this one!
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: They will always be sent to the Recovery Station in the <style=highlight>nearest
+              Ruined Town</style>, so you can find them again.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: While we're here, I see Varu is dying to meet you. Don't be shy,
+              introduce yourself!
+    - rid: 9071026618071515148
+      type: {class: HideWisp, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 

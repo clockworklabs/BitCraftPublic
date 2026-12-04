@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: AlesiFirstDialogueDefaultOx
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: Alesi
+  description:
+    text: 
+  onboardingActions:
+  - rid: 4589425564509536261
+  - rid: 9071026618071515143
+  - rid: 5372268990108532737
+  featuresToEnableWhenComplete: 
+  Order: 31
+  <Collection>k__BackingField: Intro/Town Tour
+  references:
+    version: 2
+    RefIds:
+    - rid: 4589425564509536261
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 5372268990108532737
+      type: {class: GrantStageReward, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        reward: {fileID: 11400000, guid: a1ef3199aa104604a9c97d91774f520a, type: 2}
+    - rid: 9071026618071515143
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: Hello again, my little friend. Have you come to visit my creatures?
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: Ah, an ox? They're not very easy to ride. They're notoriously stubborn
+              creatures and would sooner trample you than let you ride them.
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: That being said, I think we could figure something out, especially
+              considering your skill as a tamer.
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: Ox love a special kind of fruit that can only be found in the Tundra
+              - the Rimefruit. If you could find one of those and return here with
+              it, we can hopefully convince an Ox to at very least not try to trample
+              you. We'll see what we can do from there.
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: I'll teach you how to track one down. Come back to me when you've
+              found one.

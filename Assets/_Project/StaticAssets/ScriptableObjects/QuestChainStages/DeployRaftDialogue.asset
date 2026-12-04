@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: DeployRaftDialogue
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: 
+  description:
+    text: Listen to Wisp explain rafts
+  onboardingActions:
+  - rid: 7988600020761837569
+  - rid: 7988600020761837570
+  featuresToEnableWhenComplete: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 7988600020761837569
+      type: {class: WorldspaceWispDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        duration: 3
+        dialogue:
+          text: Hey! Cool raft you've got there!
+        immediatelyGoToNextStep: 0
+    - rid: 7988600020761837570
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 1
+        dialogueChain:
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Hey! Cool raft you've got there!
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: A raft is a type of <style=highlight>deployable</style> that you
+              can use from your <style=inline-icon-2>'</style> <style=highlight>vault</style>.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: For a quick way to use it, open <style=highlight>Abilities (N) ->
+              Deployables</style> and <b>drag the raft onto your Action Bar</b>.
+              Then you can deploy or collect it from there!
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: While it can only be deployed on water, it will allow you to carry
+              more items and cargo than before!
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: It goes without saying, but you can also fish from your raft!
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Why don't we try using that raft of yours?

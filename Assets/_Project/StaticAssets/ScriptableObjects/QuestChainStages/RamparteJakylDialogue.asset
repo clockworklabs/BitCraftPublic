@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: RamparteJakylDialogue
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: Ramparte
+  description:
+    text: 
+  onboardingActions:
+  - rid: 3765788140020957200
+  - rid: 9071026618071515143
+  featuresToEnableWhenComplete: 
+  Order: 31
+  <Collection>k__BackingField: Intro/Town Tour
+  references:
+    version: 2
+    RefIds:
+    - rid: 3765788140020957200
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9071026618071515143
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 7
+          speakerName: Ramparte
+          text:
+            text: Hmmph. No good. It won't do.
+        - npc: 7
+          speakerName: Ramparte
+          text:
+            text: Oh! Where did you come from? Stand taller next time.
+        - npc: 7
+          speakerName: Ramparte
+          text:
+            text: There's a problem.
+        - npc: 7
+          speakerName: Ramparte
+          text:
+            text: Barely any recruits are coming in, and we'll need capable soldiers
+              defending strategic points such as here.
+        - npc: 7
+          speakerName: Ramparte
+          text:
+            text: How in the Makers' names am I supposed to train new recruits if
+              they can't even get past the Jakyls on the way here?
+        - npc: 7
+          speakerName: Ramparte
+          text:
+            text: You at least know which end of a sword is sharp. Go thin out their
+              numbers for me.
+        - npc: 7
+          speakerName: Ramparte
+          text:
+            text: Do this, and I'll show you how to really fight.

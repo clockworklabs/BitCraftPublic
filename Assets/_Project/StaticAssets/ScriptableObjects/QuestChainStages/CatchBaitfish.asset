@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: CatchBaitfish
+  m_EditorClassIdentifier: 
+  questTitle: 
+  questTaskPrefix:
+    text: Svim has tasked you with obtaining <style=highlight>(item=1110003)</style>,
+      which will be necessary to catch larger fish.
+  tasks:
+  - description:
+      text: Catch 10 <style=highlight>(item=1110016)</style>s
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 9058357947429552133
+  questTaskSuffix:
+    text: 
+  tracker:
+    rid: 9058357947429552131
+  showAlternateDescriptionIfTrackerCantFindTarget: 1
+  alternateDescription:
+    text: Find {ItemName(1110016)}s in the nearby waters.
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 9058357947429552131
+      type: {class: NearestResourceTracker, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        trackerOffset: {x: 0, y: 0}
+        resources:
+        - {fileID: 11400000, guid: adc18381b1363844ea18048f1bd84f0e, type: 2}
+        trackerName: 
+    - rid: 9058357947429552133
+      type: {class: OnItemInInventory, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        items:
+        - count: 10
+          item: {fileID: 11400000, guid: 1cc075f47acf4b745bc9a8257af8ab0a, type: 2}

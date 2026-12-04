@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: JakylPetAcquire
+  m_EditorClassIdentifier: 
+  questTitle: 
+  questTaskPrefix:
+    text: 
+  tasks:
+  - description:
+      text: Use the "Baby Jakyl Search and Rescue" prospecting ability to track down
+        and rescue a Jakyl Puppy
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 3194981058072543232
+  questTaskSuffix:
+    text: 
+  tracker:
+    rid: -2
+  showAlternateDescriptionIfTrackerCantFindTarget: 1
+  alternateDescription:
+    text: Go to the nearest Ruined Town and meet Rumbagh
+  Order: 23
+  <Collection>k__BackingField: Intro/Town Tour
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 3194981058072543232
+      type: {class: OnCollectibleAddedToVault, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        collectible: {fileID: 11400000, guid: 037f60775bfb9004b92c4877b764e59c, type: 2}

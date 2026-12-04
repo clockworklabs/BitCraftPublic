@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: SvimFirstDialogueFirstClipperUpgrade
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: 
+  description:
+    text: 
+  onboardingActions:
+  - rid: 9071026552238505985
+  - rid: 9071026552238505986
+  - rid: 3194981309641129987
+  featuresToEnableWhenComplete: 
+  Order: 6
+  <Collection>k__BackingField: Temple/Quest6
+  references:
+    version: 2
+    RefIds:
+    - rid: 3194981309641129987
+      type: {class: GrantStageReward, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        reward: {fileID: 11400000, guid: 439aca62d4da6cc44ad28b9503d1d5e7, type: 2}
+    - rid: 9071026552238505985
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9071026552238505986
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: Hello again, my friend! Have you been enjoying your clipper? Good!
+              I have some ideas to upgrade it.
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: Surely you've noticed the wind out in the ocean by now? I believe
+              I have a plan to upgrade your clipper to be more sensitive to the wind.
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: Out in the ocean, there are windstreams that contain aerosolized
+              motes of hexite in them. Unfortunately, you can't simply gather them
+              by hand so we'll have to do something a bit more complicated.
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: The first step is that you'll have to make a Windcatcher. The windcatcher
+              can be used to gather the motes of the wind. You'll be able to prospect
+              for windstreams out in the ocean to find them.
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: After that, use the motes of wind to make a new sail for your boat.
+              Then, return to me.
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: Ah, and bring me 35,000 Hex Coins. My services don't come free!

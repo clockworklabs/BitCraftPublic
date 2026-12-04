@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: StakingMyClaim_ViewSettlementResearch
+  m_EditorClassIdentifier:
+  questTitle:
+  questTaskPrefix:
+    text: "Your settlement's research tree shows its progress and the possibilities ahead."
+  tasks:
+  - description:
+      text: "View your settlement's Research, then close the research screen."
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 9001000000000000018
+  questTaskSuffix:
+    text: "Interact with your settlement center and select <style=highlight>Research</style>. If <style=highlight>Starter Claim</style> isn't already unlocked, research it to advance your settlement to <style=highlight>Tier 2</style>; ask someone with research permission to help if needed. Look at future unlocks and their requirements, then close the research screen when you've finished looking."
+  tracker:
+    rid: -2
+  showAlternateDescriptionIfTrackerCantFindTarget: 0
+  alternateDescription:
+    text: ""
+  Order: 0
+  <Collection>k__BackingField: Staking My Claim
+  references:
+    version: 2
+    RefIds:
+    - rid: 9001000000000000018
+      type: {class: OnSettlementResearchClosed, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+    - rid: -2
+      type: {class: , ns: , asm: }

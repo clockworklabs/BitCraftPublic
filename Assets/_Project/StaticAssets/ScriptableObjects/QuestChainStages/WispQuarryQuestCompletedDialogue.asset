@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: WispQuarryQuestCompletedDialogue
+  m_EditorClassIdentifier: 
+  description:
+    text: 
+  onboardingActions:
+  - rid: 8277883585194098700
+  - rid: 8277883585194098701
+  - rid: 8277883732934787073
+  - rid: 8277883585194098702
+  featuresToEnableWhenComplete: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 8277883585194098700
+      type: {class: CancelPlayerActions, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 8277883585194098701
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 1
+        dialogueChain:
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Ah! I see the tool I dropped!
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Feel free to gather the Rich Ferralith Vein while you're here,
+              you will get way more ore than you would from a normal vein!
+    - rid: 8277883585194098702
+      type: {class: HideWisp, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 8277883732934787073
+      type: {class: WorldspaceWispDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        duration: 3
+        dialogue:
+          text: See you around!
+        immediatelyGoToNextStep: 0

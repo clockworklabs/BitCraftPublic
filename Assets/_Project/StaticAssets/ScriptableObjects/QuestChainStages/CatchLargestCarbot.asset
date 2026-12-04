@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: CatchLargestCarbot
+  m_EditorClassIdentifier: 
+  questTaskPrefix:
+    text: "You will need to use the Let It Run and Reel In abilities <style=inline-icon-2>\b</style>
+      to progress in catching the Enormous Carbot"
+  tasks:
+  - description:
+      text: Catch an Enormous Carbot
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 8277883381653438470
+  questTaskSuffix:
+    text: Catching one will not be easy. Using a variety of buffs and equipment to
+      enhance your odds of success is recommended.
+  tracker:
+    rid: -2
+  showAlternateDescriptionIfTrackerCantFindTarget: 0
+  alternateDescription:
+    text: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 8277883381653438470
+      type: {class: OnCargoObtained, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        anyCargo: 0
+        cargoes:
+        - {fileID: 11400000, guid: 115b6e47029542f08c52aed4784011cc, type: 2}

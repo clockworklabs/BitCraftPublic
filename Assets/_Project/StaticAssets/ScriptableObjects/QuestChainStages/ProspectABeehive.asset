@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: ProspectABeehive
+  m_EditorClassIdentifier: 
+  questTaskPrefix:
+    text: 
+  tasks:
+  - description:
+      text: Use the <b>context menu</b> to deconstruct and collect your <b>{ItemName(1182839338)}</b>.
+        (Optional)
+    <Optional>k__BackingField: 1
+    completionEvent:
+      rid: 1026890454519775245
+  - description:
+      text: Use the prospecting ability to find a beehive.
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 1026890454519775244
+  questTaskSuffix:
+    text: "You can track down a beehive using the <style=highlight>Beehive Prospecting</style>
+      found in your <b>ability menu</b> <style=inline-icon-2>\b</style>."
+  tracker:
+    rid: -2
+  showAlternateDescriptionIfTrackerCantFindTarget: 0
+  alternateDescription:
+    text: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 1026890454519775244
+      type: {class: OnResourceNearby, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        resource: {fileID: 11400000, guid: 15b81b78863cfa14784e910506ea5c8a, type: 2}
+        smallTileDistance: 5
+    - rid: 1026890454519775245
+      type: {class: OnItemInInventory, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        items:
+        - count: 1
+          item: {fileID: 11400000, guid: 623089b6d9c3f9249b8c40ff8348363c, type: 2}

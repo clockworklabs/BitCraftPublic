@@ -1,0 +1,191 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5227489752501d4b8e6f420833c5f33, type: 3}
+  m_Name: Toad
+  m_EditorClassIdentifier: 
+  Entity: {fileID: 566576782491666426, guid: bb7a84cc43fbff44c8f9541136c84a0c, type: 3}
+  loopAudio:
+    LoopWhileAlive:
+      Event:
+        Guid:
+          Data1: 0
+          Data2: 0
+          Data3: 0
+          Data4: 0
+        Path: 
+      Params: []
+      ParamsEnabled: 0
+    LoopingClips: []
+    entity: {fileID: 11400000}
+  eventClips:
+    ClipAudioSets:
+    - ClipName: ATTACK
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: Attack
+        Audio:
+          Event:
+            Guid:
+              Data1: 456399447
+              Data2: 1204384903
+              Data3: 1858373042
+              Data4: -825027556
+            Path: event:/SFX/Animal/Terratoad/SFX_Terratoad_Spit
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: DEATH
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: Death
+        Audio:
+          Event:
+            Guid:
+              Data1: 790714647
+              Data2: 1206901994
+              Data3: -1690258300
+              Data4: -1762141356
+            Path: event:/SFX/Animal/Terratoad/SFX_Terratoad_Death
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: IDLE AWARE
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: IDLE AWARE INACTIVE
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: IDLE UNAWARE
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: IDLE UNAWARE INACTIVE 1
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: IDLE UNAWARE INACTIVE 2
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: IDLE COMBAT
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: JUMP UP END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: JUMP DOWN1 START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: JUMP DOWN1 END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: JUMP DOWN1 DOWN
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: JUMP UP UP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: DOWN2 SWIM END
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_Swim_Dive
+        Audio:
+          Event:
+            Guid:
+              Data1: 0
+              Data2: 0
+              Data3: 0
+              Data4: 0
+            Path: 
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: JUMP UP START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: STEPUP END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: STEPUP START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: STEPUP UP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: TAKEHIT
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: Impact
+        Audio:
+          Event:
+            Guid:
+              Data1: -953855059
+              Data2: 1290376254
+              Data3: -8692846
+              Data4: 1664620556
+            Path: event:/SFX/Animal/Terratoad/SFX_Terratoad_Impact
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    entity: {fileID: 11400000}
+  footsteps:
+    entitySFX: {fileID: 11400000}
+    FootstepsEnabled: 0
+    FootstepAudio:
+      Event:
+        Guid:
+          Data1: 300517887
+          Data2: 1292435603
+          Data3: -297719385
+          Data4: -1611529278
+        Path: event:/SFX/Animal/Wolf/SFX_Wolf_Footstep
+      Params:
+      - ParamName: RTPC_Animal_Velocity
+        Provider:
+          rid: 6328925306926137369
+        ParamType: 0
+      - ParamName: RTPC_Material
+        Provider:
+          rid: 6328925306926137370
+        ParamType: 1
+      ParamsEnabled: 1
+  Initialized: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 6328925306926137369
+      type: {class: Velocity, ns: BitCraft.Audio.Params, asm: Assembly-CSharp}
+      data:
+        ParamName: RTPC_Animal_Velocity
+        ParamType: 0
+        tickInterval: 0
+        normalizer:
+          NormalizationType: 1
+          LinearMin: 0
+          LinearMax: 30
+          Curve:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+    - rid: 6328925306926137370
+      type: {class: GroundMaterial, ns: BitCraft.Audio.Params, asm: Assembly-CSharp}
+      data:
+        ParamName: RTPC_Material
+        ParamType: 1
+        tickInterval: 0.5

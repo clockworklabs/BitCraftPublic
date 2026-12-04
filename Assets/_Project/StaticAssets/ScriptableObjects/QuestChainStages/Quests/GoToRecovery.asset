@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: GoToRecovery
+  m_EditorClassIdentifier: 
+  questTitle: Recovery Stations
+  questTaskPrefix:
+    text: 
+  tasks:
+  - description:
+      text: Meet Wisp at the Recovery Station in a Ruined Town
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 9058358011353890817
+  questTaskSuffix:
+    text: 
+  tracker:
+    rid: 9071026618071515147
+  showAlternateDescriptionIfTrackerCantFindTarget: 0
+  alternateDescription:
+    text: 
+  Order: 21
+  <Collection>k__BackingField: Intro/Town Tour/RuinedTownPortion
+  references:
+    version: 2
+    RefIds:
+    - rid: 9058358011353890817
+      type: {class: OnRecoveryChest, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9071026618071515147
+      type: {class: NearestBuildingTracker, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        trackerOffset: {x: 0, y: 0}
+        buildings:
+        - {fileID: 11400000, guid: 9622373f22a627349818b1069660609b, type: 2}
+        globalFallback: 1
+        trackerName: Recovery Station

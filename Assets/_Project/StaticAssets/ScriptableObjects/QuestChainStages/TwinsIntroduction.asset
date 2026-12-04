@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: TwinsIntroduction
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: 
+  description:
+    text: The twins want to ask you for help gathering <style=highlight>{ItemName(1090002)}</style>.
+  onboardingActions:
+  - rid: 9058357831574487040
+  - rid: 9058357831574487041
+  featuresToEnableWhenComplete: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 9058357831574487040
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9058357831574487041
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 3
+          speakerName: Varu
+          text:
+            text: Hey! You're new! I'm Varu, and this is my twin sister, Laru!
+        - npc: 3
+          speakerName: Laru
+          text:
+            text: ...Hi.
+        - npc: 3
+          speakerName: Varu
+          text:
+            text: Don't mind her, she's hyperfocusing again on a welding project.
+        - npc: 3
+          speakerName: Varu
+          text:
+            text: Are you looking to give yourself a new look? Want to get out of
+              that {ItemName(1150019)}? We have lots of options for sale!
+        - npc: 3
+          speakerName: Varu
+          text:
+            text: Oh... but it seems we are out of <style=highlight>{ItemName(1090002)}</style>!
+        - npc: 3
+          speakerName: Varu
+          text:
+            text: I'll tell you what, go hop over to <style=highlight>Heimlich</style>
+              and see if he can help us! In the meantime, I'll see about getting
+              an outfit for you!

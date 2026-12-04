@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: CookRoastedFish
+  m_EditorClassIdentifier: 
+  questTitle: 
+  questTaskPrefix:
+    text: Svim has tasked you with cooking up some <style=highlight>(item=1170006)</style>
+      before telling his story.
+  tasks:
+  - description:
+      text: Obtain 2 <style=highlight>(item=1170006)</style>
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 7988599650896838661
+  questTaskSuffix:
+    text: You can cook your <style=highlight>(item=1110020)</style> at a town's <style=highlight>(build=1109338245)</style>
+  tracker:
+    rid: 7988599650896838662
+  showAlternateDescriptionIfTrackerCantFindTarget: 0
+  alternateDescription:
+    text: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 7988599650896838661
+      type: {class: OnItemInInventory, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        items:
+        - count: 2
+          item: {fileID: 11400000, guid: 4e3ddb9d87dee1243a467b669743ab2e, type: 2}
+    - rid: 7988599650896838662
+      type: {class: NearestBuildingOfTypeTracker, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        trackerOffset: {x: 0, y: 0}
+        buildingType: {fileID: 11400000, guid: 09b7da4cbce252342a0b2d559e86ffe7, type: 2}
+        globalFallback: 0
+        trackerName: 

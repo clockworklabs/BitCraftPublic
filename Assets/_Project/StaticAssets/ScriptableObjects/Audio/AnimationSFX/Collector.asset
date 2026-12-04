@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5227489752501d4b8e6f420833c5f33, type: 3}
+  m_Name: Collector
+  m_EditorClassIdentifier: 
+  Entity: {fileID: 5749897139150676758, guid: 271a39f1a05f1264db1cda00f36d72e1, type: 3}
+  loopAudio:
+    LoopingClips: []
+    entity: {fileID: 11400000}
+  eventClips:
+    ClipAudioSets:
+    - ClipName: Armature_Trinket Slotter|Idle Standing
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: Armature_Trinket Slotter|Walk Cycle
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: Armature_Trinket Slotter|Idle Sitting
+      IsOrphan: 0
+      animEvents: []
+    entity: {fileID: 11400000}
+  footsteps:
+    entitySFX: {fileID: 11400000}
+    FootstepsEnabled: 0
+    FootstepAudio:
+      Event:
+        Guid:
+          Data1: -1926047738
+          Data2: 1108888547
+          Data3: 1067389087
+          Data4: 1801983200
+        Path: event:/SFX/NPC/Collector/SFX_Collector_Footstep
+      Params:
+      - ParamName: RTPC_NPC_Velocity
+        Provider:
+          rid: 6328925306926137349
+        ParamType: 0
+      - ParamName: RTPC_Material
+        Provider:
+          rid: 6328925306926137350
+        ParamType: 1
+      ParamsEnabled: 1
+  Initialized: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 6328925306926137349
+      type: {class: Velocity, ns: BitCraft.Audio.Params, asm: Assembly-CSharp}
+      data:
+        ParamName: 
+        ParamType: 0
+        tickInterval: 0
+        normalizer:
+          NormalizationType: 1
+          LinearMin: 0
+          LinearMax: 30
+          Curve:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+    - rid: 6328925306926137350
+      type: {class: GroundMaterial, ns: BitCraft.Audio.Params, asm: Assembly-CSharp}
+      data:
+        ParamName: RTPC_Material
+        ParamType: 1
+        tickInterval: 0.5

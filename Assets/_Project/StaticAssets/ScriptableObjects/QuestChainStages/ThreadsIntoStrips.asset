@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: ThreadsIntoStrips
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: Passive Crafting
+  description:
+    text: Listen to what Wisp has to say
+  onboardingEvent:
+    rid: 2166404437507309581
+  <HintPopup>k__BackingField:
+    waitForClose: 1
+    windowTitle: 
+    text:
+      text: 
+    spriteAddress: 
+  onboardingActions:
+  - rid: 8732188459336204302
+  - rid: 8732188459336204304
+  featuresToEnableWhenComplete: 
+  Order: 14
+  <Collection>k__BackingField: Intro/Cart
+  references:
+    version: 2
+    RefIds:
+    - rid: 2166404437507309581
+      type: {class: OnQuestCompleted, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        quest: {fileID: 11400000, guid: 03af565fb91df2542abe9be619ed2e48, type: 2}
+        quests: []
+    - rid: 8732188459336204302
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 1
+        dialogueChain:
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Great threads! Next up is <style=highlight>{ItemName(1464553255)}</style>.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: And great news! This won't require any Active Crafting from you,
+              since it's a <style=highlight>Passive Craft</style>.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: That means you can leave it unattended at a loom and the craft
+              will complete on its own!
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Let's start that Passive Craft now. Afterwards, I've got something
+              else to show you.
+    - rid: 8732188459336204304
+      type: {class: HideWisp, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 

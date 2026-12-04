@@ -1,0 +1,78 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: TwinsExplainArmor
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: 
+  description:
+    text: Learn about armor types.
+  onboardingActions:
+  - rid: 7988599823866527747
+  - rid: 7988599823866527748
+  featuresToEnableWhenComplete: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 7988599823866527747
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 7988599823866527748
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 3
+          speakerName: Varu
+          text:
+            text: Welcome back! Thanks so much for your help earlier!
+        - npc: 3
+          speakerName: Varu
+          text:
+            text: Oh... that's quite the uh... collection of armor pieces you have
+              there.
+        - npc: 3
+          speakerName: Varu
+          text:
+            text: I'll tell you what, show me you can make your own armor, and I'll
+              give you some <style=highlight>more cosmetics</style>!
+        - npc: 3
+          speakerName: Varu
+          text:
+            text: There's many different types of equipment you can make to suit
+              your needs.
+        - npc: 3
+          speakerName: Varu
+          text:
+            text: <style=highlight>Cloth Armor</style> is good for city work, as
+              it <style=highlight>increases your crafting and building speed</style>.
+        - npc: 3
+          speakerName: Varu
+          text:
+            text: When leaving the town, <style=highlight>leather armor</style> is
+              great to have for its <style=highlight>movement and gathering speed</style>.
+              It also boasts high <b>evasion</b> for <style=highlight>dodging enemy
+              attacks.</style>
+        - npc: 3
+          speakerName: Varu
+          text:
+            text: Lastly <style=highlight>metal armor</style>...
+        - npc: 3
+          speakerName: Laru
+          text:
+            text: ...fighting.
+        - npc: 3
+          speakerName: Laru
+          text:
+            text: <style=highlight>Hunting, slaying</style>... hit hard, or hit fast...
+              Just get it done.

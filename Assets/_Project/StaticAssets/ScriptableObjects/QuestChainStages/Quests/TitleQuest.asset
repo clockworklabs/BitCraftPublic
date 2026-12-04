@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: TitleQuest
+  m_EditorClassIdentifier: 
+  questTitle: Making a Name
+  questTaskPrefix:
+    text: 
+  tasks:
+  - description:
+      text: Hone a skill far enough to earn one of the <style=highlight>Beginner</style>
+        titles
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 2166404437507309571
+  - description:
+      text: Equip a <style=highlight>Beginner</style> title in your <style=inline-icon-2>'</style>
+        <style=highlight>Vault</style>
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 2166404437507309569
+  questTaskSuffix:
+    text: "You can track your progress to a title in the <style=inline-icon-2>(</style>
+      <style=highlight>Achievements</style> menu. You may need to view the <style=highlight>Details</style>
+      to view more requirements.\n\nYou can open the <style=inline-icon-2>\x05</style><style=highlight>Quest
+      Menu</style> to change which quest is active and come back to this one later."
+  tracker:
+    rid: -2
+  showAlternateDescriptionIfTrackerCantFindTarget: 0
+  alternateDescription:
+    text: 
+  Order: 22
+  <Collection>k__BackingField: Intro/Achievements
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 2166404437507309569
+      type: {class: OnCollectibleActivated, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 1
+        collectible: {fileID: 0}
+        collectibles:
+        - {fileID: 11400000, guid: 69c5a10c583e8a1498d8a10640dfd45b, type: 2}
+        - {fileID: 11400000, guid: dff59a2eafb96004fa424554307414f6, type: 2}
+        - {fileID: 11400000, guid: edcbdd45bfabec94283002f2da4b683d, type: 2}
+        - {fileID: 11400000, guid: f4c33d479808d514fa3dae6c5082be4f, type: 2}
+        - {fileID: 11400000, guid: 02b1deed5d881204fb81906beba60eae, type: 2}
+        - {fileID: 11400000, guid: fba78bfc113bd044e98fac10f935c9a4, type: 2}
+        - {fileID: 11400000, guid: 5a5abc6b37d86be42bf85173d4fca355, type: 2}
+        - {fileID: 11400000, guid: ab4d787dad7cc6b4b8c9e62e800617d8, type: 2}
+        - {fileID: 11400000, guid: 58f0c2c868b134d40a46ceec26c48e9c, type: 2}
+        - {fileID: 11400000, guid: 59db00c606d5d6c45bc62eacf71b91b6, type: 2}
+        - {fileID: 11400000, guid: 29014dd659bac044f9b7146449f56e7e, type: 2}
+        - {fileID: 11400000, guid: f2a5e54e917ea8f42aefc0b928fae1f2, type: 2}
+        - {fileID: 11400000, guid: 5b6fbf1042b1dd14988bbec5cd03c075, type: 2}
+        - {fileID: 11400000, guid: 3b0066bcb6460754d9fe91b15a6a2615, type: 2}
+        - {fileID: 11400000, guid: a4bd3ba99d502914ba244489c17066fc, type: 2}
+        - {fileID: 11400000, guid: 21ee71454594d194f888db61280c4b7b, type: 2}
+        - {fileID: 11400000, guid: ffd8e9252f90d874fa32070a269a17ee, type: 2}
+        - {fileID: 11400000, guid: 3f6605356b79f9d47b1192fbc41f1715, type: 2}
+    - rid: 2166404437507309571
+      type: {class: OnSkillLevelReached, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        level: 10
+        anySkill: 1
+        skill: {fileID: 0}

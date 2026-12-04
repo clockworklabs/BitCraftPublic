@@ -1,0 +1,89 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a09727b4ee5d446569798474819f54f9, type: 3}
+  m_Name: SnowyPeaks
+  m_EditorClassIdentifier: 
+  diffuse: {fileID: 2800000, guid: c46389e15d7d33244bbe05587e6adb40, type: 3}
+  normalMap: {fileID: 2800000, guid: 86f6782ad04cd2f4c9566b4ffea413f8, type: 3}
+  normalStrength: 0
+  scale: 10
+  diffuse2: {fileID: 2800000, guid: f97a1890f3804a44f97c09f88c03552d, type: 3}
+  normalMap2: {fileID: 2800000, guid: 86f6782ad04cd2f4c9566b4ffea413f8, type: 3}
+  normalStrength2: 0
+  scale2: 10
+  noiseStrength: 1
+  noiseScale: 50
+  _mapColor:
+    serializedVersion: 2
+    key0: {r: 0.42173913, g: 0.40869567, b: 0.5, a: 1}
+    key1: {r: 0.914908, g: 0.91237986, b: 0.9528302, a: 1}
+    key2: {r: 0.1882353, g: 0.81960785, b: 0.11764706, a: 0.39607844}
+    key3: {r: 0.1882353, g: 0.81960785, b: 0.11764706, a: 0.39607844}
+    key4: {r: 0.1882353, g: 0.81960785, b: 0.11764706, a: 0.39607844}
+    key5: {r: 0.1882353, g: 0.81960785, b: 0.11764706, a: 0.39607844}
+    key6: {r: 0.1882353, g: 0.81960785, b: 0.11764706, a: 0.39607844}
+    key7: {r: 0.1882353, g: 0.81960785, b: 0.11764706, a: 0.39607844}
+    ctime0: 20046
+    ctime1: 65535
+    ctime2: 0
+    ctime3: 0
+    ctime4: 0
+    ctime5: 0
+    ctime6: 0
+    ctime7: 0
+    atime0: 0
+    atime1: 65535
+    atime2: 0
+    atime3: 0
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_ColorSpace: 0
+    m_NumColorKeys: 2
+    m_NumAlphaKeys: 2
+  _fogSettings:
+    ambient: {r: 0.37647063, g: 0.4183007, b: 0.5019608, a: 1}
+    dayRamp: {fileID: 2800000, guid: f429be2b3438c3e4380d82cc06e87182, type: 3}
+    nightRamp: {fileID: 0}
+    intensity: 0.6
+    startFogDistance: 3
+    endFogRatio: 0.8
+    fogHeight: {x: 0, y: 10000}
+    skyboxIntensity: 0
+    directionalIntensity: 0.8
+    directionalColor: {r: 0.98039216, g: 0.78431374, b: 0.5882353, a: 0}
+    noiseIntensity: 1
+  _grassSettings: []
+  _vfxSettings:
+  - vfxId:
+      key: Biome_Mountain_Snow
+    density: 0.05
+    despawnTime: {x: 15, y: 15}
+    rotateTowardsWind: 1
+  _wetnessMap: {fileID: 0}
+  _wetnessMapTiling: {x: 1, y: 1}
+  _elevationBasedHexTileTemplates: []
+  _heightBasedHexTileTemplates:
+  - _heightRange: {x: 2, y: 32767}
+    _wetness: 15
+    _hexTileTemplates:
+    - <SpawnProbability>k__BackingField: 100
+      <HexTileTemplate>k__BackingField: {fileID: 11400000, guid: 6d015c0c09dd42b4595b9351754cce14,
+        type: 2}
+  - _heightRange: {x: 1, y: 1}
+    _wetness: 15
+    _hexTileTemplates:
+    - <SpawnProbability>k__BackingField: 100
+      <HexTileTemplate>k__BackingField: {fileID: 11400000, guid: 3562a42eddb2fb6458fcb42237ddd229,
+        type: 2}

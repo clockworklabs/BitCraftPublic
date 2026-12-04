@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: GoToRuinedTown
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: The Ruined Town
+  description:
+    text: 
+  onboardingActions:
+  - rid: 5364721782126018580
+  - rid: 899897932998508550
+  - rid: 5364721941979070471
+  - rid: 5364721782126018579
+  - rid: 5797925342881513496
+  featuresToEnableWhenComplete: 
+  Order: 7
+  <Collection>k__BackingField: Intro
+  references:
+    version: 2
+    RefIds:
+    - rid: 899897932998508550
+      type: {class: SetActionSequenceDescription, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        description:
+          text: Press <style=icon-2>$</style> to open your Map
+    - rid: 899897932998508551
+      type: {class: OnMapToggled, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        open: 1
+    - rid: 5364721782126018579
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 1
+        dialogueChain:
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: The world is vast, but recently I came across an ancient Ruined
+              Town! Neat, huh?
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: We should head over there!
+    - rid: 5364721782126018580
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 1
+        dialogueChain:
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: The Makers are all gone, but they have left behind some marks of
+              civilization.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: If you <b>open your</b> <style=icon-2>$</style> <style=highlight>Map</style>,
+              I'll show you such a place!
+    - rid: 5364721941979070471
+      type: {class: WaitForEvent, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        _event:
+          rid: 899897932998508551
+    - rid: 5797925342881513496
+      type: {class: HideWisp, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 

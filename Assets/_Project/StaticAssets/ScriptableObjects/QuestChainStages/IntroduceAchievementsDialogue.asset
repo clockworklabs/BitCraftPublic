@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: IntroduceAchievementsDialogue
+  m_EditorClassIdentifier: 
+  description:
+    text: 
+  onboardingActions:
+  - rid: 9058358036191510531
+  - rid: 2616870117843664896
+  featuresToEnableWhenComplete: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 2616870117843664896
+      type: {class: HideWisp, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9058358036191510531
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 1
+        dialogueChain:
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Wow, look at you go! Making some good progress! Are you aiming
+              for any <style=highlight>Achievements</style>?
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: <b>Achievements</b> are a great way to set your own goals. Each
+              achievement will give you some <style=highlight>Achievement Points</style>,
+              while others may even give you some <style=highlight>Outfits!</style>
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: You can complete these whenever, no need to set any one as an active
+              goal.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Once you get some achievement points, let me know! I'd love to
+              see your progress!

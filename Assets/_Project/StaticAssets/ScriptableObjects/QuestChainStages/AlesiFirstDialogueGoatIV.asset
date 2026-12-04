@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: AlesiFirstDialogueGoatIV
+  m_EditorClassIdentifier: 
+  description:
+    text: 
+  onboardingActions:
+  - rid: 4589425564509536261
+  - rid: 9071026618071515143
+  featuresToEnableWhenComplete: 
+  Order: 31
+  <Collection>k__BackingField: Intro/Town Tour
+  references:
+    version: 2
+    RefIds:
+    - rid: 4589425564509536261
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9071026618071515143
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: You want to improve your goat riding? I can teach you to improve
+              your ability to ride while shooting your bow...but I have a condition
+              first.
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: Somewhat recently, I taught another Automata to ride a Nubi Goat
+              while shooting his bow. I even provided the arrows to him! I never
+              would have imagined how he would use this new skill.
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: He took to the wilds and injured many Cervus but they escaped him.
+              Dozens of Cervus now wander the wild with arrows in them. My arrows!
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: The death of some of these animals is a natural part of the world
+              but this cruelty must be ended. Go to the wilds and slay these Cervus
+              to put them out of their misery. Return my arrows to me as proof when
+              the deed is done.

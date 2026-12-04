@@ -1,0 +1,98 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a09727b4ee5d446569798474819f54f9, type: 3}
+  m_Name: Cave
+  m_EditorClassIdentifier: 
+  diffuse: {fileID: 2800000, guid: e72780c06addb3a4195e4c50493923fd, type: 3}
+  normalMap: {fileID: 2800000, guid: 6bff7b49586b7f147ac44dfbce9ed06e, type: 3}
+  normalStrength: 0
+  scale: 1.5
+  diffuse2: {fileID: 2800000, guid: ae65511473337574ca798b1fe3d6c2d8, type: 3}
+  normalMap2: {fileID: 2800000, guid: 861c25e50841f3343aa14aff173611dc, type: 3}
+  normalStrength2: 0
+  scale2: 2.5
+  noiseStrength: 1
+  noiseScale: 15
+  _mapColor:
+    serializedVersion: 2
+    key0: {r: 0.21586867, g: 0.31132078, b: 0.29109237, a: 1}
+    key1: {r: 0.20478818, g: 0.735849, b: 0.7063456, a: 1}
+    key2: {r: 0.1882353, g: 0.81960785, b: 0.11764706, a: 0.39607844}
+    key3: {r: 0.1882353, g: 0.81960785, b: 0.11764706, a: 0.39607844}
+    key4: {r: 0.1882353, g: 0.81960785, b: 0.11764706, a: 0.39607844}
+    key5: {r: 0.1882353, g: 0.81960785, b: 0.11764706, a: 0.39607844}
+    key6: {r: 0.1882353, g: 0.81960785, b: 0.11764706, a: 0.39607844}
+    key7: {r: 0.1882353, g: 0.81960785, b: 0.11764706, a: 0.39607844}
+    ctime0: 0
+    ctime1: 65535
+    ctime2: 0
+    ctime3: 0
+    ctime4: 0
+    ctime5: 0
+    ctime6: 0
+    ctime7: 0
+    atime0: 0
+    atime1: 65535
+    atime2: 0
+    atime3: 0
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_ColorSpace: 0
+    m_NumColorKeys: 2
+    m_NumAlphaKeys: 2
+  _fogSettings:
+    ambient: {r: 0.15503736, g: 0.3214152, b: 0.49056602, a: 1}
+    dayRamp: {fileID: 2800000, guid: 508997355b2b8f54fbca93af2bd3d4cd, type: 3}
+    nightRamp: {fileID: 0}
+    intensity: 0.7
+    startFogDistance: 0
+    endFogRatio: 1
+    fogHeight: {x: 9999, y: 10000}
+    skyboxIntensity: 1
+    directionalIntensity: 0.8
+    directionalColor: {r: 0.98039216, g: 0.78431374, b: 0.5882353, a: 0}
+    noiseIntensity: 1
+  _grassSettings:
+  - prefab: {fileID: 8963738298660369748, guid: bf816cfec7add7041aa7ebeb8c270590,
+      type: 3}
+    minScale: {x: 2.5, y: 5, z: 2.5}
+    maxScale: {x: 3.3, y: 8, z: 3.3}
+    useLinearScale: 0
+    density: {x: 4, y: 6}
+    instanceRadius: 1.25
+  _vfxSettings:
+  - vfxId:
+      key: Biome_Dust 3
+    density: 0.061
+    despawnTime: {x: 10, y: 10}
+  _wetnessMap: {fileID: 2800000, guid: d3afd08299583b54fbb405792893bb0b, type: 3}
+  _wetnessMapTiling: {x: 1, y: 1}
+  _elevationBasedHexTileTemplates: []
+  _heightBasedHexTileTemplates:
+  - _heightRange: {x: 1, y: 32767}
+    _wetness: 3
+    _hexTileTemplates:
+    - <SpawnProbability>k__BackingField: 100
+      <HexTileTemplate>k__BackingField: {fileID: 11400000, guid: a816131be80fe81429247b9355cf4897,
+        type: 2}
+  - _heightRange: {x: 1, y: 32767}
+    _wetness: 12
+    _hexTileTemplates:
+    - <SpawnProbability>k__BackingField: 50
+      <HexTileTemplate>k__BackingField: {fileID: 11400000, guid: a816131be80fe81429247b9355cf4897,
+        type: 2}
+    - <SpawnProbability>k__BackingField: 50
+      <HexTileTemplate>k__BackingField: {fileID: 11400000, guid: d49aa56a57fad6745a3e1268bbdf64d7,
+        type: 2}

@@ -1,0 +1,91 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5227489752501d4b8e6f420833c5f33, type: 3}
+  m_Name: Starseeker
+  m_EditorClassIdentifier: 
+  Entity: {fileID: 3907012073750395567, guid: 9d7eaa725ccc8374b9445b4e9be25e97, type: 3}
+  loopAudio:
+    LoopWhileAlive:
+      Event:
+        Guid:
+          Data1: 0
+          Data2: 0
+          Data3: 0
+          Data4: 0
+        Path: 
+      Params: []
+      ParamsEnabled: 0
+    LoopingClips: []
+    entity: {fileID: 11400000}
+  eventClips:
+    ClipAudioSets:
+    - ClipName: DEATH
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Death_Fall
+        Audio:
+          Event:
+            Guid:
+              Data1: 567655364
+              Data2: 1197370891
+              Data3: -369512310
+              Data4: 921601373
+            Path: event:/SFX/Hero/Death/SFX_Hero_Death_Fall
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.9873708
+    - ClipName: IDLE
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: WALK
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: RUN
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: DUALBLADE ATTACK AUTO
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Dagger_Attack_Auto
+        Audio:
+          Event:
+            Guid:
+              Data1: 847244949
+              Data2: 1307790497
+              Data3: -4350071
+              Data4: -792341123
+            Path: event:/SFX/Hero/Dagger/SFX_Hero_Dagger_Attack_Auto
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.3621495
+    entity: {fileID: 11400000}
+  footsteps:
+    entitySFX: {fileID: 11400000}
+    FootstepsEnabled: 0
+    FootstepAudio:
+      Event:
+        Guid:
+          Data1: 0
+          Data2: 0
+          Data3: 0
+          Data4: 0
+        Path: 
+      Params: []
+      ParamsEnabled: 0
+  Initialized: 1
+  references:
+    version: 2
+    RefIds: []

@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: GatherMaterialsForSvimLevel30SailingExpQuest
+  m_EditorClassIdentifier: 
+  questTitle: 
+  questTaskPrefix:
+    text: 
+  tasks:
+  - description:
+      text: 'Svim has need of some materials for his boat, bring him the following:
+
+        10
+        <style=highlight>(item=3090002)</style>
+
+        5 <style=highlight>(item=3090004)</style>
+
+        10
+        <style=highlight>(item=406404931)</style>'
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 9071026411296784391
+  questTaskSuffix:
+    text: 
+  tracker:
+    rid: 5372269013386919937
+  showAlternateDescriptionIfTrackerCantFindTarget: 0
+  alternateDescription:
+    text: 
+  Order: 4
+  <Collection>k__BackingField: Temple
+  references:
+    version: 2
+    RefIds:
+    - rid: 5372269013386919937
+      type: {class: NearestBuildingTracker, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        trackerOffset: {x: 0, y: 0}
+        buildings:
+        - {fileID: 11400000, guid: 459551394d428e34ea06a6784bdac92d, type: 2}
+        globalFallback: 0
+        trackerName: Svim
+    - rid: 9071026411296784391
+      type: {class: OnNpcDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        npc: 6
+        items:
+        - quantity: 10
+          type: 0
+          item: {fileID: 11400000, guid: 8364286026fc7c24984c4a07a90d41d1, type: 2}
+          cargo: {fileID: 0}
+        - quantity: 5
+          type: 0
+          item: {fileID: 11400000, guid: 763f4bbfa6b2db540b558087e8ae9fc8, type: 2}
+          cargo: {fileID: 0}
+        - quantity: 10
+          type: 0
+          item: {fileID: 11400000, guid: 1030e1230ab3a954fa5af8060731dcb0, type: 2}
+          cargo: {fileID: 0}

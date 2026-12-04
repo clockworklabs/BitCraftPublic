@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: WispFirstDialogueSaluteUnlock
+  m_EditorClassIdentifier: 
+  description:
+    text: 
+  onboardingActions:
+  - rid: 5975189957427331073
+  - rid: 9058357831574487053
+  - rid: 9058357831574487054
+  featuresToEnableWhenComplete: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 5975189957427331073
+      type: {class: CancelPlayerActions, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9058357831574487053
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 1
+        dialogueChain:
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Hello again! I figured you'd be curious about those Automata power
+              structures!
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: I've heard many Automatas have built a structure called a "Mechanism
+              of Stamina". Like the Tree of Wisdom, infusing the Mechanism of Stamina
+              with Hexite Energy would give you a powerful buff.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Remember, the Hexite Energy you infuse it with will go to the Empire
+              that the building is built on so try to find a Mechanism of Stamina
+              that's on the land of an Empire that you align with!
+    - rid: 9058357831574487054
+      type: {class: HideWisp, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 

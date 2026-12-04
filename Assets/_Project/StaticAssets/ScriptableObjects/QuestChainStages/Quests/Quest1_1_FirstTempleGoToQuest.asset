@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: Quest1_1_FirstTempleGoToQuest
+  m_EditorClassIdentifier: 
+  questTitle: 
+  questTaskPrefix:
+    text: 
+  tasks:
+  - description:
+      text: Travel to the <style=highlight>Ancient Temple</style>.
+    <Optional>k__BackingField: 1
+    completionEvent:
+      rid: 9071026393373474823
+  - description:
+      text: Enter the <style=highlight>Ancient Temple</style>.
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 899898094329528322
+  questTaskSuffix:
+    text: 
+  tracker:
+    rid: 9071026439925268480
+  showAlternateDescriptionIfTrackerCantFindTarget: 0
+  alternateDescription:
+    text: 
+  Order: 0
+  <Collection>k__BackingField: Temple
+  references:
+    version: 2
+    RefIds:
+    - rid: 899898094329528322
+      type: {class: OnInteriorEntered, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        interiorInstance: {fileID: 11400000, guid: 3563ad7ce2c667641a08259d4e51ce26,
+          type: 2}
+    - rid: 9071026393373474823
+      type: {class: OnBuildingNearby, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        buildings:
+        - {fileID: 11400000, guid: adcb90137cd87874893be775097fea10, type: 2}
+        smallTileDistance: 30
+    - rid: 9071026439925268480
+      type: {class: NearestBuildingTracker, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        trackerOffset: {x: 0, y: 0}
+        buildings:
+        - {fileID: 11400000, guid: adcb90137cd87874893be775097fea10, type: 2}
+        globalFallback: 1
+        trackerName: Ancient Temple

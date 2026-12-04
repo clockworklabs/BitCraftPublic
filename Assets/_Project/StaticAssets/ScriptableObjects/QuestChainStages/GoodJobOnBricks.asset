@@ -1,0 +1,90 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: GoodJobOnBricks
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: 
+  description:
+    text: Brico wishes to congratulate you before giving you your new home.
+  onboardingActions:
+  - rid: 9058358008033050644
+  - rid: 9058358008033050645
+  featuresToEnableWhenComplete: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 9058358008033050644
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9058358008033050645
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: Just in time! Those bricks are the last thing I need to get everything
+              ready.
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: Wondering what else Masons can do? Well, outside construction materials
+              and rings, they're useful for making <style=highlight>glass vials</style>
+              for the Scholars.
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: The mix can also be used to make <style=highlight>forester's pots</style>,
+              if you ever wish to replant some of the native trees.
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: Ah, and now for your own home! Complete this quest to receive your
+              <style=highlight>(item=1008780724)</style> and <style=highlight>(item=56730351)</style>.
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: That deed lets you move into a room in <b>any housing building
+              with free space</b>. You needn't build a whole house to get started!
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: The <style=highlight>(build=499790410)</style> beside me in the
+              Ruined Town is one option. Interact with a housing building that has
+              a vacant room and choose <style=highlight>Move In</style>.
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: Once you've moved in, interact with that housing building and
+              choose <style=highlight>Edit Permissions</style> to manage who can
+              visit your home.
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: <style=highlight>Visitor</style> access lets friends drop by. Grant
+              trusted friends <style=highlight>Inventory</style> access to use storage,
+              or <style=highlight>Builder</style> access to help furnish and build.
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: Decorate your room with <style=highlight>furniture</style> to make
+              it your own. Add <style=highlight>personal storage</style> for more
+              room to keep supplies alongside your <style=highlight>bank</style>
+              and <style=highlight>stashes</style>.
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: There's a lot to go over with housing, so do come back if you wish
+              to learn more!

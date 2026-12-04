@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: HeimlichExplainsLakeFishNodeBaiting
+  m_EditorClassIdentifier: 
+  description:
+    text: 
+  onboardingActions:
+  - rid: 4653444828050227222
+  - rid: 4653444828050227223
+  featuresToEnableWhenComplete: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 4653444828050227222
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 4653444828050227223
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 2
+          speakerName: Heimlich
+          text:
+            text: So I was thinking, about our mystery fish... Perhaps it's just
+              shy!
+        - npc: 2
+          speakerName: Heimlich
+          text:
+            text: I mean, if I knew someone was running around trying to catch me,
+              I'd simply hide underneath my shell. A bit of good smelling food would
+              definitely be able to bring me out though!
+        - npc: 2
+          speakerName: Heimlich
+          text:
+            text: Rather than hunting down the fish yourself, lets try using some
+              extra bait on an existing fishing spot. While it may be less efficient
+              at catching fish, it's a much more relax and idle experience that may
+              entice a shy fish.

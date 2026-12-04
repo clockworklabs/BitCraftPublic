@@ -1,0 +1,91 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5227489752501d4b8e6f420833c5f33, type: 3}
+  m_Name: StarseekerGuardian
+  m_EditorClassIdentifier: 
+  Entity: {fileID: 5786638627567698676, guid: f849051740e66cf4d8a9762598870b21, type: 3}
+  loopAudio:
+    LoopWhileAlive:
+      Event:
+        Guid:
+          Data1: 0
+          Data2: 0
+          Data3: 0
+          Data4: 0
+        Path: 
+      Params: []
+      ParamsEnabled: 0
+    LoopingClips: []
+    entity: {fileID: 11400000}
+  eventClips:
+    ClipAudioSets:
+    - ClipName: DEATH
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Death_Fall
+        Audio:
+          Event:
+            Guid:
+              Data1: 567655364
+              Data2: 1197370891
+              Data3: -369512310
+              Data4: 921601373
+            Path: event:/SFX/Hero/Death/SFX_Hero_Death_Fall
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.9873708
+    - ClipName: IDLE
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: WALK
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: RUN
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: 1H SWORD ATTACK AUTO
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_1HSwordAuto
+        Audio:
+          Event:
+            Guid:
+              Data1: 2099632203
+              Data2: 1218600928
+              Data3: -234537042
+              Data4: 1450347661
+            Path: event:/SFX/Hero/Sword_OneHand/SFX_Hero_SwordOneHand_Attack_Auto
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.3271028
+    entity: {fileID: 11400000}
+  footsteps:
+    entitySFX: {fileID: 11400000}
+    FootstepsEnabled: 0
+    FootstepAudio:
+      Event:
+        Guid:
+          Data1: 0
+          Data2: 0
+          Data3: 0
+          Data4: 0
+        Path: 
+      Params: []
+      ParamsEnabled: 0
+  Initialized: 1
+  references:
+    version: 2
+    RefIds: []

@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: SvimSecondDialogueShipUnlock
+  m_EditorClassIdentifier: 
+  description:
+    text: 
+  onboardingActions:
+  - rid: 9071026552238505985
+  - rid: 9071026552238505986
+  - rid: 4763980945879203842
+  featuresToEnableWhenComplete: 
+  Order: 6
+  <Collection>k__BackingField: Temple/Quest6
+  references:
+    version: 2
+    RefIds:
+    - rid: 4763980945879203842
+      type: {class: GrantStageReward, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        reward: {fileID: 11400000, guid: c1e0c146d3b483747ba47a8a0c10d7c4, type: 2}
+    - rid: 9071026552238505985
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9071026552238505986
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: Perfect. I think I should be able to at least get you pointers
+              of where to go from this. Just give me one moment...
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: ...and there we go! From what I've heard, there's a ruin for the
+              North East, North West, South West and South East. I've marked them
+              in that order. Start in the North East, find those ruins!
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: I'll work on your new ship, as promised. I should have it ready
+              for you by the time you return.

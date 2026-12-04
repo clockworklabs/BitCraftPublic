@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: TalkToAlesiDeerII
+  m_EditorClassIdentifier: 
+  questTaskPrefix:
+    text: 
+  tasks:
+  - description:
+      text: Talk to Alesi about your Cervus
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 4589425975918329856
+  questTaskSuffix:
+    text: 
+  tracker:
+    rid: 4589425975918329857
+  showAlternateDescriptionIfTrackerCantFindTarget: 1
+  alternateDescription:
+    text: Find Alesi
+  Order: 27
+  <Collection>k__BackingField: Intro/Town Tour
+  references:
+    version: 2
+    RefIds:
+    - rid: 4589425975918329856
+      type: {class: OnNpcDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        npc: 8
+        items: []
+    - rid: 4589425975918329857
+      type: {class: NearestBuildingTracker, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        trackerOffset: {x: 0, y: 0}
+        buildings:
+        - {fileID: 11400000, guid: 08dfddf57e948334f9853ce5a71a608c, type: 2}
+        globalFallback: 0
+        trackerName: Alesi

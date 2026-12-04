@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: StakingMyClaim_CraftSettlementResearch
+  m_EditorClassIdentifier:
+  questTitle:
+  questTaskPrefix:
+    text: "You've brought the different branches of knowledge together. Now let's turn them into something a settlement can build upon."
+  tasks:
+  - description:
+      text: "Craft 1 <style=highlight>(item=78117662)</style>."
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 9001000000000000010
+  questTaskSuffix:
+    text: "Use a <style=highlight>Scholar Station</style> to combine one of each of the five material researches with five <style=highlight>(item=1210004)</style>s."
+  tracker:
+    rid: 9001000000000000011
+  showAlternateDescriptionIfTrackerCantFindTarget: 1
+  alternateDescription:
+    text: "Find a Scholar Station in a Ruined Town or another settlement to combine your research."
+  Order: 0
+  <Collection>k__BackingField: Staking My Claim
+  references:
+    version: 2
+    RefIds:
+    - rid: 9001000000000000010
+      type: {class: OnActiveCraftProgress, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        recipe: {fileID: 11400000, guid: 71c23fc5a1ee44a47ba0a455684073d5, type: 2}
+        progressPercent: 1
+    - rid: 9001000000000000011
+      type: {class: NearestBuildingOfTypeTracker, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        trackerOffset: {x: 0, y: 0}
+        buildingType: {fileID: 11400000, guid: 6a2581b9efc33714db2266e7e61afb34, type: 2}
+        globalFallback: 0
+        trackerName:

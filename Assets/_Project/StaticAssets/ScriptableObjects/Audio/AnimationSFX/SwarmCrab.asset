@@ -1,0 +1,186 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5227489752501d4b8e6f420833c5f33, type: 3}
+  m_Name: SwarmCrab
+  m_EditorClassIdentifier: 
+  Entity: {fileID: 8736678890555942877, guid: 8c2e985ae8903e14dab00115837ee450, type: 3}
+  loopAudio:
+    LoopWhileAlive:
+      Event:
+        Guid:
+          Data1: 0
+          Data2: 0
+          Data3: 0
+          Data4: 0
+        Path: 
+      Params: []
+      ParamsEnabled: 0
+    LoopingClips: []
+    entity: {fileID: 11400000}
+  eventClips:
+    ClipAudioSets:
+    - ClipName: ATTACK LOW
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: Attack_Low
+        Audio:
+          Event:
+            Guid:
+              Data1: 650772399
+              Data2: 1301562464
+              Data3: 1273983413
+              Data4: -719164629
+            Path: event:/SFX/Animal/SwarmCrab/SFX_SwarmCrab_Attack_Low
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: DEATH
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: Death
+        Audio:
+          Event:
+            Guid:
+              Data1: -1986985256
+              Data2: 1264606989
+              Data3: -2135937135
+              Data4: -1092982552
+            Path: event:/SFX/Animal/SwarmCrab/SFX_SwarmCrab_Death
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: IDLE AWARE
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: WALK
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: RUN
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: WALK 90 R
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: WALK 90 L
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: WALK 180 L
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: WALK 180 R
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: JUMP END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: DOWN START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: DOWN END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: DOWN DOWN
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: JUMP UP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: DOWN2 SWIM END
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_Swim_Dive
+        Audio:
+          Event:
+            Guid:
+              Data1: 0
+              Data2: 0
+              Data3: 0
+              Data4: 0
+            Path: 
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: JUMP START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: STEPUP END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: STEPUP START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: STEPUP UP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: IDLE UNAWARE
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: IDLE UNAWARE INACTIVE
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: TAKEHIT
+      IsOrphan: 0
+      animEvents: []
+    entity: {fileID: 11400000}
+  footsteps:
+    entitySFX: {fileID: 11400000}
+    FootstepsEnabled: 1
+    FootstepAudio:
+      Event:
+        Guid:
+          Data1: -1266943653
+          Data2: 1299631828
+          Data3: 971571109
+          Data4: 1219685958
+        Path: event:/SFX/Animal/Coyote/SFX_Coyote_Footstep
+      Params:
+      - ParamName: RTPC_Material
+        Provider:
+          rid: 6328925306926137367
+        ParamType: 1
+      - ParamName: RTPC_Animal_Velocity
+        Provider:
+          rid: 6328925306926137368
+        ParamType: 0
+      ParamsEnabled: 1
+  Initialized: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 6328925306926137367
+      type: {class: GroundMaterial, ns: BitCraft.Audio.Params, asm: Assembly-CSharp}
+      data:
+        ParamName: RTPC_Material
+        ParamType: 1
+        tickInterval: 0.5
+    - rid: 6328925306926137368
+      type: {class: Velocity, ns: BitCraft.Audio.Params, asm: Assembly-CSharp}
+      data:
+        ParamName: RTPC_Animal_Velocity
+        ParamType: 0
+        tickInterval: 0
+        normalizer:
+          NormalizationType: 1
+          LinearMin: 0
+          LinearMax: 30
+          Curve:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4

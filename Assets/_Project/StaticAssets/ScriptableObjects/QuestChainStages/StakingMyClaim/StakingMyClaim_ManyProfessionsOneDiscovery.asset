@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: StakingMyClaim_ManyProfessionsOneDiscovery
+  m_EditorClassIdentifier:
+  <Title>k__BackingField:
+  description:
+    text: Listen to Wisp.
+  onboardingActions:
+  - rid: 9001000000000000002
+  - rid: 9001000000000000003
+  featuresToEnableWhenComplete:
+  Order: 0
+  <Collection>k__BackingField: Staking My Claim
+  references:
+    version: 2
+    RefIds:
+    - rid: 9001000000000000002
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 1
+        dialogueChain:
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: "A settlement needs knowledge from all sorts of professions. Gatherers find rare materials, crafters refine them, and Scholars turn what they've learned into research."
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: "You could learn to do all of that yourself, but that's quite a journey! Working with others lets everyone contribute what they do best."
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: "The <style=highlight>marketplace</style> can help too. Trade your own work for the materials or research you still need, or ask friends to help gather the pieces."
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: "For our first <style=highlight>(item=78117662)</style>, we'll need five different kinds of material research and <style=highlight>five</style> <style=highlight>(item=1210004)</style>s."
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: "If you write the material research yourself, each one uses an <b>extra</b> <style=highlight>(item=1210004)</style>. Keep five journals aside for the final craft!"
+    - rid: 9001000000000000003
+      type: {class: HideWisp, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:

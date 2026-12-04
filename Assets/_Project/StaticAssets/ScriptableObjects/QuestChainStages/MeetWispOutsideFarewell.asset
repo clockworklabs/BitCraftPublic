@@ -1,0 +1,106 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: MeetWispOutsideFarewell
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: 
+  description:
+    text: 
+  onboardingEvent:
+    rid: 9071026434508587008
+  onboardingActions:
+  - rid: 9071026574311817226
+  - rid: 9071026574311817227
+  - rid: 9071026574311817229
+  - rid: 9071026574311817230
+  - rid: 9071026574311817228
+  featuresToEnableWhenComplete: 
+  Order: 13
+  <Collection>k__BackingField: Temple/Quest10
+  references:
+    version: 2
+    RefIds:
+    - rid: 9071026434508587008
+      type: {class: OnQuestCompleted, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        quest: {fileID: 11400000, guid: 561b3f91a41492549a647fd6cd957702, type: 2}
+        quests: []
+    - rid: 9071026574311817226
+      type: {class: WaitForTime, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        time: 3
+    - rid: 9071026574311817227
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 1
+        dialogueChain:
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Boo!
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Bet you thought I'd run from this Temple, huh?
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: I know better than to worry about you so much.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: ...
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: You've really grown huh? You seem...different from before.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: More sure of yourself.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: I'm proud of how far you've come, it has been truly wonderous seeing
+              you grow and learn.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: I don't think there's much more I can help you with, and there
+              are others that need me too.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: I'll come right back if I find anything else that's interesting,
+              alright?
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: So I think that although this is farewell, it's never truly goodbye.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: I'll be cheering you on!
+    - rid: 9071026574311817228
+      type: {class: HideWisp, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9071026574311817229
+      type: {class: WorldspaceWispDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        duration: 4
+        dialogue:
+          text: Take care of yourself {HighlightedUsername}...
+    - rid: 9071026574311817230
+      type: {class: WaitForTime, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        time: 4

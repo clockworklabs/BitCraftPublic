@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: PebblesExplination
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: 
+  description:
+    text: Learn about Pebbles and Gems
+  onboardingActions:
+  - rid: 9058358008033050630
+  - rid: 9058358008033050631
+  featuresToEnableWhenComplete: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 9058358008033050630
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9058358008033050631
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: I could hear your return, with all those pebbles rattling in your
+              pockets!
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: 'I must ask, perhaps you managed to obtain a <style=highlight>{CargoName(4000)}</style>?
+              Maybe you noticed you could turn those pebbles into <style=highlight>Gem
+              Fragments</style>? '
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: Those gems can be used to obtain <style=highlight>Rings</style>!
+              Very useful if you're looking to increase your work speed. Efficiency
+              pays off in the long run, after all!
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: Ah, but that all is tangential. Bricks! Right, to make bricks we'll
+              first need to make an <style=highlight>{ItemName(2044934693)}</style>
+              out of <style=highlight>{ItemName(894623392)}</style>.
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: Dig up some <style=highlight>(item=1130003)</style>s and combine
+              them with your <style=highlight>(item=1030001)</style> to make
+              <style=highlight>(item=894623392)</style>.
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: Once you have the {ItemName(2044934693)}s, throw them in the <style=highlight>kiln</style>
+              to get those bricks ready!
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: I'll have the deed and furniture plans ready for your return.

@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: RumbaghExplainsSettlements
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: Rumbagh
+  description:
+    text: 
+  onboardingEvent:
+    rid: 4589425564509536256
+  <HintPopup>k__BackingField:
+    waitForClose: 1
+    windowTitle: 
+    text:
+      text: 
+    spriteAddress: 
+  onboardingActions:
+  - rid: 4589425564509536261
+  - rid: 9071026618071515143
+  featuresToEnableWhenComplete: 
+  Order: 28
+  <Collection>k__BackingField: Intro/Town Tour
+  references:
+    version: 2
+    RefIds:
+    - rid: 4589425564509536256
+      type: {class: OnQuestCompleted, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        quest: {fileID: 11400000, guid: dad454cfb039f03428bddd1d8f2285e6, type: 2}
+        quests: []
+    - rid: 4589425564509536261
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9071026618071515143
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: Hello again, little one. Your eyes linger on this aeon-marked world.
+              Have you come to learn more of this place?
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: Back in my day, the world was thriving with bustling <style=highlight>Settlements</style>.
+              It was a place where folk not so unlike yourself once called it home.
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: Perhaps you could help bring this land back to its former glory?
+              Hmm, I wonder...
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: "Alas, I\u2019m too entangled in the endless pursuit of knowledge
+              to assist. But, I could share a few breadcrumbs of wisdom. Consider
+              it... a gift freely given."
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: If you purchase a <style=highlight>{ItemName(1686060207)}</style>,
+              you can start your own <style=highlight>Settlement</style> out in the
+              wilderness.
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: 'However, starting a <style=highlight>Settlement</style> and maintaining
+              it is a big responsibility, and you might need others to help you. '
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: Alternatively, you could <style=highlight>join another Settlement
+              and contribute</style> to its upkeep.
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: At some point you may find that the crafting stations and resources
+              in a Settlement too primitive for your needs. Should that arise, you
+              may need to seek out a more advanced Settlement.
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: That is all, come back if you need a <style=highlight>{ItemName(1686060207)}</style>.
+              Do forgive me, I have no time for idle chatter.

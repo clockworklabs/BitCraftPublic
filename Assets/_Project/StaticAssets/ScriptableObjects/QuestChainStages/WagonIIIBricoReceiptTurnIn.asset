@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: WagonIIIBricoReceiptTurnIn
+  m_EditorClassIdentifier: 
+  questTaskPrefix:
+    text: 
+  tasks:
+  - description:
+      text: Return the 15 {ItemName(990163647)}s and 150 {ItemName(604)}s to Brico.
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 1026890528064274443
+  questTaskSuffix:
+    text: 
+  tracker:
+    rid: 1026890528064274445
+  showAlternateDescriptionIfTrackerCantFindTarget: 0
+  alternateDescription:
+    text: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 1026890528064274443
+      type: {class: OnNpcDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        npc: 5
+        items:
+        - quantity: 15
+          type: 0
+          item: {fileID: 11400000, guid: baa55d5ee7b043a47a1523fc300e48a6, type: 2}
+          cargo: {fileID: 0}
+        - quantity: 150
+          type: 0
+          item: {fileID: 11400000, guid: 42ea6f2d010becb489d2eb4108f67651, type: 2}
+          cargo: {fileID: 0}
+    - rid: 1026890528064274445
+      type: {class: NearestBuildingTracker, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        trackerOffset: {x: 0, y: 0}
+        buildings:
+        - {fileID: 11400000, guid: 8551763affff3b84691586172f9a58fc, type: 2}
+        globalFallback: 0
+        trackerName: Brico

@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: DummyHit
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: 
+  description:
+    text: Listen to Ramparte
+  onboardingActions:
+  - rid: 5975189642147266560
+  - rid: 4589425659154268165
+  - rid: 9071026618071515143
+  featuresToEnableWhenComplete: 
+  Order: 28
+  <Collection>k__BackingField: Intro/Travelers/Slayer
+  references:
+    version: 2
+    RefIds:
+    - rid: 4589425659154268165
+      type: {class: CancelPlayerActions, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 5975189642147266560
+      type: {class: WaitForTime, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        time: 1
+    - rid: 9071026618071515143
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 7
+          speakerName: Ramparte
+          text:
+            text: How brave you are, attacking such a fearsome foe.
+        - npc: 7
+          speakerName: Ramparte
+          text:
+            text: But what's this? There's barely scratch, bah!
+        - npc: 7
+          speakerName: Ramparte
+          text:
+            text: Your usual attacks are not doing much, use a more powerful <style=highlight>ability</style>
+              instead. Your <style=highlight>Shortsword Strike</style> will do.
+        - npc: 7
+          speakerName: Ramparte
+          text:
+            text: Now, grip that hilt like it owes you hexcoins! Strike!

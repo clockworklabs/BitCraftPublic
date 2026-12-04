@@ -1,0 +1,109 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: ExplainScholar
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: 
+  description:
+    text: Now that you know the basics of social play, Rumbagh can teach you how
+      to get the materials needed for building a settlement.
+  onboardingActions:
+  - rid: 9058357947429552145
+  - rid: 9058357947429552146
+  featuresToEnableWhenComplete: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 9058357947429552145
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9058357947429552146
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: You've interrupted my thoughts for a second time...
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: I jest, I've been waiting for you. Do you wish to learn to make
+              potions? Practice your calligraphy? Perhaps... you still wish to make
+              a <style=highlight>Settlement</style> of your own?
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: "If you purchase a <style=highlight>{CargoName(833769059)}</style>,
+              you can start your own <style=highlight>Settlement</style> out in the
+              wilderness.\r"
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: Once founded, your <style=highlight>Settlement</style> can be
+              developed into either a <style=highlight>Homestead</style> or a
+              <style=highlight>Township</style>.
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: A <style=highlight>Township</style> lets you build more advanced
+              facilities and expand your settlement's size. Its upgrades and upkeep
+              are much more expensive, however.
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: I recommend having <style=highlight>at least five others</style>
+              to help you build and maintain a township. Even the finest plans need
+              enough hands to carry them out.
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: A <style=highlight>Homestead</style> lets you carve out a place
+              in the wilderness for yourself or a few friends to call your own.
+              Its upgrades are much more manageable on your own.
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: Homesteads cannot build all of a township's public facilities.
+              You can always visit the nearest township to use those public
+              facilities when you need them.
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: Whichever path you choose, your settlement will need a
+              <style=highlight>constant stream of supplies</style>, lest you let
+              it fall into decay.
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: If you would prefer to join an established community, consider
+              <style=highlight>joining another Settlement</style> and contributing
+              to its upkeep.
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: What I ask of you in return for a {CargoName(833769059)}? I seek
+              <style=highlight>{ItemName(78117662)}</style>, records containing the knowledge of
+              <style=highlight>Scholars</style>.
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: If I am to get what I seek, I suppose it would benefit me to teach
+              you the ways of a <style=highlight>Scholar</style>...
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: Go, gather some bark and make some <style=highlight>{ItemName(1210002)}</style>.
+              It will be impossible to take notes without anything to write on.

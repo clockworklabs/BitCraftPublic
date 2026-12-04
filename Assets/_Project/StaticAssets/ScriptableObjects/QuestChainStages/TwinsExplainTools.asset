@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: TwinsExplainTools
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: 
+  description:
+    text: The Twins explain tools.
+  onboardingActions:
+  - rid: 7988599823866527751
+  - rid: 7988599823866527752
+  featuresToEnableWhenComplete: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 7988599823866527751
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 7988599823866527752
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 3
+          speakerName: Varu
+          text:
+            text: Looking good! Nice work!
+        - npc: 3
+          speakerName: Varu
+          text:
+            text: If you ever want to show off a piece of equipment without replacing
+              your current gear, you can <style=highlight>add equipment to the vault.</style>
+        - npc: 3
+          speakerName: Varu
+          text:
+            text: Showing off your armor from the vault <b>won't give you any stat
+              increases,</b> you'll still use what you have equipped instead.
+        - npc: 3
+          speakerName: Varu
+          text:
+            text: If you ever want the armor back, use the <style=highlight>context
+              menu to convert it to a deed.</style> This will put the item back in
+              your inventory to equip again.
+        - npc: 3
+          speakerName: Laru
+          text:
+            text: Hey... Your tools...
+        - npc: 3
+          speakerName: Varu
+          text:
+            text: Oh! That's right, look at you, swinging around rocks tied to sticks.
+              It will be hard to make things quickly with such a dull edge!
+        - npc: 3
+          speakerName: Varu
+          text:
+            text: I'm used to having Laru taking care of my tools, but I guess you
+              need to be thinking about that yourself!

@@ -1,0 +1,167 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5227489752501d4b8e6f420833c5f33, type: 3}
+  m_Name: DeerFemale
+  m_EditorClassIdentifier: 
+  Entity: {fileID: 8339621453765478749, guid: 91acc2d4c6f9cea429dc3663cdc46e41, type: 3}
+  loopAudio:
+    LoopingClips: []
+    entity: {fileID: 11400000}
+  eventClips:
+    ClipAudioSets:
+    - ClipName: DAttackFrontLegs
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: VOX_Attack
+        Audio:
+          Event:
+            Guid:
+              Data1: 139465945
+              Data2: 1247832919
+              Data3: -1206604669
+              Data4: -1662045093
+            Path: event:/SFX/Animal/Deer/VOX_Deer_Attack
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+      - PlaysAudio: 1
+        Key: SFX_Swipe
+        Audio:
+          Event:
+            Guid:
+              Data1: -450245232
+              Data2: 1260725017
+              Data3: -1611426627
+              Data4: 944237245
+            Path: event:/SFX/Animal/Deer/VOX_Deer_Hoof_Swipe
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: DDeath Side
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: VOX_Death
+        Audio:
+          Event:
+            Guid:
+              Data1: 725223033
+              Data2: 1105948247
+              Data3: 797393598
+              Data4: 1632824551
+            Path: event:/SFX/Animal/Deer/VOX_Deer_Death
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+      - PlaysAudio: 1
+        Key: SFX_Death_Fall
+        Audio:
+          Event:
+            Guid:
+              Data1: -970352067
+              Data2: 1263593715
+              Data3: 72461755
+              Data4: -27232379
+            Path: event:/SFX/Animal/Deer/VOX_Deer_Death_Fall
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: DIdle 1
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: VOX_Idle
+        Audio:
+          Event:
+            Guid:
+              Data1: 201787564
+              Data2: 1239369152
+              Data3: -761722212
+              Data4: -936071322
+            Path: event:/SFX/Animal/Deer/VOX_Deer_Idle
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: DRun
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: DGetHit L
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: VOX_Hurt
+        Audio:
+          Event:
+            Guid:
+              Data1: -1639183390
+              Data2: 1148057210
+              Data3: -1182937435
+              Data4: 581879260
+            Path: event:/SFX/Animal/Deer/VOX_Deer_Pain
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    entity: {fileID: 11400000}
+  footsteps:
+    entitySFX: {fileID: 11400000}
+    FootstepsEnabled: 1
+    FootstepAudio:
+      Event:
+        Guid:
+          Data1: -899373830
+          Data2: 1177910556
+          Data3: -2066054510
+          Data4: -1936964375
+        Path: event:/SFX/Animal/Deer/SFX_Deer_Footstep
+      Params:
+      - ParamName: RTPC_Animal_Velocity
+        Provider:
+          rid: 6328925306926137351
+        ParamType: 0
+      - ParamName: RTPC_Material
+        Provider:
+          rid: 6328925306926137352
+        ParamType: 1
+      ParamsEnabled: 1
+  Initialized: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 6328925306926137351
+      type: {class: Velocity, ns: BitCraft.Audio.Params, asm: Assembly-CSharp}
+      data:
+        ParamName: RTPC_Animal_Velocity
+        ParamType: 0
+        tickInterval: 0
+        normalizer:
+          NormalizationType: 1
+          LinearMin: 0
+          LinearMax: 30
+          Curve:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+    - rid: 6328925306926137352
+      type: {class: GroundMaterial, ns: BitCraft.Audio.Params, asm: Assembly-CSharp}
+      data:
+        ParamName: RTPC_Material
+        ParamType: 1
+        tickInterval: 0.5

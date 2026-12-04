@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: AlesiExplainsEquousIISaddle
+  m_EditorClassIdentifier: 
+  description:
+    text: 
+  onboardingActions:
+  - rid: 4006562968665032704
+  - rid: 7239076906618562560
+  featuresToEnableWhenComplete: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 4006562968665032704
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 7239076906618562560
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: Hello again, little one. Your Equous looks strong and healthy.
+              You have cared for them well.
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: The bond between you has grown. A creature that trusts their rider
+              will often choose to carry more, provided the burden is fitted with
+              care.
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: I once saw a design for a pack saddle that spreads the weight across
+              the back instead of letting it pull in one place. It should let your
+              Equous carry more materials comfortably.
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: I can adapt your saddle, but I will need various materials to
+              complete the alterations.
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: Gather those materials and bring them back to me, little one. We
+              will make something worthy of the trust your Equous has placed in you.

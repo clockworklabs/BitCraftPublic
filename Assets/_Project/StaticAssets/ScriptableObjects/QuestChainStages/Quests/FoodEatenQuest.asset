@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: FoodEatenQuest
+  m_EditorClassIdentifier: 
+  id: 1
+  <Collection>k__BackingField: Intro
+  Order: 1
+  questTitle: Eat some Food
+  tasks:
+  - description:
+      text: 'Eat a <b>{ItemName(1170001)}</b>
+
+
+        Do this by opening your <style=icon-2>!</style>
+        Inventory and <style=icon-2>z</style> clicking the food'
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 5372843338145202176
+  tracker:
+    rid: -2
+  showAlternateDescriptionIfTrackerCantFindTarget: 0
+  alternateDescription:
+    text: 
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 5372843338145202176
+      type: {class: OnFoodEaten, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        food: {fileID: 11400000, guid: 684504ae8a4f99d4893cc191e3d02671, type: 2}

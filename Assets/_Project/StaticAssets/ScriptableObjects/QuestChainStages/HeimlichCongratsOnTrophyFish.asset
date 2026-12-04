@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: HeimlichCongratsOnTrophyFish
+  m_EditorClassIdentifier: 
+  description:
+    text: 
+  onboardingActions:
+  - rid: 8277883381653438473
+  featuresToEnableWhenComplete: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 8277883381653438473
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 2
+          speakerName: Heimlich
+          text:
+            text: Woah! I've never seen such a large fish!
+        - npc: 2
+          speakerName: Heimlich
+          text:
+            text: You're telling me it's the fish from Svim's story? Impressive that
+              you managed to catch it! You must have become quite a skilled fisherman.
+        - npc: 2
+          speakerName: Heimlich
+          text:
+            text: Here, take my old fishing line. I kept snapping my lines, so Varu
+              made me a stronger one... though I never put it to use. May it serve
+              you well!

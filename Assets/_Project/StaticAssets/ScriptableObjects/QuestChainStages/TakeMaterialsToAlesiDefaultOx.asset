@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: TakeMaterialsToAlesiDefaultOx
+  m_EditorClassIdentifier: 
+  questTitle: Rough Logs
+  questTaskPrefix:
+    text: 
+  tasks:
+  - description:
+      text: 'Return to Alesi with the following materials:
+
+        100 <style=highlight>(item=6070004)</style>
+
+        50
+        <style=highlight>(item=6090002)</style>
+
+        25 <style=highlight>(item=6090004)</style>
+
+        10
+        <style=highlight>(item=135908215)</style>
+
+        30,000 <style=highlight>(item=1)</style>'
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 5372268990108532739
+  questTaskSuffix:
+    text: 
+  tracker:
+    rid: 5372268990108532738
+  showAlternateDescriptionIfTrackerCantFindTarget: 0
+  alternateDescription:
+    text: 
+  Order: 14
+  <Collection>k__BackingField: Intro/Cart
+  references:
+    version: 2
+    RefIds:
+    - rid: 5372268990108532738
+      type: {class: NearestBuildingTracker, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        trackerOffset: {x: 0, y: 0}
+        buildings:
+        - {fileID: 11400000, guid: 08dfddf57e948334f9853ce5a71a608c, type: 2}
+        globalFallback: 0
+        trackerName: Alesi
+    - rid: 5372268990108532739
+      type: {class: OnNpcDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        npc: 8
+        items:
+        - quantity: 100
+          type: 0
+          item: {fileID: 11400000, guid: c7455bd620e49774cb03374222b54511, type: 2}
+          cargo: {fileID: 0}
+        - quantity: 50
+          type: 0
+          item: {fileID: 11400000, guid: 4838d11182daaad4bbbbd3b30e0ac47e, type: 2}
+          cargo: {fileID: 0}
+        - quantity: 25
+          type: 0
+          item: {fileID: 11400000, guid: b2864e2fff83a4943bcc1cb4f625ad35, type: 2}
+          cargo: {fileID: 0}
+        - quantity: 10
+          type: 0
+          item: {fileID: 11400000, guid: b57ad2bb62a943e47b2422e1d48f77f1, type: 2}
+          cargo: {fileID: 0}
+        - quantity: 30000
+          type: 0
+          item: {fileID: 11400000, guid: 79cce985f2dbc0f48bdec4f01d778c85, type: 2}
+          cargo: {fileID: 0}

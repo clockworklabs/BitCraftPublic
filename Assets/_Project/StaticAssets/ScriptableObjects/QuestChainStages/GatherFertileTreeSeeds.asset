@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: GatherFertileTreeSeeds
+  m_EditorClassIdentifier: 
+  questTaskPrefix:
+    text: When striking a tier 1 tree, there is a chance for a <style=highlight>basic
+      fertile tree seed</style> to appear on the ground. Interact with it to collect
+      the seed.
+  tasks:
+  - description:
+      text: Gather 5 <style=highlight>(item=1778601217)</style>
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 8277883880562753542
+  questTaskSuffix:
+    text: 
+  tracker:
+    rid: -2
+  showAlternateDescriptionIfTrackerCantFindTarget: 0
+  alternateDescription:
+    text: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 8277883880562753542
+      type: {class: OnItemInInventory, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        items:
+        - count: 5
+          item: {fileID: 11400000, guid: a1a75f5a16c255d4d8b9d77ef18e0929, type: 2}

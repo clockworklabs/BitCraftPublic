@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: TalkToTheTwinsBugMask
+  m_EditorClassIdentifier: 
+  questTaskPrefix:
+    text: 
+  tasks:
+  - description:
+      text: Speak to Laru & Varu
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 9058357857065107475
+  questTaskSuffix:
+    text: 
+  tracker:
+    rid: 9058357857065107474
+  showAlternateDescriptionIfTrackerCantFindTarget: 1
+  alternateDescription:
+    text: Find and speak to the twins
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 9058357857065107474
+      type: {class: NearestBuildingTracker, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        trackerOffset: {x: 0, y: 0}
+        buildings:
+        - {fileID: 11400000, guid: b1be19e88df1159499954224fcbd2487, type: 2}
+        globalFallback: 0
+        trackerName: Twins
+    - rid: 9058357857065107475
+      type: {class: OnNpcDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        npc: 3
+        items: []

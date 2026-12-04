@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: BringMaterialsToSvimClipperIII
+  m_EditorClassIdentifier: 
+  questTaskPrefix:
+    text: Svim needs materials to complete your ship upgrade.
+  tasks:
+  - description:
+      text: "Collect the Following Materials and deliver them to Svim: \n25 <style=highlight>(cargo=884292413)</style>\n100
+        <style=highlight>(item=701069699)</style>\n100 <style=highlight>(item=448297337)</style>\n500
+        <style=highlight>(item=1763886534)</style>\n20,000 <style=highlight>(item=1)</style>"
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 3939718513846910976
+  questTaskSuffix:
+    text: 
+  tracker:
+    rid: 3939718464995590144
+  showAlternateDescriptionIfTrackerCantFindTarget: 0
+  alternateDescription:
+    text: Find a town with a cooking station.
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 3939718464995590144
+      type: {class: NearestBuildingTracker, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        trackerOffset: {x: 0, y: 0}
+        buildings:
+        - {fileID: 11400000, guid: 459551394d428e34ea06a6784bdac92d, type: 2}
+        globalFallback: 1
+        trackerName: 
+    - rid: 3939718513846910976
+      type: {class: OnNpcDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        npc: 6
+        items:
+        - quantity: 25
+          type: 1
+          item: {fileID: 11400000, guid: 123eebe5a5bde564cb0e60193411bd2e, type: 2}
+          cargo: {fileID: 11400000, guid: 3bbc3030f842b904c95c851f6ffddb6f, type: 2}
+        - quantity: 100
+          type: 0
+          item: {fileID: 11400000, guid: 8ff02c8eeacfab846b47899ea1fe8aa8, type: 2}
+          cargo: {fileID: 0}
+        - quantity: 100
+          type: 0
+          item: {fileID: 11400000, guid: 7197755d02dfa06429846679373dbd1a, type: 2}
+          cargo: {fileID: 0}
+        - quantity: 500
+          type: 0
+          item: {fileID: 11400000, guid: 30210889510f77046a568a830b355f88, type: 2}
+          cargo: {fileID: 0}
+        - quantity: 20000
+          type: 0
+          item: {fileID: 11400000, guid: 79cce985f2dbc0f48bdec4f01d778c85, type: 2}
+          cargo: {fileID: 0}

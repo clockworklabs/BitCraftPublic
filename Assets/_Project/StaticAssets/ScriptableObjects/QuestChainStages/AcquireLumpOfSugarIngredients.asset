@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: AcquireLumpOfSugarIngredients
+  m_EditorClassIdentifier: 
+  questTitle: Prepare a Sweet Offering
+  questTaskPrefix:
+    text: A <style=highlight>(item=1012948676)</style> will make a useful treat for
+      a wary Equous.
+  tasks:
+  - description:
+      text: Acquire 5 <style=highlight>(item=253606511)</style>.
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 4617000000000000021
+  questTaskSuffix:
+    text: <style=highlight>(item=253606511)</style> can be crafted from <style=highlight>(item=11012)</style>
+      or <style=highlight>(item=1225123841)</style>, or traded for from another player.
+  tracker:
+    rid: -2
+  showAlternateDescriptionIfTrackerCantFindTarget: 0
+  alternateDescription:
+    text: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 4617000000000000021
+      type: {class: OnItemInInventory, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        items:
+        - count: 5
+          item: {fileID: 11400000, guid: 3c0632b8a59fb37409fd4e00e7669eb8, type: 2}

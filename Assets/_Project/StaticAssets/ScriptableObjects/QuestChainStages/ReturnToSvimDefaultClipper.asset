@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: ReturnToSvimDefaultClipper
+  m_EditorClassIdentifier: 
+  questTitle: Svim
+  questTaskPrefix:
+    text: 
+  tasks:
+  - description:
+      text: Return to Svim with 30,000 Hex Coins and 50 Sail Cloth
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 4589425975918329856
+  questTaskSuffix:
+    text: 
+  tracker:
+    rid: 4589425975918329857
+  showAlternateDescriptionIfTrackerCantFindTarget: 1
+  alternateDescription:
+    text: Return to Svim
+  Order: 26
+  <Collection>k__BackingField: Intro/Town Tour/RuinedTownPortion
+  references:
+    version: 2
+    RefIds:
+    - rid: 4589425975918329856
+      type: {class: OnNpcDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        npc: 6
+        items:
+        - quantity: 30000
+          type: 0
+          item: {fileID: 11400000, guid: 79cce985f2dbc0f48bdec4f01d778c85, type: 2}
+          cargo: {fileID: 0}
+        - quantity: 50
+          type: 0
+          item: {fileID: 11400000, guid: 0698f9bda4a7da84ca95f529858c26d2, type: 2}
+          cargo: {fileID: 0}
+    - rid: 4589425975918329857
+      type: {class: NearestBuildingTracker, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        trackerOffset: {x: 0, y: 0}
+        buildings:
+        - {fileID: 11400000, guid: 459551394d428e34ea06a6784bdac92d, type: 2}
+        globalFallback: 0
+        trackerName: Svim

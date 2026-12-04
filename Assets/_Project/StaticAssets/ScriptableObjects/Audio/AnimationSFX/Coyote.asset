@@ -1,0 +1,173 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5227489752501d4b8e6f420833c5f33, type: 3}
+  m_Name: Coyote
+  m_EditorClassIdentifier: 
+  Entity: {fileID: 5749897139150676758, guid: 4c8ea44519977b647bf535a009300da4, type: 3}
+  loopAudio:
+    LoopingClips: []
+    entity: {fileID: 11400000}
+  eventClips:
+    ClipAudioSets:
+    - ClipName: C_Death1
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: VOX_Death
+        Audio:
+          Event:
+            Guid:
+              Data1: 63163531
+              Data2: 1213944182
+              Data3: 2055284369
+              Data4: 988444793
+            Path: event:/SFX/Animal/Coyote/VOX_Coyote_Death
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.08121485
+      - PlaysAudio: 1
+        Key: SFX_Death_Fall
+        Audio:
+          Event:
+            Guid:
+              Data1: 385097681
+              Data2: 1153085897
+              Data3: 281706670
+              Data4: -1664228916
+            Path: event:/SFX/Animal/Coyote/VOX_Coyote_Death_Fall
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.66094226
+    - ClipName: C_Attack_Bite_Left
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: VOX_Attack
+        Audio:
+          Event:
+            Guid:
+              Data1: 987460988
+              Data2: 1245400307
+              Data3: 781854124
+              Data4: 481660222
+            Path: event:/SFX/Animal/Coyote/VOX_Coyote_Attack
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.075709775
+      - PlaysAudio: 1
+        Key: SFX_Attack_Bite
+        Audio:
+          Event:
+            Guid:
+              Data1: -62158648
+              Data2: 1268426337
+              Data3: 1071711888
+              Data4: 850496838
+            Path: event:/SFX/Animal/Coyote/SFX_Coyote_Bite_Swipe
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.29968455
+    - ClipName: C_Run
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: C_Trot
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: C_Idle01
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: VOX_Idle
+        Audio:
+          Event:
+            Guid:
+              Data1: -984673203
+              Data2: 1106449222
+              Data3: -2094269285
+              Data4: -1562042204
+            Path: event:/SFX/Animal/Coyote/VOX_Coyote_Idle
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.041009463
+    - ClipName: C_Damaged_Left
+      IsOrphan: 1
+      animEvents:
+      - PlaysAudio: 1
+        Key: VOX_Hurt
+        Audio:
+          Event:
+            Guid:
+              Data1: 3031788
+              Data2: 1255064548
+              Data3: 1829974424
+              Data4: -1501261873
+            Path: event:/SFX/Animal/Coyote/VOX_Coyote_Pain
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: C_Damaged_Left_Mask
+      IsOrphan: 0
+      animEvents: []
+    entity: {fileID: 11400000}
+  footsteps:
+    entitySFX: {fileID: 11400000}
+    FootstepsEnabled: 1
+    FootstepAudio:
+      Event:
+        Guid:
+          Data1: -1266943653
+          Data2: 1299631828
+          Data3: 971571109
+          Data4: 1219685958
+        Path: event:/SFX/Animal/Coyote/SFX_Coyote_Footstep
+      Params:
+      - ParamName: RTPC_Material
+        Provider:
+          rid: 6328925306926137367
+        ParamType: 1
+      - ParamName: RTPC_Animal_Velocity
+        Provider:
+          rid: 6328925306926137368
+        ParamType: 0
+      ParamsEnabled: 1
+  Initialized: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 6328925306926137367
+      type: {class: GroundMaterial, ns: BitCraft.Audio.Params, asm: Assembly-CSharp}
+      data:
+        ParamName: RTPC_Material
+        ParamType: 1
+        tickInterval: 0.5
+    - rid: 6328925306926137368
+      type: {class: Velocity, ns: BitCraft.Audio.Params, asm: Assembly-CSharp}
+      data:
+        ParamName: RTPC_Animal_Velocity
+        ParamType: 0
+        tickInterval: 0
+        normalizer:
+          NormalizationType: 1
+          LinearMin: 0
+          LinearMax: 30
+          Curve:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4

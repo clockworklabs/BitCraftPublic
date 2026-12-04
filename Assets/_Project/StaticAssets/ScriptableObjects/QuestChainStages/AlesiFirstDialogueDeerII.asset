@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: AlesiFirstDialogueDeerII
+  m_EditorClassIdentifier: 
+  description:
+    text: 
+  onboardingActions:
+  - rid: 4589425564509536261
+  - rid: 9071026618071515143
+  - rid: 3900509934708850688
+  featuresToEnableWhenComplete: 
+  Order: 31
+  <Collection>k__BackingField: Intro/Town Tour
+  references:
+    version: 2
+    RefIds:
+    - rid: 3900509934708850688
+      type: {class: GrantStageReward, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        reward: {fileID: 11400000, guid: 3ba0378d303a83e458c7774aadf30e19, type: 2}
+    - rid: 4589425564509536261
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9071026618071515143
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: Ah, you're interested in training your Cervus? Perhaps we could
+              work something out?
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: Soon, I'll be hosting a feast for some traveling Automata that
+              are coming to the area for a great hunt. While I would prefer all the
+              animals in the area live, their populations are growing out of control.
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: If you prepare the feast for the great hunt, I will train your
+              Cervus. Deal?
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: Excellent, we'll need meat from both Sagi Birds and Jakyls as well
+              as some special spices from Heimlich. Craft the feast at Heimlich's
+              Cooking Workstation then return it to me.

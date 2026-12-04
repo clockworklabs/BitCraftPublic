@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: GatherMaterialsforHeimlichLevel100CookingExpQuest
+  m_EditorClassIdentifier: 
+  questTaskPrefix:
+    text: 
+  tasks:
+  - description:
+      text: 'Heimlich has need of some cooking materials, bring him the following:
+
+        70
+        <style=highlight>(item=728096566)</style>
+
+        120 <style=highlight>(item=699985609)</style>
+
+        120
+        <style=highlight>(item=51716987)</style>'
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 9071026411296784391
+  questTaskSuffix:
+    text: 
+  tracker:
+    rid: 5372269013386919937
+  showAlternateDescriptionIfTrackerCantFindTarget: 0
+  alternateDescription:
+    text: 
+  Order: 4
+  <Collection>k__BackingField: Temple
+  references:
+    version: 2
+    RefIds:
+    - rid: 5372269013386919937
+      type: {class: NearestBuildingTracker, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        trackerOffset: {x: 0, y: 0}
+        buildings:
+        - {fileID: 11400000, guid: be0aaa852f51be04182d1b7d1c5eef22, type: 2}
+        globalFallback: 0
+        trackerName: Heimlich
+    - rid: 9071026411296784391
+      type: {class: OnNpcDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        npc: 2
+        items:
+        - quantity: 70
+          type: 0
+          item: {fileID: 11400000, guid: 6bf29936e6d98614eb3072dcfec3b1da, type: 2}
+          cargo: {fileID: 0}
+        - quantity: 120
+          type: 0
+          item: {fileID: 11400000, guid: 51f7e07854d202e48884aa45b7f2c895, type: 2}
+          cargo: {fileID: 0}
+        - quantity: 120
+          type: 0
+          item: {fileID: 11400000, guid: ada3a2f79f58df843af639d8ee1fdd35, type: 2}
+          cargo: {fileID: 0}

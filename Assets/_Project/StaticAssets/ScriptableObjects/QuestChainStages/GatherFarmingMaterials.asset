@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: GatherFarmingMaterials
+  m_EditorClassIdentifier: 
+  questTaskPrefix:
+    text: "Five seeds will give you one Wild Wispweave plant to tend, and the berries can be made into fertilizer."
+  tasks:
+  - description:
+      text: "Acquire 5 <style=highlight>(item=1100014)</style> from a <style=highlight>(res=2)</style>."
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 710002
+  - description:
+      text: "Acquire 6 <style=highlight>(item=1130004)</style>."
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 710003
+  questTaskSuffix:
+    text: "Use the Compendium to track bushes and berry resources. Deploy your cart when gathering bush cargo; save it for making thread at the loom."
+  tracker:
+    rid: -2
+  showAlternateDescriptionIfTrackerCantFindTarget: 0
+  alternateDescription:
+    text:
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 710002
+      type: {class: OnItemInInventory, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        items:
+        - count: 5
+          item: {fileID: 11400000, guid: 4032120e0842e2c4098829084a162d50, type: 2}
+    - rid: 710003
+      type: {class: OnItemInInventory, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        items:
+        - count: 6
+          item: {fileID: 11400000, guid: 6d30449cc59d5524c9d195577ebe5609, type: 2}

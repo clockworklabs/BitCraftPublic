@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: JakylPuppyTrainingAlesiSecondDialog
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: 
+  description:
+    text: 
+  onboardingActions:
+  - rid: 9071026552238505985
+  - rid: 9071026552238505986
+  - rid: 3194981058072543235
+  featuresToEnableWhenComplete: 
+  Order: 6
+  <Collection>k__BackingField: Temple/Quest6
+  references:
+    version: 2
+    RefIds:
+    - rid: 3194981058072543235
+      type: {class: GrantStageReward, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        reward: {fileID: 11400000, guid: 341c7c011e1efff48bdc9489c2b955aa, type: 2}
+    - rid: 9071026552238505985
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9071026552238505986
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 8
+          speakerName: Tamer
+          text:
+            text: Ah yes, those are definitely the teeth marks of a Jakyl Puppy.
+              There was no other sign of the puppy at the Den?
+        - npc: 8
+          speakerName: Tamer
+          text:
+            text: Well, that adds some urgency then. Jakyl Puppies can't survive
+              in the wild by themselves. I'll attune this gnawed bone to an ancient
+              tracker. You'll be able to use this to prospect the location of the
+              Jakyl Puppy. Every use of this tracking ability will consume a Jakyl
+              Fur.
+        - npc: 8
+          speakerName: Tamer
+          text:
+            text: 'Hurry along now, the Jakyl Puppy probably won''t survive long
+              alone in the wild. '

@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: GatherMaterialsForHeimlichLevel80CookingExpQuest
+  m_EditorClassIdentifier: 
+  description:
+    text: 
+  onboardingActions:
+  - rid: 4589425564509536261
+  - rid: 9071026618071515143
+  featuresToEnableWhenComplete: 
+  Order: 27
+  <Collection>k__BackingField: Intro/Travelers/Heimlich
+  references:
+    version: 2
+    RefIds:
+    - rid: 4589425564509536261
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9071026618071515143
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 2
+          speakerName: Heimlich
+          text:
+            text: Hello again! Unfortunately my stores of ingredients have once again
+              run low. Are you able to help me restock?
+        - npc: 2
+          speakerName: Heimlich
+          text:
+            text: I'm in need of Dough, Berries and Starbulbs if you're able to help!

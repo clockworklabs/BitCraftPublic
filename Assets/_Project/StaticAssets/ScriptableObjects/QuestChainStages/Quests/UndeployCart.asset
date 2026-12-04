@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: UndeployCart
+  m_EditorClassIdentifier: 
+  questTitle: Wheels of Fortune
+  questTaskPrefix:
+    text: Wisp wants to show you how to use the cart.
+  tasks:
+  - description:
+      text: "Collect your Cart to your vault\n\nYou can <b>Shift</b> + <style=inline-icon-2>\x91</style><b>Open
+        the Context Menu</b> on the cart to collect it. In case you lose it, you
+        can press <style=icon-2>'</style> to <b>Open your Vault</b> and recover it
+        from anywhere in the world.\n\nAlternatively, press Shift + V to quick-store
+        it."
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 9071026618071515145
+  questTaskSuffix:
+    text: 
+  tracker:
+    rid: -2
+  showAlternateDescriptionIfTrackerCantFindTarget: 0
+  alternateDescription:
+    text: 
+  Order: 19
+  <Collection>k__BackingField: Intro/Cart
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 9071026618071515145
+      type: {class: OnCollectibleDeactivated, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        collectible: {fileID: 11400000, guid: 271b6fdf5c40a1c418e0f525aac2fc0f, type: 2}

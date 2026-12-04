@@ -1,0 +1,87 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: AskRumbaghAboutTemples
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: 
+  description:
+    text: 
+  onboardingEvent:
+    rid: 9071026434508587008
+  onboardingActions:
+  - rid: 9071026552238505985
+  - rid: 9071026552238505986
+  featuresToEnableWhenComplete: 
+  Order: 6
+  <Collection>k__BackingField: Temple/Quest6
+  references:
+    version: 2
+    RefIds:
+    - rid: 9071026434508587008
+      type: {class: OnQuestCompleted, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        quest: {fileID: 11400000, guid: afc411e41cc33fd459bee8820d7d2032, type: 2}
+        quests: []
+    - rid: 9071026552238505985
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9071026552238505986
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: Wisp, yes...a touch over-protective, wouldn't you say?
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: Pay him no mind. He believes he's doing what's right. And in
+              fairness, his directive wouldn't allow him to encourage you toward
+              peril.
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: ...Forget I mentioned that.
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: Now then - where was I?
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: Ah, yes. These Temples - true marvels of design. Crafted to challenge
+              and reward explorers like yourself.
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: And as it happens, I have uncovered some rather compelling information
+              on the next one...
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: Available, of course, at a discounted rate.
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: ...
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: Ah - don't tell me you expected it to be free?
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: Even Brico demands his due for stone and timber. And yet, some
+              still expect wisdom to come without weight. Curious.

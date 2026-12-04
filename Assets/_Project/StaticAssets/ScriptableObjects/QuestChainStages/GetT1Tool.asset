@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: GetT1Tool
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: 
+  description:
+    text: 
+  onboardingActions:
+  - rid: 9071026618071515143
+  - rid: 9071026618071515148
+  featuresToEnableWhenComplete: 
+  Order: 27
+  <Collection>k__BackingField: Intro/Equipment
+  references:
+    version: 2
+    RefIds:
+    - rid: 9071026618071515143
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 1
+        dialogueChain:
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Amazing! You've created an entire set of gear from the materials
+              all around us. I'm sure Ramparte would be proud!
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: The armor you have on is made of <style=highlight>Ferralith</style>,
+              but your tools are made of <style=highlight>Flint</style>.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Perhaps it is time to upgrade your tools to match?
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: When you're ready, you should venture out in search of some to
+              craft the next tier of tools. They're better than Flint tools in every
+              way!
+    - rid: 9071026618071515148
+      type: {class: HideWisp, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 

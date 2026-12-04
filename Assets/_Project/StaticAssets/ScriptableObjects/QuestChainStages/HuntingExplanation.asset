@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: HuntingExplanation
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: 
+  description:
+    text: Alesi must explain a recent bird problem.
+  onboardingActions:
+  - rid: 9058357857065107464
+  - rid: 9058357857065107465
+  featuresToEnableWhenComplete: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 9058357857065107464
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9058357857065107465
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: Another ember, drawn to the ruins. I see you've come seeking...
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: But tell me - do you come to take, or to tend?
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: I am Alesi, the keeper of this temple. Once, it was a cradle for
+              minds greater than yours or mine.
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: But now, it sleeps... and I guard its dreams.
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: 'I have tasks - small tasks - that require hands not bound to stone
+              or root. '
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: The seeds... they are lonely. Picked apart by birds, the plants
+              grow further apart.
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: I do not advocate for harm, but the <style=highlight>Sagi Birds</style>
+              have grown too plenty.
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: Take your <style=highlight>bow</style>, and bring me a {ItemName(1080001)}
+              to prove the deed done.

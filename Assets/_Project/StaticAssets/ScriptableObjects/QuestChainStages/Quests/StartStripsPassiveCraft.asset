@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: StartStripsPassiveCraft
+  m_EditorClassIdentifier: 
+  questTitle: Passive Crafting
+  questTaskPrefix:
+    text: Brico has asked you to make a <style=highlight>Cart</style> in order to
+      carry large amounts of <b>Cargo</b>
+  tasks:
+  - description:
+      text: Use all your <style=highlight>(item=1090008)</style> to create <style=highlight>(item=1464553255)</style>
+        at the nearby Loom.
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 9071026592193183788
+  questTaskSuffix:
+    text: 
+  tracker:
+    rid: 9071026592193183787
+  showAlternateDescriptionIfTrackerCantFindTarget: 0
+  alternateDescription:
+    text: 
+  Order: 12
+  <Collection>k__BackingField: Intro/Cart
+  references:
+    version: 2
+    RefIds:
+    - rid: 9071026592193183787
+      type: {class: NearestBuildingOfTypeTracker, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        trackerOffset: {x: 0, y: 0}
+        buildingType: {fileID: 11400000, guid: c7959e88a3f751f41b7c0af3a96c3b65, type: 2}
+        globalFallback: 1
+        trackerName: 
+    - rid: 9071026592193183788
+      type: {class: OnPassiveCraftStarted, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        recipe: {fileID: 11400000, guid: 9359e68c692df214a9e503d698b6286d, type: 2}

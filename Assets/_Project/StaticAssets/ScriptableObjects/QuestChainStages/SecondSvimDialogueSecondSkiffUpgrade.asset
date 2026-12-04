@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: SecondSvimDialogueSecondSkiffUpgrade
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: 
+  description:
+    text: 
+  onboardingActions:
+  - rid: 9071026552238505985
+  - rid: 9071026552238505986
+  - rid: 3194981341325426688
+  featuresToEnableWhenComplete: 
+  Order: 6
+  <Collection>k__BackingField: Temple/Quest6
+  references:
+    version: 2
+    RefIds:
+    - rid: 3194981341325426688
+      type: {class: GrantStageReward, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        reward: {fileID: 11400000, guid: 28f04e7e00f3b524fbbf55ad55d481d3, type: 2}
+    - rid: 9071026552238505985
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9071026552238505986
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: Ah, thank you! Don't worry, this device is worth every coin.
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: 'The cargo holds will be out in the ocean. Use your new prospecting
+              ability to track one down. '
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: The Ancient Cargo Holds are likely to be in very bad shape but
+              you can at least use it as a blueprint to make one of your own. Bring
+              me a new Cargo Hold and I will use it to upgrade your skiff!

@@ -1,0 +1,170 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5227489752501d4b8e6f420833c5f33, type: 3}
+  m_Name: WolfAlpine
+  m_EditorClassIdentifier: 
+  Entity: {fileID: 5749897139150676758, guid: edb017298966f814c8fa203a0321233e, type: 3}
+  loopAudio:
+    LoopingClips: []
+    entity: {fileID: 11400000}
+  eventClips:
+    ClipAudioSets:
+    - ClipName: C_Death1
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: VOX_Death
+        Audio:
+          Event:
+            Guid:
+              Data1: 2088730362
+              Data2: 1330662051
+              Data3: 650803602
+              Data4: -2067925840
+            Path: event:/SFX/Animal/Wolf/VOX_Wolf_Death
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+      - PlaysAudio: 1
+        Key: SFX_Death_Fall
+        Audio:
+          Event:
+            Guid:
+              Data1: -1653649640
+              Data2: 1172124135
+              Data3: 1963709101
+              Data4: 1251501308
+            Path: event:/SFX/Animal/Wolf/VOX_Wolf_Death_Fall
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: C_Attack_Bite_Left
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: VOX_Attack
+        Audio:
+          Event:
+            Guid:
+              Data1: 1343482289
+              Data2: 1300564516
+              Data3: -195010630
+              Data4: 1487192009
+            Path: event:/SFX/Animal/Wolf/VOX_Wolf_Attack
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+      - PlaysAudio: 1
+        Key: SFX_Attack_Bite
+        Audio:
+          Event:
+            Guid:
+              Data1: 1667674632
+              Data2: 1077860642
+              Data3: -2050858340
+              Data4: 651750160
+            Path: event:/SFX/Animal/Wolf/SFX_Wolf_Bite_Swipe
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: C_Run
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: C_Trot
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: C_Idle01
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: VOX_Idle
+        Audio:
+          Event:
+            Guid:
+              Data1: -479046400
+              Data2: 1286827151
+              Data3: 637253304
+              Data4: 1143535653
+            Path: event:/SFX/Animal/Wolf/VOX_Wolf_Idle
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: C_Damaged_Left
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: VOX_Hurt
+        Audio:
+          Event:
+            Guid:
+              Data1: 406776674
+              Data2: 1252532146
+              Data3: 1104355208
+              Data4: -598370487
+            Path: event:/SFX/Animal/Wolf/VOX_Wolf_Pain
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    entity: {fileID: 11400000}
+  footsteps:
+    entitySFX: {fileID: 11400000}
+    FootstepsEnabled: 1
+    FootstepAudio:
+      Event:
+        Guid:
+          Data1: 17079850
+          Data2: 1089115111
+          Data3: -1515220838
+          Data4: -2000104958
+        Path: event:/SFX/Hero/SFX_Hero_Footstep
+      Params:
+      - ParamName: RTPC_Hero_Velocity
+        Provider:
+          rid: 6328925306926137365
+        ParamType: 0
+      - ParamName: RTPC_Material
+        Provider:
+          rid: 6328925306926137366
+        ParamType: 1
+      ParamsEnabled: 1
+  Initialized: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 6328925306926137365
+      type: {class: Velocity, ns: BitCraft.Audio.Params, asm: Assembly-CSharp}
+      data:
+        ParamName: RTPC_Hero_Velocity
+        ParamType: 0
+        tickInterval: 0
+        normalizer:
+          NormalizationType: 1
+          LinearMin: 0
+          LinearMax: 30
+          Curve:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+    - rid: 6328925306926137366
+      type: {class: GroundMaterial, ns: BitCraft.Audio.Params, asm: Assembly-CSharp}
+      data:
+        ParamName: RTPC_Material
+        ParamType: 1
+        tickInterval: 0.5

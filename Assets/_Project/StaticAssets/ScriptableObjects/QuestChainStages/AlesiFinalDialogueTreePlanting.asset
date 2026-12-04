@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: AlesiFinalDialogueTreePlanting
+  m_EditorClassIdentifier: 
+  description:
+    text: 
+  onboardingActions:
+  - rid: 8277883880562753545
+  - rid: 8277883880562753546
+  featuresToEnableWhenComplete: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 8277883880562753545
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 8277883880562753546
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: I see your thumb has become a little more green.
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: If you give the tree some time, it may grow into a mature tree.
+              Mature trees will grant you more rewards than you would otherwise recieve.
+              After all, nature rewards those with patience.
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: Likewise, if you do find any withered trees in the future, do try
+              to take care of them. Just like it did now, nature will reward you
+              for your kindness.

@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: StakingMyClaim_PlanningYourSettlement
+  m_EditorClassIdentifier:
+  <Title>k__BackingField:
+  description:
+    text: Listen to Wisp.
+  onboardingActions:
+  - rid: 9001000000000000016
+  - rid: 9001000000000000017
+  featuresToEnableWhenComplete:
+  Order: 0
+  <Collection>k__BackingField: Staking My Claim
+  references:
+    version: 2
+    RefIds:
+    - rid: 9001000000000000016
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 1
+        dialogueChain:
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: "You're part of a settlement now! Let's look at how its shared research can shape the future."
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: "The <style=highlight>Research</style> tree shows what the settlement has learned and what it can unlock next. The research items you make are ingredients for that progress."
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: "Once founded, a settlement can develop into a <style=highlight>Homestead</style> or a <style=highlight>Township</style>."
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: "A homestead is a place for yourself or a few friends. Its upgrades are more manageable on your own, but it cannot expand its land or build every advanced facility a township can."
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: "A township can expand and build more advanced facilities, but its upgrades and upkeep are much more expensive. It's best to have <style=highlight>at least five others</style> to help build and maintain one."
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: "A homestead can still be a lovely home! Remember, you can always visit a nearby township to use its crafting facilities."
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: "Let's open your settlement's <style=highlight>Research</style> and see what it has learned."
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: "If <style=highlight>Starter Claim</style> isn't already unlocked, research it to advance your settlement to <style=highlight>Tier 2</style>. Take your time looking around, then close the research screen when you're ready."
+    - rid: 9001000000000000017
+      type: {class: HideWisp, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:

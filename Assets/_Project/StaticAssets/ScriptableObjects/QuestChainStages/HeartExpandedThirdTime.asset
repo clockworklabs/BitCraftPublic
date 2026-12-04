@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: HeartExpandedThirdTime
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: 
+  description:
+    text: 
+  onboardingEvent:
+    rid: 9071026434508587008
+  onboardingActions:
+  - rid: 3720646636736872449
+  - rid: 9071026434508587009
+  featuresToEnableWhenComplete: 
+  Order: 7
+  <Collection>k__BackingField: Temple/Quest8
+  references:
+    version: 2
+    RefIds:
+    - rid: 3720646636736872449
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9071026434508587008
+      type: {class: OnQuestCompleted, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        quest: {fileID: 11400000, guid: 4c555c03a23d52b40a494d565d206b47, type: 2}
+        quests: []
+    - rid: 9071026434508587009
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: Now that's interesting upgrade to the heart my friend, a <style=highlight>{ItemName(4101)}</style>
+              that has a remarkably familiar design I see...
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: Almost as if it were lifted directly from a certain schematic in
+              my personal archives...
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: ...You wouldn't happen to know anything about one such schematic
+              that went missing recently, now would you?
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: These peculiar incidents do seem to occur when Wisp is nearby...
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: Hmm...
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: I believe I'll need a moment to reflect on this mystery, I trust
+              you won't mind.
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: Still here? Well, off you go. I wouldn't dream of delaying your
+              ever-urgent exploits.

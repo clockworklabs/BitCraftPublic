@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: AlesiFirstDialogueGoatIII
+  m_EditorClassIdentifier: 
+  description:
+    text: 
+  onboardingActions:
+  - rid: 4589425564509536261
+  - rid: 9071026618071515143
+  featuresToEnableWhenComplete: 
+  Order: 31
+  <Collection>k__BackingField: Intro/Town Tour
+  references:
+    version: 2
+    RefIds:
+    - rid: 4589425564509536261
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9071026618071515143
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: Ah, you've returned. How can I help?
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: 'I see. I do enjoy training Nubi Goats. Of course I will help. '
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: Nubi goats do mostly live in the forests and other flat lands,
+              but they can excel in more mountainous areas. I could probably train
+              yours to jump higher to climb taller cliffs.
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: I will need some treats to entice the goat though. They're quite
+              found of a snack that I refer to Nubi Berry Mash. Visit Heimlich, he'll
+              help you make some. Bring me 100 of them and I can start the training.

@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: MakeMoltenFerralithQuest
+  m_EditorClassIdentifier: 
+  questTitle: Rough Logs
+  questTaskPrefix:
+    text: Ramparte has tasked you with forging <style=highlight>(item=1050001)s</style>.
+  tasks:
+  - description:
+      text: At the Smelter, turn the <style=highlight>(item=1040003)</style> into
+        <style=highlight>2x (item=1050003)</style>
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 8732188459336204321
+  questTaskSuffix:
+    text: "Logs can be acquired by chopping down trees and collecting <style=highlight>(cargo=1000)</style>.\n\nRemember,
+      your <style=inline-icon-2>\x1D</style> <style=highlight>Compendium</style>
+      is a useful tool for discovering the uses of an item."
+  tracker:
+    rid: 9071026592193183792
+  showAlternateDescriptionIfTrackerCantFindTarget: 0
+  alternateDescription:
+    text: 
+  Order: 14
+  <Collection>k__BackingField: Intro/Cart
+  references:
+    version: 2
+    RefIds:
+    - rid: 8732188459336204321
+      type: {class: OnItemInInventory, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        items:
+        - count: 2
+          item: {fileID: 11400000, guid: effb7bbf7e51b24428105b441122a522, type: 2}
+    - rid: 9071026592193183792
+      type: {class: NearestBuildingOfTypeTracker, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        trackerOffset: {x: 0, y: 0}
+        buildingType: {fileID: 11400000, guid: 03123f59a5546de48aecfb478e0bbd6f, type: 2}
+        globalFallback: 1
+        trackerName: 

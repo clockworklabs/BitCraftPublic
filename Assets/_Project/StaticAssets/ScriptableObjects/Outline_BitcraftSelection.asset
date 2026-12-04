@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-1465561247275194161
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8345be34a994929ba7ca6c0b1a5c5c7, type: 3}
+  m_Name: Outline
+  m_EditorClassIdentifier: 
+  material: {fileID: 0}
+  materialInstanced: {fileID: 0}
+  isActive: 1
+  customDepthEnabled: 0
+  RenderingLayer: 4
+  occlusion: 0
+  cullingMode: 0
+  closedLoop: 0
+  alphaCutout: 0
+  alphaCutoutTexture: {fileID: 0}
+  alphaCutoutThreshold: 0.5
+  gpuInstancing: 0
+  vertexAnimation: 1
+  color: {r: 0, g: 1, b: 0, a: 1}
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1beecfe6c40d4fc397be59c6d99409a5, type: 3}
+  m_Name: Outline_BitcraftSelection
+  m_EditorClassIdentifier: 
+  injectionPoint: 600
+  showInSceneView: 1
+  outlines:
+  - {fileID: 8062262008112632393}
+  - {fileID: -1465561247275194161}
+  materialType: 0
+  customMaterial: {fileID: 0}
+  width: 2
+  blendMode: 0
+  customDepthBuffer: 0
+  occludedColor: {r: 1, g: 0, b: 0, a: 1}
+--- !u!114 &8062262008112632393
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8345be34a994929ba7ca6c0b1a5c5c7, type: 3}
+  m_Name: Outline
+  m_EditorClassIdentifier: 
+  material: {fileID: 0}
+  materialInstanced: {fileID: 0}
+  isActive: 1
+  customDepthEnabled: 0
+  RenderingLayer: 2
+  occlusion: 2
+  cullingMode: 0
+  closedLoop: 1
+  alphaCutout: 0
+  alphaCutoutTexture: {fileID: 0}
+  alphaCutoutThreshold: 0.011
+  gpuInstancing: 0
+  vertexAnimation: 1
+  color: {r: 0.7, g: 0, b: 0, a: 0.8352941}

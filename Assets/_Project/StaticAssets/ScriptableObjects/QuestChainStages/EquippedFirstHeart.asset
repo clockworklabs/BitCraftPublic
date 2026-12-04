@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: EquippedFirstHeart
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: 
+  description:
+    text: 
+  onboardingEvent:
+    rid: 9071026393373474836
+  <HintPopup>k__BackingField:
+    waitForClose: 1
+    windowTitle: 
+    text:
+      text: 
+    spriteAddress: 
+  onboardingActions:
+  - rid: 3720646247500480515
+  - rid: 9071026393373474817
+  - rid: 9071026434508587014
+  featuresToEnableWhenComplete: 
+  Order: 1
+  <Collection>k__BackingField: Temple/Quest2
+  references:
+    version: 2
+    RefIds:
+    - rid: 3720646247500480515
+      type: {class: WaitForTime, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        time: 2
+    - rid: 9071026393373474817
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 1
+        dialogueChain:
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: That's a great fit, almost like it was made for you...
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: What's this?
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: It seems like the Heart absorbed more power than it can handle.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: I don't think it's dangerous, but I do think you should get it
+              checked out...
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Hmm...
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Oh! We should take it to <style=highlight>Rumbagh</style>! He's
+              super-smart about this kinda stuff!
+    - rid: 9071026393373474836
+      type: {class: OnQuestCompleted, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        quest: {fileID: 11400000, guid: 0da184c1770e08545a8ee21a122cd0a8, type: 2}
+        quests: []
+    - rid: 9071026434508587014
+      type: {class: HideWisp, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 

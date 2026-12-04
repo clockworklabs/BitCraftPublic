@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: BricoFirstDialogueWagonIIUnlockQuest
+  m_EditorClassIdentifier: 
+  questTaskPrefix:
+    text: Brico wishes to speak to you about an idea for a wagon upgrade.
+  tasks:
+  - description:
+      text: Speak to Brico.
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 8516410473848242178
+  questTaskSuffix:
+    text: 
+  tracker:
+    rid: 8516410473848242179
+  showAlternateDescriptionIfTrackerCantFindTarget: 0
+  alternateDescription:
+    text: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 8516410473848242178
+      type: {class: OnNpcDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        npc: 5
+        items: []
+    - rid: 8516410473848242179
+      type: {class: NearestBuildingTracker, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        trackerOffset: {x: 0, y: 0}
+        buildings:
+        - {fileID: 11400000, guid: 8551763affff3b84691586172f9a58fc, type: 2}
+        globalFallback: 0
+        trackerName: Brico

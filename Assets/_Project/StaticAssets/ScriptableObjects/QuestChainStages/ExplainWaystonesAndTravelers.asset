@@ -1,0 +1,93 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: ExplainWaystonesAndTravelers
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: 
+  description:
+    text: 
+  onboardingActions:
+  - rid: 3765788159217238018
+  - rid: 9071026618071515143
+  - rid: 4589425636309729283
+  featuresToEnableWhenComplete: 
+  Order: 25
+  <Collection>k__BackingField: Intro/Town Tour
+  references:
+    version: 2
+    RefIds:
+    - rid: 3765788159217238018
+      type: {class: CancelPlayerActions, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 4589425636309729283
+      type: {class: HideWisp, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9071026618071515143
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 1
+        dialogueChain:
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: These <style=highlight>Waystones</style> let you teleport over
+              long distances. Neat, huh?
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: A <style=highlight>(build=2025734892)</style> lets you both arrive
+              and depart, like the ones in ruined towns. Many settlements only
+              have a <style=highlight>(build=911652136)</style>, which lets you leave
+              but cannot be teleported to.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: It costs <style=highlight>Travel Energy</style>, which regenerates
+              over time. Items like <style=highlight>(item=1818418717)</style> can
+              <b>restore travel energy</b>.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: You can teleport with your inventory items, but not cargo. Longer
+              trips cost more <style=highlight>Travel Energy</style>, and carrying
+              more items in your inventory increases the cost when traveling between
+              <style=highlight>Regions</style>.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: I'll mark all the <style=highlight>Waystones</style> in the ruined
+              towns on the map for you. A settlement's <style=highlight>(build=2025734892)</style>
+              only becomes available after you <style=highlight>visit that settlement</style>.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Some Waystones are far away in different <style=highlight>Regions</style>.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Some <style=highlight>Regions</style> may be more crowded than
+              others, so there is a chance that you may have to wait in a queue to
+              teleport to these regions.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Ready to find your <style=highlight>friends</style>? Ask them
+              which <style=highlight>Region</style> is shown below their minimap,
+              then have them open their <style=highlight>Map</style> and tell you
+              their settlement's name.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Interact with a <style=highlight>Waystone</style> and search for
+              that settlement in the <style=highlight>Waystone menu</style>. Check
+              that the Region matches before teleporting. If it isn't listed, arrange
+              to meet at a <style=highlight>ruined town</style> in that Region instead!

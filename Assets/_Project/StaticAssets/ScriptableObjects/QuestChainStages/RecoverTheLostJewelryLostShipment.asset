@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: RecoverTheLostJewelryLostShipment
+  m_EditorClassIdentifier: 
+  questTaskPrefix:
+    text: Rumbagh needs you to find his lost shipment of Jewelry.
+  tasks:
+  - description:
+      text: Recover the <style=highlight>(item=36242909)</style>
+    <Optional>k__BackingField: 1
+    completionEvent:
+      rid: 3939718464995590146
+  - description:
+      text: Deliver the Lost Jewelry to Rumbagh
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 3939718513846910976
+  questTaskSuffix:
+    text: The jewelry has a small chance of dropping when slaying Swamp Terratoads.
+  tracker:
+    rid: 3939718464995590144
+  showAlternateDescriptionIfTrackerCantFindTarget: 0
+  alternateDescription:
+    text: Find a town with a cooking station.
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 3939718464995590144
+      type: {class: NearestBuildingTracker, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        trackerOffset: {x: 0, y: 0}
+        buildings:
+        - {fileID: 11400000, guid: b2dc3198b2f3bc24198b7a8c2f3d320f, type: 2}
+        globalFallback: 0
+        trackerName: 
+    - rid: 3939718464995590146
+      type: {class: OnItemInInventory, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        items:
+        - count: 1
+          item: {fileID: 11400000, guid: c3d305e69f8a9214eac78b5a09fbef9b, type: 2}
+    - rid: 3939718513846910976
+      type: {class: OnNpcDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        npc: 4
+        items:
+        - quantity: 1
+          type: 0
+          item: {fileID: 11400000, guid: c3d305e69f8a9214eac78b5a09fbef9b, type: 2}
+          cargo: {fileID: 0}

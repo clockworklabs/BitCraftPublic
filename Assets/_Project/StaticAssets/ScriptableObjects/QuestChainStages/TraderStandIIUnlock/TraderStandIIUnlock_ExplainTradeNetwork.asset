@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: TraderStandIIUnlock_ExplainTradeNetwork
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: Traderunner
+  description:
+    text: "Listen to Rumbagh"
+  onboardingActions:
+  - rid: 1001
+  - rid: 1002
+  featuresToEnableWhenComplete: 
+  Order: 2
+  <Collection>k__BackingField: TraderStandIIUnlock
+  references:
+    version: 2
+    RefIds:
+    - rid: 1001
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 1002
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: "You have a place to sell your goods. Now let me show you how those goods reach a trader stand."
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: "The wares I sell are not all piled up here at my camp. I keep them hidden in storehouses scattered across the world."
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: "When goods are needed elsewhere, I pay automata to carry trade packs between those storehouses. Reliable runners keep the network moving."
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: "Begin at my <style=highlight>(res=1874501023)</style> and collect a <style=highlight>(cargo=1874511001)</style>."
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: "Carry it to the <style=highlight>(res=1874501024)</style> at my Calm Forest storehouse and deliver the pack there."
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: "Then collect a <style=highlight>(cargo=1874511002)</style> from my <style=highlight>(res=1874501005)</style>. Carry it back to the <style=highlight>(res=1874501006)</style> at my Safe Meadows storehouse."
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: "Return to me once you have made both runs. I have a larger trader stand for someone who can keep goods moving."

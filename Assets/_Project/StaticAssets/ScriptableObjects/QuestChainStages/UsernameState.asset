@@ -1,0 +1,122 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: UsernameState
+  m_EditorClassIdentifier: 
+  description:
+    text: 
+  onboardingActions:
+  - rid: 5797925187569319937
+  - rid: 5364721782126018563
+  - rid: 5797925187569319941
+  - rid: 5364721782126018564
+  - rid: 5797925187569319938
+  - rid: 7976537268427161605
+  - rid: 7976537268427161606
+  - rid: 7976537268427161608
+  - rid: 7976537268427161609
+  featuresToEnableWhenComplete: 10000000090000000e0000000400000007000000080000000a0000000f000000110000000300000015000000060000000200000014000000
+  Order: 3
+  <Collection>k__BackingField: Intro
+  references:
+    version: 2
+    RefIds:
+    - rid: 5364721782126018563
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 1
+        dialogueChain:
+        - npc: 1
+          speakerName: ???
+          text:
+            text: Boo!
+        - npc: 1
+          speakerName: ???
+          text:
+            text: Bet I scared you there, huh?
+        - npc: 1
+          speakerName: ???
+          text:
+            text: 'Oh, where are my manners?!
+
+
+              Allow me to introduce
+              myself, my name is <style=highlight>Wisp</style>!'
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: You probably don't remember much of the before times do you?
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Do you recall your name or have something I could refer to you
+              by?
+    - rid: 5364721782126018564
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 1
+        dialogueChain:
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: '{HighlightedUsername}? Nice to meet you!
+
+
+              You''ve
+              been out for a while, so let''s get you recalibrated...'
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: How about stretching your legs out a bit with a quick sprint?
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: "Use your <style=inline-icon-2>\x90</style> <style=highlight>Sprint</style>
+              ability on your <style=highlight>Ability Bar</style>!"
+    - rid: 5797925187569319937
+      type: {class: EnableControls, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        controls:
+        - enable: 0
+          controlType: 2
+    - rid: 5797925187569319938
+      type: {class: EnableControls, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        controls:
+        - enable: 1
+          controlType: 2
+    - rid: 5797925187569319941
+      type: {class: PromptForUsername, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 7976537268427161605
+      type: {class: SetActionSequenceDescription, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        description:
+          text: "Use your <style=inline-icon-2>\x90</style> <style=highlight>Sprint</style>
+            ability\n\nClick on it on your <style=highlight>Ability Bar</style> at
+            the bottom of your screen, or press <style=inline-icon-2>\xB5</style>"
+    - rid: 7976537268427161606
+      type: {class: WaitForEvent, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        _event:
+          rid: 7976537268427161607
+    - rid: 7976537268427161607
+      type: {class: OnBuffGained, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        buff: {fileID: 11400000, guid: 4985cead5426495419d2686f07442318, type: 2}
+    - rid: 7976537268427161608
+      type: {class: WaitForTime, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        time: 3
+    - rid: 7976537268427161609
+      type: {class: CancelPlayerActions, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 

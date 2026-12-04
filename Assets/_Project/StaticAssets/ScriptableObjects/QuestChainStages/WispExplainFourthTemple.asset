@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: WispExplainFourthTemple
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: 
+  description:
+    text: 
+  onboardingEvent:
+    rid: 3720646684237889536
+  onboardingActions:
+  - rid: 9071026484608761857
+  - rid: 9071026434508587009
+  - rid: 9071026434508587016
+  featuresToEnableWhenComplete: 
+  Order: 8
+  <Collection>k__BackingField: Temple/Quest8
+  references:
+    version: 2
+    RefIds:
+    - rid: 3720646684237889536
+      type: {class: OnStateCompleted, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        state: {fileID: 11400000, guid: 4996fba3458149545874e8fb4c37d0b1, type: 2}
+        states: []
+    - rid: 9071026434508587009
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 1
+        dialogueChain:
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: You don't think Rumbagh is onto us, do you?
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: He's often so distracted by his trinkets and relics that he's basically
+              asking to get robbed!
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Besides, he probably doesn't even need those schematics.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: I've also decided that I would rather just tell you where the next
+              Temple is rather than have you get lost on your own.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Or robbed.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: I've gotta keep an eye on you, you see.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: I've marked the temple on your map, good luck!
+    - rid: 9071026434508587016
+      type: {class: HideWisp, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9071026484608761857
+      type: {class: WaitForTime, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        time: 5

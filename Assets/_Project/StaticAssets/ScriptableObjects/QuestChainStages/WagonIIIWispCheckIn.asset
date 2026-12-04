@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: WagonIIIWispCheckIn
+  m_EditorClassIdentifier: 
+  description:
+    text: Deliver <style=highlight>2,000,000 {ItemName(604)}s</style> to Brico
+  onboardingActions:
+  - rid: 1026890589331783680
+  - rid: 1026890589331783681
+  - rid: 1026890589331783683
+  - rid: 1026890589331783684
+  - rid: 1026890589331783682
+  - rid: 1026890589331783689
+  featuresToEnableWhenComplete: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 1026890589331783680
+      type: {class: WaitForTime, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        time: 10
+    - rid: 1026890589331783681
+      type: {class: WorldspaceWispDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        duration: 5
+        dialogue:
+          text: Hey buddy! What's up!
+        immediatelyGoToNextStep: 0
+    - rid: 1026890589331783682
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 1
+        dialogueChain:
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Hey bud! Helping out Brico with another one of his projects?
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: What? <b>TWO MILLION BUCKS!?</b> That's insane!
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: I'm no good with money, but I know <b>Rumbagh</b> is! Let's go
+              <style=highlight>talk to Rumbagh</style> and see if he has any ideas
+              to help us out!
+    - rid: 1026890589331783683
+      type: {class: CancelPlayerActions, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 1026890589331783684
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 1026890589331783689
+      type: {class: HideWisp, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 

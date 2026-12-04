@@ -1,0 +1,116 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: RamparteWellDoneJakylQuest
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: Ramparte
+  description:
+    text: 
+  onboardingActions:
+  - rid: 3765788140020957200
+  - rid: 9071026618071515143
+  - rid: 3939718513846910978
+  - rid: 3939718513846910979
+  - rid: 3939718513846910980
+  - rid: 3939718513846910981
+  - rid: 3939718513846910982
+  featuresToEnableWhenComplete: 
+  Order: 31
+  <Collection>k__BackingField: Intro/Town Tour
+  references:
+    version: 2
+    RefIds:
+    - rid: 3765788140020957200
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 3939718513846910978
+      type: {class: WorldspaceWispDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        duration: 3
+        dialogue:
+          text: How is his hearing so good?
+        immediatelyGoToNextStep: 0
+    - rid: 3939718513846910979
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 1
+        dialogueChain:
+        - npc: 7
+          speakerName: Ramparte
+          text:
+            text: My hearing isn't good. You're just loud.
+        - npc: 7
+          speakerName: Ramparte
+          text:
+            text: Wisp, take this fur to Varu and Laru, they know what do with it.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Oh? Cloak repairs, Ramparte? Who are you trying to impress, huh?
+        - npc: 7
+          speakerName: Ramparte
+          text:
+            text: ...
+    - rid: 3939718513846910980
+      type: {class: WorldspaceWispDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        duration: 2
+        dialogue:
+          text: ...That's my cue, see ya!
+        immediatelyGoToNextStep: 0
+    - rid: 3939718513846910981
+      type: {class: HideWisp, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 3939718513846910982
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 7
+          speakerName: Ramparte
+          text:
+            text: Now that that annoying droning noise is out of my ears...
+        - npc: 7
+          speakerName: Ramparte
+          text:
+            text: It's time you learned how to swing a claymore.
+        - npc: 7
+          speakerName: Ramparte
+          text:
+            text: A claymore is about control, large sweeping swings. Plant your
+              feet, breathe through it.
+        - npc: 7
+          speakerName: Ramparte
+          text:
+            text: Listen closely, and I might make a soldier out of you yet...
+    - rid: 9071026618071515143
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 7
+          speakerName: Ramparte
+          text:
+            text: Good. Those Jakyls with think twice before snapping at fresh blood
+              now.
+        - npc: 7
+          speakerName: Ramparte
+          text:
+            text: As for this fur...
+        - npc: 7
+          speakerName: Ramparte
+          text:
+            text: ...Wisp!
+        - npc: 7
+          speakerName: Ramparte
+          text:
+            text: Stop hiding, and make yourself useful!

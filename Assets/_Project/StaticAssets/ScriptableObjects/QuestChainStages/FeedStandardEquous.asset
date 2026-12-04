@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: FeedStandardEquous
+  m_EditorClassIdentifier: 
+  questTitle: Earn Its Trust
+  questTaskPrefix:
+    text: The Equous is warming up to you, but it looks hungry.
+  tasks:
+  - description:
+      text: Feed 1 <style=highlight>(item=942086550)</style> to the Hungry Standard
+        Equous by interacting with it.
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 4617000000000000101
+  questTaskSuffix:
+    text: ''
+  tracker:
+    rid: 4617000000000000102
+  showAlternateDescriptionIfTrackerCantFindTarget: 0
+  alternateDescription:
+    text: Return to the Hungry Standard Equous.
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 4617000000000000101
+      type: {class: OnPlaceableNearby, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        placeable: {fileID: 11400000, guid: f96f775ffde982640b942a3565bacdbc, type: 2}
+        smallTileDistance: 10
+        requireLocalPlayerOwnership: 1
+    - rid: 4617000000000000102
+      type: {class: NearestPlaceableTracker, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        trackerOffset: {x: 0, y: 0}
+        placeables:
+        - {fileID: 11400000, guid: e959297e367664c4cbf6a72eca80d834, type: 2}
+        requireLocalPlayerOwnership: 1
+        trackerName: Hungry Standard Equous

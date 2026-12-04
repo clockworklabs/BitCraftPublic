@@ -1,0 +1,243 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5227489752501d4b8e6f420833c5f33, type: 3}
+  m_Name: Jakyl
+  m_EditorClassIdentifier: 
+  Entity: {fileID: 6966566827514305378, guid: 03c53f0c5ffd4a34d8663a24e0452c86, type: 3}
+  loopAudio:
+    LoopWhileAlive:
+      Event:
+        Guid:
+          Data1: 0
+          Data2: 0
+          Data3: 0
+          Data4: 0
+        Path: 
+      Params: []
+      ParamsEnabled: 0
+    LoopingClips: []
+    entity: {fileID: 11400000}
+  eventClips:
+    ClipAudioSets:
+    - ClipName: ATTACK
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: VOX_Attack
+        Audio:
+          Event:
+            Guid:
+              Data1: -508242377
+              Data2: 1313834725
+              Data3: -1354154578
+              Data4: -1388088302
+            Path: event:/SFX/Animal/Jakyl/VOX_Jakyl_Attack
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+      - PlaysAudio: 1
+        Key: SFX_Attack_Bite
+        Audio:
+          Event:
+            Guid:
+              Data1: 1296812150
+              Data2: 1302572743
+              Data3: 1076102846
+              Data4: 1857549862
+            Path: event:/SFX/Animal/Jakyl/SFX_Jakyl_Bite_Swipe
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: DEATH
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Death_Fall
+        Audio:
+          Event:
+            Guid:
+              Data1: 385097681
+              Data2: 1153085897
+              Data3: 281706670
+              Data4: -1664228916
+            Path: event:/SFX/Animal/Coyote/VOX_Coyote_Death_Fall
+          Params:
+          - ParamName: RTPC_Material
+            Provider:
+              rid: -2
+            ParamType: 1
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: IDLE AWARE
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: WALK
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: RUN
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: TURN RIGHT 90
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: TURN LEFT 90
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: TURN RIGHT 180
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: TURN LEFT 180
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: BIRD IDLE UNAWARE TO AWARE
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: IDLE UNAWARE
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: IDLE INACTIVE 1
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: IDLE INACTIVE 2
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: JUMP END
+      IsOrphan: 1
+      animEvents: []
+    - ClipName: DOWN2 SWIM END
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_Swim_Dive
+        Audio:
+          Event:
+            Guid:
+              Data1: 0
+              Data2: 0
+              Data3: 0
+              Data4: 0
+            Path: 
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: STEPUP END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: STEPUP START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: STEPUP UP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: TAKEHIT
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: VOX_Hurt
+        Audio:
+          Event:
+            Guid:
+              Data1: 3031788
+              Data2: 1255064548
+              Data3: 1829974424
+              Data4: -1501261873
+            Path: event:/SFX/Animal/Coyote/VOX_Coyote_Pain
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+      - PlaysAudio: 1
+        Key: SFX_Impact
+        Audio:
+          Event:
+            Guid:
+              Data1: 1519057363
+              Data2: 1308799802
+              Data3: -361461851
+              Data4: -45468520
+            Path: event:/SFX/Animal/Jakyl/SFX_Jakyl_Impact
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: JUMP UP END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: JUMP DOWN1 START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: JUMP DOWN1 END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: JUMP DOWN1 DOWN
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: JUMP UP UP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: JUMP UP START
+      IsOrphan: 0
+      animEvents: []
+    entity: {fileID: 11400000}
+  footsteps:
+    entitySFX: {fileID: 11400000}
+    FootstepsEnabled: 1
+    FootstepAudio:
+      Event:
+        Guid:
+          Data1: -1266943653
+          Data2: 1299631828
+          Data3: 971571109
+          Data4: 1219685958
+        Path: event:/SFX/Animal/Coyote/SFX_Coyote_Footstep
+      Params:
+      - ParamName: RTPC_Material
+        Provider:
+          rid: 6328925306926137367
+        ParamType: 1
+      - ParamName: RTPC_Animal_Velocity
+        Provider:
+          rid: 6328925306926137368
+        ParamType: 0
+      ParamsEnabled: 1
+  Initialized: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 6328925306926137367
+      type: {class: GroundMaterial, ns: BitCraft.Audio.Params, asm: Assembly-CSharp}
+      data:
+        ParamName: RTPC_Material
+        ParamType: 1
+        tickInterval: 0.5
+    - rid: 6328925306926137368
+      type: {class: Velocity, ns: BitCraft.Audio.Params, asm: Assembly-CSharp}
+      data:
+        ParamName: RTPC_Animal_Velocity
+        ParamType: 0
+        tickInterval: 0
+        normalizer:
+          NormalizationType: 1
+          LinearMin: 0
+          LinearMax: 30
+          Curve:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4

@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: ExplainFishing
+  m_EditorClassIdentifier: 
+  description:
+    text: Listen to Svim explain the first steps of fishing
+  onboardingActions:
+  - rid: 9058357947429552128
+  - rid: 9058357947429552129
+  featuresToEnableWhenComplete: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 9058357947429552128
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9058357947429552129
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: Look at you, all starry-eyed and filled with hope! It seems like
+              even Ramparte's groaning couldn't bring your spirits down.
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: I am Svim. Svim the Singer, Svim the Storyteller, Svim the Merrymaker,
+              and so on.
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: There is no greater tale than one with humble beginnings, and well...
+              you couldn't ask for a humbler beginning than yours.
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: You want to know what's out there, right? To explore the world,
+              discover its mysteries, and leave a legend of your own?
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: Well, we wouldn't want your legacy being cut short by some unexpected
+              sea monster! To know the world is to know its residents, and to know
+              the ocean, what better place to start than with some <style=highlight>fish!</style>
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: Mind you, <style=highlight>{ItemName(1110016)}s</style> move around
+              every so often! If the school swims away, you'll need to chase it down
+              and start fishing again.
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: Go catch yourself an audience with some <style=highlight>{ItemName(1110016)}s</style>
+              and grind them up at a <style=highlight>Fishing Station</style>, then
+              come see me again.

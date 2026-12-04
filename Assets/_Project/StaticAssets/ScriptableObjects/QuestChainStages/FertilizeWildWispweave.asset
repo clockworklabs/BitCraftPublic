@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: FertilizeWildWispweave
+  m_EditorClassIdentifier: 
+  questTaskPrefix:
+    text: "Your Wild Wispweave is planted. Fertilizer helps it get ready to grow."
+  tasks:
+  - description:
+      text: "Fertilize your planted Wild Wispweave."
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 710011
+  questTaskSuffix:
+    text: "Use the Fertilizer interaction on your planted Wild Wispweave. It consumes 3 <style=highlight>(item=1100001)</style>."
+  tracker:
+    rid: 710012
+  showAlternateDescriptionIfTrackerCantFindTarget: 0
+  alternateDescription:
+    text:
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 710011
+      type: {class: OnPlaceableNearby, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        placeable: {fileID: 11400000, guid: c6cd01d14e7d88746886e14c31e84bba, type: 2}
+        additionalPlaceables:
+        - {fileID: 11400000, guid: 0ffb46c067072124ab77434adab85825, type: 2}
+        - {fileID: 11400000, guid: a5733f6eccc33914497a035a74ce0028, type: 2}
+        smallTileDistance: 10
+        requireLocalPlayerOwnership: 1
+    - rid: 710012
+      type: {class: NearestPlaceableTracker, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        placeables:
+        - {fileID: 11400000, guid: fe4c1a6cc24508442b7ae866b718b950, type: 2}
+        requireLocalPlayerOwnership: 1
+        trackerName: "Your planted Wispweave"

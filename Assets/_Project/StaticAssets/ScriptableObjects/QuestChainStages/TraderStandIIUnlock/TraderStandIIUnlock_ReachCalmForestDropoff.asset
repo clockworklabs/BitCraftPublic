@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: TraderStandIIUnlock_ReachCalmForestDropoff
+  m_EditorClassIdentifier: 
+  questTitle: Traderunner
+  questTaskPrefix:
+    text: "Rumbagh's goods are needed at his Calm Forest storehouse."
+  tasks:
+  - description:
+      text: "Take the <style=highlight>(cargo=1874511001)</style> to the <style=highlight>(res=1874501024)</style> at Calm Forest."
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 1001
+  questTaskSuffix:
+    text: "Deliver the pack to the drop-off point before continuing."
+  tracker:
+    rid: 1002
+  showAlternateDescriptionIfTrackerCantFindTarget: 1
+  alternateDescription:
+    text: "Find <style=highlight>(build=1874551002)</style> in Calm Forest. The Safe Meadows drop-off is there."
+  Order: 4
+  <Collection>k__BackingField: TraderStandIIUnlock
+  references:
+    version: 2
+    RefIds:
+    - rid: 1001
+      type: {class: OnResourceNearby, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        resource: {fileID: 11400000, guid: 4252812f61824bd1b31b6a007faa6191, type: 2}
+        smallTileDistance: 10
+    - rid: 1002
+      type: {class: NearestResourceTracker, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        trackerOffset: {x: 0, y: 0}
+        resources:
+        - {fileID: 11400000, guid: 4252812f61824bd1b31b6a007faa6191, type: 2}
+        trackerName: 

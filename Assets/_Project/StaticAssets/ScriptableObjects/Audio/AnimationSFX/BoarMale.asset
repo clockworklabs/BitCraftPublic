@@ -1,0 +1,170 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5227489752501d4b8e6f420833c5f33, type: 3}
+  m_Name: BoarMale
+  m_EditorClassIdentifier: 
+  Entity: {fileID: 5749897139150676758, guid: 81d6db54cab2bb44bae7fa875cd73d45, type: 3}
+  loopAudio:
+    LoopingClips: []
+    entity: {fileID: 11400000}
+  eventClips:
+    ClipAudioSets:
+    - ClipName: BDeath Side
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: VOX_Death
+        Audio:
+          Event:
+            Guid:
+              Data1: 103983715
+              Data2: 1289933465
+              Data3: 1769852296
+              Data4: -72171176
+            Path: event:/SFX/Animal/Boar/VOX_Boar_Death
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+      - PlaysAudio: 1
+        Key: SFX_Death_Fall
+        Audio:
+          Event:
+            Guid:
+              Data1: 217183866
+              Data2: 1243877920
+              Data3: -511314009
+              Data4: -676992207
+            Path: event:/SFX/Animal/Boar/VOX_Boar_Death_Fall
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: BAttack Fangs 2
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: VOX_Attack
+        Audio:
+          Event:
+            Guid:
+              Data1: -1821002643
+              Data2: 1093483670
+              Data3: -739832675
+              Data4: -1806673877
+            Path: event:/SFX/Animal/Boar/VOX_Boar_Attack
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+      - PlaysAudio: 1
+        Key: SFX_Boar_Attack
+        Audio:
+          Event:
+            Guid:
+              Data1: -617982743
+              Data2: 1159948330
+              Data3: 618788226
+              Data4: -598811185
+            Path: event:/SFX/Animal/Boar/VOX_Boar_Bite_Swipe
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: BRun
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: BTrot
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: BIdle
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: VOX_Idle
+        Audio:
+          Event:
+            Guid:
+              Data1: 631913926
+              Data2: 1132406853
+              Data3: -1166757753
+              Data4: -1671292186
+            Path: event:/SFX/Animal/Boar/VOX_Boar_Idle
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: BGetHit L
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: VOX_Hurt
+        Audio:
+          Event:
+            Guid:
+              Data1: -2030904386
+              Data2: 1302299401
+              Data3: 122047897
+              Data4: -102354147
+            Path: event:/SFX/Animal/Boar/VOX_Boar_Pain
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    entity: {fileID: 11400000}
+  footsteps:
+    entitySFX: {fileID: 11400000}
+    FootstepsEnabled: 1
+    FootstepAudio:
+      Event:
+        Guid:
+          Data1: -1855658440
+          Data2: 1280098902
+          Data3: 569071793
+          Data4: 1635252962
+        Path: event:/SFX/Animal/Boar/SFX_Boar_Footstep
+      Params:
+      - ParamName: RTPC_Material
+        Provider:
+          rid: 6328925306926137371
+        ParamType: 1
+      - ParamName: RTPC_Animal_Velocity
+        Provider:
+          rid: 6328925306926137372
+        ParamType: 0
+      ParamsEnabled: 1
+  Initialized: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 6328925306926137371
+      type: {class: GroundMaterial, ns: BitCraft.Audio.Params, asm: Assembly-CSharp}
+      data:
+        ParamName: RTPC_Material
+        ParamType: 1
+        tickInterval: 0.5
+    - rid: 6328925306926137372
+      type: {class: Velocity, ns: BitCraft.Audio.Params, asm: Assembly-CSharp}
+      data:
+        ParamName: RTPC_Animal_Velocity
+        ParamType: 0
+        tickInterval: 0
+        normalizer:
+          NormalizationType: 1
+          LinearMin: 0
+          LinearMax: 30
+          Curve:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4

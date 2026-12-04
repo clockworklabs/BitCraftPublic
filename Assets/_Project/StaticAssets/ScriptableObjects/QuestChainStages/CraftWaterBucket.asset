@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: CraftWaterBucket
+  m_EditorClassIdentifier: 
+  questTitle: 
+  questTaskPrefix:
+    text: Alesi wants you to use the materials from the bird to make some <style=highlight>(item=1070004)</style>.
+  tasks:
+  - description:
+      text: Obtain 10 <style=highlight>(item=11007)</style>
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 9058358011353890826
+  questTaskSuffix:
+    text: Use <style=highlight>(item=1020003)</style> at a Carpentry Station to obtain
+      <style=highlight>(item=11006)</style>, then fill the buckets at a well.
+  tracker:
+    rid: 9058358011353890827
+  showAlternateDescriptionIfTrackerCantFindTarget: 1
+  alternateDescription:
+    text: Find a town with a Carpentry Station and a well.
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 9058358011353890826
+      type: {class: OnItemInInventory, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        items:
+        - count: 10
+          item: {fileID: 11400000, guid: ced636ca20fc19b4c83496e8352b642c, type: 2}
+    - rid: 9058358011353890827
+      type: {class: NearestBuildingOfTypeTracker, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        trackerOffset: {x: 0, y: 0}
+        buildingType: {fileID: 11400000, guid: 4911ea63fc524ca4eb2f384040754665, type: 2}
+        globalFallback: 0
+        trackerName: 
+        preparationItems:
+        - {fileID: 11400000, guid: 59611f20bd68dcd478e57d31ffc0aa0f, type: 2}
+        - {fileID: 11400000, guid: ced636ca20fc19b4c83496e8352b642c, type: 2}
+        preparationItemCount: 10
+        preparationBuildingType: {fileID: 11400000, guid: e4663f6f4a25e2443b9a1ed6583e82ba, type: 2}

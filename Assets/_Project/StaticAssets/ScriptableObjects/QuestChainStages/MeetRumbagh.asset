@@ -1,0 +1,87 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: MeetRumbagh
+  m_EditorClassIdentifier: 
+  description:
+    text: 
+  onboardingActions:
+  - rid: 9071026484608761859
+  - rid: 9071026411296784393
+  - rid: 9071026411296784395
+  - rid: 9071026411296784396
+  featuresToEnableWhenComplete: 
+  Order: 2
+  <Collection>k__BackingField: Temple/Quest3
+  references:
+    version: 2
+    RefIds:
+    - rid: 9071026411296784393
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: By the Makers!
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: That's no ordinary trinket. I haven't seen one of these in many
+              an age! Truly fascinating...
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: I must admit I am not well-versed in advanced latticed harmonics,
+              but I can certainly tell that this heart has suffered a severe overload.
+              Most likely by a recent unstabilized energy flow?
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: Ah, but I do love a good puzzle. One moment please...
+    - rid: 9071026411296784395
+      type: {class: WaitForTime, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        time: 2
+    - rid: 9071026411296784396
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: Ah...of course. What you need are <style=highlight>{ItemName(2044606506)}</style>.
+              Without them, the current has no path but chaos.
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: Admittedly, I carry none with me.
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: Still, the method of crafting them is not lost to me. I can instruct
+              you.
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: Take this <style=highlight>{ItemName(1901138565)}</style>, it should
+              have all the information you need to make them.
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: Off you go then. I've given you what you need. The path to understanding
+              is rarely straight - but it always begins with a single step.
+    - rid: 9071026484608761859
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 

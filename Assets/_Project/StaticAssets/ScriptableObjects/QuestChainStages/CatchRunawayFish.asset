@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: CatchRunawayFish
+  m_EditorClassIdentifier: 
+  questTaskPrefix:
+    text: There is a chance for a Fleeting Fish to appear when catching ocean fish.
+      When you interact with it, there is a chance that the fish will keep running,
+      allowing you to catch a rarer fish.
+  tasks:
+  - description:
+      text: Catch the (item=974420223)
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 4653444828050227244
+  questTaskSuffix:
+    text: "Hint: Press <style=inline-icon-2>\xC1</style> to toggle tooltips, making
+      it easier to see when a Fleeting Fish appears"
+  tracker:
+    rid: -2
+  showAlternateDescriptionIfTrackerCantFindTarget: 0
+  alternateDescription:
+    text: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 4653444828050227244
+      type: {class: OnItemInInventory, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        items:
+        - count: 1
+          item: {fileID: 11400000, guid: ca78fe600ceefcc4d8e5d00a15872902, type: 2}

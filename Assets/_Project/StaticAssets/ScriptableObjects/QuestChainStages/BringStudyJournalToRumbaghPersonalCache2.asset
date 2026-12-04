@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: BringStudyJournalToRumbaghPersonalCache2
+  m_EditorClassIdentifier: 
+  questTitle: 
+  questTaskPrefix:
+    text: Rumbagh needs a Beginner's Study Journal and Hex Coins to help you make
+      a new Cache.
+  tasks:
+  - description:
+      text: Collect 1 <style=highlight>(item=1210004)</style> and 1,500 <style=highlight>(item=1)</style>
+    <Optional>k__BackingField: 1
+    completionEvent:
+      rid: 3939718464995590146
+  - description:
+      text: Deliver 1 Beginner's Study Journal and 1,500 Hex Coins to Rumbagh
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 3939718513846910976
+  questTaskSuffix:
+    text: Beginner's Study Journals can be made by Scholars and require Parchment,
+      Ink and Stone Carvings.
+  tracker:
+    rid: 3939718464995590144
+  showAlternateDescriptionIfTrackerCantFindTarget: 0
+  alternateDescription:
+    text: Find a town with a cooking station.
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 3939718464995590144
+      type: {class: NearestBuildingTracker, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        trackerOffset: {x: 0, y: 0}
+        buildings:
+        - {fileID: 11400000, guid: b2dc3198b2f3bc24198b7a8c2f3d320f, type: 2}
+        globalFallback: 0
+        trackerName: 
+    - rid: 3939718464995590146
+      type: {class: OnItemInInventory, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        items:
+        - count: 1
+          item: {fileID: 11400000, guid: f0a3d8aea1943da47a3f7ca15c4a1b3c, type: 2}
+        - count: 1500
+          item: {fileID: 11400000, guid: 79cce985f2dbc0f48bdec4f01d778c85, type: 2}
+    - rid: 3939718513846910976
+      type: {class: OnNpcDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        npc: 4
+        items:
+        - quantity: 1
+          type: 0
+          item: {fileID: 11400000, guid: f0a3d8aea1943da47a3f7ca15c4a1b3c, type: 2}
+          cargo: {fileID: 0}
+        - quantity: 1500
+          type: 0
+          item: {fileID: 11400000, guid: 79cce985f2dbc0f48bdec4f01d778c85, type: 2}
+          cargo: {fileID: 0}

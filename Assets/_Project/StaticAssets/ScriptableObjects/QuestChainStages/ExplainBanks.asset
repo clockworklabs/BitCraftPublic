@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: ExplainBanks
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: Making the Rounds
+  description:
+    text: Listen to Wisp
+  onboardingActions:
+  - rid: 3765788159217238017
+  - rid: 9071026618071515143
+  - rid: 9058357803852759057
+  - rid: 9071026618071515148
+  featuresToEnableWhenComplete: 
+  Order: 23
+  <Collection>k__BackingField: Intro/Town Tour
+  references:
+    version: 2
+    RefIds:
+    - rid: 3765788159217238017
+      type: {class: CancelPlayerActions, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9058357803852759057
+      type: {class: WorldspaceWispDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        duration: 5
+        dialogue:
+          text: Don't be shy! Let's talk to one of them!
+        immediatelyGoToNextStep: 0
+    - rid: 9071026618071515143
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 1
+        dialogueChain:
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Here's the <style=highlight>Bank</style>, where all your items
+              will be in <b>safe</b> hands!
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Banks can be found in ruined towns like these, or they could be
+              built in settlements run by other people.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Remember, all banks within the same region are connected. You can
+              store your items in one bank and collect them from any other bank in
+              that region.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: If a bank in a settlement run by someone else is demolished, don't
+              worry! Your items will remain safe and you can still access them from
+              a bank in a Ruined Town. You can bank on that!
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Now then, it's time for you to take the lead! You can speak to
+              <style=highlight>Brico</style> to learn how to make something more
+              interesting than sticks and berries. I bet he could help find you a
+              place to live too!
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Though, if you're itching to get out of here, <style=highlight>Ramparte</style>
+              can help you prepare for an adventure!
+    - rid: 9071026618071515148
+      type: {class: HideWisp, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 

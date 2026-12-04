@@ -1,0 +1,104 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: StakingMyClaim_GatherResearchMaterials
+  m_EditorClassIdentifier:
+  questTitle:
+  questTaskPrefix:
+    text: "Let's bring together the knowledge for our first Settlement Research. Make the ingredients yourself, trade with others, or find them at a market."
+  tasks:
+  - description:
+      text: "Obtain 1 <style=highlight>(item=1385860989)</style>."
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 9001000000000000004
+  - description:
+      text: "Obtain 1 <style=highlight>(item=1024748948)</style>."
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 9001000000000000005
+  - description:
+      text: "Obtain 1 <style=highlight>(item=1835207370)</style>."
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 9001000000000000006
+  - description:
+      text: "Obtain 1 <style=highlight>(item=1005831193)</style>."
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 9001000000000000007
+  - description:
+      text: "Obtain 1 <style=highlight>(item=319334286)</style>."
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 9001000000000000008
+  - description:
+      text: "Obtain 5 <style=highlight>(item=1210004)</style>s."
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 9001000000000000009
+  questTaskSuffix:
+    text: "At a Scholar Station, each material research uses one extra <style=highlight>(item=1210004)</style> and one refined material. For Stone, Wood, Metal, Leather, and Cloth Research respectively, use <style=highlight>(item=1597970005)</style>, <style=highlight>(item=1868622776)</style>, <style=highlight>(item=181015293)</style>, <style=highlight>(item=1011965373)</style>, <style=highlight>(item=542157866)</style>. Select a research item to inspect its recipe. Keep five journals for the final craft."
+  tracker:
+    rid: -2
+  showAlternateDescriptionIfTrackerCantFindTarget: 0
+  alternateDescription:
+    text: ""
+  Order: 0
+  <Collection>k__BackingField: Staking My Claim
+  references:
+    version: 2
+    RefIds:
+    - rid: 9001000000000000004
+      type: {class: OnItemInInventory, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        items:
+        - count: 1
+          item: {fileID: 11400000, guid: 073f104a4c0315a4ba9b564a05f04c8f, type: 2}
+    - rid: 9001000000000000005
+      type: {class: OnItemInInventory, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        items:
+        - count: 1
+          item: {fileID: 11400000, guid: 9fb2830180df05f4bbc4a80f9a207991, type: 2}
+    - rid: 9001000000000000006
+      type: {class: OnItemInInventory, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        items:
+        - count: 1
+          item: {fileID: 11400000, guid: af46d58a07b1e8140bba559da48c9dae, type: 2}
+    - rid: 9001000000000000007
+      type: {class: OnItemInInventory, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        items:
+        - count: 1
+          item: {fileID: 11400000, guid: 77d065287b052b844ae57bdce45f1c36, type: 2}
+    - rid: 9001000000000000008
+      type: {class: OnItemInInventory, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        items:
+        - count: 1
+          item: {fileID: 11400000, guid: 1d15117a798aa8b4fb4b80983228dac2, type: 2}
+    - rid: 9001000000000000009
+      type: {class: OnItemInInventory, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        items:
+        - count: 5
+          item: {fileID: 11400000, guid: f0a3d8aea1943da47a3f7ca15c4a1b3c, type: 2}
+    - rid: -2
+      type: {class: , ns: , asm: }

@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: WispDialogueCoconutQuestStart
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: 
+  description:
+    text: 
+  onboardingActions:
+  - rid: 9071026552238505986
+  - rid: 3194981036162809857
+  featuresToEnableWhenComplete: 
+  Order: 6
+  <Collection>k__BackingField: Temple/Quest6
+  references:
+    version: 2
+    RefIds:
+    - rid: 3194981036162809857
+      type: {class: HideWisp, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9071026552238505986
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 1
+        dialogueChain:
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: What did you find?
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Interesting! The notes you found seem to talk about some helmet
+              that the writer was obsessed with finding. The writer seems a bit...
+              eccentric to say the least.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: These notes are imcomplete though. If we want to find this helmet,
+              we'll have to find more notes. After that, hopefully Rumbagh could
+              help us decipher them.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Oh, and Rumbagh's services never come free. Best to bring him some
+              hex coins along with the notes.

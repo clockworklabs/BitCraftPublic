@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: DummyDamagedWellDone
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: 
+  description:
+    text: Listen to Ramparte
+  onboardingActions:
+  - rid: 4589425659154268167
+  - rid: 9071026618071515143
+  featuresToEnableWhenComplete: 
+  Order: 30
+  <Collection>k__BackingField: Intro/Travelers/Slayer
+  references:
+    version: 2
+    RefIds:
+    - rid: 4589425659154268167
+      type: {class: CancelPlayerActions, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9071026618071515143
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 7
+          speakerName: Ramparte
+          text:
+            text: Alright I've seen enough.
+        - npc: 7
+          speakerName: Ramparte
+          text:
+            text: Maybe you're not cut out for this. Perhaps you're better suited
+              being a shield for others.
+        - npc: 7
+          speakerName: Ramparte
+          text:
+            text: Some abilities generate more <style=highlight>Threat</style> than
+              others, meaning that you could take a beast's attention off of your
+              allies, and potentially save their lives.
+        - npc: 7
+          speakerName: Ramparte
+          text:
+            text: Then again, perhaps you're struggling because of that flimsy butter
+              knife of a sword you're holding...
+        - npc: 7
+          speakerName: Ramparte
+          text:
+            text: Here, take this. It's my old practice sword. It's only been collecting
+              dust here.
+        - npc: 7
+          speakerName: Ramparte
+          text:
+            text: And don't make a big deal of it - I'm doing myself a favor sparing
+              my eyes from seeing you flail that old stick around. Hmmph!
+        - npc: 7
+          speakerName: Ramparte
+          text:
+            text: If you ever need to run away from a fight, most creatures won't
+              bother once you're in the water. If you're interested in going even
+              further into the water, <style=highlight>Svim</style> can set you up
+              with a sorry excuse for a boat.
+        - npc: 7
+          speakerName: Ramparte
+          text:
+            text: If you don't fancy yourself a coward, stick around and I'll see
+              how you tackle a real challenge!

@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: BricoExplainsMarkets
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: 
+  description:
+    text: 
+  onboardingActions:
+  - rid: 4589425564509536261
+  - rid: 9071026618071515143
+  featuresToEnableWhenComplete: 
+  Order: 26
+  <Collection>k__BackingField: Intro/Town Tour
+  references:
+    version: 2
+    RefIds:
+    - rid: 4589425564509536261
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9071026618071515143
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: Why hello there, have you come to learn the art of construction?
+              The pursuit of perfection is a daunting one indeed!
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: Ah, but where are my manners? I am Brico, at your service.
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: "Truth be told, these past few years have been rather lonely. I
+              think I\u2019ll linger here a while and lend a hand with the upkeep
+              of this Settlement."
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: It is quite handy you see, there's a <style=highlight>Market</style>
+              nearby that supplies me with materials I need.
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: You can browse listings created by others like yourself there,
+              or put your own items up for sale.
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: Each Market is unique to a Settlement. If you're crafty, you could
+              buy some rare items for cheap at one Market, and sell them for a profit
+              at another!
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: "If you want a much broader overview of what's for sale in Markets
+              around the world, be sure to check out the <style=inline-icon-2>\a</style>
+              <style=highlight>Market Search</style>."
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: "Now if you'll excuse me, I need to get back to work. Don\u2019t
+              go breaking anything I\u2019ve fixed."

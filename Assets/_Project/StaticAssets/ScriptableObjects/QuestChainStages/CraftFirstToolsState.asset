@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: CraftFirstToolsState
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: The Right Tools
+  description:
+    text: Learn about crafting tools
+  onboardingActions:
+  - rid: 5364721782126018574
+  - rid: 5797925276807069722
+  featuresToEnableWhenComplete: 
+  Order: 9
+  <Collection>k__BackingField: Intro
+  references:
+    version: 2
+    RefIds:
+    - rid: 5364721782126018574
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 1
+        dialogueChain:
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Great! You can return here with the <style=highlight>Quick Teleport</style>
+              button above the minimap. Remember, you can only have one <style=highlight>Quick
+              Teleport</style> location set at a time.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Now that we're here, let's use a workbench to make tools.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Why don't you try <style=icon-2>s</style> <b>Crafting a</b> <style=icon-2>5</style>
+              <b>{ItemName(12000)}</b> at that workbench?
+    - rid: 5797925276807069722
+      type: {class: HideWisp, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 

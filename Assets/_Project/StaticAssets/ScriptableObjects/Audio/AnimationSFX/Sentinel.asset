@@ -1,0 +1,318 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5227489752501d4b8e6f420833c5f33, type: 3}
+  m_Name: Sentinel
+  m_EditorClassIdentifier: 
+  Entity: {fileID: 8560112037527253154, guid: b5354175958a3bb4aa518fd05cb726f8, type: 3}
+  loopAudio:
+    LoopWhileAlive:
+      Event:
+        Guid:
+          Data1: 0
+          Data2: 0
+          Data3: 0
+          Data4: 0
+        Path: 
+      Params: []
+      ParamsEnabled: 0
+    LoopingClips: []
+    entity: {fileID: 11400000}
+  eventClips:
+    ClipAudioSets:
+    - ClipName: DEATH
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: Death
+        Audio:
+          Event:
+            Guid:
+              Data1: -1126135391
+              Data2: 1096492268
+              Data3: 944682416
+              Data4: 1815095281
+            Path: event:/SFX/NPC/Sentinal/SFX_Sentinel_Death
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: IDLE
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: WALK
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: RUN
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: JUMP UP END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: JUMP DOWN1 START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: JUMP DOWN1 END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: JUMP DOWN1 DOWN
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: JUMP UP UP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: DOWN2 SWIM END
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_Swim_Dive
+        Audio:
+          Event:
+            Guid:
+              Data1: 0
+              Data2: 0
+              Data3: 0
+              Data4: 0
+            Path: 
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: JUMP UP START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: STEPUP END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: STEPUP START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: STEPUP UP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: ATTACK_AUTO_SWIPE_START
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: Attack_Auto_Swipe_Start
+        Audio:
+          Event:
+            Guid:
+              Data1: -68208260
+              Data2: 1118545743
+              Data3: -1068074572
+              Data4: -457420183
+            Path: event:/SFX/NPC/Sentinal/SFX_Sentinel_Attack_Auto_Swipe_Start
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: ATTACK_AUTO_SWIPE_ATTACK
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: Attack_Auto_Swipe_Attack
+        Audio:
+          Event:
+            Guid:
+              Data1: 1577381193
+              Data2: 1150142007
+              Data3: 748082349
+              Data4: 1739330148
+            Path: event:/SFX/NPC/Sentinal/SFX_Sentinel_Attack_Auto_Swipe_Attack
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: ATTACK_AUTO_SWIPE_END
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: Attack_Auto_Swipe_End
+        Audio:
+          Event:
+            Guid:
+              Data1: 1844630003
+              Data2: 1169421043
+              Data3: -278515543
+              Data4: 419129428
+            Path: event:/SFX/NPC/Sentinal/SFX_Sentinel_Attack_Auto_Swipe_End
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: ATTACK_SLAM_START
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: Attack_Slam_Start
+        Audio:
+          Event:
+            Guid:
+              Data1: 843115128
+              Data2: 1180286194
+              Data3: -818579317
+              Data4: -2065965558
+            Path: event:/SFX/NPC/Sentinal/SFX_Sentinel_Attack_Slam_Start
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: ATTACK_SLAM_ATTACK
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: Attack_Slam_Attack
+        Audio:
+          Event:
+            Guid:
+              Data1: -1014030609
+              Data2: 1306111059
+              Data3: 1619772607
+              Data4: 1532607197
+            Path: event:/SFX/NPC/Sentinal/SFX_Sentinel_Attack_Slam_Attack
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: ATTACK_SLAM_END
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: Attack_Slam_End
+        Audio:
+          Event:
+            Guid:
+              Data1: 638498090
+              Data2: 1146873743
+              Data3: -1149820002
+              Data4: 621900173
+            Path: event:/SFX/NPC/Sentinal/SFX_Sentinel_Attack_Slam_End
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: ATTACK_SWORDS_START
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: Attack_Sword_Start
+        Audio:
+          Event:
+            Guid:
+              Data1: 1633709369
+              Data2: 1218951803
+              Data3: 489667213
+              Data4: 2033149831
+            Path: event:/SFX/NPC/Sentinal/SFX_Sentinel_Attack_Swords_Start
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.001283697
+    - ClipName: ATTACK_SWORDS_ATTACK
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: Attack_Sword_Attrack
+        Audio:
+          Event:
+            Guid:
+              Data1: -476512369
+              Data2: 1149192386
+              Data3: -2060679528
+              Data4: -1534178088
+            Path: event:/SFX/NPC/Sentinal/SFX_Sentinel_Attack_Swords_Attack
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: ATTACK_SWORDS_END
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: Attack_Sword_End
+        Audio:
+          Event:
+            Guid:
+              Data1: 1610232889
+              Data2: 1247624139
+              Data3: 118568593
+              Data4: 431284869
+            Path: event:/SFX/NPC/Sentinal/SFX_Sentinel_Attack_Swords_End
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: TAKEHIT
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: TakeHit
+        Audio:
+          Event:
+            Guid:
+              Data1: -1755687712
+              Data2: 1201721219
+              Data3: -904514899
+              Data4: 544841672
+            Path: event:/SFX/NPC/Sentinal/SFX_Sentinel_Impact
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    entity: {fileID: 11400000}
+  footsteps:
+    entitySFX: {fileID: 11400000}
+    FootstepsEnabled: 1
+    FootstepAudio:
+      Event:
+        Guid:
+          Data1: -321415447
+          Data2: 1135863730
+          Data3: -261765983
+          Data4: 77202394
+        Path: event:/SFX/NPC/Sentinal/SFX_Sentinel_Footstep
+      Params:
+      - ParamName: RTPC_Material
+        Provider:
+          rid: 6328925306926137367
+        ParamType: 1
+      - ParamName: RTPC_Animal_Velocity
+        Provider:
+          rid: 6328925306926137368
+        ParamType: 0
+      ParamsEnabled: 1
+  Initialized: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 6328925306926137367
+      type: {class: GroundMaterial, ns: BitCraft.Audio.Params, asm: Assembly-CSharp}
+      data:
+        ParamName: RTPC_Material
+        ParamType: 1
+        tickInterval: 0.5
+    - rid: 6328925306926137368
+      type: {class: Velocity, ns: BitCraft.Audio.Params, asm: Assembly-CSharp}
+      data:
+        ParamName: RTPC_Animal_Velocity
+        ParamType: 0
+        tickInterval: 0
+        normalizer:
+          NormalizationType: 1
+          LinearMin: 0
+          LinearMax: 30
+          Curve:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4

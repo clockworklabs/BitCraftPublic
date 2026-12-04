@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: GetClothMaterials
+  m_EditorClassIdentifier: 
+  questTaskPrefix:
+    text: "The watered Wispweave will grow in about five minutes. The Twins need its filaments for their cloth."
+  tasks:
+  - description:
+      text: "Acquire 1 <style=highlight>(item=1464553255)</style> from the loom."
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 710008
+  - description:
+      text: "Harvest your grown Wild Wispweave to obtain at least 5 <style=highlight>(item=1100017)</style>."
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 710009
+  questTaskSuffix:
+    text: "Harvest your grown plant directly on the Fertile Ground. One plant gives 15-35 filaments, enough for the Twins' cloth with some left over."
+  tracker:
+    rid: 710010
+  showAlternateDescriptionIfTrackerCantFindTarget: 0
+  alternateDescription:
+    text:
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 710008
+      type: {class: OnItemInInventory, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        items:
+        - count: 1
+          item: {fileID: 11400000, guid: 7ea57e00e4b1d1745a361c8fde6c0846, type: 2}
+    - rid: 710009
+      type: {class: OnItemInInventory, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        items:
+        - count: 5
+          item: {fileID: 11400000, guid: 05e1f2838a36e4343a8a3b1ed61847cc, type: 2}
+    - rid: 710010
+      type: {class: NearestPlaceableTracker, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        placeables:
+        - {fileID: 11400000, guid: 0ffb46c067072124ab77434adab85825, type: 2}
+        - {fileID: 11400000, guid: a5733f6eccc33914497a035a74ce0028, type: 2}
+        requireLocalPlayerOwnership: 1
+        trackerName: "Your Wispweave"

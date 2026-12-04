@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: BricoCartDialogue
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: 
+  description:
+    text: Brico recommends building a cart.
+  onboardingActions:
+  - rid: 9058357803852759058
+  - rid: 9058357803852759059
+  - rid: 9058357803852759061
+  featuresToEnableWhenComplete: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 9058357803852759058
+      type: {class: CancelPlayerActions, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9058357803852759059
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: Why hello there, looking to expand on your crafts? Wish to build
+              a house, a town? Perhaps just some better tools? The pursuit of perfection
+              is a daunting one indeed! Ah, but where are my manners? I am Brico,
+              at your service.
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: I am lingering here a while to lend a hand with the upkeep of this
+              Settlement. I would be able to build you a place to call home if you're
+              willing to assist me.
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: Ah! However I see you are lacking wheels! To transport more materials,
+              you will be hard pressed to see one without at least a <style=highlight>cart!</style>
+              Come back to me once you have one, and I can help you further.
+    - rid: 9058357803852759061
+      type: {class: WorldspaceWispDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        duration: 5
+        dialogue:
+          text: Hey there! Need some help?

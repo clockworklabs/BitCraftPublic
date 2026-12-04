@@ -1,0 +1,170 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5227489752501d4b8e6f420833c5f33, type: 3}
+  m_Name: Tiger
+  m_EditorClassIdentifier: 
+  Entity: {fileID: 5749897139150676758, guid: 6f2101e27355dc843809649b5618993e, type: 3}
+  loopAudio:
+    LoopingClips: []
+    entity: {fileID: 11400000}
+  eventClips:
+    ClipAudioSets:
+    - ClipName: F_Death1
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: VOX_Death
+        Audio:
+          Event:
+            Guid:
+              Data1: 970414031
+              Data2: 1216793308
+              Data3: -1153300325
+              Data4: 115144086
+            Path: event:/SFX/Animal/Tiger/VOX_Tiger_Death
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+      - PlaysAudio: 1
+        Key: SFX_Death_Fall
+        Audio:
+          Event:
+            Guid:
+              Data1: -1394759470
+              Data2: 1301744444
+              Data3: -809684331
+              Data4: -979892726
+            Path: event:/SFX/Animal/Tiger/SFX_Tiger_Death_Fall
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: F_Attack_Bite_Left
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: VOX_Attack
+        Audio:
+          Event:
+            Guid:
+              Data1: -215843405
+              Data2: 1318040594
+              Data3: 657359516
+              Data4: -983071188
+            Path: event:/SFX/Animal/Tiger/VOX_Tiger_Attack
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+      - PlaysAudio: 1
+        Key: SFX_Attack_Bite
+        Audio:
+          Event:
+            Guid:
+              Data1: -524462220
+              Data2: 1233033263
+              Data3: -1855629655
+              Data4: -1200679100
+            Path: event:/SFX/Animal/Tiger/SFX_Tiger_Bite_Swipe
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: F_Run
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: F_Trot
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: F_Idle01
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: VOX_Idle
+        Audio:
+          Event:
+            Guid:
+              Data1: -483125435
+              Data2: 1150265066
+              Data3: 1874414748
+              Data4: 1950300607
+            Path: event:/SFX/Animal/Tiger/VOX_Tiger_Idle
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: BGetHit L
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: VOX_Hurt
+        Audio:
+          Event:
+            Guid:
+              Data1: 2050712288
+              Data2: 1237511246
+              Data3: 674658218
+              Data4: -2008011746
+            Path: event:/SFX/Animal/Tiger/VOX_Tiger_Pain
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    entity: {fileID: 11400000}
+  footsteps:
+    entitySFX: {fileID: 11400000}
+    FootstepsEnabled: 1
+    FootstepAudio:
+      Event:
+        Guid:
+          Data1: 2095308992
+          Data2: 1185631020
+          Data3: -1734207073
+          Data4: -1206057822
+        Path: event:/SFX/Animal/Tiger/SFX_Tiger_Footstep
+      Params:
+      - ParamName: RTPC_Animal_Velocity
+        Provider:
+          rid: 6328925306926137373
+        ParamType: 0
+      - ParamName: RTPC_Material
+        Provider:
+          rid: 6328925306926137374
+        ParamType: 1
+      ParamsEnabled: 1
+  Initialized: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 6328925306926137373
+      type: {class: Velocity, ns: BitCraft.Audio.Params, asm: Assembly-CSharp}
+      data:
+        ParamName: RTPC_Animal_Velocity
+        ParamType: 0
+        tickInterval: 0
+        normalizer:
+          NormalizationType: 1
+          LinearMin: 0
+          LinearMax: 30
+          Curve:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+    - rid: 6328925306926137374
+      type: {class: GroundMaterial, ns: BitCraft.Audio.Params, asm: Assembly-CSharp}
+      data:
+        ParamName: RTPC_Material
+        ParamType: 1
+        tickInterval: 0.5

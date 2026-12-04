@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: RamparteDialogueCrossbowTraining
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: Ramparte
+  description:
+    text: 
+  onboardingActions:
+  - rid: 3765788140020957200
+  - rid: 9071026618071515143
+  featuresToEnableWhenComplete: 
+  Order: 31
+  <Collection>k__BackingField: Intro/Town Tour
+  references:
+    version: 2
+    RefIds:
+    - rid: 3765788140020957200
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9071026618071515143
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 7
+          speakerName: Ramparte
+          text:
+            text: Your strength seems to grow each time I see you. I do believe your
+              ready for my next task, but it won't be easy.
+        - npc: 7
+          speakerName: Ramparte
+          text:
+            text: Years ago, Starfell was consumed by conflict. It was my duty to
+              lead my soldiers in the battles that unfolded. One of these battles
+              gave me this injury and my days of fighting are behind me.
+        - npc: 7
+          speakerName: Ramparte
+          text:
+            text: There were others like me, often called Sentinels. When the Maker's
+              became but a memory, some of us found new purpose. Others...slowly
+              lost themselves.
+        - npc: 7
+          speakerName: Ramparte
+          text:
+            text: Within the ancient halls of the ruins of this world, some of those
+              sentinels still reside. They have become feral and there can be no
+              reasoning with them.
+        - npc: 7
+          speakerName: Ramparte
+          text:
+            text: 'I need you to destroy one and bring me proof of the deed. If you
+              do this, I will teach you to use a new type of weapon. '
+        - npc: 7
+          speakerName: Ramparte
+          text:
+            text: It will be no simple task. You'll want to bring some friends.

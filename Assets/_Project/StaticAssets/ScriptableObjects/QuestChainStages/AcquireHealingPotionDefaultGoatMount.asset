@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: AcquireHealingPotionDefaultGoatMount
+  m_EditorClassIdentifier: 
+  questTitle: Rough Logs
+  questTaskPrefix:
+    text: 
+  tasks:
+  - description:
+      text: 'Acquire a <style=highlight>(item=1985753175)</style>. You can either
+        trade for one from other players or craft one at the Scholar Workbench. To
+        craft a <style=highlight>(item=1985753175)</style> you''ll need:
+
+        5
+        <style=highlight>(item=1130005)</style>
+
+        1 <style=highlight>(item=1573699181)</style>
+
+        1
+        <style=highlight>(item=1909588525)</style>
+
+        1 <style=highlight>(item=11007)</style>
+
+        1
+        <style=highlight>(item=253606511)</style>'
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 8732188459336204321
+  questTaskSuffix:
+    text: 
+  tracker:
+    rid: 9071026592193183792
+  showAlternateDescriptionIfTrackerCantFindTarget: 0
+  alternateDescription:
+    text: 
+  Order: 14
+  <Collection>k__BackingField: Intro/Cart
+  references:
+    version: 2
+    RefIds:
+    - rid: 8732188459336204321
+      type: {class: OnItemInInventory, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        items:
+        - count: 1
+          item: {fileID: 11400000, guid: c60a7bfbbd2209c40aee9a2e673ca174, type: 2}
+    - rid: 9071026592193183792
+      type: {class: NearestBuildingOfTypeTracker, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        trackerOffset: {x: 0, y: 0}
+        buildingType: {fileID: 11400000, guid: 6a2581b9efc33714db2266e7e61afb34, type: 2}
+        globalFallback: 1
+        trackerName: 

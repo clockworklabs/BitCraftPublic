@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: WagonIIIFirstDialogue
+  m_EditorClassIdentifier: 
+  description:
+    text: 
+  onboardingActions:
+  - rid: 1026890528064274434
+  - rid: 1026890528064274435
+  - rid: 1026890528064274436
+  featuresToEnableWhenComplete: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 1026890528064274434
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 1026890528064274435
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: Ah, here for another wagon upgrade? I'm sorry but, I am running
+              low on funds for my projects...
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: <b>Rumbagh</b> has quite the stranglehold on hex coins, it's hard
+              to keep up!
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: You know, I used to have a currency of my own. Back in the day,
+              it was even more valuable than hex coins! It's true! They were called
+              <style=highlight>Brico Bucks!</style>
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: You know, maybe I could bring them back! Surely with how much time
+              has passed, they ought to be even more valuable now!
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: I've <style=highlight>buried thousands of them in the rocky gardens.</style>
+              You'll <style=highlight>need a key</style> to open them when you find
+              them, but I can show you how to make more keys.
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: I have a few <style=highlight>receipts</style> buried alongside
+              them. Once you've gotten enough <b>brico bucks and receipts</b>, come
+              back to me for the next part of my plan.
+    - rid: 1026890528064274436
+      type: {class: GrantStageReward, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        reward: {fileID: 11400000, guid: 7f5777025d24d144f8474702f4e1b0b0, type: 2}

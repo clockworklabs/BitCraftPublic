@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: GoToWaystone
+  m_EditorClassIdentifier: 
+  questTitle: 
+  questTaskPrefix:
+    text: 
+  tasks:
+  - description:
+      text: Visit the <style=highlight>(build=359099015)</style>
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 9071026618071515150
+  questTaskSuffix:
+    text: <style=highlight>Waystones</style> are useful for traveling long distances,
+      and teleporting to the same towns as your friends.
+  tracker:
+    rid: 9071026618071515151
+  showAlternateDescriptionIfTrackerCantFindTarget: 0
+  alternateDescription:
+    text: 
+  Order: 22
+  <Collection>k__BackingField: Intro/Town Tour
+  references:
+    version: 2
+    RefIds:
+    - rid: 9071026618071515150
+      type: {class: OnBuildingOfTypeNearby, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        buildingType: {fileID: 11400000, guid: d286776940a5ca249bf42bbad21941d0, type: 2}
+        smallTileDistance: 6
+    - rid: 9071026618071515151
+      type: {class: NearestBuildingOfTypeTracker, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        trackerOffset: {x: 0, y: 0}
+        buildingType: {fileID: 11400000, guid: d286776940a5ca249bf42bbad21941d0, type: 2}
+        globalFallback: 1
+        trackerName: Waystone

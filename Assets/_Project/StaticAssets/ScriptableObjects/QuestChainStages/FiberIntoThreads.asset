@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: FiberIntoThreads
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: New Threads
+  description:
+    text: Listen to what Wisp has to say
+  onboardingEvent:
+    rid: 2166404437507309580
+  <HintPopup>k__BackingField:
+    waitForClose: 1
+    windowTitle: 
+    text:
+      text: 
+    spriteAddress: 
+  onboardingActions:
+  - rid: 8732188459336204295
+  - rid: 8732188459336204294
+  featuresToEnableWhenComplete: 
+  Order: 13
+  <Collection>k__BackingField: Intro/Cart
+  references:
+    version: 2
+    RefIds:
+    - rid: 2166404437507309580
+      type: {class: OnQuestCompleted, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        quest: {fileID: 11400000, guid: c3ab75a672615344e8dad9401db003ca, type: 2}
+        quests: []
+    - rid: 8732188459336204294
+      type: {class: HideWisp, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 8732188459336204295
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 1
+        dialogueChain:
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Great job! Now that we have enough {ItemName(1130001)}, we can
+              process it further at the {BuildingName(898432510)}.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Let's refine it into <style=highlight>{ItemName(1090008)}</style>!

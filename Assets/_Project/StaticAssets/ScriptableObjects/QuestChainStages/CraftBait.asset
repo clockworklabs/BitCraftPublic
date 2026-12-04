@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: CraftBait
+  m_EditorClassIdentifier: 
+  questTaskPrefix:
+    text: Svim has tasked you with obtaining <style=highlight>(item=1110003)</style>,
+      which will be necessary to catch larger fish.
+  tasks:
+  - description:
+      text: Craft 20 <style=highlight>(item=1110003)</style> at the Fishing Station
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 9058357947429552135
+  questTaskSuffix:
+    text: 
+  tracker:
+    rid: 9058357947429552136
+  showAlternateDescriptionIfTrackerCantFindTarget: 1
+  alternateDescription:
+    text: Find a town with a Fishing Station
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 9058357947429552135
+      type: {class: OnItemInInventory, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        items:
+        - count: 20
+          item: {fileID: 11400000, guid: be2b25ee1be782f4c8ceafff4306196f, type: 2}
+    - rid: 9058357947429552136
+      type: {class: NearestBuildingOfTypeTracker, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        trackerOffset: {x: 0, y: 0}
+        buildingType: {fileID: 11400000, guid: 2ca347bee9c570b40b62355a777aeeb0, type: 2}
+        globalFallback: 0
+        trackerName: 

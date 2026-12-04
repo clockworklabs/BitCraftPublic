@@ -1,0 +1,129 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: ExtractionState
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: Gathering
+  description:
+    text: Learn about gathering resources from the world
+  onboardingActions:
+  - rid: 5364721782126018569
+  - rid: 5797925206082715652
+  - rid: 899897932998508547
+  - rid: 5797925206082715653
+  - rid: 5975189642147266562
+  - rid: 5364721782126018568
+  - rid: 899897932998508548
+  - rid: 5797925206082715659
+  - rid: 5975189642147266563
+  - rid: 5372843365676351493
+  featuresToEnableWhenComplete: 05000000
+  Order: 6
+  <Collection>k__BackingField: Intro
+  references:
+    version: 2
+    RefIds:
+    - rid: 899897932998508547
+      type: {class: SetActionSequenceDescription, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        description:
+          text: "Click <style=icon-2>\x91</style> to quick interact with a Stick
+            Pile"
+    - rid: 899897932998508548
+      type: {class: SetActionSequenceDescription, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        description:
+          text: "Use <style=icon-2>\xBA</style><b> shift +</b> <style=icon-2>\x91</style>
+            on the Flint Pile to open<br>the Context Menu and choose the<br>\"Gather\"
+            interaction option."
+    - rid: 5364721782126018568
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 1
+        dialogueChain:
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: "Great! Always remember that <b>right clicking</b> <style=icon-2>\x91</style>
+              <b>can be used to quickly interact</b> with your surroundings. Now
+              let's try another method."
+    - rid: 5364721782126018569
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 1
+        dialogueChain:
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Now then, it seems your memory has degraded somewhat...
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Not to worry! You'll pick up how to do things again by rediscovering
+              them in the world!
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: I will lead you to some resources you haven't discovered yet so
+              you can expand your knowledge.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: To start, I'll teach you how to gather again.
+    - rid: 5372843365676351493
+      type: {class: WorldspaceWispDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        duration: 3
+        dialogue:
+          text: You're a natural!
+    - rid: 5797925206082715652
+      type: {class: WorldspaceWispDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        duration: 2
+        dialogue:
+          text: Alright now, follow me!
+    - rid: 5797925206082715653
+      type: {class: ExtractionTutorial, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        resourceId: 1
+        targetAmount: 3
+        buttonToLearn: 3
+        initialDialogue:
+          text: "Let's start by clicking right mouse button <style=icon-2>\x91</style>
+            to <b>Gather</b> from this stick pile."
+        cantFindDialogue:
+          text: Keep exploring, we're looking for a pile of sticks to gather from!
+        wrongWayDialogue:
+          text: Come back!
+    - rid: 5797925206082715659
+      type: {class: ExtractionTutorial, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        resourceId: 38
+        targetAmount: 3
+        buttonToLearn: 4
+        initialDialogue:
+          text: "Now try shift + right clicking <style=icon-2>\xBA</style> <b>+</b>
+            <style=icon-2>\x91</style> to <b>open your Context Menu</b>, and choose
+            <b>Gather</b> to get some Flint from this resource."
+        cantFindDialogue:
+          text: Keep exploring, we're looking for a Flint Pile to gather from!
+        wrongWayDialogue:
+          text: 'Come back!
+
+
+            I have something to show you over here.'
+    - rid: 5975189642147266562
+      type: {class: CancelPlayerActions, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 5975189642147266563
+      type: {class: CancelPlayerActions, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 

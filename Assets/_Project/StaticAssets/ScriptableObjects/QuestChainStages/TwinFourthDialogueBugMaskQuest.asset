@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: TwinFourthDialogueBugMaskQuest
+  m_EditorClassIdentifier: 
+  description:
+    text: 
+  onboardingActions:
+  - rid: 9058357831574487040
+  - rid: 9058357831574487041
+  featuresToEnableWhenComplete: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 9058357831574487040
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9058357831574487041
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 3
+          speakerName: Varu
+          text:
+            text: This is great! I've never seen one so so flawlessly preserved before.
+        - npc: 3
+          speakerName: Laru
+          text:
+            text: Now for the tricky part. We need an Araknir Exoskeleton. Araknir
+              frequently shed their Exoskeleton and the only way you're finding one
+              that's intact enough for our needs is going to be by finding one that
+              has been shed.
+        - npc: 3
+          speakerName: Laru
+          text:
+            text: Unfortunately, they only really tend to feel safe enough to shed
+              in their nests so you'll have to destroy an Araknir nest. The worst
+              part though is that the Exoskeletons are often destroyed when shedding
+              so you may have to destroy quite a few nests.
+        - npc: 3
+          speakerName: Varu
+          text:
+            text: This is the last thing! We promise! Good luck!

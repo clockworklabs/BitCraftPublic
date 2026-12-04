@@ -1,0 +1,167 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5227489752501d4b8e6f420833c5f33, type: 3}
+  m_Name: Rabbit
+  m_EditorClassIdentifier: 
+  Entity: {fileID: 5749897139150676758, guid: 5dcfa31207f69a44981546073582f3f8, type: 3}
+  loopAudio:
+    LoopingClips: []
+    entity: {fileID: 11400000}
+  eventClips:
+    ClipAudioSets:
+    - ClipName: Rab_Death03_Opp
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: VOX_Death
+        Audio:
+          Event:
+            Guid:
+              Data1: -704656123
+              Data2: 1217341313
+              Data3: -964110947
+              Data4: -218467994
+            Path: event:/SFX/Animal/Rabbit/VOX_Rabbit_Death
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+      - PlaysAudio: 1
+        Key: SFX_Death_Fall
+        Audio:
+          Event:
+            Guid:
+              Data1: 1208806388
+              Data2: 1154452807
+              Data3: 1004968615
+              Data4: 2047572419
+            Path: event:/SFX/Animal/Rabbit/SFX_Rabbit_Death_Fall
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: Rab_Run
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: Rab_Idle01
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: VOX_Idle
+        Audio:
+          Event:
+            Guid:
+              Data1: -622928949
+              Data2: 1109432424
+              Data3: -891309422
+              Data4: -884555896
+            Path: event:/SFX/Animal/Rabbit/VOX_Rabbit_Idle
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: Rab_Damage_Left
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: VOX_Hurt
+        Audio:
+          Event:
+            Guid:
+              Data1: -2046124239
+              Data2: 1107402413
+              Data3: 2083807891
+              Data4: 794689695
+            Path: event:/SFX/Animal/Rabbit/VOX_Rabbit_Pain
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: Rab_Attack_Feet_360
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: VOX_Attack
+        Audio:
+          Event:
+            Guid:
+              Data1: -514703371
+              Data2: 1297775488
+              Data3: 1532401795
+              Data4: 357351074
+            Path: event:/SFX/Animal/Rabbit/VOX_Rabbit_Attack
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+      - PlaysAudio: 1
+        Key: SFX_Attack_Kick
+        Audio:
+          Event:
+            Guid:
+              Data1: -1342569613
+              Data2: 1240124036
+              Data3: -381944151
+              Data4: 1832718211
+            Path: event:/SFX/Animal/Rabbit/SFX_Rabbit_Kick
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    entity: {fileID: 11400000}
+  footsteps:
+    entitySFX: {fileID: 11400000}
+    FootstepsEnabled: 1
+    FootstepAudio:
+      Event:
+        Guid:
+          Data1: -2024564944
+          Data2: 1267859591
+          Data3: 794095527
+          Data4: 876231165
+        Path: event:/SFX/Animal/Rabbit/SFX_Rabbit_Footstep
+      Params:
+      - ParamName: RTPC_Material
+        Provider:
+          rid: 6328925306926137377
+        ParamType: 1
+      - ParamName: RTPC_Animal_Velocity
+        Provider:
+          rid: 6328925306926137378
+        ParamType: 0
+      ParamsEnabled: 1
+  Initialized: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 6328925306926137377
+      type: {class: GroundMaterial, ns: BitCraft.Audio.Params, asm: Assembly-CSharp}
+      data:
+        ParamName: RTPC_Material
+        ParamType: 1
+        tickInterval: 0.5
+    - rid: 6328925306926137378
+      type: {class: Velocity, ns: BitCraft.Audio.Params, asm: Assembly-CSharp}
+      data:
+        ParamName: RTPC_Animal_Velocity
+        ParamType: 0
+        tickInterval: 0
+        normalizer:
+          NormalizationType: 1
+          LinearMin: 0
+          LinearMax: 30
+          Curve:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4

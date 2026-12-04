@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: WispExplainsPlayerContextActions
+  m_EditorClassIdentifier: 
+  description:
+    text: Wisp explains other social actions that can be done.
+  onboardingActions:
+  - rid: 7988599650896838684
+  featuresToEnableWhenComplete: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 7988599650896838684
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 1
+        dialogueChain:
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: There's a whole bunch of other things you can do with friends and
+              strangers too!
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: "By shift + right clicking  <style=icon-2>\xBA</style> <b>+</b>
+              <style=icon-2>\x91</style> on someone to <b>open your Context Menu</b>,
+              you can offer them a <style=highlight>Trade</style> or <style=highlight>Duel</style>!"
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: If someone is bothering you, you can also <style=highlight>Mute</style>
+              them, or type <style=highlight> /mute</style> followed by their name
+              in chat.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Can't mute me though! Not that you would have tried that... right?

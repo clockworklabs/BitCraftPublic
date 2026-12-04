@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: WagonIIIBrico'sBigKey
+  m_EditorClassIdentifier: 
+  questTaskPrefix:
+    text: Brico has asked you to find his chests buried in the rocky gardens. You
+      will need to gather enough keys to open the chests in the rocky gardens.
+  tasks:
+  - description:
+      text: Craft and carry one {CargoName(92169812)} on your character.
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 1026890528064274439
+  questTaskSuffix:
+    text: 'Hint: You will need <b>15 keys</b> in total. It is recommended to bring
+      the required crafting items to a town in the rocky gardens before crafting
+      them into cargo.'
+  tracker:
+    rid: 1026890528064274440
+  showAlternateDescriptionIfTrackerCantFindTarget: 0
+  alternateDescription:
+    text: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 1026890528064274439
+      type: {class: OnCargoObtained, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        anyCargo: 0
+        cargoes:
+        - {fileID: 11400000, guid: 4b6325368bdec174a82640fb1aeb6738, type: 2}
+    - rid: 1026890528064274440
+      type: {class: NearestBuildingOfTypeTracker, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        trackerOffset: {x: 0, y: 0}
+        buildingType: {fileID: 11400000, guid: 0aedd7aa51bcd4c42b867b32e8bb5a84, type: 2}
+        globalFallback: 0
+        trackerName: 

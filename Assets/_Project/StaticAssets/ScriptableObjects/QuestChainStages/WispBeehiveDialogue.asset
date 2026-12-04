@@ -1,0 +1,72 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: WispBeehiveDialogue
+  m_EditorClassIdentifier: 
+  description:
+    text: 
+  onboardingActions:
+  - rid: 1026890454519775246
+  - rid: 1026890454519775247
+  - rid: 1026890454519775248
+  - rid: 1026890454519775249
+  - rid: 1026890454519775258
+  featuresToEnableWhenComplete: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 1026890454519775246
+      type: {class: CancelPlayerActions, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 1026890454519775247
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 1026890454519775248
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 1
+        dialogueChain:
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Oh hey there buddy! Fancy running into you here!
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: What's that? You're gathering some <b>{ItemName(1225123841)}</b>
+              for Alesi? Oh boy, I love honey!
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Be careful though! I know bees like to sting! You'll need a <style=highlight>{ItemName(1678554032)}</style>
+              to gather from their nests. Lucky for you, I happened to pick one up
+              not long ago!
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Hm? Where'd I get it? I think somewhere near Alesi's place. It
+              was just lying around so I'm sure it's fine.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Here, take this <b>{ItemName(1678554032)}</b>. I'd recommend placing
+              down a <b>{ItemName(1182839338)}</b> before you do though- never know
+              what could come after you!
+    - rid: 1026890454519775249
+      type: {class: GrantStageReward, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        reward: {fileID: 11400000, guid: 622b048d271b9c04eadd158409e9ad98, type: 2}
+    - rid: 1026890454519775258
+      type: {class: HideWisp, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 

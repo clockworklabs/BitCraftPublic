@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: HeimlichDialogueNubiGoatIII
+  m_EditorClassIdentifier: 
+  description:
+    text: 
+  onboardingActions:
+  - rid: 4589425564509536261
+  - rid: 9071026618071515143
+  - rid: 2482154253227917312
+  featuresToEnableWhenComplete: 
+  Order: 27
+  <Collection>k__BackingField: Intro/Travelers/Heimlich
+  references:
+    version: 2
+    RefIds:
+    - rid: 2482154253227917312
+      type: {class: GrantStageReward, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        reward: {fileID: 11400000, guid: 111d189fa938a9d45a079291653e8aba, type: 2}
+    - rid: 4589425564509536261
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9071026618071515143
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 2
+          speakerName: Heimlich
+          text:
+            text: Hello there. Hungry for a nice meal?
+        - npc: 2
+          speakerName: Heimlich
+          text:
+            text: Ah, well, we can cook goat food as well if that's what you need.
+              Yes, I do have Alesi's recipe for Nubi Berry Mash. It's a simple recipe,
+              even someone with no knowledge of cooking could make it!
+        - npc: 2
+          speakerName: Heimlich
+          text:
+            text: You'll need Basic Berries, found on bushes throughout the Calm
+              Forest. You'll also need Summit Spices, which I can sell you.
+        - npc: 2
+          speakerName: Heimlich
+          text:
+            text: Here, take this. I've written the instructions down for you!

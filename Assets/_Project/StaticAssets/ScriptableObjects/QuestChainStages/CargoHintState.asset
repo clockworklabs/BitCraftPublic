@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: CargoHintState
+  m_EditorClassIdentifier: 
+  <Collection>k__BackingField: Hints
+  Order: 0
+  <Id>k__BackingField: 42
+  <Title>k__BackingField: Cargo hint
+  <Dependencies>k__BackingField: []
+  onboardingEvent:
+    rid: 2159027803270938625
+  <EventOverlapBehaviour>k__BackingField: 2
+  onboardingActions: []
+  <HintPopup>k__BackingField:
+    waitForClose: 1
+    windowTitle: Carrying Cargo
+    text:
+      text: "You are carrying your first cargo item on your back, which you may notice
+        slowing you down for as long as you are hauling it!\n\nSome crafting station
+        recipes and project sites require cargo items to be delivered to them for
+        processing or to contribute to their construction.\n\nAlternatively you can
+        unload cargo into a stockpile for storage or load onto a cart or ship for
+        transport.\n\nCargo items can be dropped via the following methods:\n- Hold
+        <style=icon-2>\x91</style> targeting open terrain and <b>Place Cargo</b>
+        from the context menu.\n- From the top of your <style=icon-2>!</style> Inventory
+        <style=icon-2>\x91</style> click the item and select <b>Drop</b>.\n\nNote
+        that you may only carry one cargo at a time on your back, and cannot teleport
+        home while carrying cargo."
+    spriteAddress: 
+  featuresToEnableWhenComplete: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 2159027803270938625
+      type: {class: OnCargoObtained, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        anyCargo: 1
+        cargoes: []

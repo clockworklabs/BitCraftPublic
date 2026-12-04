@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: KnockedOutHintState
+  m_EditorClassIdentifier: 
+  <Collection>k__BackingField: Hints
+  Order: 0
+  <Id>k__BackingField: 79
+  <Title>k__BackingField: Knocked out hint
+  <Dependencies>k__BackingField: []
+  onboardingEvent:
+    rid: 6272903062592946176
+  <EventOverlapBehaviour>k__BackingField: 2
+  onboardingActions:
+  - rid: 5364721782126018594
+  - rid: 6272903062592946177
+  <HintPopup>k__BackingField:
+    waitForClose: 1
+    windowTitle: Knocked Out
+    text:
+      text: 'You were knocked out!
+
+
+        When you lose all of your health, you
+        will be knocked out and can choose to <style=highlight>get up</style> or
+        <style=highlight>teleport back</style> to your home location, which will
+        be wherever you last used the <b>Set Home</b> action. After losing your health,
+        you can be incapacitated or even concussed, which will negatively affect
+        your stats.
+
+
+        You lose health by being attacked by enemies, by starving,
+        or being exposed to harsh environments.
+
+
+        You can protect yourself
+        from enemies by equipping better <style=highlight>weapons</style> or <style=highlight>armor</style>,
+        and by travelling with other players. There''s always safety in numbers!
+
+
+        You
+        can prevent starving by making sure that you eat enough <style=highlight>food</style>,
+        with larger meals and higher quality food being more filling.
+
+
+        Harsh
+        environments such as the <style=highlight>Desert</style> and <style=highlight>Snowy
+        Peaks</style> will drain your health unless you wear protective equipment.
+        Certain foods such as {ItemName(1170021)} or {ItemName(1170022)} can help
+        too!'
+    spriteAddress: 
+  featuresToEnableWhenComplete: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 5364721782126018594
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 1
+        dialogueChain:
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Oof that looked painful. I will pull you back home, but you will
+              need some time to rest before trying anything like that again! After
+              a fall like that your health will take a while to regain full capacity.
+              Be careful out there!
+    - rid: 6272903062592946176
+      type: {class: OnKnockedOut, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 6272903062592946177
+      type: {class: HideWisp, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 

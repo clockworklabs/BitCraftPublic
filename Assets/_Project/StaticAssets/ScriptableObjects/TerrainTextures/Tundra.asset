@@ -1,0 +1,107 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a09727b4ee5d446569798474819f54f9, type: 3}
+  m_Name: Tundra
+  m_EditorClassIdentifier: 
+  diffuse: {fileID: 2800000, guid: a9387716e999f6040b8a62ca9259bc01, type: 3}
+  normalMap: {fileID: 2800000, guid: 6bff7b49586b7f147ac44dfbce9ed06e, type: 3}
+  normalStrength: 0
+  scale: 1.5
+  diffuse2: {fileID: 2800000, guid: a9387716e999f6040b8a62ca9259bc01, type: 3}
+  normalMap2: {fileID: 2800000, guid: 6bff7b49586b7f147ac44dfbce9ed06e, type: 3}
+  normalStrength2: 0
+  scale2: 2.5
+  noiseStrength: 1
+  noiseScale: 15
+  _mapColor:
+    serializedVersion: 2
+    key0: {r: 0.20754719, g: 0.08125668, b: 0.13245554, a: 1}
+    key1: {r: 0.2830189, g: 0.025364893, b: 0.12901293, a: 1}
+    key2: {r: 0.8117647, g: 0.38039216, b: 0.7357787, a: 1}
+    key3: {r: 0.28782415, g: 0.82880336, b: 0.9669409, a: 0}
+    key4: {r: 0.2783019, g: 0.813081, b: 1, a: 0}
+    key5: {r: 0, g: 0, b: 0, a: 0}
+    key6: {r: 0, g: 0, b: 0, a: 0}
+    key7: {r: 0, g: 0, b: 0, a: 0}
+    ctime0: 0
+    ctime1: 16769
+    ctime2: 65535
+    ctime3: 53392
+    ctime4: 65535
+    ctime5: 0
+    ctime6: 0
+    ctime7: 0
+    atime0: 0
+    atime1: 65535
+    atime2: 65535
+    atime3: 0
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_ColorSpace: 0
+    m_NumColorKeys: 3
+    m_NumAlphaKeys: 2
+  _fogSettings:
+    ambient: {r: 0.9529412, g: 0.47843137, b: 0.53451294, a: 1}
+    dayRamp: {fileID: 2800000, guid: fcdfef1399f2cb4419a8eed2b73c051f, type: 3}
+    nightRamp: {fileID: 0}
+    intensity: 0.5
+    startFogDistance: 5
+    endFogRatio: 0.9
+    fogHeight: {x: 0, y: 70000}
+    skyboxIntensity: 1
+    directionalIntensity: 0.4
+    directionalColor: {r: 1, g: 0.908805, b: 0.81761, a: 0}
+    noiseIntensity: 1
+  _grassSettings: []
+  _vfxSettings:
+  - vfxId:
+      key: Biome_Dust 3
+    density: 0.05
+    despawnTime: {x: 10, y: 10}
+    rotateTowardsWind: 0
+  _wetnessMap: {fileID: 2800000, guid: d3afd08299583b54fbb405792893bb0b, type: 3}
+  _wetnessMapTiling: {x: 5, y: 5}
+  _elevationBasedHexTileTemplates:
+  - _elevationRange: {x: -32768, y: 40}
+    _wetness: 15
+    _hexTileTemplates:
+    - <SpawnProbability>k__BackingField: 100
+      <HexTileTemplate>k__BackingField: {fileID: 11400000, guid: efe5c7ea4b9777747bfd4a2d5c9b3a00,
+        type: 2}
+  _heightBasedHexTileTemplates:
+  - _heightRange: {x: 1, y: 32767}
+    _wetness: 12
+    _hexTileTemplates:
+    - <SpawnProbability>k__BackingField: 100
+      <HexTileTemplate>k__BackingField: {fileID: 11400000, guid: 15f45149dd23fef42a4129a4f6ca758a,
+        type: 2}
+  - _heightRange: {x: 1, y: 32767}
+    _wetness: 2
+    _hexTileTemplates:
+    - <SpawnProbability>k__BackingField: 94
+      <HexTileTemplate>k__BackingField: {fileID: 11400000, guid: 9efa77c827f19c54f90facd626616f0e,
+        type: 2}
+    - <SpawnProbability>k__BackingField: 6
+      <HexTileTemplate>k__BackingField: {fileID: 11400000, guid: efe5c7ea4b9777747bfd4a2d5c9b3a00,
+        type: 2}
+  - _heightRange: {x: 1, y: 32767}
+    _wetness: 1
+    _hexTileTemplates:
+    - <SpawnProbability>k__BackingField: 70
+      <HexTileTemplate>k__BackingField: {fileID: 11400000, guid: d39815aea11a7a54d8876db3f6a3f3fa,
+        type: 2}
+    - <SpawnProbability>k__BackingField: 30
+      <HexTileTemplate>k__BackingField: {fileID: 11400000, guid: efe5c7ea4b9777747bfd4a2d5c9b3a00,
+        type: 2}

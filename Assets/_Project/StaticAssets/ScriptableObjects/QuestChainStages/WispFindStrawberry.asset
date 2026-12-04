@@ -1,0 +1,63 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: WispFindStrawberry
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: 
+  description:
+    text: Listen to what Wisp has to say
+  onboardingActions:
+  - rid: 9058357803852759044
+  - rid: 9058357790721703937
+  - rid: 9058357790721703938
+  - rid: 9058357790721703939
+  featuresToEnableWhenComplete: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 9058357790721703937
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 1
+        dialogueChain:
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Feeling hungry? Well, in order to make yourself some more food,
+              you'll need the <style=highlight>Knowledge</style> to do so!
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: "Make sure to craft and pick up any items you see which are marked
+              with a <style=icon-2>\x82</style> badge, this will mark them as <b>Acquired</b>
+              in your <style=icon-2>\x1D</style> <b>Compendium</b> and has the potential
+              to discover new recipes."
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Let's try to acquire some <b>{ItemName(1130004)}</b>, and see if
+              that leads to anything new!
+    - rid: 9058357790721703938
+      type: {class: WorldspaceWispDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        duration: 5
+        dialogue:
+          text: "\rThe first step will be to find a Strawberry Bush for a <b>{ItemName(1130004)}</b>,
+            let's go!"
+    - rid: 9058357790721703939
+      type: {class: HideWisp, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9058357803852759044
+      type: {class: CancelPlayerActions, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 

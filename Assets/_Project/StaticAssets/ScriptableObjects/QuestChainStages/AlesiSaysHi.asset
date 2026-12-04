@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: AlesiSaysHi
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: Alesi
+  description:
+    text: 
+  onboardingEvent:
+    rid: 4589425564509536256
+  <HintPopup>k__BackingField:
+    waitForClose: 1
+    windowTitle: 
+    text:
+      text: 
+    spriteAddress: 
+  onboardingActions:
+  - rid: 4589425564509536261
+  - rid: 9071026618071515143
+  featuresToEnableWhenComplete: 
+  Order: 31
+  <Collection>k__BackingField: Intro/Town Tour
+  references:
+    version: 2
+    RefIds:
+    - rid: 4589425564509536256
+      type: {class: OnQuestCompleted, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        quest: {fileID: 11400000, guid: 7276ec4d5f34a6e4eb94d1a00bd3be17, type: 2}
+        quests:
+        - {fileID: 11400000, guid: 79da1fd26f7ea8642af6d601124fda71, type: 2}
+    - rid: 4589425564509536261
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9071026618071515143
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: Another ember, drawn to the ruins. I see you've come seeking...
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: But tell me - do you come to take, or to tend?
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: I am Alesi, the keeper of this temple. Once, it was a cradle for
+              minds greater than yours or mine.
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: But now, it sleeps... and I guard its dreams.
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: I have tasks - small tasks - that require hands not bound to stone
+              or root. If you complete them with care, I may entrust you with one
+              of my treasures.
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: They are small, fuzzy, and terribly opinionated. Try not to lose
+              them.
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: But I see your path pulls you elsewhere. Return when your time
+              is your own. I will remain here, ever watching.

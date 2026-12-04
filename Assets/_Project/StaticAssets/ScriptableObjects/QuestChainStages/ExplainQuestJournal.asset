@@ -1,0 +1,98 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: ExplainQuestJournal
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: The Quest Journal
+  description:
+    text: Learn about quests
+  onboardingActions:
+  - rid: 899897932998508556
+  - rid: 899897932998508555
+  - rid: 899897932998508558
+  - rid: 899897932998508559
+  - rid: 899897932998508560
+  featuresToEnableWhenComplete: 
+  Order: 12
+  <Collection>k__BackingField: Intro
+  references:
+    version: 2
+    RefIds:
+    - rid: 899897932998508555
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 1
+        dialogueChain:
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: "You can always view what tools you have equipped by opening the
+              <style=icon-2>\x06</style> <b>Character menu</b>."
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Oh, I found this bundle under the workbench, I'm sure it doesn't
+              belong to anyone...
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: ...I hope...
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Here, take it!
+    - rid: 899897932998508556
+      type: {class: WorldspaceWispDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        duration: 4
+        dialogue:
+          text: Lookout world, here {HighlightedUsername} comes!
+        immediatelyGoToNextStep: 0
+    - rid: 899897932998508558
+      type: {class: GrantStageReward, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        reward: {fileID: 11400000, guid: b3949e0622489db46a205f31fb55de2f, type: 2}
+    - rid: 899897932998508559
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 1
+        dialogueChain:
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: "When you find yourself looking for things to do, the <style=inline-icon-2>\x05</style>
+              <style=highlight>Quest Log</style> is a great place to start!"
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: I've jotted down a few tasks for you already. Ruined towns like
+              this one are scattered all over the world, so your <style=highlight>friends</style>
+              might have awakened at a different one.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: You can teleport between them using <style=highlight>Waystones</style>!
+              Your <style=highlight>Region</style> is shown below the minimap, so
+              compare it with your friends' to help decide where to meet.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: And while you're safe for now, those <style=highlight>Mushroom
+              Skewers</style> aren't going to last you forever! We should make sure
+              you can find your own food.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Take a look, and choose a path for yourself!
+    - rid: 899897932998508560
+      type: {class: HideWisp, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 

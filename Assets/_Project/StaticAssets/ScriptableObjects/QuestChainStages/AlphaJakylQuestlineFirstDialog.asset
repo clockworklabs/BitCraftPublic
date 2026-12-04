@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: AlphaJakylQuestlineFirstDialog
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: 
+  description:
+    text: 
+  onboardingActions:
+  - rid: 9071026552238505985
+  - rid: 9071026552238505986
+  featuresToEnableWhenComplete: 
+  Order: 6
+  <Collection>k__BackingField: Temple/Quest6
+  references:
+    version: 2
+    RefIds:
+    - rid: 9071026552238505985
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9071026552238505986
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 8
+          speakerName: Tamer
+          text:
+            text: You want to tame an Alpha Jakyl? It won't be easy. They're very
+              proud creatures who will only follow those they consider to be the
+              strongest. There'll be no convincing an adult Alpha Jakyl, but we can
+              perhaps tame one of their puppies.
+        - npc: 8
+          speakerName: Tamer
+          text:
+            text: 'To do this, you''ll have to challenge the Alpha Jakyls in their
+              den. Bring me 100 Alpha Jakyl Furs and 25 Jakyl Fangs so that I can
+              make a Challenge Trophy for them. '
+        - npc: 8
+          speakerName: Tamer
+          text:
+            text: Oh, and bring me 15,000 hex coins as well. My services don't come
+              freely!

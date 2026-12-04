@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: SecondSvimDialogueFirstSkiffUpgrade
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: 
+  description:
+    text: 
+  onboardingActions:
+  - rid: 9071026552238505985
+  - rid: 9071026552238505986
+  - rid: 3194981309641129987
+  featuresToEnableWhenComplete: 
+  Order: 6
+  <Collection>k__BackingField: Temple/Quest6
+  references:
+    version: 2
+    RefIds:
+    - rid: 3194981309641129987
+      type: {class: GrantStageReward, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        reward: {fileID: 11400000, guid: 23366bd2f39c0cd419a639d95aea6700, type: 2}
+    - rid: 9071026552238505985
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9071026552238505986
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: The waters are a bit rougher up there, huh? We can definitely upgrade
+              your boat to travel through them much more easily.
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: You'll need a few things to make your new Skiff Hull. First and
+              most simply, you'll need timber. A lot of timber.
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: Secondly, you'll need to travel to the ocean and look for components
+              from the floating wreckage found out there. You'll need Thick Lines
+              and Hull Hinges.
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: Lastly, you'll need toughened pine bark. I'll teach you how to
+              Prospect for it up in the Pine Woods.
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: Once you've acquired everything, make the Reinforced Skiff Hull
+              at the Sailing Workbench. Best of luck!

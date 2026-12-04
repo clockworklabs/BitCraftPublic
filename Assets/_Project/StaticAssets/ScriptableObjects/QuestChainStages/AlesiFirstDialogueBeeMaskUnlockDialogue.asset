@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: AlesiFirstDialogueBeeMaskUnlockDialogue
+  m_EditorClassIdentifier: 
+  description:
+    text: 
+  onboardingActions:
+  - rid: 1026890454519775235
+  - rid: 1026890454519775236
+  - rid: 1026890454519775241
+  featuresToEnableWhenComplete: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 1026890454519775235
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 1026890454519775236
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: You've grown quite a bit, haven't you? Perhaps you've already ventured
+              into the calm forest?
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: There are dangerous jakyls out there. While I'm sure you've learned
+              to defend yourself by now, there are ways to overcome the dangers of
+              the wilderness without resorting to acts of violence.
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: The wilderness will generally stay away from any <style=highlight>sources
+              of light</style>. You can use this to your advantage to gather in safety.
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: Here, I have a spare <style=highlight>{ItemName(1182839338)}</style>,
+              but I'd like to ask a favor of you.
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: I'd appreciate you gathering some <style=highlight>{ItemName(1225123841)}</style>
+              for me. {ItemName(1225123841)} can be used to create a large amount
+              of potions, which will be useful for healing.
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: Sometimes it can be difficult to tell a beehive from a drone's
+              nest though, and they can be quite tempermental if you mess with their
+              stuff. This is where it can be beneficial to place a <style=highlight>campfire</style>
+              before attempting to gather. If you lose the <style=highlight>{ItemName(1182839338)}</style>,
+              you can always craft a new one at the <b>Carpentry Station</b> using
+              <b>{ItemName(1020003)}s and {ItemName(1030001)}</b>.
+    - rid: 1026890454519775241
+      type: {class: GrantStageReward, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        reward: {fileID: 11400000, guid: 8bf70954cdb4db7489125cb2b6c948a7, type: 2}

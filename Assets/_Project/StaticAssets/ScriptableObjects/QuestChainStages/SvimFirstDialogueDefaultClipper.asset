@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: SvimFirstDialogueDefaultClipper
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: 
+  description:
+    text: 
+  onboardingActions:
+  - rid: 9071026552238505985
+  - rid: 9071026552238505986
+  - rid: 3194981309641129987
+  featuresToEnableWhenComplete: 
+  Order: 6
+  <Collection>k__BackingField: Temple/Quest6
+  references:
+    version: 2
+    RefIds:
+    - rid: 3194981309641129987
+      type: {class: GrantStageReward, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        reward: {fileID: 11400000, guid: 19b6f5c717e0d0545ad0e0088079a926, type: 2}
+    - rid: 9071026552238505985
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9071026552238505986
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: I was wondering when you'd come around! I have some exciting plans
+              for a new ship for you! Interested?
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: While your skiff is coming along nicely, it lacks when it comes
+              to traveling the open sea. Being such a small boat, it would be easier
+              to just build a new ship from scratch to handle the open sea, which
+              is exactly what we're going to do!
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: I'll provide you with the blueprints a frame for the new ship.
+              The tricky part though is that the wood for a ship that will be used
+              in the open waters so much really needs to be treated with something
+              special to keep it in tip top shape.
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: Out at sea, there are fonts of hexite energy that often come up
+              in geysers or whirlpools. The hexite empowers the water. That water
+              is exactly what we need.
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: 'Travel to the open seas and find some of this hexite water! After
+              that, use it to craft the frame for your Clipper. '
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: Bring me the frame when it's done and we'll go from there!

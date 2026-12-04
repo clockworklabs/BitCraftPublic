@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: GotRootsMakeFibers
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: Bushwhacking
+  description:
+    text: Listen to what Wisp has to say
+  onboardingEvent:
+    rid: 2166404437507309578
+  <HintPopup>k__BackingField:
+    waitForClose: 1
+    windowTitle: 
+    text:
+      text: 
+    spriteAddress: 
+  onboardingActions:
+  - rid: 9071026592193183779
+  - rid: 5364721782126018583
+  - rid: 9071026592193183775
+  - rid: 2159027895276404748
+  featuresToEnableWhenComplete: 
+  Order: 12
+  <Collection>k__BackingField: Intro/Cart
+  references:
+    version: 2
+    RefIds:
+    - rid: 2159027895276404748
+      type: {class: HideWisp, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 2166404437507309578
+      type: {class: OnQuestCompleted, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        quest: {fileID: 11400000, guid: 70e2a1a3d5da2b647b12d27bcc018a49, type: 2}
+        quests: []
+    - rid: 5364721782126018583
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 1
+        dialogueChain:
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Great find! That <b>cargo</b> of {CargoName(652981079)} you're
+              carrying on your back looks heavy.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: It will prevent you from running, but we need it to make <b>{ItemName(1130001)}</b>.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: If you ever need to take a break, remember you can drop it from
+              your <style=icon-2>!</style> Inventory.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: But you don't need a break do you? You're unstoppable!
+    - rid: 9071026592193183775
+      type: {class: WorldspaceWispDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        duration: 5
+        dialogue:
+          text: Let's go make some <b>{ItemName(1130001)}</b>!
+    - rid: 9071026592193183779
+      type: {class: CancelPlayerActions, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 

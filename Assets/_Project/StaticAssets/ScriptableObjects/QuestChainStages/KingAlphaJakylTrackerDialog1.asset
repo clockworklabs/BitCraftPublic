@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: KingAlphaJakylTrackerDialog1
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: 
+  description:
+    text: 
+  onboardingActions:
+  - rid: 9071026552238505985
+  - rid: 9071026552238505986
+  featuresToEnableWhenComplete: 
+  Order: 6
+  <Collection>k__BackingField: Temple/Quest6
+  references:
+    version: 2
+    RefIds:
+    - rid: 9071026552238505985
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9071026552238505986
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 8
+          speakerName: Tamer
+          text:
+            text: What's this? You found it on a King Jakyl?
+        - npc: 8
+          speakerName: Tamer
+          text:
+            text: Judging by the teeth marks, it appears to be a chew toy that was
+              likely used by a King Jakyl Puppy.
+        - npc: 8
+          speakerName: Tamer
+          text:
+            text: I could help you track it down, but King Jakyls are much trickier
+              to track than regular Jakyls. They often migrate far and wide, even
+              in the course of days. This one your seeking could have gone from the
+              Desert to the Tundra by now for all we know.
+        - npc: 8
+          speakerName: Tamer
+          text:
+            text: Regardless, if you're determined to seek it out, I'll need Jakyl
+              Fangs to properly attune a tracker for it. I'll also need 20,000 Hex
+              Coins, as I can't just be giving away my Ancient Trackers.

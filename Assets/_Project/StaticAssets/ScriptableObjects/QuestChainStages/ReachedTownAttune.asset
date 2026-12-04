@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: ReachedTownAttune
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: Attunement
+  description:
+    text: 
+  onboardingActions:
+  - rid: 9071026592193183748
+  - rid: 3765788159217238020
+  - rid: 5364721782126018577
+  - rid: 5797925323654823962
+  featuresToEnableWhenComplete: 
+  Order: 8
+  <Collection>k__BackingField: Intro
+  references:
+    version: 2
+    RefIds:
+    - rid: 3765788159217238020
+      type: {class: CancelPlayerActions, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 5364721782126018577
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 1
+        dialogueChain:
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Interesting find, don't you think? There are quite a few of these
+              ruined towns around...
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Anyways, before you do anything, you should attune your signature
+              to this town so you can return here if needed.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: "Try <style=icon-2>\x91</style><b>interacting</b> with that statue
+              and set your <style=highlight>Quick Teleport</style> location."
+    - rid: 5797925323654823962
+      type: {class: HideWisp, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9071026592193183748
+      type: {class: WorldspaceWispDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        duration: 2
+        dialogue:
+          text: We made it!

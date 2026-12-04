@@ -1,0 +1,3533 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5227489752501d4b8e6f420833c5f33, type: 3}
+  m_Name: Player
+  m_EditorClassIdentifier: 
+  Entity: {fileID: 5125630300787188712, guid: 02df8a27393279149a5fddff58020327, type: 3}
+  loopAudio:
+    LoopWhileAlive:
+      Event:
+        Guid:
+          Data1: 0
+          Data2: 0
+          Data3: 0
+          Data4: 0
+        Path: 
+      Params: []
+      ParamsEnabled: 0
+    LoopingClips: []
+    entity: {fileID: 11400000}
+  eventClips:
+    ClipAudioSets:
+    - ClipName: DEATH
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Death_Fall
+        Audio:
+          Event:
+            Guid:
+              Data1: 567655364
+              Data2: 1197370891
+              Data3: -369512310
+              Data4: 921601373
+            Path: event:/SFX/Hero/Death/SFX_Hero_Death_Fall
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.9873708
+    - ClipName: IDLE
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: WALK
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: RUN
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: SWIM IDLE
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Swim_Stroke
+        Audio:
+          Event:
+            Guid:
+              Data1: 1037130691
+              Data2: 1159496653
+              Data3: -1859308141
+              Data4: -1625817842
+            Path: event:/SFX/Hero/Swim/SFX_Hero_Swim_Stroke_Idle
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: SWIM SLOW
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Swim_Stroke
+        Audio:
+          Event:
+            Guid:
+              Data1: -385080499
+              Data2: 1339775449
+              Data3: 715067831
+              Data4: 1732825780
+            Path: event:/SFX/Hero/Swim/SFX_Hero_Swim_Stroke_Slow
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: SWIM FAST
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Swim_Stoke
+        Audio:
+          Event:
+            Guid:
+              Data1: -775180275
+              Data2: 1307162081
+              Data3: -1442931271
+              Data4: -222688789
+            Path: event:/SFX/Hero/Swim/SFX_Hero_Swim_Stroke_Fast
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: COMBAT DODGE
+      IsOrphan: 1
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Combat_Dodge
+        Audio:
+          Event:
+            Guid:
+              Data1: -437044833
+              Data2: 1145119034
+              Data3: 182902400
+              Data4: -1427208026
+            Path: event:/SFX/Hero/Combat/SFX_Hero_Combat_Dodge
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.07009345
+    - ClipName: EMOTE_WAVE
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: VOX_Hero_Wave
+        Audio:
+          Event:
+            Guid:
+              Data1: -1793977044
+              Data2: 1209823813
+              Data3: -504673117
+              Data4: -357143105
+            Path: event:/SFX/Hero/VOX/VOX_Hero_Wave
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.25
+    - ClipName: EMOTE_BECKON
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_CELEBRATE
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_POINT
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_POINTDOWN
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_CLAPPING
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Emote_Clap
+        Audio:
+          Event:
+            Guid:
+              Data1: 679796797
+              Data2: 1298186766
+              Data3: 965583236
+              Data4: 2080914824
+            Path: event:/SFX/Hero/Emote/SFX_Hero_Emote_Clap
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.25446472
+    - ClipName: EMOTE_WAITHERE
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_WIPEBROW
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SIT_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SIT_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SIT_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: CHOPPING IDLE
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: CHOPPING FINISH
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_Chop_Finish
+        Audio:
+          Event:
+            Guid:
+              Data1: 0
+              Data2: 0
+              Data3: 0
+              Data4: 0
+            Path: 
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.33035713
+    - ClipName: CHOPPING DO ACTION
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_Chop
+        Audio:
+          Event:
+            Guid:
+              Data1: 590168633
+              Data2: 1147338629
+              Data3: -1497154906
+              Data4: 342115550
+            Path: event:/SFX/Hero/Chop/SFX_Hero_Chop
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.3651118
+    - ClipName: MINING DO ACTION
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_Mine
+        Audio:
+          Event:
+            Guid:
+              Data1: 1729216236
+              Data2: 1263986936
+              Data3: 1987456423
+              Data4: -165774944
+            Path: event:/SFX/Hero/Mine/SFX_Hero_Mine
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.31350133
+    - ClipName: CHOPPING START
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_Chop_Start
+        Audio:
+          Event:
+            Guid:
+              Data1: -1439092537
+              Data2: 1274584730
+              Data3: -509301875
+              Data4: 1659368511
+            Path: event:/SFX/Hero/Chop/SFX_Hero_Chop_Start
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.08792976
+    - ClipName: SAWING START
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_Saw_Start
+        Audio:
+          Event:
+            Guid:
+              Data1: 1003473666
+              Data2: 1282743488
+              Data3: 1233068171
+              Data4: -174577063
+            Path: event:/SFX/Hero/Saw/SFX_Hero_Saw_Start
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.17056073
+    - ClipName: SAWING DO ACTION
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_Saw_Up
+        Audio:
+          Event:
+            Guid:
+              Data1: -504843496
+              Data2: 1216954583
+              Data3: 1916199868
+              Data4: 1811491841
+            Path: event:/SFX/Hero/Saw/SFX_Hero_Saw_Up
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.030373832
+      - PlaysAudio: 0
+        Key: SFX_Saw_Down
+        Audio:
+          Event:
+            Guid:
+              Data1: 931092830
+              Data2: 1275098591
+              Data3: 615055516
+              Data4: 603534309
+            Path: event:/SFX/Hero/Saw/SFX_Hero_Saw_Down
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.39018694
+    - ClipName: SAWING STOP
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_Saw_Up
+        Audio:
+          Event:
+            Guid:
+              Data1: -504843496
+              Data2: 1216954583
+              Data3: 1916199868
+              Data4: 1811491841
+            Path: event:/SFX/Hero/Saw/SFX_Hero_Saw_Up
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.023364484
+      - PlaysAudio: 0
+        Key: SFX_Saw_Down
+        Audio:
+          Event:
+            Guid:
+              Data1: 931092830
+              Data2: 1275098591
+              Data3: 615055516
+              Data4: 603534309
+            Path: event:/SFX/Hero/Saw/SFX_Hero_Saw_Down
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.2523364
+      - PlaysAudio: 0
+        Key: SFX_Saw_Stop
+        Audio:
+          Event:
+            Guid:
+              Data1: 1054783378
+              Data2: 1195055765
+              Data3: -613461596
+              Data4: 876405032
+            Path: event:/SFX/Hero/Saw/SFX_Hero_Saw_Stop
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.6705607
+    - ClipName: HAMMER TABLE DO ACTION
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_Hammer
+        Audio:
+          Event:
+            Guid:
+              Data1: -1086108499
+              Data2: 1078020330
+              Data3: 1759047553
+              Data4: 563669058
+            Path: event:/SFX/Hero/Hammer/SFX_Hero_Hammer
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.26401868
+    - ClipName: HAMMER WALL DO ACTION
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_Hammer
+        Audio:
+          Event:
+            Guid:
+              Data1: -1086108499
+              Data2: 1078020330
+              Data3: 1759047553
+              Data4: 563669058
+            Path: event:/SFX/Hero/Hammer/SFX_Hero_Hammer
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.27803737
+    - ClipName: KNEELGATHER START
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_KneelGather_Start
+        Audio:
+          Event:
+            Guid:
+              Data1: -805180612
+              Data2: 1113414443
+              Data3: 1744103840
+              Data4: -1624854928
+            Path: event:/SFX/Hero/KneelGather/SFX_Hero_KneelGather_Start
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: KNEELGATHER DO ACTION
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_KneelGather_Pick
+        Audio:
+          Event:
+            Guid:
+              Data1: -682312308
+              Data2: 1249557474
+              Data3: -605975651
+              Data4: -1318422625
+            Path: event:/SFX/Hero/KneelGather/SFX_Hero_KneelGather_Pick
+          Params:
+          - ParamName: ExtractionMaterial
+            Provider:
+              rid: 6328925917878943746
+            ParamType: 1
+          ParamsEnabled: 1
+        IsOrphan: 0
+        EventTime: 0.9719626
+    - ClipName: KNEELGATHER STOP
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_KneelGather_Stop
+        Audio:
+          Event:
+            Guid:
+              Data1: 1118641237
+              Data2: 1309560502
+              Data3: -2015267426
+              Data4: -82068202
+            Path: event:/SFX/Hero/KneelGather/SFX_Hero_KneelGather_Stop
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: SCYTHE DO ACTION
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_Scythe_Cleave
+        Audio:
+          Event:
+            Guid:
+              Data1: 300517887
+              Data2: 1292435603
+              Data3: -297719385
+              Data4: -1611529278
+            Path: event:/SFX/Animal/Wolf/SFX_Wolf_Footstep
+          Params:
+          - ParamName: RTPC_Animal_Velocity
+            Provider:
+              rid: -2
+            ParamType: 0
+          - ParamName: RTPC_Material
+            Provider:
+              rid: -2
+            ParamType: 1
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.20560747
+    - ClipName: WHITTLE DO ACTION
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_Whittle
+        Audio:
+          Event:
+            Guid:
+              Data1: -2037761695
+              Data2: 1128739239
+              Data3: -845584722
+              Data4: -485433810
+            Path: event:/SFX/Hero/Whittle/SFX_Hero_Whittle
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.41588786
+    - ClipName: WHITTLE STOP
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_Whittle_Stop
+        Audio:
+          Event:
+            Guid:
+              Data1: -1185062001
+              Data2: 1277194325
+              Data3: 1668379783
+              Data4: -1739691482
+            Path: event:/SFX/Hero/Whittle/SFX_Hero_Whittle_Stop
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: CRAFTING DO ACTION
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: SHOVEL START
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_Shovel_Start
+        Audio:
+          Event:
+            Guid:
+              Data1: -1920315201
+              Data2: 1321724757
+              Data3: -1571741304
+              Data4: -1824063094
+            Path: event:/SFX/Hero/Shovel/SFX_Hero_Shovel_Start
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.12383177
+    - ClipName: SHOVEL DO ACTION
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_Shovel_DigIn
+        Audio:
+          Event:
+            Guid:
+              Data1: 837370652
+              Data2: 1196102748
+              Data3: 1504491685
+              Data4: 700681055
+            Path: event:/SFX/Hero/Shovel/SFX_Hero_Shovel_Dig_In
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.33878505
+      - PlaysAudio: 0
+        Key: SFX_Shovel_DigOut
+        Audio:
+          Event:
+            Guid:
+              Data1: -308668502
+              Data2: 1226915594
+              Data3: 393591946
+              Data4: -1177747552
+            Path: event:/SFX/Hero/Shovel/SFX_Hero_Shovel_Dig_Out
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.46962616
+    - ClipName: SHOVEL STOP
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_Shovel_Stop
+        Audio:
+          Event:
+            Guid:
+              Data1: -1974818152
+              Data2: 1299472570
+              Data3: -1295966327
+              Data4: 1470696811
+            Path: event:/SFX/Hero/Shovel/SFX_Hero_Shovel_Stop
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: SHOVEL IDLE
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: FISHING CAST
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_Fishing_Cast
+        Audio:
+          Event:
+            Guid:
+              Data1: -2916010
+              Data2: 1316830454
+              Data3: -750409324
+              Data4: 2119995120
+            Path: event:/SFX/Hero/Fish/SFX_Hero_Fish_Cast
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.38317755
+      - PlaysAudio: 0
+        Key: SFX_Fishing_Plop
+        Audio:
+          Event:
+            Guid:
+              Data1: 0
+              Data2: 0
+              Data3: 0
+              Data4: 0
+            Path: 
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.83911663
+    - ClipName: FISHING IDLE
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: FISHING REEL
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_Fishing_Reel
+        Audio:
+          Event:
+            Guid:
+              Data1: -1167198919
+              Data2: 1129087472
+              Data3: 233443984
+              Data4: 628391440
+            Path: event:/SFX/Hero/Fish/SFX_Hero_Fish_Reel
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.58878505
+    - ClipName: SCISSORS START
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_Scissors_Start
+        Audio:
+          Event:
+            Guid:
+              Data1: -1507562627
+              Data2: 1092899229
+              Data3: -62330491
+              Data4: 114733273
+            Path: event:/SFX/Hero/Scissors/SFX_Hero_Scissors_Start
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.13084112
+    - ClipName: SCISSORS DO ACTION
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_Scissors_Cut
+        Audio:
+          Event:
+            Guid:
+              Data1: -2057131218
+              Data2: 1147243062
+              Data3: 1547207334
+              Data4: 1386195984
+            Path: event:/SFX/Hero/Scissors/SFX_Hero_Scissors_Cut
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.22897196
+    - ClipName: SCISSORS STOP
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_Scissors_Stop
+        Audio:
+          Event:
+            Guid:
+              Data1: 659175355
+              Data2: 1176571417
+              Data3: 1421469880
+              Data4: -439603816
+            Path: event:/SFX/Hero/Scissors/SFX_Hero_Scissors_Stop
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.36806852
+    - ClipName: ROLLINGPIN START
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_RollingPin_Start
+        Audio:
+          Event:
+            Guid:
+              Data1: 1626170304
+              Data2: 1198093004
+              Data3: -456557429
+              Data4: -1138607089
+            Path: event:/SFX/Hero/Rolling Pin/SFX_Hero_RollingPin_Start
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: ROLLINGPIN DO ACTION
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_RollingPin_Roll
+        Audio:
+          Event:
+            Guid:
+              Data1: -1866429257
+              Data2: 1178604502
+              Data3: 318027429
+              Data4: -260554435
+            Path: event:/SFX/Hero/Rolling Pin/SFX_Hero_RollingPin_Roll
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.046411794
+    - ClipName: ROLLINGPIN STOP
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_RollingPin_Stop
+        Audio:
+          Event:
+            Guid:
+              Data1: -1631090538
+              Data2: 1264473099
+              Data3: 931110563
+              Data4: -1401150814
+            Path: event:/SFX/Hero/Rolling Pin/SFX_Hero_RollingPin_Stop
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: COOKING START
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_Cooking_Start
+        Audio:
+          Event:
+            Guid:
+              Data1: -855174499
+              Data2: 1274440565
+              Data3: -1029475679
+              Data4: 1762153591
+            Path: event:/SFX/Hero/Cook/SFX_Hero_Cook_Start
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.6479751
+    - ClipName: COOKING DO ACTION
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: Flick1
+        Audio:
+          Event:
+            Guid:
+              Data1: 0
+              Data2: 0
+              Data3: 0
+              Data4: 0
+            Path: 
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.37539428
+      - PlaysAudio: 0
+        Key: Flick2
+        Audio:
+          Event:
+            Guid:
+              Data1: 0
+              Data2: 0
+              Data3: 0
+              Data4: 0
+            Path: 
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.71293366
+    - ClipName: COOKING STOP
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_Cooking_Stop
+        Audio:
+          Event:
+            Guid:
+              Data1: -750804994
+              Data2: 1088797621
+              Data3: -93998688
+              Data4: 1293290274
+            Path: event:/SFX/Hero/Cook/SFX_Hero_Cook_Stop
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.14579439
+    - ClipName: SLEEP LAY DOWN
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Sleep_LayDown
+        Audio:
+          Event:
+            Guid:
+              Data1: 2121748424
+              Data2: 1109240909
+              Data3: 1149263028
+              Data4: -1869152975
+            Path: event:/SFX/Hero/Sleep/SFX_Hero_Sleep_LayDown
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.7079439
+    - ClipName: SLEEP IDLE
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: SLEEP GET UP
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Sleep_GetUp
+        Audio:
+          Event:
+            Guid:
+              Data1: -1771632670
+              Data2: 1181864058
+              Data3: -1222654288
+              Data4: -2042569446
+            Path: event:/SFX/Hero/Sleep/SFX_Hero_Sleep_GetUp
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.20093457
+    - ClipName: CART IDLE
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: CART WALK
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: CHAIR SIT IDLE
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: KNEEL IDLE
+      IsOrphan: 1
+      animEvents: []
+    - ClipName: CLIMB UP START
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Climb_HandGrab
+        Audio:
+          Event:
+            Guid:
+              Data1: -394039838
+              Data2: 1328349321
+              Data3: 249140375
+              Data4: -1928128025
+            Path: event:/SFX/Hero/Climb/SFX_Hero_Climb_Handgrab
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.56542057
+    - ClipName: CLIMB DOWN START
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Climb_HandGrab
+        Audio:
+          Event:
+            Guid:
+              Data1: -394039838
+              Data2: 1328349321
+              Data3: 249140375
+              Data4: -1928128025
+            Path: event:/SFX/Hero/Climb/SFX_Hero_Climb_Handgrab
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.4182243
+    - ClipName: IDLE_TO_WALK
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: IDLE_TO_RUN
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: RUN TO SWIM FAST
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: 
+        Audio:
+          Event:
+            Guid:
+              Data1: 0
+              Data2: 0
+              Data3: 0
+              Data4: 0
+            Path: 
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+      - PlaysAudio: 1
+        Key: SFX_Swim_Dive
+        Audio:
+          Event:
+            Guid:
+              Data1: 1647035764
+              Data2: 1253456483
+              Data3: -638252386
+              Data4: -642569383
+            Path: event:/SFX/Hero/Swim/SFX_Hero_Swim_Dive
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.20041324
+    - ClipName: RUN TO WALK L FOOT
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: RUN TO WALK R FOOT
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: WALK TO RUN L FOOT
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: WALK TO RUN R FOOT
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: RUN TO IDLE  L FOOT
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: RUN TO IDLE R FOOT
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: WALK TO IDLE L FOOT
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: WALK TO IDLE R FOOT
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: WALK TO SWIM SLOW
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Swim_Dive
+        Audio:
+          Event:
+            Guid:
+              Data1: 1647035764
+              Data2: 1253456483
+              Data3: -638252386
+              Data4: -642569383
+            Path: event:/SFX/Hero/Swim/SFX_Hero_Swim_Dive
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.18691589
+    - ClipName: RUN FOR TURNS
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: RUN TURN 90 L
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: RUN TURN 180 L
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: RUN TURN 90 R
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: RUN TURN 180 R
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: IDLE_TO_RUN 180 L
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: IDLE_TO_RUN 90 L
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: IDLE_TO_RUN 90 R
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: IDLE_TO_RUN 180 R
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: IDLE_TO_WALK 180 L
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: IDLE_TO_WALK 90 L
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: IDLE_TO_WALK 90 R
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: IDLE_TO_WALK 180 R
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: WALK FOR TURNS
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: WALK TURN L 90
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: WALK TURN L 180
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: WALK TURN R 90
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: WALK TURN R 180
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: SWIM IDLE TO FAST
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Swim_Stroke_Fast
+        Audio:
+          Event:
+            Guid:
+              Data1: -775180275
+              Data2: 1307162081
+              Data3: -1442931271
+              Data4: -222688789
+            Path: event:/SFX/Hero/Swim/SFX_Hero_Swim_Stroke_Fast
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.18425985
+    - ClipName: SWIM SLOW TO FAST
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Swim_Stroke
+        Audio:
+          Event:
+            Guid:
+              Data1: -1334732367
+              Data2: 1242795644
+              Data3: 1395456144
+              Data4: 1886550267
+            Path: event:/SFX/Hero/Swim/SFX_Hero_Swim_Stroke_Medium
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.01401869
+    - ClipName: SWIM SLOW TO IDLE
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Swim_Stroke_Slow
+        Audio:
+          Event:
+            Guid:
+              Data1: -385080499
+              Data2: 1339775449
+              Data3: 715067831
+              Data4: 1732825780
+            Path: event:/SFX/Hero/Swim/SFX_Hero_Swim_Stroke_Slow
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: SWIM IDLE TO SLOW
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Swim_Stroke_Slow
+        Audio:
+          Event:
+            Guid:
+              Data1: -385080499
+              Data2: 1339775449
+              Data3: 715067831
+              Data4: 1732825780
+            Path: event:/SFX/Hero/Swim/SFX_Hero_Swim_Stroke_Slow
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.0630841
+    - ClipName: SWIM FAST TO IDLE
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Swim_Stroke
+        Audio:
+          Event:
+            Guid:
+              Data1: -1334732367
+              Data2: 1242795644
+              Data3: 1395456144
+              Data4: 1886550267
+            Path: event:/SFX/Hero/Swim/SFX_Hero_Swim_Stroke_Medium
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.25233644
+    - ClipName: SWIM FAST TO SLOW
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Swim_Stroke_Slow
+        Audio:
+          Event:
+            Guid:
+              Data1: -385080499
+              Data2: 1339775449
+              Data3: 715067831
+              Data4: 1732825780
+            Path: event:/SFX/Hero/Swim/SFX_Hero_Swim_Stroke_Slow
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: SWIM SLOW TO WALK
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Swim_Emerge
+        Audio:
+          Event:
+            Guid:
+              Data1: -521658854
+              Data2: 1239909527
+              Data3: -198894179
+              Data4: 1370635044
+            Path: event:/SFX/Hero/Swim/SFX_Hero_Swim_Emerge
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.18224299
+    - ClipName: SWIM FAST TO RUN
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Swim_Emerge
+        Audio:
+          Event:
+            Guid:
+              Data1: -521658854
+              Data2: 1239909527
+              Data3: -198894179
+              Data4: 1370635044
+            Path: event:/SFX/Hero/Swim/SFX_Hero_Swim_Emerge
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.17990655
+    - ClipName: SWIM IDLE TO SLOW TURN 180 L
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Swim_Stroke_Slow
+        Audio:
+          Event:
+            Guid:
+              Data1: -385080499
+              Data2: 1339775449
+              Data3: 715067831
+              Data4: 1732825780
+            Path: event:/SFX/Hero/Swim/SFX_Hero_Swim_Stroke_Slow
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.07139066
+    - ClipName: SWIM IDLE TO SLOW TURN 90 L
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Swim_Stroke_Slow
+        Audio:
+          Event:
+            Guid:
+              Data1: -385080499
+              Data2: 1339775449
+              Data3: 715067831
+              Data4: 1732825780
+            Path: event:/SFX/Hero/Swim/SFX_Hero_Swim_Stroke_Slow
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.058803238
+    - ClipName: SWIM IDLE TO SLOW TURN 90 R
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Swim_Stroke_Slow
+        Audio:
+          Event:
+            Guid:
+              Data1: -385080499
+              Data2: 1339775449
+              Data3: 715067831
+              Data4: 1732825780
+            Path: event:/SFX/Hero/Swim/SFX_Hero_Swim_Stroke_Slow
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.06286474
+    - ClipName: SWIM IDLE TO SLOW TURN 180 R
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_Swim_Stroke_Slow
+        Audio:
+          Event:
+            Guid:
+              Data1: 0
+              Data2: 0
+              Data3: 0
+              Data4: 0
+            Path: 
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.0673891
+    - ClipName: SWIM IDLE TO FAST TURN 180 L
+      IsOrphan: 1
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_Swim_Stroke_Fast
+        Audio:
+          Event:
+            Guid:
+              Data1: 0
+              Data2: 0
+              Data3: 0
+              Data4: 0
+            Path: 
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.08944063
+    - ClipName: SWIM IDLE TO FAST TURN 90 L
+      IsOrphan: 1
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_Swim_Stroke_Fast
+        Audio:
+          Event:
+            Guid:
+              Data1: 0
+              Data2: 0
+              Data3: 0
+              Data4: 0
+            Path: 
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.09326621
+    - ClipName: SWIM IDLE TO FAST TURN 90 R
+      IsOrphan: 1
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_Swim_Stroke_Fast
+        Audio:
+          Event:
+            Guid:
+              Data1: 0
+              Data2: 0
+              Data3: 0
+              Data4: 0
+            Path: 
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.10267021
+    - ClipName: SWIM IDLE TO FAST TURN 180 R
+      IsOrphan: 1
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_Swim_Stroke_Fast
+        Audio:
+          Event:
+            Guid:
+              Data1: 0
+              Data2: 0
+              Data3: 0
+              Data4: 0
+            Path: 
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.09102919
+    - ClipName: SWIM SLOW TURN 180 L
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Swim_Stroke
+        Audio:
+          Event:
+            Guid:
+              Data1: -1334732367
+              Data2: 1242795644
+              Data3: 1395456144
+              Data4: 1886550267
+            Path: event:/SFX/Hero/Swim/SFX_Hero_Swim_Stroke_Medium
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.08644859
+    - ClipName: SWIM SLOW TURN 90 L
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Swim_Stroke
+        Audio:
+          Event:
+            Guid:
+              Data1: -1334732367
+              Data2: 1242795644
+              Data3: 1395456144
+              Data4: 1886550267
+            Path: event:/SFX/Hero/Swim/SFX_Hero_Swim_Stroke_Medium
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: SWIM SLOW FOR TURNS
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Swim_Stroke
+        Audio:
+          Event:
+            Guid:
+              Data1: -1334732367
+              Data2: 1242795644
+              Data3: 1395456144
+              Data4: 1886550267
+            Path: event:/SFX/Hero/Swim/SFX_Hero_Swim_Stroke_Medium
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: SWIM SLOW TURN 90 R
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Swim_Stroke
+        Audio:
+          Event:
+            Guid:
+              Data1: -1334732367
+              Data2: 1242795644
+              Data3: 1395456144
+              Data4: 1886550267
+            Path: event:/SFX/Hero/Swim/SFX_Hero_Swim_Stroke_Medium
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.104741715
+    - ClipName: SWIM SLOW TURN 180 R
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Swim_Stroke
+        Audio:
+          Event:
+            Guid:
+              Data1: -1334732367
+              Data2: 1242795644
+              Data3: 1395456144
+              Data4: 1886550267
+            Path: event:/SFX/Hero/Swim/SFX_Hero_Swim_Stroke_Medium
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.0549884
+    - ClipName: SWIM FAST TURN 180 L
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_Swim_Stroke
+        Audio:
+          Event:
+            Guid:
+              Data1: 0
+              Data2: 0
+              Data3: 0
+              Data4: 0
+            Path: 
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.22570968
+    - ClipName: SWIM FAST TURN 90 L
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_Swim_Stroke
+        Audio:
+          Event:
+            Guid:
+              Data1: 0
+              Data2: 0
+              Data3: 0
+              Data4: 0
+            Path: 
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.31307173
+    - ClipName: SWIM FAST FOR TURNS
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_Swim_Stroke
+        Audio:
+          Event:
+            Guid:
+              Data1: 0
+              Data2: 0
+              Data3: 0
+              Data4: 0
+            Path: 
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.1879699
+    - ClipName: SWIM FAST TURN 90 R
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_Swim_Stroke
+        Audio:
+          Event:
+            Guid:
+              Data1: 0
+              Data2: 0
+              Data3: 0
+              Data4: 0
+            Path: 
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.15612186
+    - ClipName: SWIM FAST TURN 180 R
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Swim_Stroke
+        Audio:
+          Event:
+            Guid:
+              Data1: -1334732367
+              Data2: 1242795644
+              Data3: 1395456144
+              Data4: 1886550267
+            Path: event:/SFX/Hero/Swim/SFX_Hero_Swim_Stroke_Medium
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.1448598
+    - ClipName: CLIMB DOWN END
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Climb_HandGrab
+        Audio:
+          Event:
+            Guid:
+              Data1: -394039838
+              Data2: 1328349321
+              Data3: 249140375
+              Data4: -1928128025
+            Path: event:/SFX/Hero/Climb/SFX_Hero_Climb_Handgrab
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.25
+    - ClipName: CLIMB UP LOOP
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Climb_HandGrab
+        Audio:
+          Event:
+            Guid:
+              Data1: -394039838
+              Data2: 1328349321
+              Data3: 249140375
+              Data4: -1928128025
+            Path: event:/SFX/Hero/Climb/SFX_Hero_Climb_Handgrab
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.21028037
+    - ClipName: CLIMB DOWN LOOP
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Climb_HandGrab
+        Audio:
+          Event:
+            Guid:
+              Data1: -394039838
+              Data2: 1328349321
+              Data3: 249140375
+              Data4: -1928128025
+            Path: event:/SFX/Hero/Climb/SFX_Hero_Climb_Handgrab
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.1775701
+    - ClipName: CLIMB UP END
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Climb_HandGrab
+        Audio:
+          Event:
+            Guid:
+              Data1: -394039838
+              Data2: 1328349321
+              Data3: 249140375
+              Data4: -1928128025
+            Path: event:/SFX/Hero/Climb/SFX_Hero_Climb_Handgrab
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.28738317
+    - ClipName: HOIST1 END
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Hoist1_End
+        Audio:
+          Event:
+            Guid:
+              Data1: 1416423464
+              Data2: 1131158785
+              Data3: -786334538
+              Data4: 1268262095
+            Path: event:/SFX/Hero/Hoist/SFX_Hero_Hoist1_End
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.01783335
+    - ClipName: CLIMB UP START SWIM
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Swim_Emerge
+        Audio:
+          Event:
+            Guid:
+              Data1: -521658854
+              Data2: 1239909527
+              Data3: -198894179
+              Data4: 1370635044
+            Path: event:/SFX/Hero/Swim/SFX_Hero_Swim_Emerge
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.22429906
+    - ClipName: DOWN 2 START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: DOWN 2 END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: DOWN 2 DOWN
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_ClimbDown
+        Audio:
+          Event:
+            Guid:
+              Data1: -394039838
+              Data2: 1328349321
+              Data3: 249140375
+              Data4: -1928128025
+            Path: event:/SFX/Hero/Climb/SFX_Hero_Climb_Handgrab
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.09393734
+    - ClipName: DOWN1 START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: DOWN1 END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: HOISTSWIM END
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Swim_Emerge
+        Audio:
+          Event:
+            Guid:
+              Data1: -521658854
+              Data2: 1239909527
+              Data3: -198894179
+              Data4: 1370635044
+            Path: event:/SFX/Hero/Swim/SFX_Hero_Swim_Emerge
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.05841121
+      - PlaysAudio: 1
+        Key: SFX_Swim_Stroke
+        Audio:
+          Event:
+            Guid:
+              Data1: -1334732367
+              Data2: 1242795644
+              Data3: 1395456144
+              Data4: 1886550267
+            Path: event:/SFX/Hero/Swim/SFX_Hero_Swim_Stroke_Medium
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: DOWN1 DOWN
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: HOIST 2 END
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_Hoist2_End
+        Audio:
+          Event:
+            Guid:
+              Data1: 0
+              Data2: 0
+              Data3: 0
+              Data4: 0
+            Path: 
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.01872034
+    - ClipName: HOIST 2 UP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: HOISTSWIM START
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Swim_Stroke_Slow
+        Audio:
+          Event:
+            Guid:
+              Data1: -385080499
+              Data2: 1339775449
+              Data3: 715067831
+              Data4: 1732825780
+            Path: event:/SFX/Hero/Swim/SFX_Hero_Swim_Stroke_Slow
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: HOIST 2 START
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_House2_Start
+        Audio:
+          Event:
+            Guid:
+              Data1: -430422805
+              Data2: 1325552728
+              Data3: -1603594061
+              Data4: 1811381197
+            Path: event:/SFX/Hero/Hoist/SFX_Hero_Hoist2_Up
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.62750417
+    - ClipName: CLIMB DOWN END SWIM
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Swim_Dive
+        Audio:
+          Event:
+            Guid:
+              Data1: 1647035764
+              Data2: 1253456483
+              Data3: -638252386
+              Data4: -642569383
+            Path: event:/SFX/Hero/Swim/SFX_Hero_Swim_Dive
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.33878505
+    - ClipName: HOIST1 UP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: DOWN2 SWIM END
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Swim_Dive
+        Audio:
+          Event:
+            Guid:
+              Data1: 1647035764
+              Data2: 1253456483
+              Data3: -638252386
+              Data4: -642569383
+            Path: event:/SFX/Hero/Swim/SFX_Hero_Swim_Dive
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: HOIST1 START
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Hoist1_Up
+        Audio:
+          Event:
+            Guid:
+              Data1: 906868163
+              Data2: 1322801797
+              Data3: -1294457953
+              Data4: 677114222
+            Path: event:/SFX/Hero/Hoist/SFX_Hero_Hoist1_Up
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.5383086
+    - ClipName: DOWN1 SWIM END
+      IsOrphan: 1
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Swim_Dive
+        Audio:
+          Event:
+            Guid:
+              Data1: 1647035764
+              Data2: 1253456483
+              Data3: -638252386
+              Data4: -642569383
+            Path: event:/SFX/Hero/Swim/SFX_Hero_Swim_Dive
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.32476637
+    - ClipName: SCYTHE START
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_Scythe_Start
+        Audio:
+          Event:
+            Guid:
+              Data1: -655089086
+              Data2: 1094916578
+              Data3: 904591795
+              Data4: -1458511660
+            Path: event:/SFX/Hero/Scythe/SFX_Hero_Scythe_Start
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: HOE START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: HOE DO ACTION
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_Hoe_Impact
+        Audio:
+          Event:
+            Guid:
+              Data1: -2098199089
+              Data2: 1234454612
+              Data3: -1298558309
+              Data4: -146783977
+            Path: event:/SFX/Hero/Hoe/SFX_Hero_Hoe_Impact
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.37502933
+    - ClipName: HOE IDLE
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: SLOWEST WALK
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: WALK SLOW
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: RUN_FAST
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: DOWN 1 SWIM DOWN
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Swim_Dive
+        Audio:
+          Event:
+            Guid:
+              Data1: 1647035764
+              Data2: 1253456483
+              Data3: -638252386
+              Data4: -642569383
+            Path: event:/SFX/Hero/Swim/SFX_Hero_Swim_Dive
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.40420565
+    - ClipName: DOWN 1 SWIM END
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Swim_Dive
+        Audio:
+          Event:
+            Guid:
+              Data1: 1647035764
+              Data2: 1253456483
+              Data3: -638252386
+              Data4: -642569383
+            Path: event:/SFX/Hero/Swim/SFX_Hero_Swim_Dive
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: DOWN 1 SWIM START
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Swim_Dive
+        Audio:
+          Event:
+            Guid:
+              Data1: 1647035764
+              Data2: 1253456483
+              Data3: -638252386
+              Data4: -642569383
+            Path: event:/SFX/Hero/Swim/SFX_Hero_Swim_Dive
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: STEPUP END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: STEPUP START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: STEPUP UP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: CHISEL DO ACTION
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_ChiselChip
+        Audio:
+          Event:
+            Guid:
+              Data1: 0
+              Data2: 0
+              Data3: 0
+              Data4: 0
+            Path: 
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.10901467
+    - ClipName: EMOTE_BOW
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_BASKING_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_BASKING_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_BASKING_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_FLOORBOW_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_FLOORBOW_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_FLOORBOW_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SALUTE_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SALUTE_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SALUTE_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_HEXSALUTE_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_HEXSALUTE_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_HEXSALUTE_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_KNEEL_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_KNEEL_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_KNEEL_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_QUEENWAVE_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_QUEENWAVE_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_QUEENWAVE_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: BOW SHOOT
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_BowShoot
+        Audio:
+          Event:
+            Guid:
+              Data1: -1185265679
+              Data2: 1267324396
+              Data3: 1780617093
+              Data4: -344464568
+            Path: event:/SFX/Hero/Bow/SFX_Hero_Bow_Release
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.3084112
+    - ClipName: BOW SHOOT LAYER
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_BowShoot
+        Audio:
+          Event:
+            Guid:
+              Data1: -1185265679
+              Data2: 1267324396
+              Data3: 1780617093
+              Data4: -344464568
+            Path: event:/SFX/Hero/Bow/SFX_Hero_Bow_Release
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.2803738
+    - ClipName: CHISEL STOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: CHISEL START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: 1H SWORD ATTACK AUTO
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_1HSwordAuto
+        Audio:
+          Event:
+            Guid:
+              Data1: 2099632203
+              Data2: 1218600928
+              Data3: -234537042
+              Data4: 1450347661
+            Path: event:/SFX/Hero/Sword_OneHand/SFX_Hero_SwordOneHand_Attack_Auto
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.3271028
+    - ClipName: SPEAR ATTACK AUTO
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_SpearAuto
+        Audio:
+          Event:
+            Guid:
+              Data1: 385157917
+              Data2: 1122220548
+              Data3: 1193651859
+              Data4: -848477799
+            Path: event:/SFX/Hero/Spear_Shield/SFX_Hero_Spearshield_Attack_Auto
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.5
+    - ClipName: 2H SWORD ATTACK SPECIAL 1
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_2HSwordSpecial1
+        Audio:
+          Event:
+            Guid:
+              Data1: 241859845
+              Data2: 1284186461
+              Data3: 433394879
+              Data4: -326919989
+            Path: event:/Sword_TwoHand/SFX_Hero_Sword_TwoHand_Attack_Special_1
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.35473725
+    - ClipName: MACE ATTACK SPECIAL 1
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_MaceSpecial1
+        Audio:
+          Event:
+            Guid:
+              Data1: -2105201206
+              Data2: 1141671474
+              Data3: -1863482699
+              Data4: -473085847
+            Path: event:/SFX/Hero/Mace/SFX_Hero_Mace_Attack_Special_1
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.4647858
+    - ClipName: MACE ATTACK AUTO
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_MaceAuto
+        Audio:
+          Event:
+            Guid:
+              Data1: 1694867976
+              Data2: 1337898322
+              Data3: -1354856832
+              Data4: -386232783
+            Path: event:/SFX/Hero/Mace/SFX_Hero_Mace_Attack_Auto
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.4182243
+    - ClipName: 2H SWORD ATTACK AUTO
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_2HSwordSpecial1
+        Audio:
+          Event:
+            Guid:
+              Data1: -1148237495
+              Data2: 1100685644
+              Data3: 1135005878
+              Data4: 1243876459
+            Path: event:/Sword_TwoHand/SFX_Hero_Sword_TwoHand_Attack_Auto
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.3691589
+    - ClipName: SPEAR ATTACK SPECIAL 1
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_SpearSpecial1
+        Audio:
+          Event:
+            Guid:
+              Data1: -1224930056
+              Data2: 1134734437
+              Data3: -208224341
+              Data4: -2137077892
+            Path: event:/SFX/Hero/Spear_Shield/SFX_Hero_Spearshield_Attack_Special_1
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.45327103
+    - ClipName: QUILL START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: QUILL STOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: QUILL DO ACTION
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_Quill_DoAction
+        Audio:
+          Event:
+            Guid:
+              Data1: 879469051
+              Data2: 1088390658
+              Data3: 1310214027
+              Data4: 1634790765
+            Path: event:/SFX/Hero/Quill/SFX_Hero_Quill_DoAction
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.038950317
+    - ClipName: QUILL IDLE
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: ROUND KNIFE START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: ROUND KNIFE STOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: ROUND KNIFE DO ACTION
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_RoundKnife_DoAction
+        Audio:
+          Event:
+            Guid:
+              Data1: 279289423
+              Data2: 1112815357
+              Data3: -1524408419
+              Data4: -1764121048
+            Path: event:/SFX/Hero/RoundKnife/SFX_Hero_RoundKnife_DoAction
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.049065422
+    - ClipName: ROUND KNIFE LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: FILLET START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: FILLET STOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: FILLET DO ACTION
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_Fillet_DoAction
+        Audio:
+          Event:
+            Guid:
+              Data1: 1867611140
+              Data2: 1208505540
+              Data3: 267681465
+              Data4: 1642591093
+            Path: event:/SFX/Hero/Fillet/SFX_Hero_Fillet_DoAction
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.06645347
+    - ClipName: FILLET IDLE
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: MOUNTED IDLE
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: MOUNTED RUN
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: 2H SWORD ATTACK AUTO UPPER
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_2HSwordAuto
+        Audio:
+          Event:
+            Guid:
+              Data1: 1615234676
+              Data2: 1280609570
+              Data3: -791802444
+              Data4: -1941151818
+            Path: event:/Sword_TwoHand/SFX_Hero_Sword_TwoHand_Attack_Auto_Upper
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.34579438
+    - ClipName: MACE ATTACK AUTO UPPER
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_MaceAuto_Swing
+        Audio:
+          Event:
+            Guid:
+              Data1: 1794384134
+              Data2: 1169084236
+              Data3: -1877111626
+              Data4: 307286611
+            Path: event:/SFX/Hero/Mace/SFX_Hero_Mace_Attack_Upper
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.33411214
+    - ClipName: MACE ATTACK SPECIAL 1 UPPER
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_MaceSpecial1
+        Audio:
+          Event:
+            Guid:
+              Data1: 151745227
+              Data2: 1096918344
+              Data3: 1671156632
+              Data4: 921632128
+            Path: event:/SFX/Hero/Mace/SFX_Hero_Mace_Attack_Special_1_Upper
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.42408505
+    - ClipName: 1H SWORD ATTACK AUTO UPPER
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_1HSwordAuto
+        Audio:
+          Event:
+            Guid:
+              Data1: -2080261719
+              Data2: 1161621378
+              Data3: 1094617503
+              Data4: -1171921176
+            Path: event:/SFX/Hero/Sword_OneHand/SFX_Hero_SwordOneHand_Attack_Auto_Upper
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.3271028
+    - ClipName: SPEAR ATTACK AUTO UPPER
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_SpearAuto
+        Audio:
+          Event:
+            Guid:
+              Data1: 1782401576
+              Data2: 1254316761
+              Data3: 616196513
+              Data4: -1847507781
+            Path: event:/SFX/Hero/Spear_Shield/SFX_Hero_Spearshield_Attack_Auto_Upper
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.47389165
+    - ClipName: SPEAR ATTACK SPECIAL 1 UPPER
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_SpearSpecial1
+        Audio:
+          Event:
+            Guid:
+              Data1: 1899278481
+              Data2: 1122982750
+              Data3: 1788317590
+              Data4: -1181685315
+            Path: event:/SFX/Hero/Spear_Shield/SFX_Hero_Spearshield_Attack_Special_1_Upper
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.4602804
+    - ClipName: 2H SWORD ATTACK SPECIAL 1 UPPER
+      IsOrphan: 1
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_2HSwordAuto
+        Audio:
+          Event:
+            Guid:
+              Data1: -1637046305
+              Data2: 1233121784
+              Data3: 1679357313
+              Data4: 748038233
+            Path: event:/Sword_TwoHand/SFX_Hero_Sword_TwoHand_Attack_Special_1_Upper
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.24065419
+    - ClipName: RUN EAT
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: MINING IDLE
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_DOUBLETHUMBSUP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_CRY
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_FACEPALM
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_HEARTAFLUTTER
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_HEARTHANDS
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SHAKEFIST
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SHRUG
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_CRESTFALLEN
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_THINKING
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_THUMBSUP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_TUMMYPAT
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_TWIRL
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SIT_HALFCROSSED_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SIT_HALFCROSSED_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SIT_HALFCROSSED_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SITKNEEL_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SITKNEEL_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SITKNEEL_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SIT_LEGSSTRAIGHT_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SIT_LEGSSTRAIGHT_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SIT_LEGSSTRAIGHT_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SIT_LEGSSTRAIGHT2_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SIT_LEGSSTRAIGHT2_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SIT_LEGSSTRAIGHT2_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_FLOP_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_FLOP_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_FLOP_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_HIDE_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_HIDE_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_HIDE_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: HOE STOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: SWORD IDLE
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: SPEAR IDLE
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: 2H SWORD IDLE
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: MACE IDLE
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: BOW IDLE
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: ATTACK AUTO
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Attack_Auto
+        Audio:
+          Event:
+            Guid:
+              Data1: -182281825
+              Data2: 1167271689
+              Data3: -245536627
+              Data4: 1798904618
+            Path: event:/SFX/Hero/Crossbow/SFX_Hero_CrossBow_Release
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: ATTACK HEADSHOT
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Headshot
+        Audio:
+          Event:
+            Guid:
+              Data1: -747130159
+              Data2: 1109750536
+              Data3: -245942902
+              Data4: -1427022993
+            Path: event:/SFX/Hero/Crossbow/SFX_Hero_CrossBow_Release_Headshot
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.6682243
+    - ClipName: ATTACK LEG SHOT
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Legshot
+        Audio:
+          Event:
+            Guid:
+              Data1: 1472296343
+              Data2: 1300910533
+              Data3: 555444359
+              Data4: 493296300
+            Path: event:/SFX/Hero/Crossbow/SFX_Hero_CrossBow_Release_Legshot
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.22496246
+    - ClipName: ATTACK SNIPER SHOT
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Attack_SniperShot
+        Audio:
+          Event:
+            Guid:
+              Data1: 1063526438
+              Data2: 1252558872
+              Data3: 1616762285
+              Data4: -930529142
+            Path: event:/SFX/Hero/Crossbow/SFX_Hero_CrossBow_SniperShot
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.45794392
+    - ClipName: CROSSBOW IDLE
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: DUALBLADE IDLE
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: DUALBLADE ATTACK AUTO
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Dagger_Attack_Auto
+        Audio:
+          Event:
+            Guid:
+              Data1: 847244949
+              Data2: 1307790497
+              Data3: -4350071
+              Data4: -792341123
+            Path: event:/SFX/Hero/Dagger/SFX_Hero_Dagger_Attack_Auto
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.3621495
+    - ClipName: DUALBLADE ATTACK BERSERKER
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Dagger_ExposeWeakness
+        Audio:
+          Event:
+            Guid:
+              Data1: -1517962145
+              Data2: 1131244991
+              Data3: 2140609940
+              Data4: 1924477631
+            Path: event:/SFX/Hero/Dagger/SFX_Hero_Dagger_ExposeWeakness
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.46728972
+    - ClipName: DUALBLADE ATTACK DOUBLE SLICE
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Dagger_DoubleSlice
+        Audio:
+          Event:
+            Guid:
+              Data1: 1325497342
+              Data2: 1334205233
+              Data3: -1449730133
+              Data4: -2134425404
+            Path: event:/SFX/Hero/Dagger/SFX_Hero_Dagger_Attack_DoubleSlice
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.43925232
+    - ClipName: DUALBLADE ATTACK STAB
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Dagger_Attack_Stab
+        Audio:
+          Event:
+            Guid:
+              Data1: -1861280831
+              Data2: 1271832948
+              Data3: 243905443
+              Data4: -192977928
+            Path: event:/SFX/Hero/Dagger/SFX_Hero_Dagger_Attack_Stab
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: 1H SWORD ATTACK SLASH DEFEND
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Attack_Slash
+        Audio:
+          Event:
+            Guid:
+              Data1: 0
+              Data2: 0
+              Data3: 0
+              Data4: 0
+            Path: 
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 1
+        EventTime: 0.012345681
+    - ClipName: 1H SWORD ATTACK STRIKE
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Sword_Strike
+        Audio:
+          Event:
+            Guid:
+              Data1: -510684080
+              Data2: 1138650096
+              Data3: -1159079000
+              Data4: -1686775637
+            Path: event:/SFX/Hero/Sword_OneHand/SFX_Hero_SwordOneHand_Strike
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 1
+        EventTime: 0.5
+    - ClipName: MACE ATTACK AUTOMATAS STRENGTH
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Mace_Attack
+        Audio:
+          Event:
+            Guid:
+              Data1: 1694867976
+              Data2: 1337898322
+              Data3: -1354856832
+              Data4: -386232783
+            Path: event:/SFX/Hero/Mace/SFX_Hero_Mace_Attack_Auto
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.019400338
+    - ClipName: MACE ATTACK SMASH ARMOR
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Mace_SmashArmor
+        Audio:
+          Event:
+            Guid:
+              Data1: -50575093
+              Data2: 1133347959
+              Data3: 1619686277
+              Data4: 287941914
+            Path: event:/SFX/Hero/Mace/SFX_Hero_Mace_Attack_SmashArmor
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.31542054
+    - ClipName: SWORD ATTACK DEBILITATING STRIKE
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Sword_DebilitatingStrike
+        Audio:
+          Event:
+            Guid:
+              Data1: -746341417
+              Data2: 1266629521
+              Data3: 1795574450
+              Data4: 1216538289
+            Path: event:/SFX/Hero/Sword_OneHand/SFX_Hero_SwordOneHand_DebilitatingStrike
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.41822428
+    - ClipName: 2H SWORD ATTACK SWORD FLURRY
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_2HSword_Flurry
+        Audio:
+          Event:
+            Guid:
+              Data1: 1768835263
+              Data2: 1264610163
+              Data3: -1327829085
+              Data4: 1814519915
+            Path: event:/Sword_TwoHand/SFX_Hero_Sword_TwoHand_Attack_Flurry
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: SPEAR ATTACK SLAM
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_SpearAttackSlam
+        Audio:
+          Event:
+            Guid:
+              Data1: -1856011577
+              Data2: 1331410009
+              Data3: 1576268931
+              Data4: 1523161273
+            Path: event:/SFX/Hero/Spear_Shield/SFX_Hero_Spearshield_Attack_Slam
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.4182243
+    - ClipName: TELEPORT END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: TELEPORT LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: TELEPORT START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: TELEPORT ARRIVE
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: CROSSBOW ATTACK AUTO UPPER
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Crossbow_Shoot
+        Audio:
+          Event:
+            Guid:
+              Data1: -182281825
+              Data2: 1167271689
+              Data3: -245536627
+              Data4: 1798904618
+            Path: event:/SFX/Hero/Crossbow/SFX_Hero_CrossBow_Release
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: ATTACK HEADSHOT UPPER
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Headshot
+        Audio:
+          Event:
+            Guid:
+              Data1: 0
+              Data2: 0
+              Data3: 0
+              Data4: 0
+            Path: 
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.7032711
+    - ClipName: ATTACK LEG SHOT UPPER
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Legshot
+        Audio:
+          Event:
+            Guid:
+              Data1: 1472296343
+              Data2: 1300910533
+              Data3: 555444359
+              Data4: 493296300
+            Path: event:/SFX/Hero/Crossbow/SFX_Hero_CrossBow_Release_Legshot
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.24299064
+    - ClipName: DUALBLADE ATTACK AUTO UPPER
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Dagger_Attack
+        Audio:
+          Event:
+            Guid:
+              Data1: 637692942
+              Data2: 1268182373
+              Data3: -1135259461
+              Data4: 1974771913
+            Path: event:/SFX/Hero/Dagger/SFX_Hero_Dagger_Attack_Auto_Upper
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.39953265
+    - ClipName: DUALBLADE ATTACK BERSERKER UPPER
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Attack_Berserker
+        Audio:
+          Event:
+            Guid:
+              Data1: -663077242
+              Data2: 1195994966
+              Data3: 1988193444
+              Data4: -887660117
+            Path: event:/SFX/Hero/Dagger/SFX_Hero_Dagger_Berserker
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.4742991
+    - ClipName: DUALBLADE ATTACK DOUBLE SLICE UPPER
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Dagger_DoubleSlice
+        Audio:
+          Event:
+            Guid:
+              Data1: 1325497342
+              Data2: 1334205233
+              Data3: -1449730133
+              Data4: -2134425404
+            Path: event:/SFX/Hero/Dagger/SFX_Hero_Dagger_Attack_DoubleSlice
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.51635516
+    - ClipName: DUALBLADE ATTACK STAB UPPER
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Dagger_Attack_Stab
+        Audio:
+          Event:
+            Guid:
+              Data1: -1861280831
+              Data2: 1271832948
+              Data3: 243905443
+              Data4: -192977928
+            Path: event:/SFX/Hero/Dagger/SFX_Hero_Dagger_Attack_Stab
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.4696261
+    - ClipName: ATTACK SNIPER SHOT UPPER
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Attack_SniperShot
+        Audio:
+          Event:
+            Guid:
+              Data1: 1063526438
+              Data2: 1252558872
+              Data3: 1616762285
+              Data4: -930529142
+            Path: event:/SFX/Hero/Crossbow/SFX_Hero_CrossBow_SniperShot
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.4906542
+    - ClipName: TAKEHIT UPPER
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: 2H SWORD ATTACK SWIPE
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_2H_Sword_Swipe
+        Audio:
+          Event:
+            Guid:
+              Data1: -988944520
+              Data2: 1098636322
+              Data3: -400009304
+              Data4: -1436065209
+            Path: event:/SFX/Hero/Sword_TwoHand/SFX_Hero_Sword_TwoHand_Swipe
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.4056483
+    - ClipName: SPEAR ATTACK SHOUT
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_Spear_Attack_Shout
+        Audio:
+          Event:
+            Guid:
+              Data1: 280461077
+              Data2: 1229476981
+              Data3: -1693615995
+              Data4: -920942353
+            Path: event:/SFX/Hero/Spear_Shield/SFX_Hero_Spearshield_Attack_Shout
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.4490322
+    - ClipName: DUALBLADE SPIN
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: SFX_DualBlade_Spin_1
+        Audio:
+          Event:
+            Guid:
+              Data1: -1694767553
+              Data2: 1138019735
+              Data3: -1235879279
+              Data4: -616563741
+            Path: event:/SFX/Hero/Dagger/SFX_Hero_DuelBlade_Spin_1
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.316129
+      - PlaysAudio: 1
+        Key: SFX_DualBlade_Spin_2
+        Audio:
+          Event:
+            Guid:
+              Data1: 732250486
+              Data2: 1253095870
+              Data3: -1251942466
+              Data4: -1151573502
+            Path: event:/SFX/Hero/Dagger/SFX_Hero_DuelBlade_Spin_2
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0.57161283
+    - ClipName: EMOTE_SEEYA
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_EYESONYOU
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_CURTSY
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_GENTLEMENBOW
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_LAUGH
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_THINK
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_YIKES
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_VICTORY
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_GETHYPED
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_DANCE_OBERTAS START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_DANCE_OBERTAS_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_DANCE_OBERTAS LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_DANCE_PENTOZALI START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_DANCE_PENTOZALI END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_DANCE_PENTOZALI LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_DANCE_TWO STEP START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_DANCE_TWO STEP END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_DANCE_TWO STEP LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_CONVERSATION_1_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_CONVERSATION_1_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_CONVERSATION_1_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_CONVERSATION_2_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_CONVERSATION_2_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_CONVERSATION_2_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_GIGGLE_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_GIGGLE_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_GIGGLE_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SCOLD_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SCOLD_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SCOLD_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_EMPEROR_THUMBSUP_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_EMPEROR_THUMBSUP_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_EMPEROR_THUMBSDOWN_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_EMPEROR_THUMBSDOWN_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_EMPEROR_THUMBSDOWN_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_BEHOLD_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_BEHOLD_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_BEHOLD_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_DRAMATICDEATH_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_DRAMATICDEATH_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_DRAMATICDEATH_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_GOLFCLAP_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_GOLFCLAP_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_GOLFCLAP_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_HANDSTAND_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_HANDSTAND_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_HANDSTAND_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_HANDSTANDFAIL_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_HANDSTANDFAIL_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_HANDSTANDFAIL_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SHOCKED_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SHOCKED_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SHOCKED_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SHOW_AXE_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SHOW_AXE_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SHOW_BOW_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SHOW_BOW_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SHOW_CHISEL_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SHOW_CHISEL_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SHOW_FISHINGROD_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SHOW_FISHINGROD_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SHOW_HAMMER_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SHOW_HAMMER_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SHOW_HOE_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SHOW_HOE_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SHOW_KNIFE_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SHOW_KNIFE_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SHOW_MACHETE_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SHOW_MACHETE_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SHOW_PICKAXE_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SHOW_PICKAXE_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SHOW_QUILL_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SHOW_QUILL_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SHOW_SAW_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SHOW_SAW_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SHOW_SCISSORS_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SHOW_SCISSORS_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SHOW_CLAYMORE_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SHOW_CLAYMORE_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SHOW_CROSSBOW START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SHOW_CROSSBOW LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SHOW_DUALBLADE START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SHOW_DUALBLADE LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE SHOW MACE START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE SHOW MACE LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE SHOW SPEAR START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE SHOW SPEAR LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SHOW_1HSWORD_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SHOW_1HSWORD_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_RPS_ROCK_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_RPS_ROCK_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_RPS_ROCK_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_RPS_PAPER_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_RPS_PAPER_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_RPS_PAPER_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_RPS_SCISSORS_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_RPS_SCISSORS_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_RPS_SCISSORS_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SEARCHING_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SEARCHING_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SEARCHING_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_PHOTOPOSES_ARMSCROSSED_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_PHOTOPOSES_ARMSCROSSED_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_PHOTOPOSES_ARMSCROSSED_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_FLEX_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_FLEX_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_FLEX_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_PUSHUPS_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_PUSHUPS_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_PUSHUPS_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_NOTHANKS_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_NOTHANKS_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_NOTHANKS_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_NONONO_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_NONONO_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_NONONO_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_PHOTOPOSES_ARMSOUT_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_PHOTOPOSES_ARMSOUT_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_PHOTOPOSES_ARMSOUT_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_PHOTOPOSES_BEND_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_PHOTOPOSES_BEND_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_PHOTOPOSES_BEND_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_PHOTOPOSES_CHEEKS_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_PHOTOPOSES_CHEEKS_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_PHOTOPOSES_CHEEKS_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_PHOTOPOSES_CROUCH_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_PHOTOPOSES_CROUCH_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_PHOTOPOSES_CROUCH_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_PHOTOPOSES_HANDONHIP_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_PHOTOPOSES_HANDONHIP_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_PHOTOPOSES_HANDONHIP_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_PHOTOPOSES_KITTY_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_PHOTOPOSES_KITTY_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_PHOTOPOSES_KITTY_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_PHOTOPOSES_LOUNGE_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_PHOTOPOSES_LOUNGE_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_PHOTOPOSES_LOUNGE_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_PHOTOPOSES_PEACE_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_PHOTOPOSES_PEACE_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_PHOTOPOSES_PEACE_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_PHOTOPOSES_PROUD_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_PHOTOPOSES_PROUD_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_PHOTOPOSES_PROUD_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_PHOTOPOSES_SELFIE_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_PHOTOPOSES_SELFIE_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_PHOTOPOSES_SELFIE_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_CELEBRATE_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_CELEBRATE_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_CELEBRATE_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_CLAPPING_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_CLAPPING_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_CLAPPING_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_CRY_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_CRY_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_CRY_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_HEARTHANDS_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_HEARTHANDS_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_HEARTHANDS_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_HEARTAFLUTTER_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_HEARTAFLUTTER_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_HEARTAFLUTTER_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_POINT_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_POINT_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_POINT_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_POINTDOWN_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_POINTDOWN_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_POINTDOWN_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SHRUG_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SHRUG_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SHRUG_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SLUMP_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SLUMP_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_SLUMP_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_THUMBSUP_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_THUMBSUP_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_THUMBSUP_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_TWIRL_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_TWIRL_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_TWIRL_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_THINKING_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_THINKING_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_THINKING_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_HYPE_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_HYPE_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_HYPE_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_STEPON_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_STEPON_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: EMOTE_STEPON_LOOP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: BOW LONGSHOT
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: PROSPECTING
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: TUNINGFORK_END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: TUNINGFORK_START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: TUNINGFORK_DOACTION
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: SIT_KNEEL
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: KNEEL STEER
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: SIT LEGS CROSSED
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: IDLE BENCH HIGH
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: CHAIR SIT LOW 2
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: CHAIR SIT LOW LOOK LEFT
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: STAND STEERING
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: STAND STEER
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: STAND
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: STAND FOOT UP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: IDLE LEAN
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: IDLE LEAN 2
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: IDLE LEAN 3
+      IsOrphan: 0
+      animEvents: []
+    entity: {fileID: 11400000}
+  footsteps:
+    entitySFX: {fileID: 11400000}
+    FootstepsEnabled: 1
+    FootstepAudio:
+      Event:
+        Guid:
+          Data1: 17079850
+          Data2: 1089115111
+          Data3: -1515220838
+          Data4: -2000104958
+        Path: event:/SFX/Hero/SFX_Hero_Footstep
+      Params:
+      - ParamName: RTPC_Hero_Velocity
+        Provider:
+          rid: 2939669803403837467
+        ParamType: 0
+      - ParamName: RTPC_Material
+        Provider:
+          rid: 6328925306926137345
+        ParamType: 1
+      ParamsEnabled: 1
+  Initialized: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 2939669803403837467
+      type: {class: PlayerSpeed, ns: BitCraft.Audio.Params, asm: Assembly-CSharp}
+      data:
+        ParamName: RTPC_Hero_Velocity
+        ParamType: 0
+        tickInterval: 0
+    - rid: 6328925306926137345
+      type: {class: GroundMaterial, ns: BitCraft.Audio.Params, asm: Assembly-CSharp}
+      data:
+        ParamName: RTPC_Material
+        ParamType: 1
+        tickInterval: 0.5
+    - rid: 6328925917878943746
+      type: {class: ExtractionMaterial, ns: BitCraft.Audio.Params, asm: Assembly-CSharp}
+      data:
+        ParamName: ExtractionMaterial
+        ParamType: 1
+        tickInterval: 0.1

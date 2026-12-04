@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: MasonryExplanation
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: 
+  description:
+    text: Speak to brico to learn how to get a home.
+  onboardingActions:
+  - rid: 9058357857065107460
+  - rid: 9058357857065107461
+  featuresToEnableWhenComplete: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 9058357857065107460
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9058357857065107461
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: I see you got some new wheels! Hm... the axle is a bit warped,
+              and the spokes are a bit loose, but it will get the job done!
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: 'To finish preparing things for your own home, I am going to need
+              some <style=highlight>{ItemName(1030002)}s</style>. '
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: Why don't you pull that cart over to a <style=highlight>{ResourceName(45)}</style>
+              and mine up some <style=highlight>{CargoName(2000)}</style>?
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: While I am more of a fixer, not a breaker... sometimes renovations
+              are needed. You will need to put a chisle to that chunk if you want
+              to get the <style=highlight>{ItemName(1030001)}</style> we need.
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: I know how details can get lost trying to read an entire instruction
+              manual in one sitting... Come back when you've obtained those {ItemName(1030001)},
+              and we will continue.

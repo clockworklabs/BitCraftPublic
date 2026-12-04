@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: StakingMyClaim_ChooseWhereYouBelong
+  m_EditorClassIdentifier:
+  <Title>k__BackingField:
+  description:
+    text: Listen to Wisp.
+  onboardingActions:
+  - rid: 9001000000000000013
+  - rid: 9001000000000000014
+  featuresToEnableWhenComplete:
+  Order: 0
+  <Collection>k__BackingField: Staking My Claim
+  references:
+    version: 2
+    RefIds:
+    - rid: 9001000000000000013
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 1
+        dialogueChain:
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: "Now comes a choice. Would you like to found a settlement of your own, or find a community to join? Both can help us bring civilization back."
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: "To found your own, Rumbagh trades a <style=highlight>(cargo=833769059)</style> for <style=highlight>10</style> <style=highlight>(item=78117662)</style> and <style=highlight>5,000</style> <style=highlight>(item=1)</style>. You'll need more research and coins before you're ready."
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: "Then you'll need a suitable, unclaimed spot in the wilderness. Think about nearby resources and the neighbors you'd like to have!"
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: "You can move a settlement later, but <b>all of its research progress will be lost</b>. Choose your first location carefully."
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: "If you'd rather join others, your <style=highlight>(item=78117662)</style> is still useful. You can sell or trade it to help settlements advance, and find a community you'd like to help grow."
+    - rid: 9001000000000000014
+      type: {class: HideWisp, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:

@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: GetTrunkState
+  m_EditorClassIdentifier: 
+  description:
+    text: Listen to what Wisp has to say
+  onboardingActions:
+  - rid: 9071026592193183795
+  - rid: 3939718853307662340
+  - rid: 9071026592193183796
+  - rid: 5364721782126018584
+  - rid: 2159027895276404747
+  featuresToEnableWhenComplete: 
+  Order: 15
+  <Collection>k__BackingField: Intro/Cart
+  references:
+    version: 2
+    RefIds:
+    - rid: 2159027895276404747
+      type: {class: HideWisp, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 3939718853307662340
+      type: {class: CloseAllModals, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 5364721782126018584
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 1
+        dialogueChain:
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: You see that tree there? That could be your very own cart with
+              a little imagination!
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Leave the trees inside the city alone. Those are too
+              nice looking to chop down.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Well, let's get out there and start chopping!
+    - rid: 9071026592193183795
+      type: {class: WaitForTime, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        time: 3
+    - rid: 9071026592193183796
+      type: {class: WorldspaceWispDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        duration: 7
+        dialogue:
+          text: Make sure you're making as many of those as you can!
+        immediatelyGoToNextStep: 0

@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: HeimlichExplainsFarming
+  m_EditorClassIdentifier: 
+  description:
+    text: 
+  onboardingActions:
+  - rid: 9058357831574487046
+  - rid: 9058357831574487047
+  - rid: 720003
+  featuresToEnableWhenComplete: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 9058357831574487046
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9058357831574487047
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 2
+          speakerName: Heimlich
+          text:
+            text: "Oh! You're back already. Those seeds and berries will do nicely."
+        - npc: 2
+          speakerName: Heimlich
+          text:
+            text: "At the farming station, two <style=highlight>{ItemName(1130004)}</style> make one <style=highlight>{ItemName(1100001)}</style>. Make three fertilizer for your one plant."
+        - npc: 2
+          speakerName: Heimlich
+          text:
+            text: "Keep your hoe in your toolbelt. A <style=highlight>{ItemName(11022)}</style> will do nicely. Here, take this <style=highlight>{ItemName(11006)}</style> for watering your plant."
+        - npc: 2
+          speakerName: Heimlich
+          text:
+            text: "There are already <style=highlight>Fertile Ground</style> tiles here in town. Use five seeds from your inventory to plant one Wild Wispweave there."
+        - npc: 2
+          speakerName: Heimlich
+          text:
+            text: "Once planted, tend it with three fertilizer, then water it with one Water Bucket. You can fill the bucket at a well. It comes back empty after watering. Remember to hold onto it for later!"
+        - npc: 2
+          speakerName: Heimlich
+          text:
+            text: "After watering, the plant takes about five minutes to grow. Harvest it for <style=highlight>{ItemName(1100017)}</style>."
+        - npc: 2
+          speakerName: Heimlich
+          text:
+            text: "Away from town, you can prepare your own Fertile Ground with extra fertilizer. Here, the existing tiles mean you only need the three fertilizer for tending."
+        - npc: 2
+          speakerName: Heimlich
+          text:
+            text: "While the plant grows, prepare a <style=highlight>{ItemName(1464553255)}</style> at the loom. Combine it with five filaments at a tailoring station to make the <style=highlight>{ItemName(1090002)}</style> the Twins need."
+    - rid: 720003
+      type: {class: GrantStageReward, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        reward: {fileID: 11400000, guid: cc44d6942aafa854421963e2a1539cb5, type: 2}

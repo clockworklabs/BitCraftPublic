@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: BeginStandardWildEquousProspecting
+  m_EditorClassIdentifier: 
+  questTitle: Follow the Trail
+  questTaskPrefix:
+    text: A wild Equous can be found by prospecting in a Calm Forest.
+  tasks:
+  - description:
+      text: Begin a search for a <style=highlight>(res=826642662)</style>.
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 4617000000000000061
+  questTaskSuffix:
+    text: In a Calm Forest, open the Abilities window with <b>N</b>, then find Search
+      for Standard Wild Equous under the General tab > Prospecting.
+  tracker:
+    rid: -2
+  showAlternateDescriptionIfTrackerCantFindTarget: 0
+  alternateDescription:
+    text: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 4617000000000000061
+      type: {class: OnProspectingStarted, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        prospecting: {fileID: 11400000, guid: 712e615cb19cb5b4bb2b52952d9a6db7, type: 2}

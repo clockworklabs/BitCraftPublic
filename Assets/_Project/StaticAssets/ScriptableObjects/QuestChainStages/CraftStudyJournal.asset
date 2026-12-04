@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: CraftStudyJournal
+  m_EditorClassIdentifier: 
+  questTitle: 
+  questTaskPrefix:
+    text: Rumbagh wants you to craft a <style=highlight>(item=1210004)</style>, a
+      material needed for the <style=highlight>(item=78117662)</style>.
+  tasks:
+  - description:
+      text: Craft a <style=highlight>(item=1210004)</style>.
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 7988599650896838673
+  questTaskSuffix:
+    text: 
+  tracker:
+    rid: 9058357988477894665
+  showAlternateDescriptionIfTrackerCantFindTarget: 1
+  alternateDescription:
+    text: Find a town with a scholar station.
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 7988599650896838673
+      type: {class: OnItemAcquired, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        items:
+        - {fileID: 11400000, guid: f0a3d8aea1943da47a3f7ca15c4a1b3c, type: 2}
+    - rid: 9058357988477894665
+      type: {class: NearestBuildingOfTypeTracker, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        trackerOffset: {x: 0, y: 0}
+        buildingType: {fileID: 11400000, guid: 6a2581b9efc33714db2266e7e61afb34, type: 2}
+        globalFallback: 0
+        trackerName: 

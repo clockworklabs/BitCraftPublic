@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: RumbaghFirstDialoguePersonalCache2
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: 
+  description:
+    text: 
+  onboardingActions:
+  - rid: 9071026552238505985
+  - rid: 9071026552238505986
+  featuresToEnableWhenComplete: 
+  Order: 6
+  <Collection>k__BackingField: Temple/Quest6
+  references:
+    version: 2
+    RefIds:
+    - rid: 9071026552238505985
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9071026552238505986
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: Hello again, little one. How can I help you?
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: I knew you'd return at some point, that cache we made definitely
+              left something to be desired. You'll be pleased to know that I've been
+              giving it a fair bit of thought since we last spoke and I believe we
+              can work on an upgrade.
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: First things first...I'll need you to bring me a Basic Study Journal.
+              To do this, you'll need to get Ink, Parchment and a Stone Carving.
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: This will require a lot of research on my part so I'll also need
+              Hex Coins to pay for my services. While it is my desire to share my
+              knowledge, a true Merchant knows the value of his talents.

@@ -1,0 +1,94 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: HeartExpandedSecondTime
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: 
+  description:
+    text: 
+  onboardingEvent:
+    rid: 9071026434508587008
+  onboardingActions:
+  - rid: 9071026484608761856
+  - rid: 9071026434508587009
+  - rid: 9071026552238505984
+  - rid: 9071026434508587016
+  featuresToEnableWhenComplete: 
+  Order: 5
+  <Collection>k__BackingField: Temple/Quest6
+  references:
+    version: 2
+    RefIds:
+    - rid: 9071026434508587008
+      type: {class: OnQuestCompleted, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        quest: {fileID: 11400000, guid: 691ca6f1da35d25478850fa0f7871f8e, type: 2}
+        quests: []
+    - rid: 9071026434508587009
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 1
+        dialogueChain:
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Hello stranger! I hope you haven't forgotten me!
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: My you've come a long way, further than most.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: And I'm certain that you must have had enough of charging into
+              dangerous temples!
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Time to settle down, right?
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: ...No?
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Well I'm certainly not going with you into another one of those
+              temples!
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: This whole single-minded stubbornness you've got going on is really
+              shorting my circuits.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: I'm not telling you where the next one is, and it's for your own
+              good.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Goodbye!
+    - rid: 9071026434508587016
+      type: {class: HideWisp, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9071026484608761856
+      type: {class: WaitForTime, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        time: 2
+    - rid: 9071026552238505984
+      type: {class: WorldspaceWispDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        duration: 2
+        dialogue:
+          text: Just go home {HighlightedUsername}, please.

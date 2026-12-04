@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: GoodJobOnBaitfish
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: 
+  description:
+    text: Svim is ready to teach you about catching lake fish.
+  onboardingActions:
+  - rid: 9058357947429552137
+  - rid: 9058357947429552138
+  - rid: 7988599650896838656
+  featuresToEnableWhenComplete: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 7988599650896838656
+      type: {class: GrantStageReward, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        reward: {fileID: 11400000, guid: 9f5676813b94f0043846acdf1167ec42, type: 2}
+    - rid: 9058357947429552137
+      type: {class: CancelPlayerActions, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9058357947429552138
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: Ready to conquer the seas, adventurer?
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: Not yet, you aren't! It will be hard to do so without a <style=highlight>Raft</style>!
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: Fortunately for you, I so happen to have a spare! It's not much,
+              but I couldn't tell you the places I've gone drifting on nothing but
+              a pile of scrapwood. In fact, there was one time, on a dreadfully stormy
+              night...
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: ... ah, but wait! I can't tell a story without some snacks!
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: Use the bait you have to catch some <style=highlight>{ItemName(1110017)}s</style>.
+              You can deploy the raft from the <style=inline-icon-2>'</style><style=highlight>Vault</style>
+              if the fish are too far out in the water.
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: Chop them up into <style=highlight>{ItemName(1110020)}</style>,
+              then cook them for some delicious <style=highlight>{ItemName(1170006)}</style>.
+              Let me know when your fishy adventure has reached its end!

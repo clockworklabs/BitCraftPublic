@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: StakingMyClaim_ResearchBuildsCivilization
+  m_EditorClassIdentifier:
+  <Title>k__BackingField:
+  description:
+    text: Listen to Wisp.
+  onboardingActions:
+  - rid: 9001000000000000012
+  featuresToEnableWhenComplete:
+  Order: 0
+  <Collection>k__BackingField: Staking My Claim
+  references:
+    version: 2
+    RefIds:
+    - rid: 9001000000000000012
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 1
+        dialogueChain:
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: "You did it! Your <style=highlight>(item=78117662)</style> is a small piece of the knowledge we need to start settlements and help them advance."
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: "Unlocking higher settlement tiers takes more and more research, including research from the tiers below. Those early discoveries keep supporting everything built on top of them!"
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: "The <style=highlight>Ruined Towns</style> can only support the earlier tiers of crafting. To go further, we'll need settlements that have developed more advanced facilities."
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: "You can use the crafting stations in settlements founded by others, too. If your own home hasn't reached the tier you need, visit a more advanced settlement and use its facilities."

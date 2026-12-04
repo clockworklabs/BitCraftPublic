@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: SvimFirstDialogueSecondSkiffUpgrade
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: 
+  description:
+    text: 
+  onboardingActions:
+  - rid: 9071026552238505985
+  - rid: 9071026552238505986
+  featuresToEnableWhenComplete: 
+  Order: 6
+  <Collection>k__BackingField: Temple/Quest6
+  references:
+    version: 2
+    RefIds:
+    - rid: 9071026552238505985
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9071026552238505986
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: Hello! Let me guess, you want to upgrade your Skiff more? Of course,
+              you never come by just to go on a sailing trip or anything...
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: I'm kidding! Yes, I can help you. The cargo hold on your skiff
+              is particularly shoddily built so that is probably the best place to
+              start for an upgrade.
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: 'Back in the ancient times, the seas were always full of great
+              cargo ships. While these supply lines have long since collapsed, there
+              is still wreckage from the ancient ships. '
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: The cargo holds from the ancient times were truly a work of wonder.
+              Finding one or even the remnants of one would be a great place to start.
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: Now for the awkward part...the only way I know of to find one is
+              to use a tracking device to follow the trace amounts of hexite from
+              those cargo holds.
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: 'I can provide a tracker for you, but it won''t be free. 25,000
+              Hex Coins seems like a fair price to me. Maybe you should have buttered
+              me up with that sailing trip, huh? '

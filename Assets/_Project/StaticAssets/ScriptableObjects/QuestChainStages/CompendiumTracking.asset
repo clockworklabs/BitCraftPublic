@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: CompendiumTracking
+  m_EditorClassIdentifier: 
+  questTaskPrefix:
+    text: "Heimlich needs seeds from a bush before he can show you how to grow cloth-making crops."
+  tasks:
+  - description:
+      text: "Find a <style=highlight>(res=2)</style> in your <style=highlight>Compendium</style>."
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 710001
+  questTaskSuffix:
+    text: "You can track it from here if you want."
+  tracker:
+    rid: -2
+  showAlternateDescriptionIfTrackerCantFindTarget: 0
+  alternateDescription:
+    text:
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 710001
+      type: {class: OnCompendiumItemInspected, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        entityType: 3
+        item: {fileID: 0}
+        cargo: {fileID: 0}
+        creature: {fileID: 0}
+        resource: {fileID: 11400000, guid: 70fcc6d80d78b474dbfc668b089c4cc9, type: 2}
+        building: {fileID: 0}
+        collectible: {fileID: 0}

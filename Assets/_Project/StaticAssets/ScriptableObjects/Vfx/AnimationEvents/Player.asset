@@ -1,0 +1,1006 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70f91b6d58124363aaecc581cf7b3a8d, type: 3}
+  m_Name: Player
+  m_EditorClassIdentifier: 
+  entity: {fileID: 5125630300787188712, guid: 02df8a27393279149a5fddff58020327, type: 3}
+  Clips:
+  - ClipName: DEATH
+    IsOrphan: 0
+    animEvents:
+    - EventName: Death_HitFloor
+      IsOrphan: 0
+      EventTime: 0.8385154
+  - ClipName: IDLE
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: WALK
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: RUN
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: SWIM IDLE
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: SWIM SLOW
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: SWIM FAST
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: CLIMB UP START
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: CLIMB DOWN FINISH
+    IsOrphan: 1
+    animEvents: []
+  - ClipName: CLIMB UP
+    IsOrphan: 1
+    animEvents: []
+  - ClipName: CLIMB DOWN
+    IsOrphan: 1
+    animEvents: []
+  - ClipName: CLIMB UP FINISH
+    IsOrphan: 1
+    animEvents: []
+  - ClipName: CLIMB DOWN START
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: COMBAT SWING
+    IsOrphan: 1
+    animEvents: []
+  - ClipName: COMBAT SLASH
+    IsOrphan: 1
+    animEvents: []
+  - ClipName: COMBAT STAB
+    IsOrphan: 1
+    animEvents: []
+  - ClipName: COMBAT BLUGEON
+    IsOrphan: 1
+    animEvents: []
+  - ClipName: COMBAT CLEAVE
+    IsOrphan: 1
+    animEvents: []
+  - ClipName: COMBAT STING
+    IsOrphan: 1
+    animEvents: []
+  - ClipName: COMBAT LUNGE
+    IsOrphan: 1
+    animEvents: []
+  - ClipName: COMBAT PARRY
+    IsOrphan: 1
+    animEvents: []
+  - ClipName: COMBAT DODGE
+    IsOrphan: 1
+    animEvents: []
+  - ClipName: EMOTE_WAVE
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: BOW DRAW left hand
+    IsOrphan: 1
+    animEvents: []
+  - ClipName: BOW DRAW IDLE left hand
+    IsOrphan: 1
+    animEvents: []
+  - ClipName: BOW RELEASE left hand
+    IsOrphan: 1
+    animEvents: []
+  - ClipName: EMOTE_BECKON
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_CELEBRATE
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_POINT
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_POINTDOWN
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_CLAPPING
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_WAITHERE
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_WIPEBROW
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_SIT_START
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_SIT_LOOP
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_SIT_END
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: CHOPPING IDLE
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: CHOPPING FINISH
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: CHOPPING DO ACTION
+    IsOrphan: 0
+    animEvents:
+    - EventName: Chop_Impact
+      IsOrphan: 0
+      EventTime: 0.42990655
+    - EventName: Chop_Swing
+      IsOrphan: 0
+      EventTime: 0.41588786
+    - EventName: Chop_TrueImpact
+      IsOrphan: 0
+      EventTime: 0.49211356
+  - ClipName: MINING DO ACTION
+    IsOrphan: 0
+    animEvents:
+    - EventName: Mine_Impact
+      IsOrphan: 0
+      EventTime: 0.4415888
+    - EventName: Mine_TrueImpact
+      IsOrphan: 0
+      EventTime: 0.4794953
+  - ClipName: CHOPPING START
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: SAWING STOP
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: SAWING DO ACTION
+    IsOrphan: 0
+    animEvents:
+    - EventName: Saw_SawDown
+      IsOrphan: 0
+      EventTime: 0.06542056
+    - EventName: Saw_SawUp
+      IsOrphan: 0
+      EventTime: 0.3621495
+  - ClipName: SAWING START
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: HAMMER TABLE DO ACTION
+    IsOrphan: 0
+    animEvents:
+    - EventName: HammerTable_Impact
+      IsOrphan: 0
+      EventTime: 0.24766354
+  - ClipName: HAMMER WALL DO ACTION
+    IsOrphan: 0
+    animEvents:
+    - EventName: HammerWall_Impact
+      IsOrphan: 0
+      EventTime: 0.2593458
+  - ClipName: KNEELGATHER STOP
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: KNEELGATHER DO ACTION
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: KNEELGATHER START
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: SCYTHE DO ACTION
+    IsOrphan: 0
+    animEvents:
+    - EventName: Scythe_Impact
+      IsOrphan: 0
+      EventTime: 0.45560744
+  - ClipName: SCYTHE STOP
+    IsOrphan: 1
+    animEvents: []
+  - ClipName: WHITTLE DO ACTION
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: WHITTLE STOP
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: CRAFTING DO ACTION
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: SHOVEL STOP
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: SHOVEL START
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: SHOVEL DO ACTION
+    IsOrphan: 0
+    animEvents:
+    - EventName: Shovel_Impact
+      IsOrphan: 0
+      EventTime: 0.26168224
+    - EventName: Shovel_Toss
+      IsOrphan: 0
+      EventTime: 0.6518692
+  - ClipName: SHOVEL IDLE
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: FISHING IDLE
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: FISHING REEL
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: FISHING CAST
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: SCISSORS STOP
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: SCISSORS DO ACTION
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: SCISSORS START
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: ROLLINGPIN STOP
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: ROLLINGPIN DO ACTION
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: ROLLINGPIN START
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: COOKING STOP
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: COOKING DO ACTION
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: COOKING START
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: SLEEP LAY DOWN
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: SLEEP IDLE
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: SLEEP GET UP
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: CART IDLE
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: CART WALK
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: CHAIR SIT IDLE
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: KNEEL IDLE
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: MOUNT IDLE
+    IsOrphan: 1
+    animEvents: []
+  - ClipName: SCYTHE START
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_BOW
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_BASKING_START
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_BASKING_END
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_BASKING_LOOP
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_FLOORBOW_START
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_FLOORBOW_END
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_FLOORBOW_LOOP
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_SALUTE_START
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_SALUTE_END
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_SALUTE_LOOP
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_HEXSALUTE_START
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_HEXSALUTE_END
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_HEXSALUTE_LOOP
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_KNEEL_START
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_KNEEL_END
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_KNEEL_LOOP
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_QUEENWAVE_START
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_QUEENWAVE_END
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_QUEENWAVE_LOOP
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: HOE DO ACTION (1)
+    IsOrphan: 1
+    animEvents: []
+  - ClipName: HOE START
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: HOE DO ACTION
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: HOE IDLE
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: CHISEL STOP
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: CHISEL START
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: CHISEL DO ACTION
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: 1H SWORD ATTACK AUTO
+    IsOrphan: 0
+    animEvents:
+    - EventName: Swing_Sword_Auto
+      IsOrphan: 0
+      EventTime: 0.41009462
+  - ClipName: SPEAR ATTACK AUTO
+    IsOrphan: 0
+    animEvents:
+    - EventName: Swing_Spear_Auto
+      IsOrphan: 0
+      EventTime: 0.55520505
+  - ClipName: 2H SWORD ATTACK SPECIAL 1
+    IsOrphan: 0
+    animEvents:
+    - EventName: Swing_Claymore_Special1
+      IsOrphan: 0
+      EventTime: 0.6376542
+  - ClipName: MACE ATTACK SPECIAL 1
+    IsOrphan: 0
+    animEvents:
+    - EventName: Swing_Mace_Special1
+      IsOrphan: 0
+      EventTime: 0.6378505
+    - EventName: Swing_Mace_Special1_Floor
+      IsOrphan: 0
+      EventTime: 0.65299684
+  - ClipName: MACE ATTACK AUTO
+    IsOrphan: 0
+    animEvents:
+    - EventName: Swing_Mace_Auto
+      IsOrphan: 0
+      EventTime: 0.46028036
+  - ClipName: 2H SWORD ATTACK AUTO
+    IsOrphan: 0
+    animEvents:
+    - EventName: Swing_Claymore_Auto
+      IsOrphan: 0
+      EventTime: 0.45588756
+  - ClipName: BOW SHOOT
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: SPEAR ATTACK SPECIAL 1
+    IsOrphan: 0
+    animEvents:
+    - EventName: Swing_Spear_Special1
+      IsOrphan: 0
+      EventTime: 0.5771028
+  - ClipName: QUILL START
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: QUILL STOP
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: QUILL DO ACTION
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: QUILL IDLE
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: ROUND KNIFE START
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: ROUND KNIFE STOP
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: ROUND KNIFE DO ACTION
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: ROUND KNIFE LOOP
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: FILLET START
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: FILLET STOP
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: FILLET DO ACTION
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: FILLET IDLE
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: MOUNTED IDLE
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: MOUNTED RUN
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: SLOWEST WALK
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: WALK SLOW
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: RUN_FAST
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: IDLE_TO_WALK
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: IDLE_TO_RUN
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: RUN TO SWIM FAST
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: RUN TO WALK L FOOT
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: RUN TO WALK R FOOT
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: WALK TO RUN L FOOT
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: WALK TO RUN R FOOT
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: RUN TO IDLE  L FOOT
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: RUN TO IDLE R FOOT
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: WALK TO IDLE L FOOT
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: WALK TO IDLE R FOOT
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: WALK TO SWIM SLOW
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: RUN FOR TURNS
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: RUN TURN 90 L
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: RUN TURN 180 L
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: RUN TURN 90 R
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: RUN TURN 180 R
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: IDLE_TO_RUN 180 L
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: IDLE_TO_RUN 90 L
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: IDLE_TO_RUN 90 R
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: IDLE_TO_RUN 180 R
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: IDLE_TO_WALK 180 L
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: IDLE_TO_WALK 90 L
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: IDLE_TO_WALK 90 R
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: IDLE_TO_WALK 180 R
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: WALK FOR TURNS
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: WALK TURN L 90
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: WALK TURN L 180
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: WALK TURN R 90
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: WALK TURN R 180
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: SWIM IDLE TO FAST
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: SWIM SLOW TO FAST
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: SWIM SLOW TO IDLE
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: SWIM IDLE TO SLOW
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: SWIM FAST TO IDLE
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: SWIM FAST TO SLOW
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: SWIM SLOW TO WALK
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: SWIM FAST TO RUN
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: SWIM IDLE TO SLOW TURN 180 L
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: SWIM IDLE TO SLOW TURN 90 L
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: SWIM IDLE TO SLOW TURN 90 R
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: SWIM IDLE TO SLOW TURN 180 R
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: SWIM IDLE TO FAST TURN 180 L
+    IsOrphan: 1
+    animEvents: []
+  - ClipName: SWIM IDLE TO FAST TURN 90 L
+    IsOrphan: 1
+    animEvents: []
+  - ClipName: SWIM IDLE TO FAST TURN 90 R
+    IsOrphan: 1
+    animEvents: []
+  - ClipName: SWIM IDLE TO FAST TURN 180 R
+    IsOrphan: 1
+    animEvents: []
+  - ClipName: SWIM SLOW TURN 180 L
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: SWIM SLOW TURN 90 L
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: SWIM SLOW FOR TURNS
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: SWIM SLOW TURN 90 R
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: SWIM SLOW TURN 180 R
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: SWIM FAST TURN 180 L
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: SWIM FAST TURN 90 L
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: SWIM FAST FOR TURNS
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: SWIM FAST TURN 90 R
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: SWIM FAST TURN 180 R
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: CLIMB DOWN END
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: CLIMB UP LOOP
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: CLIMB DOWN LOOP
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: CLIMB UP END
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: HOIST1 END
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: CLIMB UP START SWIM
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: DOWN 2 START
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: DOWN 2 END
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: DOWN 2 DOWN
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: DOWN1 START
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: DOWN1 END
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: HOISTSWIM END
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: DOWN1 DOWN
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: HOIST 2 END
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: HOIST 2 UP
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: HOISTSWIM START
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: HOIST 2 START
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: CLIMB DOWN END SWIM
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: HOIST1 UP
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: DOWN2 SWIM END
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: HOIST1 START
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: DOWN1 SWIM END
+    IsOrphan: 1
+    animEvents: []
+  - ClipName: DOWN 1 SWIM DOWN
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: DOWN 1 SWIM END
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: DOWN 1 SWIM START
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: STEPUP END
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: STEPUP START
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: STEPUP UP
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: 2H SWORD ATTACK AUTO UPPER
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: MACE ATTACK AUTO UPPER
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: MACE ATTACK SPECIAL 1 UPPER
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: 1H SWORD ATTACK AUTO UPPER
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: SPEAR ATTACK AUTO UPPER
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: BOW SHOOT LAYER
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: SPEAR ATTACK SPECIAL 1 UPPER
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: 2H SWORD ATTACK SPECIAL 1 UPPER
+    IsOrphan: 1
+    animEvents: []
+  - ClipName: RUN EAT
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: MINING IDLE
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_DOUBLETHUMBSUP
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_CRY
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_FACEPALM
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_HEARTAFLUTTER
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_HEARTHANDS
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_SHAKEFIST
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_SHRUG
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_CRESTFALLEN
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_THINKING
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_THUMBSUP
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_TUMMYPAT
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_TWIRL
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_SIT_HALFCROSSED_START
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_SIT_HALFCROSSED_END
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_SIT_HALFCROSSED_LOOP
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_SITKNEEL_START
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_SITKNEEL_END
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_SITKNEEL_LOOP
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_SIT_LEGSSTRAIGHT_START
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_SIT_LEGSSTRAIGHT_END
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_SIT_LEGSSTRAIGHT_LOOP
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_SIT_LEGSSTRAIGHT2_START
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_SIT_LEGSSTRAIGHT2_END
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_SIT_LEGSSTRAIGHT2_LOOP
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_FLOP_START
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_FLOP_END
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_FLOP_LOOP
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_HIDE_START
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_HIDE_END
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: EMOTE_HIDE_LOOP
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: HOE STOP
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: SWORD IDLE
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: SPEAR IDLE
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: 2H SWORD IDLE
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: MACE IDLE
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: BOW IDLE
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: ATTACK AUTO
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: ATTACK HEADSHOT
+    IsOrphan: 0
+    animEvents:
+    - EventName: CrossbowAbilityLaunch
+      IsOrphan: 0
+      EventTime: 0.7056075
+  - ClipName: ATTACK LEG SHOT
+    IsOrphan: 0
+    animEvents:
+    - EventName: LegshotLaunch
+      IsOrphan: 0
+      EventTime: 0.17990653
+  - ClipName: ATTACK SNIPER SHOT
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: CROSSBOW IDLE
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: DUALBLADE IDLE
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: DUALBLADE ATTACK AUTO
+    IsOrphan: 0
+    animEvents:
+    - EventName: Swing_Dagger_Auto
+      IsOrphan: 0
+      EventTime: 0.38218996
+  - ClipName: DUALBLADE ATTACK BERSERKER
+    IsOrphan: 0
+    animEvents:
+    - EventName: Swing_Dagger_Berserker
+      IsOrphan: 0
+      EventTime: 0.5752996
+  - ClipName: DUALBLADE ATTACK DOUBLE SLICE
+    IsOrphan: 0
+    animEvents:
+    - EventName: Swing_Dagger_Slice
+      IsOrphan: 0
+      EventTime: 0.6031746
+  - ClipName: DUALBLADE ATTACK STAB
+    IsOrphan: 0
+    animEvents:
+    - EventName: Swing_Dagger_Expose
+      IsOrphan: 0
+      EventTime: 0.5268794
+  - ClipName: 1H SWORD ATTACK SLASH DEFEND
+    IsOrphan: 0
+    animEvents:
+    - EventName: Swing_Sword_Guard
+      IsOrphan: 1
+      EventTime: 0.35449734
+  - ClipName: 1H SWORD ATTACK STRIKE
+    IsOrphan: 0
+    animEvents:
+    - EventName: Swing_Sword_Strike
+      IsOrphan: 1
+      EventTime: 0.5361552
+  - ClipName: MACE ATTACK AUTOMATAS STRENGTH
+    IsOrphan: 0
+    animEvents:
+    - EventName: Swing_Mace_Strength
+      IsOrphan: 0
+      EventTime: 0.52910054
+  - ClipName: MACE ATTACK SMASH ARMOR
+    IsOrphan: 0
+    animEvents:
+    - EventName: Swing_Mace_Smash
+      IsOrphan: 0
+      EventTime: 0.60493827
+  - ClipName: SWORD ATTACK DEBILITATING STRIKE
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: 2H SWORD ATTACK SWORD FLURRY
+    IsOrphan: 0
+    animEvents:
+    - EventName: Swing_Claymore_Flurry
+      IsOrphan: 0
+      EventTime: 0.51795393
+  - ClipName: SPEAR ATTACK SLAM
+    IsOrphan: 0
+    animEvents:
+    - EventName: Swing_Spear_Slam
+      IsOrphan: 0
+      EventTime: 0.39329806
+  - ClipName: TELEPORT END
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: TELEPORT LOOP
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: TELEPORT START
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: TELEPORT ARRIVE
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: CROSSBOW ATTACK AUTO UPPER
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: ATTACK HEADSHOT UPPER
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: ATTACK LEG SHOT UPPER
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: DUALBLADE ATTACK AUTO UPPER
+    IsOrphan: 0
+    animEvents:
+    - EventName: Swing_Dagger_Auto
+      IsOrphan: 0
+      EventTime: 0.3828756
+  - ClipName: DUALBLADE ATTACK BERSERKER UPPER
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: DUALBLADE ATTACK DOUBLE SLICE UPPER
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: DUALBLADE ATTACK STAB UPPER
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: ATTACK SNIPER SHOT UPPER
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: TAKEHIT UPPER
+    IsOrphan: 0
+    animEvents: []
+  - ClipName: 2H SWORD ATTACK SWIPE
+    IsOrphan: 0
+    animEvents:
+    - EventName: Swing_Claymore_Cleave
+      IsOrphan: 0
+      EventTime: 0.49249616
+  - ClipName: SPEAR ATTACK SHOUT
+    IsOrphan: 0
+    animEvents:
+    - EventName: Swing_Spear_Shout
+      IsOrphan: 0
+      EventTime: 0.49382713
+  - ClipName: DUALBLADE SPIN
+    IsOrphan: 0
+    animEvents:
+    - EventName: Swing_Dagger_Spin
+      IsOrphan: 0
+      EventTime: 0.35273367

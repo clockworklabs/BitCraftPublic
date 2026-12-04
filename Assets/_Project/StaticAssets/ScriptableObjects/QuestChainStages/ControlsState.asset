@@ -1,0 +1,177 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: ControlsState
+  m_EditorClassIdentifier: 
+  description:
+    text: Choose a control scheme and learn how to control your character
+  onboardingActions:
+  - rid: 1295874566886260744
+  - rid: 5975189801166176260
+  - rid: 1295874566886260743
+  - rid: 5797925140014039043
+  - rid: 5797925366335537173
+  - rid: 5797925140014039044
+  - rid: 5797925158801899520
+  - rid: 5797925158801899521
+  - rid: 5797925366335537175
+  - rid: 5797925158801899522
+  - rid: 5797925158801899524
+  - rid: 5797925366335537178
+  - rid: 5797925158801899525
+  - rid: 5797925158801899528
+  - rid: 5797925158801899529
+  - rid: 5797925366335537181
+  - rid: 5797925158801899530
+  - rid: 5797925158801899532
+  - rid: 5797925366335537184
+  - rid: 5797925158801899534
+  - rid: 5797925158801899535
+  featuresToEnableWhenComplete: 0b000000130000000200000014000000
+  Order: 1
+  <Collection>k__BackingField: Intro
+  references:
+    version: 2
+    RefIds:
+    - rid: 1295874566886260743
+      type: {class: EnableControls, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        controls:
+        - enable: 1
+          controlType: 1
+        - enable: 0
+          controlType: 0
+        - enable: 0
+          controlType: 3
+    - rid: 1295874566886260744
+      type: {class: EnableControls, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        controls:
+        - enable: 0
+          controlType: 3
+        - enable: 0
+          controlType: 0
+        - enable: 0
+          controlType: 1
+    - rid: 5797925140014039043
+      type: {class: ShowControlsUI, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        show: 1
+        controlUI: 0
+    - rid: 5797925140014039044
+      type: {class: ShowControlsUI, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        show: 0
+        controlUI: 0
+    - rid: 5797925158801899520
+      type: {class: EnableControls, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        controls:
+        - enable: 1
+          controlType: 0
+    - rid: 5797925158801899521
+      type: {class: ShowControlsUI, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        show: 1
+        controlUI: 1
+    - rid: 5797925158801899522
+      type: {class: ShowControlsUI, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        show: 0
+        controlUI: 1
+    - rid: 5797925158801899524
+      type: {class: ShowControlsUI, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        show: 1
+        controlUI: 2
+    - rid: 5797925158801899525
+      type: {class: ShowControlsUI, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        show: 0
+        controlUI: 2
+    - rid: 5797925158801899528
+      type: {class: EnableControls, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        controls:
+        - enable: 1
+          controlType: 3
+        - enable: 1
+          controlType: 2
+    - rid: 5797925158801899529
+      type: {class: ShowControlsUI, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        show: 1
+        controlUI: 3
+    - rid: 5797925158801899530
+      type: {class: ShowControlsUI, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        show: 0
+        controlUI: 3
+    - rid: 5797925158801899532
+      type: {class: ShowControlsUI, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        show: 1
+        controlUI: 4
+    - rid: 5797925158801899534
+      type: {class: ShowControlsUI, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        show: 0
+        controlUI: 4
+    - rid: 5797925158801899535
+      type: {class: EnableControls, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        controls:
+        - enable: 1
+          controlType: 2
+    - rid: 5797925366335537173
+      type: {class: WaitForEvent, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        _event:
+          rid: 5797925366335537174
+    - rid: 5797925366335537174
+      type: {class: OnCameraRotated, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 5797925366335537175
+      type: {class: WaitForEvent, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        _event:
+          rid: 5797925366335537177
+    - rid: 5797925366335537177
+      type: {class: OnCameraZoomed, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 5797925366335537178
+      type: {class: WaitForEvent, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        _event:
+          rid: 5797925366335537180
+    - rid: 5797925366335537180
+      type: {class: OnCameraReset, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 5797925366335537181
+      type: {class: WaitForEvent, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        _event:
+          rid: 5797925366335537183
+    - rid: 5797925366335537183
+      type: {class: OnMoveClicked, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 5797925366335537184
+      type: {class: WaitForEvent, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        _event:
+          rid: 5797925366335537186
+    - rid: 5797925366335537186
+      type: {class: OnMoveHeld, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 5975189801166176260
+      type: {class: ShowControlSchemeChoice, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 

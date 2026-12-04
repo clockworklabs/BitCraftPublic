@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: StakingMyClaim_KeepCivilizationStanding
+  m_EditorClassIdentifier:
+  <Title>k__BackingField:
+  description:
+    text: Listen to Wisp.
+  onboardingActions:
+  - rid: 9001000000000000019
+  - rid: 9001000000000000020
+  featuresToEnableWhenComplete:
+  Order: 0
+  <Collection>k__BackingField: Staking My Claim
+  references:
+    version: 2
+    RefIds:
+    - rid: 9001000000000000019
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 1
+        dialogueChain:
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: "There's one more thing to keep an eye on as your settlement grows: <style=highlight>supplies</style>. They're used for ongoing maintenance, so keep the settlement well supplied to prevent decay."
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: "You can check the <style=highlight>Supplies</style> level in the settlement window and bring more supplies to the settlement center. A little regular care goes a long way!"
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: "Set a <style=highlight>Supply Protection Threshold</style> to reserve supplies for upkeep. Research cannot spend supplies below that limit, helping keep your settlement safe."
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: "As supplies run low, <b><style=highlight>other members may be able to take ownership</style></b>. If the supplies run out entirely, <b><style=highlight>outsiders can take over too</style></b>. Don't leave your community's future to an empty store!"
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: "Remember, you can set your <style=highlight>Quick Teleport</style> location to your own settlement. The button above the minimap gives you a way to return home!"
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: "Once your settlement builds a <style=highlight>(build=911652136)</style>, you can use it to travel to other destinations you've already discovered."
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: "You've taken your first steps toward rebuilding civilization. Whether you make a quiet home with friends or help a township grow, I can't wait to see what you and the others create. Good luck!"
+    - rid: 9001000000000000020
+      type: {class: HideWisp, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:

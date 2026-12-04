@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: BricoFirstDialogueDefaultWagon
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: 
+  description:
+    text: Brico recommends building a cart.
+  onboardingActions:
+  - rid: 9058357803852759058
+  - rid: 9058357803852759059
+  featuresToEnableWhenComplete: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 9058357803852759058
+      type: {class: CancelPlayerActions, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9058357803852759059
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: Hello again, my little friend. Your hands look like they've been
+              roughed up by the hard work that only construction can demand. How
+              can I help you?
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: A larger vehicle? I'm sure that's something we can do. I've actually
+              been tinkering away with the designs for the wheels for a large Wagon.
+              Interested?
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: Great! Here, take this. These are a list of materials that I need
+              for the Wagon. Bring me what I need, and I'll use it to make a new
+              Wagon for you!

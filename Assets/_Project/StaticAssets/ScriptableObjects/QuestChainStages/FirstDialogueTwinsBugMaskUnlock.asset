@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: FirstDialogueTwinsBugMaskUnlock
+  m_EditorClassIdentifier: 
+  description:
+    text: 
+  onboardingActions:
+  - rid: 9058357831574487040
+  - rid: 9058357831574487041
+  featuresToEnableWhenComplete: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 9058357831574487040
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9058357831574487041
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 3
+          speakerName: Varu
+          text:
+            text: There you are! I heard from ol' Ramparte that you're a bit of an
+              expert when it comes to slaying bugs.
+        - npc: 3
+          speakerName: Laru
+          text:
+            text: Araknir aren't bugs Varu.
+        - npc: 3
+          speakerName: Varu
+          text:
+            text: Such nitpicking Laru! They're creepy and I don't like them! I don't
+              care how many legs they have.
+        - npc: 3
+          speakerName: Varu
+          text:
+            text: Either way, I have a proposal for you. We're in need of some rare
+              materials from various bugs around the world. You seem to be a bit
+              of an expert in slaying them. Can you get us these materials?
+        - npc: 3
+          speakerName: Varu
+          text:
+            text: Great! First things first, we need pincers from a Wasp Drone. These
+              pincers almost always fully fall apart when the Drone is slain so it'll
+              likely take a fair few kills. So slay them carefully I guess!
+        - npc: 3
+          speakerName: Laru
+          text:
+            text: If you get us these materials, we'll make you a mask worthy of
+              your troubles. Good luck!

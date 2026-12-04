@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: FinalRamparteDialogueCrossbowTraining
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: Ramparte
+  description:
+    text: 
+  onboardingActions:
+  - rid: 3765788140020957200
+  - rid: 9071026618071515143
+  featuresToEnableWhenComplete: 
+  Order: 31
+  <Collection>k__BackingField: Intro/Town Tour
+  references:
+    version: 2
+    RefIds:
+    - rid: 3765788140020957200
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9071026618071515143
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 7
+          speakerName: Ramparte
+          text:
+            text: You've outdone yourself soldier. The Sentinels are no simple enemy,
+              even in their feral state.
+        - npc: 7
+          speakerName: Ramparte
+          text:
+            text: I'll hold onto this Insignia as proof of your deeds but remember,
+              there are other feral sentinels still out there. If you destroy them,
+              I'll reward you further.
+        - npc: 7
+          speakerName: Ramparte
+          text:
+            text: Now, as promised, I'll teach you to use a crossbow. Listen closely...

@@ -1,0 +1,77 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: GatherMaterialsForAlesiGoatIV
+  m_EditorClassIdentifier: 
+  questTaskPrefix:
+    text: Alesi needs materials to upgrade your goats equipment. She also needs Hex
+      Coins to cover the food and training
+  tasks:
+  - description:
+      text: Collect 40 <style=highlight>(item=2070004)</style>, 5 <style=highlight>(item=562238507)</style>
+        and 5,000 <style=highlight>(item=1)</style>
+    <Optional>k__BackingField: 1
+    completionEvent:
+      rid: 3939718464995590146
+  - description:
+      text: Bring the materials and Hex Coins to Alesi
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 3939718513846910976
+  questTaskSuffix:
+    text: 
+  tracker:
+    rid: 3939718464995590144
+  showAlternateDescriptionIfTrackerCantFindTarget: 0
+  alternateDescription:
+    text: Find a town with a cooking station.
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 3939718464995590144
+      type: {class: NearestBuildingTracker, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        trackerOffset: {x: 0, y: 0}
+        buildings:
+        - {fileID: 11400000, guid: 08dfddf57e948334f9853ce5a71a608c, type: 2}
+        globalFallback: 1
+        trackerName: 
+    - rid: 3939718464995590146
+      type: {class: OnItemInInventory, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        items:
+        - count: 40
+          item: {fileID: 11400000, guid: 2edccacfef3cfcd4cb01f51f9748ad22, type: 2}
+        - count: 5
+          item: {fileID: 11400000, guid: 3ad4188ce87d9bd43b15415a0fa2be8f, type: 2}
+        - count: 5000
+          item: {fileID: 11400000, guid: 79cce985f2dbc0f48bdec4f01d778c85, type: 2}
+    - rid: 3939718513846910976
+      type: {class: OnNpcDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        npc: 8
+        items:
+        - quantity: 40
+          type: 0
+          item: {fileID: 11400000, guid: 2edccacfef3cfcd4cb01f51f9748ad22, type: 2}
+          cargo: {fileID: 0}
+        - quantity: 5
+          type: 0
+          item: {fileID: 11400000, guid: 3ad4188ce87d9bd43b15415a0fa2be8f, type: 2}
+          cargo: {fileID: 0}
+        - quantity: 5000
+          type: 0
+          item: {fileID: 11400000, guid: 79cce985f2dbc0f48bdec4f01d778c85, type: 2}
+          cargo: {fileID: 0}

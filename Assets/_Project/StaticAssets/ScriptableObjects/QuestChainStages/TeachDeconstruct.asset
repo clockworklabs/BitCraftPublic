@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: TeachDeconstruct
+  m_EditorClassIdentifier: 
+  description:
+    text: 
+  onboardingActions:
+  - rid: 1026890454519775242
+  - rid: 1026890454519775239
+  - rid: 1026890454519775240
+  - rid: 1026890454519775243
+  featuresToEnableWhenComplete: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 1026890454519775239
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 1026890454519775240
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 1
+          speakerName: 
+          text:
+            text: You find a note inside the campfire kit.
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: Hello little one! I hope you've found the letter I snuck into your
+              kit.
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: The campfire you placed will protect you from danger, but it will
+              only last <b>an hour or two</b> at most. Before then, it would be good
+              to <style=highlight>deconstruct</style> your campfire so you may reuse
+              it later.
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: "Once you have done that, please track down a beehive for me using
+              the <style=highlight>Beehive Prospecting</style> found in your <b>ability
+              menu</b> <style=inline-icon-2>\b</style>."
+    - rid: 1026890454519775242
+      type: {class: CancelPlayerActions, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 1026890454519775243
+      type: {class: GrantStageReward, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        reward: {fileID: 11400000, guid: 71f48cbf9926e03459eeb59dd4fe0ae1, type: 2}

@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: RumbaghSecondDialogueLostShipmentQuest
+  m_EditorClassIdentifier: 
+  description:
+    text: 
+  onboardingActions:
+  - rid: 9071026552238505985
+  - rid: 9071026552238505986
+  featuresToEnableWhenComplete: 
+  Order: 6
+  <Collection>k__BackingField: Temple/Quest6
+  references:
+    version: 2
+    RefIds:
+    - rid: 9071026552238505985
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9071026552238505986
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: Very good. I think this is the bulk of the berries that were lost.
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: 'Next up; I''ve missing a box of Jewelry from the shipment. The
+              Automata who was doing this delivery claims that Swamp Terratoads stole
+              this shipment. Unfortunately, they didn''t give me much information
+              beyond that. '
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: It's highly likely that the Swamp Terratoads are hiding the Jewelry
+              within their Den. Slay Swamp Terratoads and search their dens until
+              you find the Box of Jewelry.
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: Return to me when you've found it.

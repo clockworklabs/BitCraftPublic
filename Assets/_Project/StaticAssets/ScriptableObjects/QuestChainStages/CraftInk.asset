@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: CraftInk
+  m_EditorClassIdentifier: 
+  questTitle: 
+  questTaskPrefix:
+    text: Rumbagh wants you to craft a <style=highlight>(item=1210004)</style>, a
+      material needed for the <style=highlight>(item=78117662)</style>.
+  tasks:
+  - description:
+      text: Craft <style=highlight>(item=1210003)</style> by gathering <style=highlight>(item=1130005)</style>s.
+    <Optional>k__BackingField: 1
+    completionEvent:
+      rid: 9058357988477894658
+  - description:
+      text: Craft 2 <style=highlight>(item=1210001)</style>.
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 9058357988477894657
+  questTaskSuffix:
+    text: "If you don't know how to acquire fish oil, Svim can teach you in the quest
+      <style=highlight>Fishing II: Bigger Fish to Fry</style>."
+  tracker:
+    rid: -2
+  showAlternateDescriptionIfTrackerCantFindTarget: 0
+  alternateDescription:
+    text: Find a Scholar Station to craft the ink.
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 9058357988477894657
+      type: {class: OnItemInInventory, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        items:
+        - count: 2
+          item: {fileID: 11400000, guid: d9e69d4620723be44afbaa7db1cd7965, type: 2}
+    - rid: 9058357988477894658
+      type: {class: OnActiveCraftProgress, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        recipe: {fileID: 11400000, guid: 8f6a944f5185aad42b6471f89abee9cc, type: 2}
+        progressPercent: 1

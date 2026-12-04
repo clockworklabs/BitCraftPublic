@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: SlayToadsQuest
+  m_EditorClassIdentifier: 
+  questTitle: 
+  questTaskPrefix:
+    text: Terratoads are known to swallow almost anything, including something belonging
+      to Ramparte.
+  tasks:
+  - description:
+      text: Collect 10 <style=highlight>(item=420864423)</style>
+    <Optional>k__BackingField: 1
+    completionEvent:
+      rid: 3939718464995590146
+  - description:
+      text: Deliver the junk to Ramparte
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 3939718513846910976
+  questTaskSuffix:
+    text: Terratoads can be found in Pine Forests, and the more dangerous variety
+      in Swamps
+  tracker:
+    rid: 3939718464995590144
+  showAlternateDescriptionIfTrackerCantFindTarget: 0
+  alternateDescription:
+    text: Find a town with a cooking station.
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 3939718464995590144
+      type: {class: NearestBuildingTracker, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        trackerOffset: {x: 0, y: 0}
+        buildings:
+        - {fileID: 11400000, guid: f70a97e8464cf0f47ba5485fea70a77b, type: 2}
+        globalFallback: 1
+        trackerName: 
+    - rid: 3939718464995590146
+      type: {class: OnItemInInventory, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        items:
+        - count: 10
+          item: {fileID: 11400000, guid: 16d880088e7bc924782c3992c461f821, type: 2}
+    - rid: 3939718513846910976
+      type: {class: OnNpcDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        npc: 7
+        items:
+        - quantity: 10
+          type: 0
+          item: {fileID: 11400000, guid: 16d880088e7bc924782c3992c461f821, type: 2}
+          cargo: {fileID: 0}

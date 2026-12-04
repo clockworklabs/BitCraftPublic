@@ -1,0 +1,170 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5227489752501d4b8e6f420833c5f33, type: 3}
+  m_Name: Cougar
+  m_EditorClassIdentifier: 
+  Entity: {fileID: 5749897139150676758, guid: e4acfc6f80513a74da2614dfad19982c, type: 3}
+  loopAudio:
+    LoopingClips: []
+    entity: {fileID: 11400000}
+  eventClips:
+    ClipAudioSets:
+    - ClipName: Coug_Death1
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: VOX_Death
+        Audio:
+          Event:
+            Guid:
+              Data1: 1723467456
+              Data2: 1326729338
+              Data3: 675237304
+              Data4: -912564873
+            Path: event:/SFX/Animal/Cougar/VOX_Cougar_Death
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+      - PlaysAudio: 1
+        Key: SFX_Death_Fall
+        Audio:
+          Event:
+            Guid:
+              Data1: 1657678839
+              Data2: 1300339149
+              Data3: 1024607407
+              Data4: -819262830
+            Path: event:/SFX/Animal/Cougar/SFX_Cougar_Death_Fall
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: Coug_Attack_Paw_Right
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: VOX_Attack
+        Audio:
+          Event:
+            Guid:
+              Data1: -346983515
+              Data2: 1184353215
+              Data3: 493923992
+              Data4: 967567501
+            Path: event:/SFX/Animal/Cougar/VOX_Cougar_Attack
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+      - PlaysAudio: 1
+        Key: SFX_Attack_Swipe
+        Audio:
+          Event:
+            Guid:
+              Data1: 1203552092
+              Data2: 1192512955
+              Data3: 1448464001
+              Data4: 10504082
+            Path: event:/SFX/Animal/Cougar/SFX_Cougar_Claw_Swipe
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: Coug_Run
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: Coug_Trot
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: Coug_Idle01
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: VOX_Idle
+        Audio:
+          Event:
+            Guid:
+              Data1: -681887208
+              Data2: 1308946360
+              Data3: -1430378862
+              Data4: -601689923
+            Path: event:/SFX/Animal/Cougar/VOX_Cougar_Idle
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: BGetHit L
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: VOX_Hurt
+        Audio:
+          Event:
+            Guid:
+              Data1: -1821968049
+              Data2: 1330223348
+              Data3: 1289294483
+              Data4: 1629156618
+            Path: event:/SFX/Animal/Cougar/VOX_Cougar_Pain
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    entity: {fileID: 11400000}
+  footsteps:
+    entitySFX: {fileID: 11400000}
+    FootstepsEnabled: 1
+    FootstepAudio:
+      Event:
+        Guid:
+          Data1: -261474544
+          Data2: 1312912049
+          Data3: -298008438
+          Data4: -2084962644
+        Path: event:/SFX/Animal/Cougar/SFX_Cougar_Footstep
+      Params:
+      - ParamName: RTPC_Material
+        Provider:
+          rid: 6328925306926137359
+        ParamType: 1
+      - ParamName: RTPC_Animal_Velocity
+        Provider:
+          rid: 6328925306926137360
+        ParamType: 0
+      ParamsEnabled: 1
+  Initialized: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 6328925306926137359
+      type: {class: GroundMaterial, ns: BitCraft.Audio.Params, asm: Assembly-CSharp}
+      data:
+        ParamName: RTPC_Material
+        ParamType: 1
+        tickInterval: 0.5
+    - rid: 6328925306926137360
+      type: {class: Velocity, ns: BitCraft.Audio.Params, asm: Assembly-CSharp}
+      data:
+        ParamName: RTPC_Animal_Velocity
+        ParamType: 0
+        tickInterval: 0
+        normalizer:
+          NormalizationType: 1
+          LinearMin: 0
+          LinearMax: 30
+          Curve:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4

@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: WispQuarryFirstDialogue
+  m_EditorClassIdentifier: 
+  description:
+    text: 
+  onboardingActions:
+  - rid: 8277883585194098689
+  - rid: 8277883585194098690
+  - rid: 8277883585194098691
+  - rid: 8277883732934787072
+  - rid: 8277883585194098692
+  featuresToEnableWhenComplete: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 8277883585194098689
+      type: {class: CloseAllModals, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 8277883585194098690
+      type: {class: CancelPlayerActions, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 8277883585194098691
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 1
+        dialogueChain:
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Um, hey, {Username}, do you have a minute?
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: So, I was admiring one of Brico's tools and got sidetracked, and
+              I may have lost it somewhere in the woods.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Last time I lost one of Brico's tools, I was forced to be a helper
+              for a whole week! Do you think you could help me find his tool?
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Last place I remember it, it was by a <style=highlight>Rich Ferralith
+              Vein</style>. We will need a <style=highlight>Magnetic Stone</style>
+              in order to find one.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Best place to get our hands on a Magnetic Stone is at a <style=highlight>Quarry</style>!
+    - rid: 8277883585194098692
+      type: {class: HideWisp, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 8277883732934787072
+      type: {class: WorldspaceWispDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        duration: 5
+        dialogue:
+          text: Let's go check out that quarry!
+        immediatelyGoToNextStep: 1

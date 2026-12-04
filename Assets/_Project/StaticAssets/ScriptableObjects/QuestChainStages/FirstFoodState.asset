@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: FirstFoodState
+  m_EditorClassIdentifier: 
+  <Collection>k__BackingField: Unhooked
+  Order: 27
+  <Id>k__BackingField: 3
+  <Title>k__BackingField: Explain food
+  <Dependencies>k__BackingField: []
+  onboardingEvent:
+    rid: 2159027645534175232
+  <EventOverlapBehaviour>k__BackingField: 0
+  onboardingActions:
+  - rid: 5364721782126018562
+  <HintPopup>k__BackingField:
+    waitForClose: 1
+    windowTitle: 
+    text:
+      text: 
+    spriteAddress: 
+  featuresToEnableWhenComplete: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 2159027645534175232
+      type: {class: OnStateCompleted, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        state: {fileID: 0}
+    - rid: 5364721782126018562
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 1
+        dialogueChain:
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Here's some <b>{ItemName(1170001)}s</b> to help you out should
+              you ever<br>not have time to slow down and rest!
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: "To eat food all you do is open your <style=icon-2>!</style> Inventory
+              and <style=icon-2>z</style> click the item once to quickly eat,<br>or
+              alternatively <style=icon-2>\x91</style> click the item to open the
+              context menu and \"Eat\" the food."
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: "You'll have to forage and fend for your own food from here, but
+              I recommend<br><style=icon-2>\uFFE6</style> <b>cooking raw ingredients
+              into a proper dish</b> to reap the most benefits when possible."

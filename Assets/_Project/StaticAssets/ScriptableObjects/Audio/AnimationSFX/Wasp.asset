@@ -1,0 +1,185 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5227489752501d4b8e6f420833c5f33, type: 3}
+  m_Name: Wasp
+  m_EditorClassIdentifier: 
+  Entity: {fileID: 5953716497332879243, guid: f3265bf139e542148a8bd2fc30458ad9, type: 3}
+  loopAudio:
+    LoopWhileAlive:
+      Event:
+        Guid:
+          Data1: -610295053
+          Data2: 1272678170
+          Data3: 547968649
+          Data4: -1246283392
+        Path: event:/SFX/Animal/Wasp/SFX_Wasp_LP
+      Params: []
+      ParamsEnabled: 0
+    LoopingClips: []
+    entity: {fileID: 11400000}
+  eventClips:
+    ClipAudioSets:
+    - ClipName: ATTACK
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: Attack
+        Audio:
+          Event:
+            Guid:
+              Data1: -919764842
+              Data2: 1250743791
+              Data3: -298502247
+              Data4: -431431932
+            Path: event:/SFX/Animal/Wasp/SFX_Wasp_Bite
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: DEATH
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: Death
+        Audio:
+          Event:
+            Guid:
+              Data1: 1302183267
+              Data2: 1317125634
+              Data3: 253429686
+              Data4: 890803592
+            Path: event:/SFX/Animal/Wasp/SFX_Wasp_Death
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: IDLE AWARE
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: WALK
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: RUN
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: JUMP UP END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: DOWN START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: DOWN END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: DOWN DOWN
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: JUMP UP UP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: DOWN2 SWIM END
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 0
+        Key: SFX_Swim_Dive
+        Audio:
+          Event:
+            Guid:
+              Data1: 0
+              Data2: 0
+              Data3: 0
+              Data4: 0
+            Path: 
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    - ClipName: JUMP UP START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: STEPUP END
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: STEPUP START
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: STEPUP UP
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: IDLE UNAWARE
+      IsOrphan: 0
+      animEvents: []
+    - ClipName: TAKEHIT
+      IsOrphan: 0
+      animEvents:
+      - PlaysAudio: 1
+        Key: Impact
+        Audio:
+          Event:
+            Guid:
+              Data1: 1294646561
+              Data2: 1140943769
+              Data3: -187001965
+              Data4: 1587031814
+            Path: event:/SFX/Animal/Wasp/SFX_Wasp_Impact
+          Params: []
+          ParamsEnabled: 0
+        IsOrphan: 0
+        EventTime: 0
+    entity: {fileID: 11400000}
+  footsteps:
+    entitySFX: {fileID: 11400000}
+    FootstepsEnabled: 0
+    FootstepAudio:
+      Event:
+        Guid:
+          Data1: -899373830
+          Data2: 1177910556
+          Data3: -2066054510
+          Data4: -1936964375
+        Path: event:/SFX/Animal/Deer/SFX_Deer_Footstep
+      Params:
+      - ParamName: RTPC_Animal_Velocity
+        Provider:
+          rid: 6328925306926137361
+        ParamType: 0
+      - ParamName: RTPC_Material
+        Provider:
+          rid: 6328925306926137362
+        ParamType: 1
+      ParamsEnabled: 1
+  Initialized: 1
+  references:
+    version: 2
+    RefIds:
+    - rid: 6328925306926137361
+      type: {class: Velocity, ns: BitCraft.Audio.Params, asm: Assembly-CSharp}
+      data:
+        ParamName: RTPC_Animal_Velocity
+        ParamType: 0
+        tickInterval: 0
+        normalizer:
+          NormalizationType: 1
+          LinearMin: 0
+          LinearMax: 30
+          Curve:
+            serializedVersion: 2
+            m_Curve: []
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+    - rid: 6328925306926137362
+      type: {class: GroundMaterial, ns: BitCraft.Audio.Params, asm: Assembly-CSharp}
+      data:
+        ParamName: RTPC_Material
+        ParamType: 1
+        tickInterval: 0.5

@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: RamparteDialogueUnihornMaskQuest
+  m_EditorClassIdentifier: 
+  description:
+    text: 
+  onboardingActions:
+  - rid: 3765788140020957200
+  - rid: 9071026618071515143
+  featuresToEnableWhenComplete: 
+  Order: 31
+  <Collection>k__BackingField: Intro/Town Tour
+  references:
+    version: 2
+    RefIds:
+    - rid: 3765788140020957200
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9071026618071515143
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 7
+          speakerName: Ramparte
+          text:
+            text: Back already, soldier? Ah, Rumbagh has sent you? Why?
+        - npc: 7
+          speakerName: Ramparte
+          text:
+            text: The mask? I told you, it was a design that was much more common
+              in the years of my youth. During the Great Wars, some of the Makers
+              had the idea to use your kind as weapons of war.
+        - npc: 7
+          speakerName: Ramparte
+          text:
+            text: It was foolish and desperate.
+        - npc: 7
+          speakerName: Ramparte
+          text:
+            text: The Automata that were chosen as warriors were given horned masks.
+              The different masks represented different levels of accomplishment
+              in the wars.
+        - npc: 7
+          speakerName: Ramparte
+          text:
+            text: The dungeons of the Feral Sentinels may some leftover masks or
+              mask fragments if you're interested...and willing to fight of course.

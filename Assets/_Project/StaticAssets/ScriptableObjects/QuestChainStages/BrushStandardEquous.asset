@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: BrushStandardEquous
+  m_EditorClassIdentifier: 
+  questTitle: Earn Its Trust
+  questTaskPrefix:
+    text: Brushing the Equous will help befriend it and put it more at ease.
+  tasks:
+  - description:
+      text: Brush the Calm Standard Equous by interacting with it.
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 4617000000000000091
+  questTaskSuffix:
+    text: ''
+  tracker:
+    rid: 4617000000000000092
+  showAlternateDescriptionIfTrackerCantFindTarget: 0
+  alternateDescription:
+    text: Return to the Calm Standard Equous.
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 4617000000000000091
+      type: {class: OnPlaceableNearby, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        placeable: {fileID: 11400000, guid: e959297e367664c4cbf6a72eca80d834, type: 2}
+        smallTileDistance: 10
+        requireLocalPlayerOwnership: 1
+    - rid: 4617000000000000092
+      type: {class: NearestPlaceableTracker, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        trackerOffset: {x: 0, y: 0}
+        placeables:
+        - {fileID: 11400000, guid: 6bec29f431a504d4d90bce6bdc839b77, type: 2}
+        requireLocalPlayerOwnership: 1
+        trackerName: Calm Standard Equous

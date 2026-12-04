@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: PlantFiberSeeds
+  m_EditorClassIdentifier: 
+  questTaskPrefix:
+    text: "The town already has Fertile Ground where you can plant your five seeds to grow one Wild Wispweave."
+  tasks:
+  - description:
+      text: "Plant 1 Wild Wispweave using 5 <style=highlight>(item=1100014)</style> on <style=highlight>Fertile Ground</style> in the town."
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 710007
+  questTaskSuffix:
+    text: "<b>Right-click</b> <style=icon-2>\x91</style> the seeds in your inventory and place one plant on Fertile Ground. You can also drag the seeds onto your <style=highlight>Action Bar</style> and use them from there. Planting consumes five seeds. Tip: away from town, you can pave Fertile Ground using extra <style=highlight>(item=1100001)</style>."
+  tracker:
+    rid: -2
+  showAlternateDescriptionIfTrackerCantFindTarget: 0
+  alternateDescription:
+    text:
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 710007
+      type: {class: OnPlaceableNearby, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        placeable: {fileID: 11400000, guid: fe4c1a6cc24508442b7ae866b718b950, type: 2}
+        additionalPlaceables:
+        - {fileID: 11400000, guid: c6cd01d14e7d88746886e14c31e84bba, type: 2}
+        - {fileID: 11400000, guid: 0ffb46c067072124ab77434adab85825, type: 2}
+        - {fileID: 11400000, guid: a5733f6eccc33914497a035a74ce0028, type: 2}
+        smallTileDistance: 10
+        requireLocalPlayerOwnership: 1

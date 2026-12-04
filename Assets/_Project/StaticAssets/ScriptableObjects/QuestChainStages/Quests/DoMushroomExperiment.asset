@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: DoMushroomExperiment
+  m_EditorClassIdentifier: 
+  questTitle: 
+  questTaskPrefix:
+    text: There's lots of food recipes you could possibly unlock from <style=highlight>Food
+      Experiments</style>. Try it out!
+  tasks:
+  - description:
+      text: Harvest <style=highlight>(res=74)</style> and identify the mushrooms
+        to find 10 <style=highlight>(item=1130002)</style>.
+    <Optional>k__BackingField: 1
+    completionEvent:
+      rid: 4589425881464700928
+  - description:
+      text: Perform a <style=highlight>(item=1988580272)</style> at the cooking station.
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 4589425881464700929
+  questTaskSuffix:
+    text: Identify <style=highlight>(item=523443621)</style>s at a Foraging Station.
+  tracker:
+    rid: 4589425881464700930
+  showAlternateDescriptionIfTrackerCantFindTarget: 1
+  alternateDescription:
+    text: Explore the area to find <style=highlight>(res=74)</style>.
+  Order: 26
+  <Collection>k__BackingField: Intro/Heimlich
+  references:
+    version: 2
+    RefIds:
+    - rid: 4589425881464700930
+      type: {class: NearestResourceTracker, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        trackerOffset: {x: 0, y: 0}
+        resources:
+        - {fileID: 11400000, guid: 8e74968d83dbc794eaeee8d6f46ebe32, type: 2}
+        trackerName:
+    - rid: 4589425881464700928
+      type: {class: OnItemInInventory, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        items:
+        - count: 10
+          item: {fileID: 11400000, guid: c080a1636b22fd742af09711a009691e, type: 2}
+    - rid: 4589425881464700929
+      type: {class: OnActiveCraftProgress, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        recipe: {fileID: 11400000, guid: 46061715c2f5f74488dbcda279b9b9e8, type: 2}
+        progressPercent: 1

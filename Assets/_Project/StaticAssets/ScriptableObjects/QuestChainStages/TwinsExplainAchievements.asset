@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: TwinsExplainAchievements
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: The Twins
+  description:
+    text: 
+  onboardingEvent:
+    rid: 4589425564509536256
+  <HintPopup>k__BackingField:
+    waitForClose: 1
+    windowTitle: 
+    text:
+      text: 
+    spriteAddress: 
+  onboardingActions:
+  - rid: 4589425564509536261
+  - rid: 9071026618071515143
+  featuresToEnableWhenComplete: 
+  Order: 29
+  <Collection>k__BackingField: Intro/Town Tour/RuinedTownPortion
+  references:
+    version: 2
+    RefIds:
+    - rid: 4589425564509536256
+      type: {class: OnQuestCompleted, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        quest: {fileID: 11400000, guid: b4eabd300c1840a4dac808ee2a116b8b, type: 2}
+        quests: []
+    - rid: 4589425564509536261
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9071026618071515143
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 3
+          speakerName: Varu
+          text:
+            text: Hey! You're new! I'm Varu, and this is my twin sister, Laru!
+        - npc: 3
+          speakerName: Laru
+          text:
+            text: ...Hi.
+        - npc: 3
+          speakerName: Varu
+          text:
+            text: Don't mind her, she's hyperfocusing again on a welding project.
+        - npc: 3
+          speakerName: Varu
+          text:
+            text: Speaking of projects, if you ever find yourself looking for something
+              to do, you should definitely check out the <style=inline-icon-2>(</style>
+              <style=highlight>Achievements Menu</style>!
+        - npc: 3
+          speakerName: Varu
+          text:
+            text: You should totally chase down some achievement points, some are
+              definitely harder to get than others.
+        - npc: 3
+          speakerName: Varu
+          text:
+            text: We're kinda busy now, but I can see <style=highlight>Svim</style>
+              waving you down. Go say hi!

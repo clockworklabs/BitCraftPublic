@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: SvimExplainsEmpires
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: Svim
+  description:
+    text: 
+  onboardingEvent:
+    rid: 4589425564509536256
+  <HintPopup>k__BackingField:
+    waitForClose: 1
+    windowTitle: 
+    text:
+      text: 
+    spriteAddress: 
+  onboardingActions:
+  - rid: 4589425564509536261
+  - rid: 9071026618071515143
+  featuresToEnableWhenComplete: 
+  Order: 30
+  <Collection>k__BackingField: Intro/Town Tour/RuinedTownPortion
+  references:
+    version: 2
+    RefIds:
+    - rid: 4589425564509536256
+      type: {class: OnQuestCompleted, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        quest: {fileID: 11400000, guid: 3b4726139b794e740839fd42c341b286, type: 2}
+        quests:
+        - {fileID: 11400000, guid: 79da1fd26f7ea8642af6d601124fda71, type: 2}
+    - rid: 4589425564509536261
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9071026618071515143
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: Look at you, all starry-eyed and filled with hope! It seems like
+              even Rumbagh's droning couldn't bring your spirits down.
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: I am Svim. Svim the Singer, Svim the Storyteller, Svim the Merrymaker,
+              and so on.
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: There is no greater tale than one with humble beginnings, and well...you
+              couldn't ask for a humbler beginning than yours.
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: Perhaps one day you'll become a renown <style=highlight>Emperor</style>
+              with your own territories!
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: The journey would be long, but if you so choose, you could do so
+              by <style=highlight>creating your own Settlement and founding an Empire</style>.
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: What a tale that would make! The politics! The drama! The glory!
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: Ah, but enough daydreaming. Don't you have a tree to chop or something?

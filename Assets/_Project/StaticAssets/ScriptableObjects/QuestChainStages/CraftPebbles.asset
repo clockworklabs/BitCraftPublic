@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: CraftPebbles
+  m_EditorClassIdentifier: 
+  questTitle: 
+  questTaskPrefix:
+    text: In order to make a home, Brico needs you to obtain some <style=highlight>(item=1030002)</style>
+  tasks:
+  - description:
+      text: Craft 25 <style=highlight>(item=1030001)</style>.
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 9058358008033050626
+  questTaskSuffix:
+    text: You will need to gather more than one <style=highlight>(cargo=2000)</style>,
+      you can carry extra in your <style=highlight>Cart</style>!
+  tracker:
+    rid: 9058358008033050627
+  showAlternateDescriptionIfTrackerCantFindTarget: 1
+  alternateDescription:
+    text: Find a town with a Mining Station
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 9058358008033050626
+      type: {class: OnItemInInventory, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        items:
+        - count: 25
+          item: {fileID: 11400000, guid: 2956518af8b3a9142a7ce64dd043699d, type: 2}
+    - rid: 9058358008033050627
+      type: {class: NearestBuildingOfTypeTracker, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        trackerOffset: {x: 0, y: 0}
+        buildingType: {fileID: 11400000, guid: 6d315768eea287c45b11c4fb40bda720, type: 2}
+        globalFallback: 0
+        trackerName: 

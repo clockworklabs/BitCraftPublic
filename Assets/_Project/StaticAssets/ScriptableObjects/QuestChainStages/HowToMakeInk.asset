@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: HowToMakeInk
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: 
+  description:
+    text: Rumbagh needs to explain the next steps.
+  onboardingActions:
+  - rid: 9058357947429552149
+  - rid: 9058357947429552150
+  featuresToEnableWhenComplete: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 9058357947429552149
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9058357947429552150
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: Hm... Passible parchment. Now then, to make Settlement Research, you will first
+              need to write down reasarch using a <style=highlight>Study Journal</style>.
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: 'You can find various <style=highlight>Stone Carvings</style> out
+              in the world, containing lost knowledge of the Makers. '
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: 'The knowledge of the makers... Aquiring more is why I started
+              to trade in the first place. Writing down what the carvings tell will
+              be invaluable for the research. '
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: You are still lacking any ink to write with. You can make {ItemName(1210001)}
+              with some flowers and fish oil.
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: If you don't know how to acquire fish oil, <style=highlight>Svim
+              can teach you the basics of fishing</style>.
+        - npc: 4
+          speakerName: Rumbagh
+          text:
+            text: Once you have acquired <style=highlight>2 {ItemName(1210001)}</style>
+              and a <style=highlight>{ItemName(1210037)}</style>, craft a <style=highlight>{ItemName(1210004)}</style>
+              and return to me.

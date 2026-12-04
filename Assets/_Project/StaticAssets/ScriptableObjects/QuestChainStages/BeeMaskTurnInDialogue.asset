@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: BeeMaskTurnInDialogue
+  m_EditorClassIdentifier: 
+  description:
+    text: 
+  onboardingActions:
+  - rid: 1026890454519775256
+  - rid: 1026890454519775257
+  featuresToEnableWhenComplete: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 1026890454519775256
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 1026890454519775257
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: Welcome back! I see you've gathered the honey. Hopefully no <b>drones</b>
+              attacked you durring the process.
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: It's always good to bring some <b>healing potions</b> with you
+              when exploring. If you have any extra {ItemName(1225123841)}, you can
+              turn them into some <b>healing potions</b> yourself!
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: As an apology for putting you in potential danger, I have an old
+              mask lying around I could give to you. It was made by a talented artist,
+              hopefully wearing this will make you seem like less of a threat to
+              the bees!

@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: GatherFromFertileTree
+  m_EditorClassIdentifier: 
+  questTaskPrefix:
+    text: Use the context menu on a <style=highlight>(item=1778601217)</style>, and
+      plant the tree. Wait for it to grow, then come back to gather from it.
+  tasks:
+  - description:
+      text: Gather from a planted basic fertile tree seed.
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 8277883880562753543
+  questTaskSuffix:
+    text: 'Hint: Waiting until the tree becomes a <style=highlight>Mature Tree</style>
+      will grant you more materials.'
+  tracker:
+    rid: -2
+  showAlternateDescriptionIfTrackerCantFindTarget: 0
+  alternateDescription:
+    text: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 8277883880562753543
+      type: {class: OnItemAcquired, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        items:
+        - {fileID: 11400000, guid: a428a56497f60b245a1c97341f37ac7e, type: 2}

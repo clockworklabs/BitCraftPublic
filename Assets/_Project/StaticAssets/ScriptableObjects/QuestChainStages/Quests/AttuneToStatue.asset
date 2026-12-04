@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: AttuneToStatue
+  m_EditorClassIdentifier: 
+  questTitle: Attunement
+  questTaskPrefix:
+    text: 
+  tasks:
+  - description:
+      text: "<style=icon-2>\x91</style> Interact with the statue and set your <style=highlight>Quick
+        Teleport</style> location."
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 7996738368375881729
+  questTaskSuffix:
+    text: 
+  tracker:
+    rid: 9071026592193183768
+  showAlternateDescriptionIfTrackerCantFindTarget: 0
+  alternateDescription:
+    text: 
+  Order: 6
+  <Collection>k__BackingField: Intro
+  references:
+    version: 2
+    RefIds:
+    - rid: 7996738368375881729
+      type: {class: OnSetHomeSuccess, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9071026592193183768
+      type: {class: NearestBuildingTracker, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        trackerOffset: {x: -2, y: -1}
+        buildings:
+        - {fileID: 11400000, guid: f6355ea127f8c3a4989c1bc90a8ef96f, type: 2}
+        globalFallback: 1
+        trackerName: Statue

@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: LocateOceanFish
+  m_EditorClassIdentifier: 
+  questTaskPrefix:
+    text: 
+  tasks:
+  - description:
+      text: Locate a (res=1110002)
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 4653444828050227236
+  questTaskSuffix:
+    text: 
+  tracker:
+    rid: 4653444828050227237
+  showAlternateDescriptionIfTrackerCantFindTarget: 1
+  alternateDescription:
+    text: Head to the ocean and locate a <style=highlight>(res=1110002)</style>
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 4653444828050227236
+      type: {class: OnResourceNearby, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        resource: {fileID: 11400000, guid: 0699ab3910135e84e9523f8b72fc5c9f, type: 2}
+        smallTileDistance: 10
+    - rid: 4653444828050227237
+      type: {class: NearestResourceTracker, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        trackerOffset: {x: 0, y: 0}
+        resources:
+        - {fileID: 11400000, guid: 0699ab3910135e84e9523f8b72fc5c9f, type: 2}
+        trackerName: 

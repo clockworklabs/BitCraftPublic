@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: BricoFirstDialogueLevel50ConstructionExperience
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: Alesi
+  description:
+    text: 
+  onboardingActions:
+  - rid: 4589425564509536261
+  - rid: 9071026618071515143
+  featuresToEnableWhenComplete: 
+  Order: 31
+  <Collection>k__BackingField: Intro/Town Tour
+  references:
+    version: 2
+    RefIds:
+    - rid: 4589425564509536261
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9071026618071515143
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: Hello, my friend. Can I trouble you for some help?
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: The ruined towns in the world are remnants of the Ancient Civilization
+              of our Makers. As the years have passed, they have fallen into disrepair.
+              I would like to start to make some repairs to them but I need bricks.
+              Lots of bricks.
+        - npc: 5
+          speakerName: Brico
+          text:
+            text: Could you bring me some Exquisite Bricks? 40 should be enough to
+              get me started!

@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: WispSaysWellDoneOnIngots
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: 
+  description:
+    text: Ramparte wishes to congratulate you.
+  onboardingActions:
+  - rid: 5975189957427331073
+  - rid: 9058357831574487053
+  - rid: 9058357831574487054
+  featuresToEnableWhenComplete: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 5975189957427331073
+      type: {class: CancelPlayerActions, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 9058357831574487053
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 1
+        dialogueChain:
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Great job! Those ingots will certainly come in handy if you want
+              to craft your own tools, armor, and weapons.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Otherwise, I'm sure they will make a tidy profit on the <style=highlight>Market</style>.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: If you want to make armor, you will need some <style=highlight>{ItemName(1090002)}</style>.
+              Be sure to check out the <style=highlight>Crafter</style> category
+              in your Quest Log.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: But for now, Ramparte has given me some old boots he has stashed.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: I...can't wear them. Why don't you take them?
+    - rid: 9058357831574487054
+      type: {class: HideWisp, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 

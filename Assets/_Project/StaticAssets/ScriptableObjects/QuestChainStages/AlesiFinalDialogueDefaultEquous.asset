@@ -1,0 +1,60 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: AlesiFinalDialogueDefaultEquous
+  m_EditorClassIdentifier: 
+  <Title>k__BackingField: Alesi
+  description:
+    text: 
+  onboardingActions:
+  - rid: 4617000000000000121
+  - rid: 4617000000000000122
+  featuresToEnableWhenComplete: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 4617000000000000121
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 4617000000000000122
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: Welcome back, little one. I can see from the way you carry yourself
+              that the Equous accepted your care.
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: You did well. Continue tending wild Equous when you find them;
+              patience and kindness are lessons worth practicing, no matter how
+              experienced a tamer becomes.
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: Hm... it seems this one followed you all the way back. Trust freely
+              given is not something we should turn away.
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: It may make a good companion for you. I have an old saddle that
+              is still sound, and I can teach you how to fit it properly.
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: Take good care of one another. A willing companion will carry you
+              farther than any creature forced beneath a saddle.

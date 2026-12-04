@@ -1,0 +1,115 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a09727b4ee5d446569798474819f54f9, type: 3}
+  m_Name: Sapwoods
+  m_EditorClassIdentifier: 
+  diffuse: {fileID: 2800000, guid: 2e5a433a844d0d14ca98cc9091885d87, type: 3}
+  normalMap: {fileID: 2800000, guid: 6bff7b49586b7f147ac44dfbce9ed06e, type: 3}
+  normalStrength: 0
+  scale: 2.5
+  diffuse2: {fileID: 2800000, guid: 44bc34654f2215f438cdf92244cc6c8e, type: 3}
+  normalMap2: {fileID: 2800000, guid: 861c25e50841f3343aa14aff173611dc, type: 3}
+  normalStrength2: 0
+  scale2: 2.5
+  noiseStrength: 1
+  noiseScale: 15
+  _mapColor:
+    serializedVersion: 2
+    key0: {r: 0.36210933, g: 0.45, b: 0.225, a: 1}
+    key1: {r: 0.66407764, g: 0.9, b: 0.45, a: 1}
+    key2: {r: 0.1882353, g: 0.81960785, b: 0.11764706, a: 0.39607844}
+    key3: {r: 0.1882353, g: 0.81960785, b: 0.11764706, a: 0.39607844}
+    key4: {r: 0.1882353, g: 0.81960785, b: 0.11764706, a: 0.39607844}
+    key5: {r: 0.1882353, g: 0.81960785, b: 0.11764706, a: 0.39607844}
+    key6: {r: 0.1882353, g: 0.81960785, b: 0.11764706, a: 0.39607844}
+    key7: {r: 0.1882353, g: 0.81960785, b: 0.11764706, a: 0.39607844}
+    ctime0: 0
+    ctime1: 21395
+    ctime2: 0
+    ctime3: 0
+    ctime4: 0
+    ctime5: 0
+    ctime6: 0
+    ctime7: 0
+    atime0: 0
+    atime1: 65535
+    atime2: 0
+    atime3: 0
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_ColorSpace: 0
+    m_NumColorKeys: 2
+    m_NumAlphaKeys: 2
+  _fogSettings:
+    ambient: {r: 0.47843137, g: 0.71568626, b: 0.9529412, a: 1}
+    dayRamp: {fileID: 2800000, guid: 31fe35bd26eca2445998c4385b5947f4, type: 3}
+    nightRamp: {fileID: 0}
+    intensity: 0.3
+    startFogDistance: 5
+    endFogRatio: 0.9
+    fogHeight: {x: 0, y: 10000}
+    skyboxIntensity: 3
+    directionalIntensity: 0.8
+    directionalColor: {r: 0.98039216, g: 0.78431374, b: 0.5882353, a: 0}
+    noiseIntensity: 1
+  _grassSettings:
+  - prefab: {fileID: 1893287660563938678, guid: 3968c7707cd0a7544b4502a75c0767c6,
+      type: 3}
+    minScale: {x: 2.5, y: 5, z: 2.5}
+    maxScale: {x: 3.3, y: 8, z: 3.3}
+    useLinearScale: 0
+    density: {x: 6, y: 12}
+    instanceRadius: 1.25
+  _vfxSettings: []
+  _wetnessMap: {fileID: 2800000, guid: 71d14cb22b04b2046b1e0439da5dd189, type: 3}
+  _wetnessMapTiling: {x: 1, y: 1}
+  _elevationBasedHexTileTemplates:
+  - _elevationRange: {x: -32768, y: 24}
+    _wetness: 15
+    _hexTileTemplates:
+    - <SpawnProbability>k__BackingField: 100
+      <HexTileTemplate>k__BackingField: {fileID: 11400000, guid: d49aa56a57fad6745a3e1268bbdf64d7,
+        type: 2}
+  _heightBasedHexTileTemplates:
+  - _heightRange: {x: 1, y: 1}
+    _wetness: 15
+    _hexTileTemplates:
+    - <SpawnProbability>k__BackingField: 100
+      <HexTileTemplate>k__BackingField: {fileID: 11400000, guid: 36aba80d971a10a4e93da688669a5e98,
+        type: 2}
+  - _heightRange: {x: 2, y: 4}
+    _wetness: 15
+    _hexTileTemplates:
+    - <SpawnProbability>k__BackingField: 100
+      <HexTileTemplate>k__BackingField: {fileID: 11400000, guid: 1a38a4bb9ded6a041a92b468607063c1,
+        type: 2}
+  - _heightRange: {x: 5, y: 32767}
+    _wetness: 3
+    _hexTileTemplates:
+    - <SpawnProbability>k__BackingField: 5
+      <HexTileTemplate>k__BackingField: {fileID: 11400000, guid: 4360fb25eca1c7e44823a9f36ca627dd,
+        type: 2}
+    - <SpawnProbability>k__BackingField: 95
+      <HexTileTemplate>k__BackingField: {fileID: 11400000, guid: 1a38a4bb9ded6a041a92b468607063c1,
+        type: 2}
+  - _heightRange: {x: 5, y: 32767}
+    _wetness: 12
+    _hexTileTemplates:
+    - <SpawnProbability>k__BackingField: 80
+      <HexTileTemplate>k__BackingField: {fileID: 11400000, guid: 4360fb25eca1c7e44823a9f36ca627dd,
+        type: 2}
+    - <SpawnProbability>k__BackingField: 20
+      <HexTileTemplate>k__BackingField: {fileID: 11400000, guid: 1a38a4bb9ded6a041a92b468607063c1,
+        type: 2}

@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: VisitRuinedTownMarketplace
+  m_EditorClassIdentifier:
+  questTitle: The Marketplace
+  questTaskPrefix:
+    text: Market Search shows the trades available, but orders are placed at a marketplace.
+  tasks:
+  - description:
+      text: Visit the <style=highlight>(build=2001589224)</style>
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 9071026592193183746
+  questTaskSuffix:
+    text:
+  tracker:
+    rid: 9071026592193183745
+  showAlternateDescriptionIfTrackerCantFindTarget: 1
+  alternateDescription:
+    text: Find a ruined town with a <style=highlight>(build=2001589224)</style>.
+  Order: 0
+  <Collection>k__BackingField: Intro/Town Tour
+  references:
+    version: 2
+    RefIds:
+    - rid: 9071026592193183745
+      type: {class: NearestBuildingTracker, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        trackerOffset: {x: 0, y: 0}
+        buildings:
+        - {fileID: 11400000, guid: 66b1cb89a1e5e42499dd9e937656a161, type: 2}
+        globalFallback: 1
+        trackerName: Ruined Town Marketplace
+    - rid: 9071026592193183746
+      type: {class: OnBuildingNearby, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        buildings:
+        - {fileID: 11400000, guid: 66b1cb89a1e5e42499dd9e937656a161, type: 2}
+        smallTileDistance: 6

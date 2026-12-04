@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: GatherMaterialsForHeimlichsLevel30CookingExpQuest
+  m_EditorClassIdentifier: 
+  questTitle: 
+  questTaskPrefix:
+    text: 
+  tasks:
+  - description:
+      text: 'Heimlich has need of some cooking materials, bring him the following:
+
+        30
+        <style=highlight>(item=3120005)</style>
+
+        100 <style=highlight>(item=3130002)</style>
+
+        5
+        <style=highlight>(item=253606511)</style>'
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 9071026411296784391
+  questTaskSuffix:
+    text: 
+  tracker:
+    rid: 5372269013386919937
+  showAlternateDescriptionIfTrackerCantFindTarget: 0
+  alternateDescription:
+    text: 
+  Order: 4
+  <Collection>k__BackingField: Temple
+  references:
+    version: 2
+    RefIds:
+    - rid: 5372269013386919937
+      type: {class: NearestBuildingTracker, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        trackerOffset: {x: 0, y: 0}
+        buildings:
+        - {fileID: 11400000, guid: be0aaa852f51be04182d1b7d1c5eef22, type: 2}
+        globalFallback: 0
+        trackerName: Heimlich
+    - rid: 9071026411296784391
+      type: {class: OnNpcDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        npc: 2
+        items:
+        - quantity: 30
+          type: 0
+          item: {fileID: 11400000, guid: 97021520ebcf22f45ad4af1954f1dc1a, type: 2}
+          cargo: {fileID: 0}
+        - quantity: 100
+          type: 0
+          item: {fileID: 11400000, guid: cc5fb6e8b3cf563479011379db4518a2, type: 2}
+          cargo: {fileID: 0}
+        - quantity: 5
+          type: 0
+          item: {fileID: 11400000, guid: 3c0632b8a59fb37409fd4e00e7669eb8, type: 2}
+          cargo: {fileID: 0}

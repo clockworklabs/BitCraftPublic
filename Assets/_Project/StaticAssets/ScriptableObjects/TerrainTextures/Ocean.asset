@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a09727b4ee5d446569798474819f54f9, type: 3}
+  m_Name: Ocean
+  m_EditorClassIdentifier: 
+  diffuse: {fileID: 2800000, guid: a4b1d174d01a4554ca5bea7e54e6442f, type: 3}
+  normalMap: {fileID: 2800000, guid: 32ac1598784a7bf48a8fd77a6e629f1e, type: 3}
+  normalStrength: 0
+  scale: 2
+  diffuse2: {fileID: 2800000, guid: a4b1d174d01a4554ca5bea7e54e6442f, type: 3}
+  normalMap2: {fileID: 2800000, guid: 32ac1598784a7bf48a8fd77a6e629f1e, type: 3}
+  normalStrength2: 0.1
+  scale2: 2
+  noiseStrength: 1
+  noiseScale: 15
+  _mapColor:
+    serializedVersion: 2
+    key0: {r: 0.27894098, g: 0.27058825, b: 0.48235294, a: 1}
+    key1: {r: 0.4509804, g: 0.8768177, b: 0.8980392, a: 1}
+    key2: {r: 0.1882353, g: 0.81960785, b: 0.11764706, a: 0.39607844}
+    key3: {r: 0.1882353, g: 0.81960785, b: 0.11764706, a: 0.39607844}
+    key4: {r: 0.1882353, g: 0.81960785, b: 0.11764706, a: 0.39607844}
+    key5: {r: 0.1882353, g: 0.81960785, b: 0.11764706, a: 0.39607844}
+    key6: {r: 0.1882353, g: 0.81960785, b: 0.11764706, a: 0.39607844}
+    key7: {r: 0.1882353, g: 0.81960785, b: 0.11764706, a: 0.39607844}
+    ctime0: 0
+    ctime1: 65535
+    ctime2: 0
+    ctime3: 0
+    ctime4: 0
+    ctime5: 0
+    ctime6: 0
+    ctime7: 0
+    atime0: 0
+    atime1: 65535
+    atime2: 0
+    atime3: 0
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_ColorSpace: -1
+    m_NumColorKeys: 2
+    m_NumAlphaKeys: 2
+  _fogSettings:
+    ambient: {r: 0.6516999, g: 0.9034555, b: 0.9528302, a: 1}
+    dayRamp: {fileID: 2800000, guid: ee998fabf714cc84089bdcf1a6c4c590, type: 3}
+    nightRamp: {fileID: 0}
+    intensity: 0.25
+    startFogDistance: 8
+    endFogRatio: 1
+    fogHeight: {x: 0, y: 10000}
+    skyboxIntensity: 0
+    directionalIntensity: 0.8
+    directionalColor: {r: 0.508366, g: 0.8470068, b: 0.9056604, a: 1}
+    noiseIntensity: 1
+  _grassSettings: []
+  _vfxSettings:
+  - vfxId:
+      key: Biome_Grasslands_Wind
+    density: 0.015
+    despawnTime: {x: 15, y: 15}
+    rotateTowardsWind: 1
+  _wetnessMap: {fileID: 0}
+  _wetnessMapTiling: {x: 1, y: 1}
+  _elevationBasedHexTileTemplates: []
+  _heightBasedHexTileTemplates:
+  - _heightRange: {x: 1, y: 32767}
+    _wetness: 15
+    _hexTileTemplates:
+    - <SpawnProbability>k__BackingField: 100
+      <HexTileTemplate>k__BackingField: {fileID: 11400000, guid: d565aebe4c9728a41ac091b5afe2d847,
+        type: 2}

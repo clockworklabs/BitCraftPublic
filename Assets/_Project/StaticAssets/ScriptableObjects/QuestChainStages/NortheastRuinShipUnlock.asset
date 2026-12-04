@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: NortheastRuinShipUnlock
+  m_EditorClassIdentifier: 
+  questTaskPrefix:
+    text: Svim wants you to travel to find the Sunken Ruins he talked about.
+  tasks:
+  - description:
+      text: Travel to the Northeastern Region and find the Sunken Ruin.
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 2482154814496833536
+  questTaskSuffix:
+    text: Once you're in the Northeastern region, you'll be pointed to the Sunken
+      Ruin.
+  tracker:
+    rid: 4763980945879203841
+  showAlternateDescriptionIfTrackerCantFindTarget: 1
+  alternateDescription:
+    text: Travel to the Northeastern Region
+  Order: 4
+  <Collection>k__BackingField: Temple
+  references:
+    version: 2
+    RefIds:
+    - rid: 2482154814496833536
+      type: {class: OnBuildingNearby, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        buildings:
+        - {fileID: 11400000, guid: 2fcef8816394b3149bfdcb2bf306d6eb, type: 2}
+        smallTileDistance: 10
+    - rid: 4763980945879203841
+      type: {class: NearestBuildingTracker, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        trackerOffset: {x: 0, y: 0}
+        buildings:
+        - {fileID: 11400000, guid: 2fcef8816394b3149bfdcb2bf306d6eb, type: 2}
+        globalFallback: 1
+        trackerName: Sunken Ruin

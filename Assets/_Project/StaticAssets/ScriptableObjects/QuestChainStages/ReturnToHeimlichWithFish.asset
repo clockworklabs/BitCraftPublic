@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: ReturnToHeimlichWithFish
+  m_EditorClassIdentifier: 
+  questTaskPrefix:
+    text: 
+  tasks:
+  - description:
+      text: Return to Heimlich with the 5 <style=highlight>(item=1110017)</style>
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 4653444828050227211
+  questTaskSuffix:
+    text: 
+  tracker:
+    rid: 4653444828050227212
+  showAlternateDescriptionIfTrackerCantFindTarget: 1
+  alternateDescription:
+    text: Return to Heimlich with the 5 <style=highlight>(item=1110017)</style> in
+      a nearby town
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 4653444828050227211
+      type: {class: OnNpcDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        npc: 2
+        items:
+        - quantity: 5
+          type: 0
+          item: {fileID: 11400000, guid: b7604ddef6061f444a928ccdc441b398, type: 2}
+          cargo: {fileID: 0}
+    - rid: 4653444828050227212
+      type: {class: NearestBuildingTracker, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        trackerOffset: {x: 0, y: 0}
+        buildings:
+        - {fileID: 11400000, guid: be0aaa852f51be04182d1b7d1c5eef22, type: 2}
+        globalFallback: 0
+        trackerName: Heimlich

@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: LakeFishProspectingExplanation
+  m_EditorClassIdentifier: 
+  description:
+    text: 
+  onboardingActions:
+  - rid: 4653444828050227206
+  - rid: 4653444828050227207
+  featuresToEnableWhenComplete: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 4653444828050227206
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 4653444828050227207
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: You're back! The old raft still holds up, ey? Looking to put it
+              to a real use?
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: I had told <b>Heimlich</b> the story of a giant fish that roams
+              the waters, one which toppled rafts and ships alike. You want to know
+              what their reaction to that story was?
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: '"I wonder what it tastes like..."'
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: Ah... that foodie, ever the connoisseur. However, I can't say it
+              doesn't spark my interest as well.
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: If you're wanting to find larger fish, you can use the <style=highlight>Basic
+              Bait</style> you created earlier to catch them.
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: We can't catch what we can't see, however! Fortunately, there is
+              a technique you can use to find these larger fish.
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: "Hit the <style=inline-icon-2>\b</style> key to open up your <style=highlight>Abilities</style>
+              menu, and drag the <style=highlight>Hidden Briny Argus Spot Search</style>
+              ability anywhere on your <style=highlight>Action Bar</style>."
+        - npc: 6
+          speakerName: Svim
+          text:
+            text: Go ahead and catch 5 <style=highlight>Briny Argus</style>, and
+              then deliver them to <b>Heimlich</b>, maybe they will find the fish
+              they are looking for in that bunch!

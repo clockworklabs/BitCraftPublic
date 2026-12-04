@@ -1,0 +1,112 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: StaminaState
+  m_EditorClassIdentifier: 
+  description:
+    text: Learn about food and stamina
+  onboardingActions:
+  - rid: 5364721782126018560
+  - rid: 899897911446077442
+  - rid: 899897932998508546
+  - rid: 2159027961638420481
+  - rid: 5364721941979070465
+  - rid: 5372843338145202180
+  featuresToEnableWhenComplete: 01000000
+  Order: 5
+  <Collection>k__BackingField: Intro
+  references:
+    version: 2
+    RefIds:
+    - rid: 899897911446077442
+      type: {class: SetActionSequenceDescription, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        description:
+          text: 'Eat a <b>{ItemName(1170001)}</b>
+
+
+            Do this by opening
+            your <style=icon-2>!</style> Inventory and <style=icon-2>z</style> clicking
+            the food.
+
+
+            Alternatively, click the food or press the hotkey
+            to eat it on the <style=highlight>Action Bar</style> at the bottom of
+            your screen.'
+    - rid: 899897911446077443
+      type: {class: OnFoodEaten, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        food: {fileID: 11400000, guid: 684504ae8a4f99d4893cc191e3d02671, type: 2}
+    - rid: 899897932998508546
+      type: {class: GrantStageReward, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        reward: {fileID: 11400000, guid: 2b21b9b461ef1234f9b568df6cfa005d, type: 2}
+    - rid: 2159027961638420481
+      type: {class: WorldspaceWispDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        duration: 5
+        dialogue:
+          text: Try eating one of those skewers now!
+        immediatelyGoToNextStep: 1
+    - rid: 5364721782126018560
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 1
+        dialogueChain:
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: You used some <style=highlight>stamina</style> running around there.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Your health and stamina will recover slowly on their own if they
+              haven't drained recently, but the best way to restore stamina and health
+              is to eat food.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Eating food also fills your hunger bar. If that ever goes empty
+              you will begin starving and take damage until you find something to
+              eat.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: 'Seeing as how you just awakened in an open field though...
+
+              I
+              happen to have a few mushroom skewers I can share.'
+    - rid: 5364721941979070465
+      type: {class: WaitForEvent, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        _event:
+          rid: 899897911446077443
+    - rid: 5372843338145202180
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 1
+        dialogueChain:
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Perfect, you'll continue to recover <style=highlight>stamina</style>
+              over time.
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Better foods last longer and restore your health and stamina faster.
+              Some can even make you stronger!
+        - npc: 1
+          speakerName: Wisp
+          text:
+            text: Eating more immediately won't restore stamina any faster, so don't
+              stuff your face!
