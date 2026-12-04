@@ -1,0 +1,162 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2344001553417401092
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5269213828451656824}
+  - component: {fileID: 2770702966454756402}
+  m_Layer: 13
+  m_Name: Collider (3)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5269213828451656824
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2344001553417401092}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.005932253, y: 0.98092437, z: -0.001175026, w: 0.19429572}
+  m_LocalPosition: {x: 0, y: 2.65, z: 0}
+  m_LocalScale: {x: 0.7074081, y: 0.16772746, z: 0.6221323}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 788265191586071651}
+  m_LocalEulerAnglesHint: {x: 0, y: 157.592, z: -0.693}
+--- !u!65 &2770702966454756402
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2344001553417401092}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 5.52, y: 33.4, z: 6.65}
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &6063641668729977372
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 788265191586071651}
+  m_Layer: 0
+  m_Name: Prefab_Wharf_CoinBarrel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &788265191586071651
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6063641668729977372}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2072824714771419227}
+  - {fileID: 5269213828451656824}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &5736820456055479870
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 788265191586071651}
+    m_Modifications:
+    - target: {fileID: 2548036541664558057, guid: 99e3ee07c9ad67f47983e8c1c9d71f89,
+        type: 3}
+      propertyPath: m_Name
+      value: Deco_Wharf_CoinBarrel_Prefab
+      objectReference: {fileID: 0}
+    - target: {fileID: 6005938058014772837, guid: 99e3ee07c9ad67f47983e8c1c9d71f89,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6005938058014772837, guid: 99e3ee07c9ad67f47983e8c1c9d71f89,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6005938058014772837, guid: 99e3ee07c9ad67f47983e8c1c9d71f89,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6005938058014772837, guid: 99e3ee07c9ad67f47983e8c1c9d71f89,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6005938058014772837, guid: 99e3ee07c9ad67f47983e8c1c9d71f89,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6005938058014772837, guid: 99e3ee07c9ad67f47983e8c1c9d71f89,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6005938058014772837, guid: 99e3ee07c9ad67f47983e8c1c9d71f89,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6005938058014772837, guid: 99e3ee07c9ad67f47983e8c1c9d71f89,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6005938058014772837, guid: 99e3ee07c9ad67f47983e8c1c9d71f89,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6005938058014772837, guid: 99e3ee07c9ad67f47983e8c1c9d71f89,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 99e3ee07c9ad67f47983e8c1c9d71f89, type: 3}
+--- !u!4 &2072824714771419227 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6005938058014772837, guid: 99e3ee07c9ad67f47983e8c1c9d71f89,
+    type: 3}
+  m_PrefabInstance: {fileID: 5736820456055479870}
+  m_PrefabAsset: {fileID: 0}

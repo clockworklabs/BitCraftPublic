@@ -1,0 +1,419 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &5357840499186147200
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6605782958054847915}
+  - component: {fileID: 7640975100976229760}
+  - component: {fileID: 6915916371172834933}
+  m_Layer: 0
+  m_Name: Point Source Audio
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6605782958054847915
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5357840499186147200}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 7643614889105241012}
+  m_Father: {fileID: 1046415959485371115}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7640975100976229760
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5357840499186147200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d26092f0767ea24694d70aad64011b6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Group: Boat
+--- !u!114 &6915916371172834933
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5357840499186147200}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6223ac1f24d18c408584e642d2c756e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  refToAdd:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+--- !u!1 &5936348112057334008
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1046415959485371115}
+  m_Layer: 0
+  m_Name: boat_raft
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1046415959485371115
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5936348112057334008}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 8338878342194726476}
+  - {fileID: 6605782958054847915}
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &7117816715537058732
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 6605782958054847915}
+    m_Modifications:
+    - target: {fileID: 636137472571324440, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 636137472571324440, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 636137472571324440, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 636137472571324440, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 636137472571324440, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 636137472571324440, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 636137472571324440, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 636137472571324440, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 636137472571324440, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 636137472571324440, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 636137472571324440, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4871780124650102085, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: m_Name
+      value: Audio_Boat
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: audioRef.Event.Path
+      value: event:/SFX/World/Vehicles/SFX_Boat_Raft_LP
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: managedReferences[-2]
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: audioRef.ParamsEnabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: audioRef.Event.Guid.Data1
+      value: -2132756162
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: audioRef.Event.Guid.Data2
+      value: 1295267367
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: audioRef.Event.Guid.Data3
+      value: -2032056679
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: audioRef.Event.Guid.Data4
+      value: -2045405365
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: audioRef.Params.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: audioRef.Params.Array.data[0].Provider
+      value: 6328925581685817347
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: managedReferences[6328925581685817346]
+      value: Assembly-CSharp BitCraft.Audio.Params.Velocity
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: managedReferences[6328925581685817347]
+      value: Assembly-CSharp BitCraft.Audio.Params.Velocity
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: audioRef.Params.Array.data[0].ParamName
+      value: RTPC_Boat_Velocity
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: managedReferences[6328925581685817346].Range.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: managedReferences[6328925581685817346].Range.y
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: managedReferences[6328925581685817347].Range.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: managedReferences[6328925581685817347].Range.y
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: managedReferences[6328925581685817346].ParamName
+      value: RTPC_Boat_Velocity
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: managedReferences[6328925581685817346].ParamType
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: managedReferences[6328925581685817347].ParamName
+      value: RTPC_Boat_Velocity
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: managedReferences[6328925581685817347].ParamType
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: managedReferences[6328925581685817346].Normalized
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: managedReferences[6328925581685817347].Normalized
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: managedReferences[6328925581685817346].tickInterval
+      value: 0.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: managedReferences[6328925581685817347].tickInterval
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: managedReferences[6328925581685817347].normalizer.LinearMax
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: managedReferences[6328925581685817347].normalizer.LinearMin
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: managedReferences[6328925581685817347].normalizer.NormalizationType
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: managedReferences[6328925581685817347].normalizer.Curve.m_PreInfinity
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: managedReferences[6328925581685817347].normalizer.Curve.m_PostInfinity
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: managedReferences[6328925581685817347].normalizer.Curve.m_RotationOrder
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: managedReferences[6328925581685817347].normalizer.Curve.m_Curve.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9110063508187273783, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: m_Name
+      value: SFX_Boat_LP
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: cfd8b0e4fcdf47f4ca11327bc495f89d, type: 3}
+--- !u!4 &7643614889105241012 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 636137472571324440, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+    type: 3}
+  m_PrefabInstance: {fileID: 7117816715537058732}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &8373067840832037287
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1046415959485371115}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: ee88835844e4e8c4d9e6b0c92ca91605,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ee88835844e4e8c4d9e6b0c92ca91605,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ee88835844e4e8c4d9e6b0c92ca91605,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ee88835844e4e8c4d9e6b0c92ca91605,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ee88835844e4e8c4d9e6b0c92ca91605,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ee88835844e4e8c4d9e6b0c92ca91605,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ee88835844e4e8c4d9e6b0c92ca91605,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ee88835844e4e8c4d9e6b0c92ca91605,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ee88835844e4e8c4d9e6b0c92ca91605,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ee88835844e4e8c4d9e6b0c92ca91605,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: ee88835844e4e8c4d9e6b0c92ca91605,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: ee88835844e4e8c4d9e6b0c92ca91605,
+        type: 3}
+      propertyPath: m_Name
+      value: boat_raft
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ee88835844e4e8c4d9e6b0c92ca91605, type: 3}
+--- !u!4 &8338878342194726476 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: ee88835844e4e8c4d9e6b0c92ca91605,
+    type: 3}
+  m_PrefabInstance: {fileID: 8373067840832037287}
+  m_PrefabAsset: {fileID: 0}

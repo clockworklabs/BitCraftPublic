@@ -1,0 +1,363 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2106327295984825418
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 792002390683765888}
+  m_Layer: 0
+  m_Name: boat_canoe
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &792002390683765888
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2106327295984825418}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2784381816373824255}
+  - {fileID: 1626357873425410215}
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &3118443009222543188
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1626357873425410215}
+  - component: {fileID: 7426327348249267954}
+  - component: {fileID: 7204850532536541930}
+  m_Layer: 0
+  m_Name: Point Source Audio
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1626357873425410215
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3118443009222543188}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1162836179100839266}
+  m_Father: {fileID: 792002390683765888}
+  m_RootOrder: 1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7426327348249267954
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3118443009222543188}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d26092f0767ea24694d70aad64011b6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Group: Boat
+--- !u!114 &7204850532536541930
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3118443009222543188}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6223ac1f24d18c408584e642d2c756e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  refToAdd:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+--- !u!1 &3310088752951758917
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2784381816373824255}
+  - component: {fileID: 1228294225960617306}
+  - component: {fileID: 3958435781258457488}
+  m_Layer: 0
+  m_Name: bitcraft_canoe
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2784381816373824255
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3310088752951758917}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.5, y: 0.75, z: 0.5}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 792002390683765888}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &1228294225960617306
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3310088752951758917}
+  m_Mesh: {fileID: -351280394348939926, guid: 7ec3a7dc1821e484eb81df67698f97e1, type: 3}
+--- !u!23 &3958435781258457488
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3310088752951758917}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 4b087a5e80048af4d814259a62ee0615, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!1001 &1798971383920366970
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1626357873425410215}
+    m_Modifications:
+    - target: {fileID: 636137472571324440, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 636137472571324440, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 636137472571324440, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 636137472571324440, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 636137472571324440, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 636137472571324440, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 636137472571324440, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 636137472571324440, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 636137472571324440, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 636137472571324440, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 636137472571324440, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4871780124650102085, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: m_Name
+      value: Audio_Boat
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: managedReferences[-2]
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: audioRef.ParamsEnabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: audioRef.Params.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: audioRef.Params.Array.data[0].Provider
+      value: 6328925581685817346
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: managedReferences[6328925581685817346]
+      value: Assembly-CSharp BitCraft.Audio.Params.Velocity
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: audioRef.Params.Array.data[0].ParamName
+      value: RTPC_Boat_Velocity
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: managedReferences[6328925581685817346].Range.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: managedReferences[6328925581685817346].Range.y
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: managedReferences[6328925581685817346].ParamName
+      value: RTPC_Boat_Velocity
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: managedReferences[6328925581685817346].ParamType
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: managedReferences[6328925581685817346].Normalized
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: managedReferences[6328925581685817346].tickInterval
+      value: 0.02
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: managedReferences[6328925581685817346].normalizer.LinearMax
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: managedReferences[6328925581685817346].normalizer.LinearMin
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: managedReferences[6328925581685817346].normalizer.NormalizationType
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: managedReferences[6328925581685817346].normalizer.Curve.m_PreInfinity
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: managedReferences[6328925581685817346].normalizer.Curve.m_PostInfinity
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: managedReferences[6328925581685817346].normalizer.Curve.m_RotationOrder
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8708300991049244152, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: managedReferences[6328925581685817346].normalizer.Curve.m_Curve.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9110063508187273783, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+        type: 3}
+      propertyPath: m_Name
+      value: SFX_Boat_LP
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: cfd8b0e4fcdf47f4ca11327bc495f89d, type: 3}
+--- !u!4 &1162836179100839266 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 636137472571324440, guid: cfd8b0e4fcdf47f4ca11327bc495f89d,
+    type: 3}
+  m_PrefabInstance: {fileID: 1798971383920366970}
+  m_PrefabAsset: {fileID: 0}
