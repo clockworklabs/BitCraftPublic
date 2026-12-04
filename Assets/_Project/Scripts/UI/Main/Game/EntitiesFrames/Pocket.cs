@@ -6,21 +6,31 @@ using Sappy;
 
 namespace BitCraft.UI.Randy
 {
-    public partial class Pocket : RishElement<PocketProps, PocketState>, IPropsListener
+    public partial class Pocket : RishElement<PocketProps, PocketState>, IMountingListener, IPropsListener<PocketProps>
     {
         public delegate void ItemDroppedEventHandler(UIPocketKey sourcePocket, UIPocketKey destPocket);
 
         public static event Action<UIPocketKey> OnItemDrag;
         public static event ItemDroppedEventHandler OnItemDropped;
 
-        void IPropsListener.PropsDidChange()
+        void IMountingListener.ElementDidMount() { }
+
+        void IMountingListener.ElementWillUnmount() => PocketActions.Unregister(Props.pocketKey);
+
+        void IPropsListener<PocketProps>.PropsDidChange(PocketProps? prev)
         {
-            PocketActions.Register(this);
+            if (prev.HasValue)
+            {
+                var previousKey = prev.Value.pocketKey;
+                if (previousKey.Equals(Props.pocketKey)) return;
+
+                PocketActions.Unregister(previousKey);
+            }
+
+            PocketActions.Register(Props.pocketKey);
         }
-        void IPropsListener.PropsWillChange()
-        {
-            PocketActions.Unregister(Props.pocketKey);
-        }
+
+        void IPropsListener<PocketProps>.PropsWillChange() { }
 
         protected override Element Render()
         {
