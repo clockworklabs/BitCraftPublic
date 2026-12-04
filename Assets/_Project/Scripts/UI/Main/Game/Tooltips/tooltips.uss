@@ -1,0 +1,89 @@
+.tooltip-top.tooltip-a {
+    left: 0;
+    bottom: 100%;
+}
+
+.tooltip-top.tooltip-b {
+    left: 50%;
+    bottom: 100%;
+    translate: -50% 0;
+}
+
+.tooltip-top.tooltip-c {
+    right: 0;
+    bottom: 100%;
+}
+
+.tooltip-right.tooltip-a {
+    left: 100%;
+    top: 0;
+}
+
+.tooltip-right.tooltip-b {
+    left: 100%;
+    top: 50%;
+    translate: 0 -50%;
+}
+
+.tooltip-right.tooltip-c {
+    left: 100%;
+    bottom: 0;
+}
+
+.tooltip-bottom.tooltip-a {
+    right: 0;
+    top: 100%;
+}
+
+.tooltip-bottom.tooltip-b {
+    left: 50%;
+    top: 100%;
+    translate: -50% 0;
+}
+
+.tooltip-bottom.tooltip-c {
+    left: 0;
+    top: 100%;
+}
+
+.tooltip-left.tooltip-a {
+    right: 100%;
+    bottom: 0;
+}
+
+.tooltip-left.tooltip-b {
+    right: 100%;
+    top: 50%;
+    translate: 0 -50%;
+}
+
+.tooltip-left.tooltip-c {
+    right: 100%;
+    top: 0;
+}
+
+
+
+.small-tooltip, .large-tooltip-content {
+    max-width: 975px;
+}
+.large-tooltip-double {
+    min-width: 1950px;
+    width: 1950px;
+}
+.tooltip-top .large-tooltip .tooltip-tip, .tooltip-bottom .large-tooltip .tooltip-tip {
+    width: 64px;
+    height: 32px;
+}
+.tooltip-right .large-tooltip .tooltip-tip, .tooltip-left .large-tooltip .tooltip-tip {
+    width: 32px;
+    height: 64px;
+}
+.tooltip-top .small-tooltip .tooltip-tip, .tooltip-bottom .small-tooltip .tooltip-tip {
+    width: 30px;
+    height: 15px;
+}
+.tooltip-right .small-tooltip .tooltip-tip, .tooltip-left .small-tooltip .tooltip-tip {
+    width: 15px;
+    height: 30px;
+}

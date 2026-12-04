@@ -1,0 +1,150 @@
+.latn {
+    --heading-font: var(--josefin-sans);
+    --heading-outline-font: var(--josefin-sans-outline);
+    --body-font: var(--lexend);
+    --body-outline-font: var(--lexend-outline);
+    --monospace-font: var(--illinois-mono);
+    --monospace-outline-font: var(--monospace-font);
+}
+.cyrl,.greek {
+    --heading-font: var(--noto-sans);
+    --heading-outline-font: var(--heading-outline-font);
+    --body-font: var(--noto-sans);
+    --body-outline-font: var(--body-font);
+    --monospace-font: var(--noto-sans-mono);
+    --monospace-outline-font: var(--monospace-font);
+}
+.hang {
+    --heading-font: var(--noto-sans-kr);
+    --heading-outline-font: var(--heading-font);
+    --body-font: var(--noto-sans-kr);
+    --body-outline-font: var(--body-font);
+    --monospace-font: var(--noto-sans-mono);
+    --monospace-outline-font: var(--monospace-font);
+}
+.hans {
+    --heading-font: var(--noto-sans-sc);
+    --heading-outline-font: var(--heading-font);
+    --body-font: var(--noto-sans-sc);
+    --body-outline-font: var(--body-font);
+    --monospace-font: var(--noto-sans-mono);
+    --monospace-outline-font: var(--monospace-font);
+}
+.hant {
+    --heading-font: var(--noto-sans-tc);
+    --heading-outline-font: var(--heading-font);
+    --body-font: var(--noto-sans-tc);
+    --body-outline-font: var(--body-font);
+    --monospace-font: var(--noto-sans-mono);
+    --monospace-outline-font: var(--monospace-font);
+}
+.jpan {
+    --heading-font: var(--noto-sans-jp);
+    --heading-outline-font: var(--heading-font);
+    --body-font: var(--noto-sans-jp);
+    --body-outline-font: var(--body-font);
+    --monospace-font: var(--noto-sans-mono);
+    --monospace-outline-font: var(--monospace-font);
+}
+.thai {
+    --heading-font: var(--noto-sans-thai);
+    --heading-outline-font: var(--heading-font);
+    --body-font: var(--noto-sans-thai);
+    --body-outline-font: var(--body-font);
+    --monospace-font: var(--noto-sans-mono);
+    --monospace-outline-font: var(--monospace-font);
+}
+
+.latn,.cyrl,.greek,.hang,.hans,.hant,.jpan, .thai {
+    -unity-font-definition: var(--body-font);
+}
+
+.h1,.h2,.h3,.h4,.h5 {
+    -unity-font-definition: var(--heading-font);
+}
+.h1.outline,.h2.outline,.h3.outline,.h4.outline,.h5.outline {
+    -unity-font-definition: var(--heading-outline-font);
+}
+.h6,.p {
+    -unity-font-definition: var(--body-font);
+}
+.h6.outline,.p.outline {
+    -unity-font-definition: var(--body-outline-font);
+}
+.h6.monospace,.p.monospace {
+    -unity-font-definition: var(--monospace-font);
+}
+.h1 {
+    font-size: 100px;
+}
+.h2 {
+    font-size: 72px;
+}
+.h3 {
+    font-size: 52px;
+}
+.h4 {
+    font-size: 38px;
+}
+.font-size-large .h4 {
+    font-size: 40px;
+}
+.font-size-extra-large .h4 {
+    font-size: 42px;
+}
+.h5 {
+    font-size: 28px;
+}
+.font-size-large .h5 {
+    font-size: 30px;
+}
+.font-size-extra-large .h5 {
+    font-size: 31px;
+}
+.h6 {
+    font-size: 28px;
+}
+.font-size-large .h6 {
+    font-size: 30px;
+}
+.font-size-extra-large .h6 {
+    font-size: 31px;
+}
+.p {
+    font-size: 28px;
+}
+.font-size-large .p {
+    font-size: 32px;
+}
+.font-size-extra-large .p {
+    font-size: 38px;
+}
+.p.mini {
+    font-size: 22px;
+}
+.font-size-large .p.mini {
+    font-size: 25px;
+}
+.font-size-extra-large .p.mini {
+    font-size: 30px;
+}
+
+.text-drop-shadow {
+    text-shadow: 0 0 8px var(--wine);
+}
+
+.text-ellipsis,.text-ellipsis-end {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -unity-text-overflow-position: end;
+}
+.text-ellipsis-start {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -unity-text-overflow-position: start;
+}
+.text-ellipsis-middle {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -unity-text-overflow-position: middle;
+}

@@ -1,0 +1,205 @@
+﻿.tracking-marker {
+    width: 40px;
+    height: 25px;
+    transform-origin: 50% 100%;
+    position: absolute;
+}
+.tracking-marker-mini {
+    width: 30px;
+    height: 22px;
+    transform-origin: 50% 100%;
+    position: absolute;
+}
+.tracking-marker.top,.tracking-marker-mini.top {
+    bottom: 100%;
+    left: 50%;
+    translate: -50% 0;
+}
+.tracking-marker.right,.tracking-marker-mini.right {
+    left: 100%;
+    top: 50%;
+    translate: -50% -100%;
+    rotate: 90deg;
+}
+.tracking-marker.bottom,.tracking-marker-mini.bottom {
+    top: 100%;
+    left: 50%;
+    translate: -50% -100%;
+    rotate: 180deg;
+}
+.tracking-marker.left,.tracking-marker-mini.left {
+    right: 100%;
+    top: 50%;
+    translate: 50% -100%;
+    rotate: 270deg;
+}
+
+.off-screen-tracker-arrow {
+    width: 72px;
+    height: 160px;
+    top: 50%;
+}
+
+.capitol-tracker {
+    width: 94px;
+    height: 150px;
+    left: 50%;
+    top: 50%;
+    translate: -50% -71px;
+}
+.capitol-mini-tracker {
+    width: 54px;
+    height: 98px;
+}
+
+.settlement-tracker {
+    width: 72px;
+    height: 108px;
+    left: 50%;
+    top: 50%;
+    translate: -50% -42px;
+}
+.settlement-mini-tracker {
+    width: 40px;
+    height: 72px;
+}
+
+.claim-tracker {
+    width: 72px;
+    height: 84px;
+}
+.claim-mini-tracker {
+    width: 40px;
+    height: 48px;
+}
+
+.watchtower-sieged-tracker {
+    width: 56px;
+    height: 143px;
+    
+    left: 50%;
+    top: 50%;
+    translate: -50% -81px;
+}
+.watchtower-sieged-mini-tracker {
+    width: 32px;
+    height: 95px;
+}
+.watchtower-marked-tracker {
+    width: 56px;
+    height: 135px;
+    
+    left: 50%;
+    top: 50%;
+    translate: -50% -73px;
+}
+.watchtower-marked-mini-tracker {
+    width: 32px;
+    height: 88px;
+}
+.watchtower-tracker {
+    width: 56px;
+    height: 90px;
+
+    left: 50%;
+    top: 50%;
+    translate: -50% -28px;
+}
+.watchtower-mini-tracker {
+    width: 32px;
+    height: 61px;
+}
+.watchtower-chunk-coverage {
+    position: absolute;
+    background-color: rgba(28, 145, 206, 0.2);
+}
+
+.empire-colors {
+    width: 80px;
+    height: 68px;
+}
+.empire-primary-color {
+    height: 49px;
+}
+.empire-primary-color-fill {
+    width: 64px;
+    height: 31px;
+}
+.empire-secondary-color {
+    width: 52px;
+    height: 39px;
+}
+.empire-secondary-color-fill {
+    width: 36px;
+    height: 21px;
+}
+
+.circular-tracker {
+    width: 72px;
+    height: 72px;
+}
+.mini-circular-tracker {
+    width: 32px;
+    height: 32px;
+}
+
+.tracker-menu-tip {
+    width: 64px;
+    height: 32px;
+}
+
+.tracker-menu-content {
+    max-width: 700px;
+}
+
+.tracker-hover-content {
+    max-width: 700px;
+}
+
+.local-player-detailed {
+    width: 72px;
+    height: 94px;
+    
+    left: 50%;
+    bottom: 50%;
+    translate: -50% 35px;
+    
+    transform-origin: 50% 59px;
+}
+
+.local-player-mini {
+    width: 40px;
+    height: 53px;
+    
+    translate: -50% -33px;
+    
+    transform-origin: 50% 33px;
+}
+.local-player-mini-fov {
+    width: 120px;
+    height: 60px;
+    
+    transform-origin: 50% 100%;
+}
+
+.capitol-tracker-holder .waystone-badge {
+    top: -45;
+    right: -55px;
+}
+.settlement-tracker-holder .waystone-badge {
+    top: -50px;
+    right: -38px;
+}
+.claim-tracker .waystone-badge {
+    top: -26px;
+    right: -32px;
+}
+.capitol-tracker-holder .home-teleport-badges {
+    top: 95px;
+}
+.settlement-tracker-holder .home-teleport-badges {
+    top: 76px;
+}
+.claim-tracker .home-teleport-badges {
+    top: 76px;
+}

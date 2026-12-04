@@ -1,0 +1,256 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7853641241521328457
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5230375220493405079}
+  - component: {fileID: 2456625133491573849}
+  m_Layer: 0
+  m_Name: NoiseAreaTool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5230375220493405079
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7853641241521328457}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2456625133491573849
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7853641241521328457}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9ffe69a6b3a43f8b1a793458e100ccb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ToolType: 2
+  _distribution: 0
+  CoverageSettingsAsset: {fileID: 0}
+  Coverage:
+    CoverageDiameter: 5
+    LandAwareMode: 1
+    RequireLandConnectivity: 1
+    MinLandRatio: 0.1
+    MotherEmpireCount: 5
+    RandomMotherPlacement: 1
+    TerritoryBudgetMin: 15
+    TerritoryBudgetMax: 50
+    SpawnDistanceMin: 5
+    SpawnDistanceMax: 15
+    MaxSimultaneousChildren: 4
+    MinChildAngleSeparation: 60
+    MinEmpireSpacing: 8
+    RadialExpansionWeight: 10
+    LandCost: 1
+    WaterCrossingCost: 5
+    IslandMaintenanceCost: 2
+    ElevationCostFactor: 0.5
+    DistanceMaintenanceFactor: 0.5
+    CompactnessFactor: 5
+    MinTerritorySize: 4
+    MinBoundingDimension: 2
+    MaxAspectRatio: 3
+    PreferNaturalBorders: 1
+    RiverBorderCost: 3
+    MountainRidgeCost: 5
+    RidgeElevationThreshold: 20
+    UseBiomeCosts: 1
+    BiomeCosts:
+      CalmForest: 1
+      PineWoods: 1.2
+      SnowyPeaks: 2.5
+      BreezyPlains: 0.8
+      AutumnForest: 1
+      Tundra: 1.8
+      Desert: 2
+      Swamp: 1.5
+      Canyon: 2
+      SafeMeadows: 0.7
+      Jungle: 1.8
+      Sapwoods: 1.1
+      ForestDefenseBonus: 1.3
+      MountainDefenseBonus: 2
+      SwampDefenseBonus: 1.5
+      DesertDefenseBonus: 1.2
+    DetectChokepoints: 1
+    ChokepointDefenseBonus: 2
+    ChokepointMaxWidth: 3
+    UseInfluenceDecay: 1
+    InfluenceDecayRate: 0.02
+    MinInfluence: 0.3
+    ClaimUnclaimedChunks: 1
+    EnableEmpireWars: 1
+    EnableThinTerritoryWars: 1
+    WeakTerritoryThreshold: 0.2
+    MinEffectiveStrength: 10
+    ElevationDefenseBonus: 0.1
+    RiverCrossingPenalty: 2
+    OceanCrossingPenalty: 5
+    IslandDefenseBonus: 3
+    MinPointSpacing: 0.7
+    SnapToChunkCenter: 1
+    RandomOffsetRange: 0.4
+    MinDistanceFromBuildings: 0
+    MinDistanceFromWater: 1
+    MinDistanceFromBorder: 1
+    ShowTerritoryFill: 0
+    ShowSpawnPaths: 0
+    ShowDirectParentChildLines: 1
+    ShowChunkSequencePaths: 1
+    ShowEmpireNodes: 1
+    ColorByGeneration: 1
+    ShowCostHeatmap: 0
+    ShowStrengthHeatmap: 0
+    ShowInfluenceDecay: 0
+    ShowChokepoints: 0
+    ShowOwnedChunks: 1
+    ShowBiomeOverlay: 0
+    ShowNaturalBorders: 0
+    ShowElevationContours: 0
+    StepByStepMode: 0
+    UseFixedSeed: 0
+    RandomSeed: 12345
+    LogSeedOnGeneration: 1
+    UseParameterCurves: 1
+    BudgetByDistanceCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 35
+        inSlope: 0
+        outSlope: -20
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 15
+        inSlope: -20
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    SpawnDistanceByDensityCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 20
+        inSlope: 0
+        outSlope: -12
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 8
+        inSlope: -12
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    ElevationDefenseCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 100
+        value: 3
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+  ShowBuildings: 1
+  AutoUpdateOnSettingsChange: 1
+  Cam: {fileID: 0}
+  PlaneY: 0
+  UnitsPerKm: 1000
+  ShapeType: 0
+  AreaYawDeg: 0
+  UniformScaleModifier: 304
+  RotateModifier: 114
+  RotateSensitivityDegPerPx: 0.25
+  RotateSnapDeg: 15
+  RotateLeftKey: 113
+  RotateRightKey: 101
+  AreaColor: {r: 0, g: 0.8, b: 1, a: 1}
+  BorderColor: {r: 0, g: 0.8, b: 1, a: 1}
+  HandleColor: {r: 1, g: 0.959195, b: 0, a: 1}
+  HandleWorldRadius: 10
+  UseScreenSpaceHandles: 1
+  HandleScreenRadiusPixels: 1
+  HandleRadiusWorldClamp: {x: 0.4, y: 1000}
+  DensityPerKm2: 1000
+  MinSeparation: 0
+  AutoPreviewOnChange: 1
+  AutoPreviewDebounceMs: 80
+  PlacementCountMode: 1
+  FixedTotalCount: 50
+  StrictCount: 0
+  ExtraPasses: 3
+  Noise: {fileID: 11400000, guid: 528af057688421f44a08494cd727d627, type: 2}
+  Seed: 12247
+  UseLocalPositionsForNoise: 0
+  NewRectKey: 114
+  PreviewKey: 32
+  PreviewMaterial: {fileID: 2100000, guid: 1d22a044b740dd64a812e070c70ac829, type: 2}
+  PreviewScreenRadiusPixels: 1
+  ScaleCompensateRoot: {fileID: 0}
+  PixelsPerDot: 10
+  PixelSpaceCompensation: 1
+  PixelRadiusCompMultiplier: 1
+  HandlePixelSpaceCompensation: 0
+  HandlePixelRadiusCompMultiplier: 7.5
+  EllipseOppositeHandleAnchored: 1
+  _showChunkGizmos: 1
+  _updateEmpireMapDuringAnimation: 1
+  _animationStepSize: 1
+  _animationPlaybackInterval: 0.02
+  _currentAnimationFrame: 0
+  _totalAnimationFrames: 0
+  _currentFrameInfo: 

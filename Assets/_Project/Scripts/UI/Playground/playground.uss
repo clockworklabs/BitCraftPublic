@@ -1,0 +1,76 @@
+.body {
+    background-color: var(--paper);
+    transition: background-color 0.3s;
+}
+.body.dark-mode {
+    background-color: var(--raisin);
+}
+
+/* Colors */
+.color-sample {
+    border-top-width: 5px;
+}
+.color-square {
+    height: 54px;
+    margin-bottom: 2px;
+}
+.hcolor-square {
+    height: 18px;
+    margin-bottom: 2px;
+}
+
+/* Tiles */
+.small-tile {
+    width: 120px;
+    height: 120px;
+}
+.medium-tile {
+    width: 260px;
+    height: 260px;
+}
+.large-tile {
+    width: 360px;
+    height: 360px;
+}
+
+/* Tooltips */
+.tooltip-example {
+    margin-bottom: 8px;
+}
+.tooltip-example > Image {
+    height: 160px;
+}
+
+/* AnimationPlayground */
+.knob-group {
+    margin: 0 130px;
+    flex-grow: 1;
+    justify-content: center;
+}
+.control-point {
+    position: absolute;
+    width: var(--spacer-1);
+    height: var(--spacer-3);
+    top: 50%;
+    translate: 0 -50%;
+}
+.control-point.cp-left {
+    left: 0;
+}
+.control-point.cp-right {
+    right: 0;
+}
+
+.label {
+    position: absolute;
+    top: 100%;
+    translate: -50% 0;
+}
+
+.knob-container {
+    height: 100%;
+}
+.knob {
+    position: absolute;
+    top: 50%;
+}

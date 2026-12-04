@@ -1,0 +1,43 @@
+.story-intro .story-intro-art {
+    width: var(--width);
+    min-width: var(--width);
+    max-width: var(--width);
+    height: var(--height);
+    min-height: var(--height);
+    max-height: var(--height);
+    --width: 1980px;
+    --height: 1114px;
+}
+.story-intro .story-intro-text {
+    width: 630px;
+    flex-shrink: 0;
+    margin-left: 315px;
+    margin-right: 315px;
+    scale: 2 2;
+}
+.story-intro .story-intro-nav {
+    position: absolute;
+    bottom: 150px;
+    scale: 2 2;
+}
+.story-intro .story-intro-actions {
+    position: absolute;
+    top: 140px;
+    right: 140px;
+    scale: 2 2;
+    transform-origin: top right;
+}
+.story-intro .story-intro-dot {
+    width: 24px;
+    height: 24px;
+    rotate: 45deg;
+}
+.story-intro-fade {
+    background-color: black;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+}
+.story-intro-fade--opaque {
+    opacity: 1;
+    transition: opacity 0.6s ease-in-out;
+}

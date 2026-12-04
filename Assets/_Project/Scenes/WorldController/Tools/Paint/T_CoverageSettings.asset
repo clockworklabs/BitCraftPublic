@@ -1,0 +1,185 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c24a0f072f968249a7f40f3c991c11c, type: 3}
+  m_Name: T_CoverageSettings
+  m_EditorClassIdentifier: 
+  Settings:
+    LandAwareMode: 1
+    RequireLandConnectivity: 1
+    MinLandRatio: 0.1
+    MinInlandWaterLandRatio: 0
+    MotherEmpireCount: 8
+    RandomMotherPlacement: 1
+    TerritoryBudgetMin: 170
+    TerritoryBudgetMax: 300
+    SpawnDistanceMin: 4
+    SpawnDistanceMax: 8
+    MaxSimultaneousChildren: 4
+    MinChildAngleSeparation: 60
+    MinEmpireSpacing: 8
+    EnableGapFill: 1
+    MinGapSizeForFill: 15
+    MaxGapFillIterations: 3
+    MinGapFillSpacing: 8
+    RadialExpansionWeight: 10
+    LandCost: 1
+    OceanCrossingCost: 15
+    InlandWaterCrossingCost: 1.5
+    IslandMaintenanceCost: 2
+    UphillCostFactor: 0.5
+    DownhillCostFactor: -0.1
+    DistanceMaintenanceFactor: 3
+    CompactnessFactor: 15
+    MinTerritorySize: 30
+    MinBoundingDimension: 2
+    MaxAspectRatio: 2.5
+    PreferNaturalBorders: 1
+    InlandWaterBorderCost: 2
+    MountainRidgeCost: 5
+    RidgeElevationThreshold: 20
+    UseBiomeCosts: 1
+    BiomeCosts:
+      CalmForest: 1
+      PineWoods: 1.2
+      SnowyPeaks: 2.5
+      BreezyPlains: 0.8
+      AutumnForest: 1
+      Tundra: 1.8
+      Desert: 2
+      Swamp: 1.5
+      Canyon: 2
+      SafeMeadows: 0.7
+      Jungle: 1.8
+      Sapwoods: 1.1
+      ForestDefenseBonus: 1.3
+      MountainDefenseBonus: 2
+      SwampDefenseBonus: 1.5
+      DesertDefenseBonus: 1.2
+    DetectChokepoints: 0
+    ChokepointDefenseBonus: 2
+    ChokepointMaxWidth: 3
+    UseInfluenceDecay: 1
+    InfluenceDecayRate: 0.02
+    MinInfluence: 0.3
+    ClaimUnclaimedChunks: 1
+    ClaimAdjacencyWeight: 10
+    ClaimDistancePenalty: 1
+    ClaimSizeBalancePenalty: 8
+    EnableEmpireWars: 1
+    EnableThinTerritoryWars: 1
+    WeakTerritoryThreshold: 0.1
+    MinEffectiveStrength: 10
+    ElevationDefenseBonus: 0.1
+    InlandWaterCrossingPenalty: 2
+    OceanCrossingPenalty: 10
+    IslandDefenseBonus: 3
+    MinPointSpacing: 0.7
+    SnapToChunkCenter: 1
+    RandomOffsetRange: 0.4
+    MinDistanceFromBuildings: 0
+    MinDistanceFromClaims: 15
+    MinLargeHexDistanceFromOcean: 3
+    MinLargeHexDistanceFromInlandWater: 2
+    MinDistanceFromBorder: 1
+    ExcludedBiomesForPlacement: 
+    FillUnclaimedAfterPlacement: 1
+    ShowTerritoryFill: 1
+    ShowSpawnPaths: 0
+    ShowDirectParentChildLines: 0
+    ShowChunkSequencePaths: 0
+    ShowEmpireNodes: 1
+    ColorByGeneration: 1
+    ShowCostHeatmap: 0
+    ShowStrengthHeatmap: 0
+    ShowInfluenceDecay: 0
+    ShowChokepoints: 0
+    ShowOwnedChunks: 1
+    ShowBiomeOverlay: 0
+    ShowNaturalBorders: 0
+    ShowElevationContours: 0
+    StepByStepMode: 0
+    UseFixedSeed: 0
+    RandomSeed: 12345
+    LogSeedOnGeneration: 1
+    UseParameterCurves: 1
+    BudgetByDistanceCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 35
+        inSlope: 0
+        outSlope: -20
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 15
+        inSlope: -20
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    SpawnDistanceByDensityCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 20
+        inSlope: 0
+        outSlope: -12
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 8
+        inSlope: -12
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    ElevationDefenseCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 100
+        value: 3
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4

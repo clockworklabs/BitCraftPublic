@@ -1,0 +1,72 @@
+.input {
+    --min-height: 86px;
+    min-height: var(--min-height);
+    padding: 0 12px 0 36px;
+}
+.input.small-input {
+    --min-height: 60px;
+}
+.input>.input-children {
+    padding: 0 12px;
+}
+.input>.input-no-left-children {
+    padding: 0 12px 0 36px;
+}
+
+.dropdown-menu {
+    max-height: 480px;
+}
+.dropdown-option {
+    min-height: var(--height);
+    max-height: var(--height);
+    height: var(--height);
+    --height: 80px;
+}
+.dropdown-option-description {
+    -unity-font-style: italic;
+}
+.dropdown-option-tag {
+    min-height: var(--height);
+    max-height: var(--height);
+    height: var(--height);
+    --height: 40px;
+}
+
+RishTextField {
+    --pointer-detection: rect;
+}
+
+TextInput,
+IntegerInput,
+LongInput,
+FloatInput {
+    background-color: transparent;
+    border-width: 0;
+    padding: 0;
+}
+
+/*TextInput > TextElement {*/
+/*    padding: 33px;*/
+/*}*/
+TextInput {
+    padding: 5px 0;
+}
+.input.small-input TextInput {
+    padding: 0;
+}
+TextInput > * {
+    margin: 3px;
+}
+
+.input-field {
+    --props-cursor-color: var(--azure);
+    --props-selection-color: var(--sea--010);
+}
+.dark-mode .input-field {
+    --props-cursor-color: var(--paper);
+    --props-selection-color: var(--jasmine--010);
+}
+
+.submit-text-input TextInput {
+    margin-right: 250px;
+}

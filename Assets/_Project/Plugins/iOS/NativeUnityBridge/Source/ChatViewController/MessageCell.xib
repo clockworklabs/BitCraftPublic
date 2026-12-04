@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="16097.2" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="16087"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="MessageCell" id="gTV-IL-0wX" customClass="MessageCell" customModule="UnityFramework">
+            <rect key="frame" x="0.0" y="0.0" width="250" height="129"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
+                <rect key="frame" x="0.0" y="0.0" width="250" height="129"/>
+                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                <subviews>
+                    <stackView opaque="NO" contentMode="scaleToFill" ambiguous="YES" translatesAutoresizingMaskIntoConstraints="NO" id="SMU-Qm-xSN">
+                        <rect key="frame" x="0.0" y="0.0" width="250" height="129"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="qqH-L4-CP8">
+                                <rect key="frame" x="0.0" y="0.0" width="0.0" height="129"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" id="2t3-Fx-2Ft"/>
+                                </constraints>
+                                <viewLayoutGuide key="safeArea" id="3xO-sd-pF4"/>
+                            </view>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="l8s-o3-ne2">
+                                <rect key="frame" x="0.0" y="0.0" width="250" height="129"/>
+                                <subviews>
+                                    <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="mEO-b5-b6U">
+                                        <rect key="frame" x="0.0" y="0.0" width="250" height="129"/>
+                                        <subviews>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Title" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="vJ8-6n-FjT" userLabel="Title">
+                                                <rect key="frame" x="8" y="52" width="234" height="20"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="20" id="EJg-Cb-ZQB"/>
+                                                </constraints>
+                                                <fontDescription key="fontDescription" type="boldSystem" pointSize="17"/>
+                                                <color key="textColor" red="0.062745098039215685" green="0.68235294117647061" blue="0.56470588235294117" alpha="1" colorSpace="custom" customColorSpace="calibratedRGB"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="This is the message content which is very long" lineBreakMode="wordWrap" numberOfLines="0" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="3TF-tP-stQ" userLabel="Content">
+                                                <rect key="frame" x="8" y="76" width="234" height="45"/>
+                                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="16"/>
+                                                <color key="textColor" red="0.23529411764705882" green="0.24313725490196078" blue="0.27058823529411763" alpha="1" colorSpace="custom" customColorSpace="calibratedRGB"/>
+                                                <nil key="highlightedColor"/>
+                                            </label>
+                                        </subviews>
+                                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <edgeInsets key="layoutMargins" top="8" left="8" bottom="8" right="8"/>
+                                        <viewLayoutGuide key="safeArea" id="X4A-vn-APH"/>
+                                    </stackView>
+                                </subviews>
+                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <constraints>
+                                    <constraint firstAttribute="bottom" secondItem="mEO-b5-b6U" secondAttribute="bottom" id="0jQ-wE-c9U"/>
+                                    <constraint firstItem="mEO-b5-b6U" firstAttribute="top" secondItem="l8s-o3-ne2" secondAttribute="top" id="bIk-2A-t93"/>
+                                    <constraint firstAttribute="trailing" secondItem="mEO-b5-b6U" secondAttribute="trailing" id="nGV-nd-ZiZ"/>
+                                    <constraint firstItem="mEO-b5-b6U" firstAttribute="leading" secondItem="rgM-GH-TqX" secondAttribute="leading" id="wwi-Bw-7pc"/>
+                                </constraints>
+                                <viewLayoutGuide key="safeArea" id="rgM-GH-TqX"/>
+                            </view>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="gQq-sh-aO5">
+                                <rect key="frame" x="250" y="0.0" width="0.0" height="129"/>
+                                <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" id="QCU-Q7-btg"/>
+                                </constraints>
+                                <viewLayoutGuide key="safeArea" id="3oU-qG-ZZu"/>
+                            </view>
+                        </subviews>
+                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <viewLayoutGuide key="safeArea" id="B3a-e6-tmR"/>
+                    </stackView>
+                </subviews>
+            </view>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <constraints>
+                <constraint firstItem="SMU-Qm-xSN" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="4dL-g6-lpc"/>
+                <constraint firstAttribute="bottom" secondItem="SMU-Qm-xSN" secondAttribute="bottom" id="ArR-df-sxl"/>
+                <constraint firstItem="SMU-Qm-xSN" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" id="P6c-Dh-gNq"/>
+                <constraint firstAttribute="trailing" secondItem="SMU-Qm-xSN" secondAttribute="trailing" id="hPw-d3-sAA"/>
+            </constraints>
+            <viewLayoutGuide key="safeArea" id="ZTg-uK-7eu"/>
+            <size key="customSize" width="250" height="129"/>
+            <connections>
+                <outlet property="bubble" destination="l8s-o3-ne2" id="vCr-FJ-x0m"/>
+                <outlet property="content" destination="3TF-tP-stQ" id="34v-jR-Xzt"/>
+                <outlet property="leftPadding" destination="2t3-Fx-2Ft" id="5TJ-uQ-sQk"/>
+                <outlet property="rightPadding" destination="QCU-Q7-btg" id="vPi-a6-HEL"/>
+                <outlet property="title" destination="vJ8-6n-FjT" id="sqq-4q-1vl"/>
+            </connections>
+            <point key="canvasLocation" x="34.782608695652179" y="21.09375"/>
+        </collectionViewCell>
+    </objects>
+</document>

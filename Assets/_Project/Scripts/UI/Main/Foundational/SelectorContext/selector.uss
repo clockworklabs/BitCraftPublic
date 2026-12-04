@@ -1,0 +1,39 @@
+.selection-markers {
+    position: absolute;
+    top: var(--spacer-n1);
+    right: var(--spacer-n1);
+    bottom: var(--spacer-n1);
+    left: var(--spacer-n1);
+}
+
+.corner-bracket-container {
+    position: absolute;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+}
+.corner-bracket {
+    width: 38px;
+    height: 38px;
+}
+
+.corner-bracket-container.tl {
+    top: 0;
+    left: 0;
+}
+.corner-bracket-container.tr {
+    top: 0;
+    right: 0;
+    rotate: 90deg;
+}
+.corner-bracket-container.br {
+    bottom: 0;
+    right: 0;
+    rotate: 180deg;
+}
+.corner-bracket-container.bl {
+    bottom: 0;
+    left: 0;
+    rotate: 270deg;
+}

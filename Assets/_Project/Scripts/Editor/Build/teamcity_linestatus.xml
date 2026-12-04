@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- https://github.com/JetBrains/teamcity-unity-plugin#custom-error-logging-settings -->
+<lines>
+
+  <!-- Added : This is our custom error message that's printed when it fails to build. -->
+  <!-- Example :
+  Aborting batchmode due to failure:
+  Scripts have compiler errors.
+  -->
+  <line level="error" message="Aborting batchmode due to failure.*\n.*" />
+
+  <!-- TeamCity Default -->
+  <line level="error" message="[Ee]rror building player because script class layout is incompatible between the editor and the player." />
+  <line level="error" message="[Ff]atal Error!.*" />
+  <line level="error" message="[ee]xecuteMethod method .+ threw exception" />
+  <line level="error" message="[ee]xecuteMethod class .+ could not be found" />
+  <line level="error" message="[Cc]ouldn't set project path to:.+" />
+  <line level="error" message="[Ff]ailed to activate/update license" />
+  <line level="error" message="[Ee]rror building player .+" />
+
+  <!-- Added : This has happened during the iOS builds, but TeamCity did not report these as Build Errors -->
+  <line level="error" message=".*?Build Failed.*?" />
+  <line level="error" message=".*?Native Crash Reporting.*?" />
+  <line level="error" message=".*?while executing native code. This usually indicates.*?" />
+  <line level="error" message=".*?a fatal error in the mono runtime or one of the native libraries.*?" />
+
+  <line level="error" message="at .*?BuildHooks.TeamCityBuild" />
+
+  <!-- Added : This is our custom error message that's printed when it fails to build. -->
+  <!-- Example :
+  Error: Burst internal compiler error: System.IO.FileNotFoundException: Could not find file 'C:\Users\azra\TeamCity\BuildAgent\work\client_next_android\client\Library\BurstCache\Android-Arm\Hashes\Objects\67a825793700acfae62449e01b0fbc5b.gbc'.
+  File name: 'C:\Users\azra\TeamCity\BuildAgent\work\client_next_android\client\Library\BurstCache\Android-Arm\Hashes\Objects\67a825793700acfae62449e01b0fbc5b.gbc'
+  -->
+  <line level="error" message="Burst internal compiler error" />
+
+  <!-- Added : This is our custom error message that's printed when it fails to build from addressable content build failures . -->
+  <!-- Example :
+  Addressable content build failure (duration : 0:00:00)
+  Failed to build Addressables content, content not included in Player Build. "An item with the same key has already been added. Key: eb2d8a1d8af9878c7e4d7e6392ac6208.bundle"
+  Failed to build Addressables content, content not included in Player Build. "Cannot recognize file type for entry located at 'Assets/path.png'. Asset import failed for using an unsupported file type."
+  -->
+  <line level="error" message="Addressable content build failure" />
+  <line level="error" message="Failed to build Addressables content" />
+  <line level="error" message="No valid Unity Editor license found\. Please activate your license\." />
+  <line level="error" message=".*?Cannot open" />
+  <line level="error" message=".*?The process cannot access the file" />
+
+</lines>

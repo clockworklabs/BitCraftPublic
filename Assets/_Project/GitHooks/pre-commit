@@ -1,0 +1,41 @@
+#!/bin/bash
+
+command_exists () {
+  command -v "$1" >/dev/null 2>&1
+}
+
+# Windows 10, Git Bash and Yarn 1 installer
+if command_exists winpty && test -t 1; then
+  exec < /dev/tty
+fi
+
+CURRENT_FOLDER=$(pwd)
+
+# cd to root
+ROOT=$(git rev-parse --show-toplevel)
+echo "cd $ROOT"
+cd "$ROOT" || exit 1
+
+# Select files to format, excluding *.g.cs
+FILES=$(git diff --cached --name-only --diff-filter=ACM "*.cs" \
+    | grep -v '\.g\.cs$' \
+    | sed 's| |\\ |g')
+[ -z "$FILES" ] && exit 0
+
+# Format all selected files
+FILES_LIST=$(echo "$FILES" | sed 's|^Assets/_Project|\.|' | tr '\n' ' ')
+cmd="dotnet-format ./Assets/_Project --folder --include $FILES_LIST"
+eval "$cmd"
+
+ret=$?
+if [ $ret -ne 0 ]; then
+  echo "Failed to format files."
+  exit $ret
+fi
+
+# Add back the modified files to staging
+echo "$FILES" | xargs git add
+
+cd "$CURRENT_FOLDER" || exit 1
+
+exit 0

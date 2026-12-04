@@ -1,0 +1,11 @@
+# Ignore everything in the Assets folder for docker builds
+Assets/*
+Library/*
+.git/*
+
+# Do not ignore the _Project/autogen folder
+!Assets/_Project/autogen
+!Assets/_Project/autogen-global
+!Assets/_Project/Scripts/GameSystems/Map/MapData
+!Assets/_Project/Scripts/Lib/ProtobufExtensions
+!Assets/_Project/Scripts/GameSystems/UserInput/WorldPathFinder_Settings.cs
