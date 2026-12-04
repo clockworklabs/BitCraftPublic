@@ -23,9 +23,8 @@ namespace BitCraft.UI.Randy
         private static Dictionary<UIPocketKey, ContextualAction[]> ActionsMap { get; } = new();
         private static List<ContextualAction[]> ActionsPool { get; } = new();
 
-        public static void Register(Pocket pocket)
+        public static void Register(UIPocketKey pocketKey)
         {
-            var pocketKey = pocket.Props.pocketKey;
             if (ActionsMap.ContainsKey(pocketKey))
             {
                 return;
@@ -34,7 +33,7 @@ namespace BitCraft.UI.Randy
             var actions = GetFromPool();
             foreach (var action in actions)
             {
-                action.Init(pocket);
+                action.Init(pocketKey);
             }
 
             ActionsMap[pocketKey] = actions;
@@ -174,8 +173,7 @@ namespace BitCraft.UI.Randy
         private bool _wasActive;
         private string _prevTooltip;
 
-        protected Pocket Pocket { get; private set; }
-        protected UIPocketKey PocketKey => Pocket.Props.pocketKey;
+        protected UIPocketKey PocketKey { get; private set; }
         protected ulong InventoryEntityId => PocketKey.inventoryEntityId;
         protected ulong OwnerId => PocketKey.ownerId;
         protected int Index => PocketKey.index;
@@ -196,11 +194,11 @@ namespace BitCraft.UI.Randy
             CanActAsDefaultAction = canActAsDefaultAction;
         }
 
-        public void Init(Pocket pocket)
+        public void Init(UIPocketKey pocketKey)
         {
             SpacetimeService.conn.Db.InventoryState.OnUpdate += OnInventoriesUpdate;
 
-            Pocket = pocket;
+            PocketKey = pocketKey;
 
             var inventory = InventoryState.Get(InventoryEntityId);
             IsCargo = inventory?.IsPocketCargo(Index) ?? false;
