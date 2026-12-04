@@ -1,0 +1,295 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &4694658159288850560
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1412074827149620199}
+  m_Layer: 0
+  m_Name: SturdyMeatSmoker
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1412074827149620199
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4694658159288850560}
+  m_LocalRotation: {x: -0, y: 0.28953663, z: -0, w: 0.9571669}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2971053739564117674}
+  - {fileID: 8640913131295346622}
+  m_Father: {fileID: 0}
+  m_RootOrder: -1
+  m_LocalEulerAnglesHint: {x: 0, y: 33.66, z: 0}
+--- !u!1 &4731109879840306625
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8640913131295346622}
+  - component: {fileID: 2220039238598742281}
+  - component: {fileID: 1387909553404245446}
+  m_Layer: 0
+  m_Name: Vfx
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8640913131295346622
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4731109879840306625}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1412074827149620199}
+  m_RootOrder: -1
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2220039238598742281
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4731109879840306625}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c066ea8d1a6745d282eab71bb78a3833, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  behaviour:
+    rid: 4077293869524058142
+  references:
+    version: 2
+    RefIds:
+    - rid: 4077293869524058142
+      type: {class: OnPassiveCraft, ns: BitCraft.VFX.Emitters, asm: Assembly-CSharp}
+      data:
+        onStartedVfx:
+          vfx:
+            key: 
+          location: {fileID: 0}
+        onCompletedVfx:
+          vfx:
+            key: 
+          location: {fileID: 0}
+        onRemovedVfx:
+          vfx:
+            key: 
+          location: {fileID: 0}
+        busyLoopVfx:
+          vfx:
+            key: 
+          location: {fileID: 0}
+        visualRules: {fileID: 11400000, guid: 6bc9ca260d4f19a4981631d381994efb, type: 2}
+--- !u!114 &1387909553404245446
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4731109879840306625}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c066ea8d1a6745d282eab71bb78a3833, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  behaviour:
+    rid: 4077294123966529555
+  references:
+    version: 2
+    RefIds:
+    - rid: 4077294123966529555
+      type: {class: OnBuildingAppear, ns: BitCraft.VFX.Emitters, asm: Assembly-CSharp}
+      data:
+        vfx:
+          key: Poof_MeatSmokerT3
+--- !u!1001 &691794238492301371
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3298086649070885226}
+    m_Modifications:
+    - target: {fileID: 1384313763825940052, guid: 0f49ba198c5a10447a661e9aaaa6565a,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1384313763825940052, guid: 0f49ba198c5a10447a661e9aaaa6565a,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1384313763825940052, guid: 0f49ba198c5a10447a661e9aaaa6565a,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1384313763825940052, guid: 0f49ba198c5a10447a661e9aaaa6565a,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1384313763825940052, guid: 0f49ba198c5a10447a661e9aaaa6565a,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1384313763825940052, guid: 0f49ba198c5a10447a661e9aaaa6565a,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1384313763825940052, guid: 0f49ba198c5a10447a661e9aaaa6565a,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1384313763825940052, guid: 0f49ba198c5a10447a661e9aaaa6565a,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1384313763825940052, guid: 0f49ba198c5a10447a661e9aaaa6565a,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1384313763825940052, guid: 0f49ba198c5a10447a661e9aaaa6565a,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1384313763825940052, guid: 0f49ba198c5a10447a661e9aaaa6565a,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1855198382226404811, guid: 0f49ba198c5a10447a661e9aaaa6565a,
+        type: 3}
+      propertyPath: m_Name
+      value: Audio_SturdyMeatSmoker
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0f49ba198c5a10447a661e9aaaa6565a, type: 3}
+--- !u!4 &1922946028189363823 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1384313763825940052, guid: 0f49ba198c5a10447a661e9aaaa6565a,
+    type: 3}
+  m_PrefabInstance: {fileID: 691794238492301371}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &4520420271654793700
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1412074827149620199}
+    m_Modifications:
+    - target: {fileID: 969874075465395885, guid: 629716824e6cc544d9ad0999b440d158,
+        type: 3}
+      propertyPath: m_Name
+      value: MeatSmoker
+      objectReference: {fileID: 0}
+    - target: {fileID: 1693511703333297998, guid: 629716824e6cc544d9ad0999b440d158,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1693511703333297998, guid: 629716824e6cc544d9ad0999b440d158,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1.35
+      objectReference: {fileID: 0}
+    - target: {fileID: 1693511703333297998, guid: 629716824e6cc544d9ad0999b440d158,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1693511703333297998, guid: 629716824e6cc544d9ad0999b440d158,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -2.24
+      objectReference: {fileID: 0}
+    - target: {fileID: 1693511703333297998, guid: 629716824e6cc544d9ad0999b440d158,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9571669
+      objectReference: {fileID: 0}
+    - target: {fileID: 1693511703333297998, guid: 629716824e6cc544d9ad0999b440d158,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1693511703333297998, guid: 629716824e6cc544d9ad0999b440d158,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.28953663
+      objectReference: {fileID: 0}
+    - target: {fileID: 1693511703333297998, guid: 629716824e6cc544d9ad0999b440d158,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1693511703333297998, guid: 629716824e6cc544d9ad0999b440d158,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1693511703333297998, guid: 629716824e6cc544d9ad0999b440d158,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 33.66
+      objectReference: {fileID: 0}
+    - target: {fileID: 1693511703333297998, guid: 629716824e6cc544d9ad0999b440d158,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 1404817540758202510, guid: 629716824e6cc544d9ad0999b440d158,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1922946028189363823}
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 629716824e6cc544d9ad0999b440d158, type: 3}
+--- !u!4 &2971053739564117674 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1693511703333297998, guid: 629716824e6cc544d9ad0999b440d158,
+    type: 3}
+  m_PrefabInstance: {fileID: 4520420271654793700}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &3298086649070885226 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1404817540758202510, guid: 629716824e6cc544d9ad0999b440d158,
+    type: 3}
+  m_PrefabInstance: {fileID: 4520420271654793700}
+  m_PrefabAsset: {fileID: 0}
