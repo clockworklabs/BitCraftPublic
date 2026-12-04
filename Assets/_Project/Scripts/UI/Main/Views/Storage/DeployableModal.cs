@@ -41,6 +41,7 @@ namespace BitCraft.UI.Randy
             }
 
             var title = deployableDesc.Name;
+            var parameters = ParametersDesc.Values;
 
             return InteriorModal.Create(
                 entityId: Props.entityId,
@@ -77,7 +78,7 @@ namespace BitCraft.UI.Randy
                     }
                     : Element.Null,
                 stayOpenWhenFar: true,
-                maxDistance: 10,
+                maxDistance: Mathf.Min(parameters.DepositToDeployablesRange, parameters.WithdrawFromDeployablesRange),
                 onPlayerProximityChanged: Sappy.OnPlayerProximityChanged);
         }
 
