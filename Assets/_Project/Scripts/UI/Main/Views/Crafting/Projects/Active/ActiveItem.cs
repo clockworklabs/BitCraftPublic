@@ -11,19 +11,27 @@ namespace BitCraft.UI.Randy
         public partial class ActiveItem : RishElement<ActiveItemProps, ActiveItemState>, IMountingListener, IPropsListener
         {
             private TweenAnimationId<float> LockTimerId { get; set; }
+            private ulong _ownerEntityId;
+            private int _ownerLookupVersion;
 
             void IMountingListener.ElementDidMount()
             {
+                SpacetimeService.conn.Db.ProgressiveActionState.OnInsert += OnProgressiveActionInsert;
                 SpacetimeService.conn.Db.ProgressiveActionState.OnUpdate += OnProgressiveActionUpdate;
                 SpacetimeService.conn.Db.PlayerActionState.OnUpdate += OnPlayerActionUpdate;
-
-                SetLocalPlayerUsername(Player.Local.State.CensoredUsername);
+                SpacetimeService.conn.Db.PlayerUsernameState.OnInsert += OnOwnerUsernameInsert;
+                SpacetimeService.conn.Db.PlayerUsernameState.OnUpdate += OnOwnerUsernameUpdate;
             }
             void IMountingListener.ElementWillUnmount()
             {
+                SpacetimeService.conn.Db.ProgressiveActionState.OnInsert -= OnProgressiveActionInsert;
                 SpacetimeService.conn.Db.ProgressiveActionState.OnUpdate -= OnProgressiveActionUpdate;
                 SpacetimeService.conn.Db.PlayerActionState.OnUpdate -= OnPlayerActionUpdate;
+                SpacetimeService.conn.Db.PlayerUsernameState.OnInsert -= OnOwnerUsernameInsert;
+                SpacetimeService.conn.Db.PlayerUsernameState.OnUpdate -= OnOwnerUsernameUpdate;
 
+                _ownerEntityId = 0;
+                _ownerLookupVersion++;
                 LockTimerId.Stop();
             }
 
@@ -69,14 +77,7 @@ namespace BitCraft.UI.Randy
                 return ProjectItem.Create(
                     entity: entity,
                     name: name,
-                    extraInfo: P.Create(text: Props.status switch
-                    {
-                        ProgressiveActionStatus.None => string.Empty,
-                        ProgressiveActionStatus.Suspended => "Inactive",
-                        ProgressiveActionStatus.Active => State.localPlayerUsername,
-                        ProgressiveActionStatus.Completed => "Completed"
-                    },
-                    skipI18N: Props.status == ProgressiveActionStatus.Active),
+                    extraInfo: RenderExtraInfo(),
                     status: ActiveProjectStatus.Create(
                         buildingEntityId: Props.buildingEntityId,
                         entityId: Props.entityId,
@@ -93,15 +94,43 @@ namespace BitCraft.UI.Randy
                     action: Sappy.OnAction);
             }
 
+            private Element RenderExtraInfo()
+            {
+                if (_ownerEntityId != Player.LocalEntityId)
+                {
+                    return P.Create(text: State.ownerUsername, skipI18N: true);
+                }
+
+                return Props.status switch
+                {
+                    ProgressiveActionStatus.Suspended => P.Create(text: "Inactive"),
+                    ProgressiveActionStatus.Active => P.Create(text: State.ownerUsername, skipI18N: true),
+                    ProgressiveActionStatus.Completed => P.Create(text: "Completed"),
+                    _ => Element.Null
+                };
+            }
+
             [SapTarget]
             private void OnAction() => Props.action?.Invoke(Props.entityId);
 
-            private void OnProgressiveActionUpdate(EventContext dbEvent, ProgressiveActionState oldValue, ProgressiveActionState newValue)
+            private void OnProgressiveActionInsert(EventContext dbEvent, ProgressiveActionState state)
             {
-                if (newValue.EntityId != Props.entityId) return;
+                if (state.EntityId != Props.entityId) return;
 
-                SetupProgressiveActionState(newValue);
+                SetupProgressiveActionState(state);
             }
+
+            private void OnProgressiveActionUpdate(EventContext dbEvent, ProgressiveActionState oldValue, ProgressiveActionState newValue) => OnProgressiveActionInsert(dbEvent, newValue);
+
+            private void OnOwnerUsernameInsert(EventContext dbEvent, PlayerUsernameState state)
+            {
+                if (state.EntityId == _ownerEntityId)
+                {
+                    SetOwnerUsername(state.CensoredUsername);
+                }
+            }
+
+            private void OnOwnerUsernameUpdate(EventContext dbEvent, PlayerUsernameState oldValue, PlayerUsernameState newValue) => OnOwnerUsernameInsert(dbEvent, newValue);
 
             private void OnPlayerActionUpdate(EventContext dbEvent, PlayerActionState oldValue, PlayerActionState newValue)
             {
@@ -128,6 +157,7 @@ namespace BitCraft.UI.Randy
             {
                 if (state == null || state.IsEmpty())
                 {
+                    SetupOwner(0);
                     SetRecipeId(0);
                     SetProgress(0);
                     SetCraftCount(0);
@@ -140,6 +170,32 @@ namespace BitCraft.UI.Randy
                 SetRecipeId(state.RecipeId);
                 SetProgress(state.Progress);
                 SetCraftCount(state.CraftCount);
+                SetupOwner(state.OwnerEntityId);
+            }
+
+            private async void SetupOwner(ulong ownerEntityId)
+            {
+                if (ownerEntityId == _ownerEntityId) return;
+
+                _ownerEntityId = ownerEntityId;
+                var lookupVersion = ++_ownerLookupVersion;
+                var username = ownerEntityId == 0 ? null : PlayerUsernameState.Get(ownerEntityId)?.CensoredUsername
+                    ?? Global.PlayerUsernameState.Get(ownerEntityId)?.CensoredUsername;
+                SetOwnerUsername(username);
+                if (ownerEntityId == 0 || !string.IsNullOrEmpty(username)) return;
+
+                try
+                {
+                    var owners = await SpacetimeService.global.Db.PlayerUsernameState.RemoteQuery($"WHERE entity_id = {ownerEntityId}");
+                    if (lookupVersion == _ownerLookupVersion && State.ownerUsername.IsEmpty && owners.Length > 0)
+                    {
+                        SetOwnerUsername(owners[0].CensoredUsername);
+                    }
+                }
+                catch (Exception exception)
+                {
+                    UnityEngine.Debug.LogException(exception);
+                }
             }
 
             private void UpdateLockTimer(ProgressiveActionState state)
@@ -181,7 +237,7 @@ namespace BitCraft.UI.Randy
             public int recipeId;
             public int progress;
             public int craftCount;
-            public RishString localPlayerUsername;
+            public RishString ownerUsername;
             public float lockRemainingDuration;
         }
     }
