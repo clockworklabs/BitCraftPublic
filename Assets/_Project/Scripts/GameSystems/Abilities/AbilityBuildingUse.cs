@@ -30,6 +30,11 @@ public class AbilityBuildingUse : AbilityBase
 
     private PortalState PortalState => PortalState.Get(BuildingEntityId);
 
+    private bool OpensCraftingStation => PortalState == null &&
+        BuildingState.Description.HasCategory(BuildingCategory.Crafting) &&
+        !BuildingState.Description.HasCategory(BuildingCategory.Elevator) &&
+        !BuildingState.Description.HasCategory(BuildingCategory.PlayerHousing);
+
     protected override float ActivationRange
     {
         get
@@ -255,12 +260,13 @@ public class AbilityBuildingUse : AbilityBase
 
     protected override void Execute()
     {
-        // do we need this?
-        // RequestManager.Shared.InterruptLocalAction(PlayerActionLayer.Base);
-        Player.Local.StopMove();
+        var opensCraftingStation = OpensCraftingStation;
+        if (!opensCraftingStation || Player.Local.IsMoving || Player.Local.Deployable?.IsMoving == true)
+        {
+            Player.Local.StopMove();
+        }
 
-        var actionState = PlayerActionState.GetBaseLayer(Player.LocalEntityId);
-        if (actionState.Target != BuildingEntityId)
+        if (!opensCraftingStation && PlayerActionState.GetBaseLayer(Player.LocalEntityId).Target != BuildingEntityId)
         {
             RequestManager.Shared.PlayerCancel();
         }
@@ -296,7 +302,22 @@ public class AbilityBuildingUse : AbilityBase
         {
             return base.Pathfind(atDestination);
         }
-        var footprint = BuildingState.Footprint(GameState.Coordinates(BuildingEntityId));
+
+        var buildingTile = GameState.Coordinates(BuildingEntityId);
+        var footprint = BuildingState.Footprint(buildingTile);
+        if (OpensCraftingStation)
+        {
+            var playerTile = Player.Local.LocalFloatCoordinates.ParentSmallTile;
+            // The player can craft from farther away, but approaching within one tile looks better.
+            var shouldCraftFromCurrentTile = BuildingState.Description.Unenterable
+                ? playerTile.DistanceTo(footprint) <= 1
+                : BuildingState.GetBuildingEntityId(playerTile) == BuildingEntityId;
+            if (playerTile.Dimension == buildingTile.Dimension && shouldCraftFromCurrentTile)
+            {
+                return false;
+            }
+        }
+
         if (footprint.All(f => f.Item2 != FootprintType.Hitbox))
         {
             return base.Pathfind(atDestination);
