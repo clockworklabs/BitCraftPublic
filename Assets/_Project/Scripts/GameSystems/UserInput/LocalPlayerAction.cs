@@ -179,6 +179,13 @@ public class LocalPlayerAction : MonoBehaviour
 
     public static bool FollowDeployablePathTo(FloatHexTile target, MovementType movementType, System.Action onMoveComplete = null)
     {
+        return FollowDeployablePathTo(target, movementType, out _, onMoveComplete);
+    }
+
+    // The return value indicates that movement was started, not that the destination is reachable.
+    public static bool FollowDeployablePathTo(FloatHexTile target, MovementType movementType, out bool foundPathToTarget, System.Action onMoveComplete = null)
+    {
+        foundPathToTarget = false;
         if (!Dimensions.IsInBounds(target.ParentSmallTile))
         {
             // Tried to clamp but the raft does funny things when hold-clicking against the boundaries of the world
@@ -200,6 +207,7 @@ public class LocalPlayerAction : MonoBehaviour
         {
             path = WorldPathFinder.ShortestNauticalPath(start, target);
         }
+        foundPathToTarget = path.FoundPathToTarget;
         return FollowDeployablePath(path, onMoveComplete);
     }
 
@@ -213,8 +221,7 @@ public class LocalPlayerAction : MonoBehaviour
         var start = deployable.LocalFloatCoordinates;
         var path = WorldPathFinder.ShortestPathToNeighbor(start, target.ParentSmallTile, distanceFromTarget: 3.8f);
 
-        FollowDeployablePath(path, callback);
-        return true;
+        return FollowDeployablePath(path, callback) && path.FoundPathToTarget;
     }
 
     public static void FollowDeployablePathToResource(ResourceState resource, MovementType movementType, int range, System.Action onMoveComplete = null)
@@ -290,7 +297,14 @@ public class LocalPlayerAction : MonoBehaviour
 
         Path = path.Path;
         StartedNewMove?.Invoke(Path);
-        DeployableEntity.Local.StartMove(path.Path, () => { DeployableEntity.Local.InterruptMoveAnimation(); onMoveComplete?.Invoke(); });
+        DeployableEntity.Local.StartMove(path.Path, () =>
+        {
+            DeployableEntity.Local.InterruptMoveAnimation();
+            if (path.FoundPathToTarget)
+            {
+                onMoveComplete?.Invoke();
+            }
+        });
         return true;
     }
 

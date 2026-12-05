@@ -32,7 +32,7 @@ public partial class PlayerActionController : MonoBehaviour
     private readonly Dictionary<AbilityBase, (ulong entityId, bool isGm)> _abilitySources = new();
 
     #region Input
-    public void OnSelectImmediate(ActionType type, FloatHexTile target)
+    public void OnSelectImmediate(ActionType type, FloatHexTile target, HexDirection? wallDirection = null)
     {
         if (GameInitializer.Shared.IsReconnecting) return;
 
@@ -68,11 +68,11 @@ public partial class PlayerActionController : MonoBehaviour
         {
             if (Player.Local.Animator.TraversalAnimator.IsPlayingBlockingTransition)
             {
-                QueueAction(realType, target);
+                QueueAction(realType, target, wallDirection);
             }
             else
             {
-                OnSelect(realType, target, actions, defaultAction, selectedEntityId);
+                OnSelect(realType, target, actions, defaultAction, selectedEntityId, wallDirection);
             }
         }
 
@@ -112,7 +112,7 @@ public partial class PlayerActionController : MonoBehaviour
 
         //This needs to stay here as it's used by visual feedback
         var actionsAllowed = ActionsAllowed && realType != ActionType.Move;
-        actions = GetActions(target, realType, actionsAllowed, out defaultAction, out selectedEntityId, out target, out var moveTargetFloat);
+        actions = GetActions(target, realType, actionsAllowed, out defaultAction, out selectedEntityId, out target, out var moveTargetFloat, wallDirection);
 
         //make sure default action is always first
         if (actions != null &&
@@ -288,7 +288,7 @@ public partial class PlayerActionController : MonoBehaviour
         return false;
     }
 
-    private void OnSelect(ActionType type, FloatHexTile target, List<ContextualEntry> actions = null, ContextualEntry defaultAction = default, ulong selectedEntityId = 0)
+    private void OnSelect(ActionType type, FloatHexTile target, List<ContextualEntry> actions = null, ContextualEntry defaultAction = default, ulong selectedEntityId = 0, HexDirection? wallDirection = null)
     {
 #if UNITY_EDITOR
         if (_recordReplay && type != ActionType.ContextMenu)
@@ -313,7 +313,7 @@ public partial class PlayerActionController : MonoBehaviour
         var actionsAllowed = ActionsAllowed && type != ActionType.Move;
         var moveTargetFloat = new FloatHexTile();
         actions ??= GetActions(target, type, actionsAllowed, out defaultAction,
-            out selectedEntityId, out target, out moveTargetFloat);
+            out selectedEntityId, out target, out moveTargetFloat, wallDirection);
 
         if (type == ActionType.Action && selectedEntityId != 0)
         {
@@ -636,7 +636,7 @@ public partial class PlayerActionController : MonoBehaviour
         }
     }
 
-    public List<ContextualEntry> GetActions(FloatHexTile targetFloat, ActionType actionType, bool actionsAllowed, out ContextualEntry defaultAction, out ulong selectedEntityId, out FloatHexTile modifiedTargetFloat, out FloatHexTile moveTargetFloat)
+    public List<ContextualEntry> GetActions(FloatHexTile targetFloat, ActionType actionType, bool actionsAllowed, out ContextualEntry defaultAction, out ulong selectedEntityId, out FloatHexTile modifiedTargetFloat, out FloatHexTile moveTargetFloat, HexDirection? wallDirection = null)
     {
         FloatHexTile? groundTarget = null;
         var targets = actionType == ActionType.ContextMenu && Enabled ? GetContextMenuTargets(out groundTarget) : null;
@@ -701,14 +701,14 @@ public partial class PlayerActionController : MonoBehaviour
                 {
                     moveToNeighbor = footprints.Any(f => f.FootprintType == FootprintType.Hitbox);
                 }
-                ability = new AbilityMove(actionType == ActionType.Move ? moveTargetFloat : targetFloat, moveToNeighbor);
+                ability = new AbilityMove(actionType == ActionType.Move ? moveTargetFloat : targetFloat, moveToNeighbor, wallDirection);
                 AddAbilityIfEnabled(ability);
             }
 
             // Climb
-            if (CursorOnSideOfCliff)
+            if (wallDirection.HasValue)
             {
-                ability = new AbilityClimb(locationTarget.ParentLargeTile, _lastKnownRaycastResult.SideHit.Value);
+                ability = new AbilityClimb(locationTarget.ParentLargeTile, wallDirection.Value);
                 AddAbilityIfEnabled(ability);
             }
         }
