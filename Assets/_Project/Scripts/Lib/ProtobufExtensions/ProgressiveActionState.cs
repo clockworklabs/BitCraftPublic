@@ -46,7 +46,7 @@ namespace BitCraft.Spacetime
             return ProgressiveActionStatus.Active;
         }
 
-        private static float EstimatedTime(ToolDesc tool, SkillType? skill, int effortLeft, float actionTime, float allProfessionsSpeedBuff)
+        private static int EstimatedActionCount(ToolDesc tool, SkillType? skill, int effortLeft)
         {
             // Power per action
             var toolPower = tool?.Power ?? 1;
@@ -54,16 +54,15 @@ namespace BitCraft.Spacetime
 
             var critPower = CharacterStatsState.StatSkillCritChance(Player.LocalEntityId, skill) * CharacterStatsState.StatSkillCritMultiplier(Player.LocalEntityId, skill);
             var averagePower = toolPower + professionPower + critPower;
+            return Mathf.CeilToInt(effortLeft / averagePower);
+        }
 
+        private static float EstimatedTime(ToolDesc tool, SkillType? skill, int effortLeft, float actionTime, float allProfessionsSpeedBuff)
+        {
             // Time spent per action
             var actionSpeed = CharacterStatsState.StatSkillSpeed(Player.LocalEntityId, skill) + (allProfessionsSpeedBuff - 1f);
             var updatedActionTime = actionTime / actionSpeed;
-
-            // Number of actions required
-            var actionsRequired = Mathf.CeilToInt(effortLeft / averagePower);
-
-            var estimatedTime = actionsRequired * updatedActionTime;
-            return estimatedTime;
+            return EstimatedActionCount(tool, skill, effortLeft) * updatedActionTime;
         }
 
         public static float EstimatedTime(CraftingRecipeDesc craftingRecipe, int craftCount, int progress)
@@ -117,8 +116,9 @@ namespace BitCraft.Spacetime
         public static float EstimatedTime(PlaceableInteractionDesc recipe, int progress)
         {
             // Progress here is already the amount of health left for the placeable
-            var allProfessionsSpeedBuff = SpacetimeService.conn.Db.CharacterStatsState.EntityId.Find(Player.LocalEntityId).GetStat(CharacterStatType.GatheringSpeed);
-            return EstimatedTime(recipe.ToolRequirements, recipe.ExperiencePerProgress, recipe.TimeRequirement, progress, 0, allProfessionsSpeedBuff);
+            var tool = RecipeUtils.GetToolOverride(recipe.ToolRequirements, Player.Local);
+            var stats = SpacetimeService.conn.Db.CharacterStatsState.EntityId.Find(Player.LocalEntityId);
+            return EstimatedActionCount(tool, recipe.GetSkillType(), progress) * recipe.GetActionDuration(stats);
         }
 
 

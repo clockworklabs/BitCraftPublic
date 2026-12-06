@@ -1807,7 +1807,8 @@ public class RequestManager
 
     public void PlaceableInteract(ulong targetEntityId, PlaceableInteractionDesc interaction, ulong? previousTimestamp = null)
     {
-        var (serverStartTimestamp, serverEndTimestamp, clientEndTimestamp) = GetRequestTiming(previousTimestamp, interaction.TimeRequirement);
+        var stats = SpacetimeService.conn.Db.CharacterStatsState.EntityId.Find(Player.LocalEntityId);
+        var (serverStartTimestamp, serverEndTimestamp, clientEndTimestamp) = GetRequestTiming(previousTimestamp, interaction.GetActionDuration(stats));
         ProcessPlayerQueueRequest(PlayerActionType.InteractPlaceable.GetLayer(),
             new QueuedReducerCall
             {
