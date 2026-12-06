@@ -124,7 +124,7 @@ public class VisibleEntityManager : MonoBehaviour
 
     private HashSet<ulong /* deployable id */> _deployablesSpawning = new HashSet<ulong>();
 
-    private HashSet<ulong /* placeable id */> _placeablesSpawning = new HashSet<ulong>();
+    private readonly Dictionary<ulong, object> _placeablesSpawning = new();
 
 
     private HashSet<ulong /* entity id */> _droppedInventorySpawning = new HashSet<ulong>();
@@ -218,6 +218,7 @@ public class VisibleEntityManager : MonoBehaviour
         SpacetimeService.conn.Db.InventoryState.OnInsert += InventoriesTable_OnInsert;
         SpacetimeService.conn.Db.ResourceState.OnInsert += ResourceDeposit_OnInsert;
         SpacetimeService.conn.Db.ResourceState.OnBeforeDelete += ResourceDeposit_OnBeforeDelete;
+        SpacetimeService.conn.Db.PlaceableState.OnInsert += PlaceableState_OnInsert;
         SpacetimeService.conn.Db.DeployableStateV2.OnUpdate += DeployablesTable_OnUpdate;
         SpacetimeService.conn.Db.NpcState.OnUpdate += NpcsTable_OnUpdate;
     }
@@ -537,6 +538,15 @@ public class VisibleEntityManager : MonoBehaviour
         OnEntityInserted(insertedValue.EntityId, coord);
     }
 
+    private void PlaceableState_OnInsert(EventContext dbEvent, PlaceableState placeable)
+    {
+        // A chunk subscription can deliver the placeable after its location is already cached.
+        if (LocationState.TryGet(placeable.EntityId, out var location))
+        {
+            OnEntityInserted(placeable.EntityId, location.SmallHexTileCoordinates);
+        }
+    }
+
     private void InventoriesTable_OnInsert(EventContext dbEvent, InventoryState insertedValue)
     {
         TrySpawnPendingPlayer(insertedValue.OwnerEntityId, insertedValue.CargoIndex);
@@ -777,7 +787,7 @@ public class VisibleEntityManager : MonoBehaviour
             tile.ProjectSites.Add(key);
             SpawnProjectSite(key);
         }
-        else if (PlaceableState.TryGet(key, out var placeable))
+        else if (PlaceableState.TryGet(key, out var placeable) && !tile.Placeables.Contains(key))
         {
             tile.Placeables.Add(key);
             SpawnPlaceable(placeable, coord);
@@ -1561,13 +1571,20 @@ public class VisibleEntityManager : MonoBehaviour
             return;
         }
 
-        _placeablesSpawning.Add(state.EntityId);
+        var request = new object();
+        if (Placeables.ContainsKey(state.EntityId) || !_placeablesSpawning.TryAdd(state.EntityId, request))
+        {
+            return;
+        }
+
         AddressableAssetsManager.LoadPrefab(placeableDesc.ModelAssetName, prefab =>
         {
-            if (!_placeablesSpawning.Remove(state.EntityId))
+            // Leaving and returning can start a new load before this callback runs.
+            if (!_placeablesSpawning.TryGetValue(state.EntityId, out var pendingRequest) || pendingRequest != request)
             {
                 return;
             }
+            _placeablesSpawning.Remove(state.EntityId);
 
             var chosenModel = prefab ?? BuildingAssetManager.DefaultModelPrefab;
             if (chosenModel == null)
