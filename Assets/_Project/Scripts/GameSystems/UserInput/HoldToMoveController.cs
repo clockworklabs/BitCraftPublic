@@ -10,6 +10,7 @@ public class HoldToMoveController
 
     private const float MoveRequestInterval = 0.2f;
     private const float PlayerRadius = 1.3f;
+    private const float NearObstacleDistance = PlayerRadius * 2f;
     private const float LargeHexTileRaycastDistance = 3.5f;
     private const float MinMoveDistance = 0.05f;
     private static readonly Quaternion LeftRotation = Quaternion.AngleAxis(-90, Vector3.up);
@@ -46,22 +47,21 @@ public class HoldToMoveController
         var playerFloatHexTile = DeployableEntity.Local != null ? DeployableEntity.Local.LocalFloatCoordinates : Player.Local.LocalFloatCoordinates;
         var playerSmallHexTile = playerFloatHexTile.ParentSmallTile;
 
-        if (DeployableEntity.Local == null) //Hack to upddate player speed when going in and out of water
+        float movementSpeed;
+        if (DeployableEntity.Local == null)
         {
+            // Refresh the player's base speed when going in and out of water.
             Player.Local.UpdateSwim(false);
             Player.Local.UpdateSpeed(false);
+            movementSpeed = Player.Local.SpeedOnPossiblyPavedTile(Player.Local.Speed, playerSmallHexTile);
         }
-
-        var movementSpeed = DeployableEntity.Local != null ? DeployableEntity.Local.Speed : Player.Local.Speed;
-        if (DeployableEntity.Local != null)
+        else
         {
-            // This is not exactly accurate, it's based on the start of the move location but it needs
-            // to be consistent with the moving coroutine
-            movementSpeed = DeployableEntity.Local.UpdateSpeed(DeployableEntity.Local.Coordinates);
+            // Deployable speed already includes pavement. Sample at the segment origin.
+            movementSpeed = DeployableEntity.Local.UpdateSpeed(playerFloatHexTile);
         }
         var playerPosition = playerFloatHexTile.ToCenterPosition();
         var playerLargeHexTile = LargeHexTile.FromPosition(playerPosition, playerFloatHexTile.Dimension);
-        movementSpeed = Player.Local.SpeedOnPossiblyPavedTile(movementSpeed, playerSmallHexTile);
         var leftRaycastOrigin = playerPosition + LeftRotation * moveDirection * PlayerRadius;
         var rightRaycastOrigin = playerPosition + RightRotation * moveDirection * PlayerRadius;
 
@@ -118,7 +118,14 @@ public class HoldToMoveController
 
         }
 
-        var localDestination = FloatHexTile.FromPosition(playerPosition + moveDirection, playerFloatHexTile.Dimension);
+        float localMoveDistance = 1f;
+        if (DeployableEntity.Local != null && !isEnd)
+        {
+            // A fast deployable can finish a one-unit segment in less than a frame.
+            // Give interpolation two frames of travel within the collision probes' reach.
+            localMoveDistance = Mathf.Clamp(movementSpeed * Time.deltaTime * 2f, 1f, NearObstacleDistance);
+        }
+        var localDestination = FloatHexTile.FromPosition(playerPosition + moveDirection * localMoveDistance, playerFloatHexTile.Dimension);
 
         if (isEnd && mouseTile.HasValue)
         {
@@ -144,7 +151,7 @@ public class HoldToMoveController
             if (WorldPathFinder.IsImpassableCliff(playerLargeHexTile, intersectingLargeHexTile, PathfindingSettings) ||
                 !WorldPathFinder.CanWalkInWater(intersectingLargeHexTile, PathfindingSettings))
             {
-                if (distanceSqr <= Mathf.Pow(PlayerRadius * 2, 2))
+                if (distanceSqr <= NearObstacleDistance * NearObstacleDistance)
                 {
                     destination = GetGlancingDestination(playerSmallHexTile, playerLargeHexTile, intersectingLargeHexTile, moveDirection);
                     moveType = WorldPathFinder.MoveType.Walk;
@@ -208,7 +215,7 @@ public class HoldToMoveController
 
     private static bool DetectWallAndHitbox(SmallHexTile playerSmallHexTile, LargeHexTile playerLargeHexTile, Vector3 moveDirection, Vector3 raycastOrigin, bool isEnd, out Vector3 glancingDestination)
     {
-        var raycastDestination = raycastOrigin + moveDirection * PlayerRadius * 2;
+        var raycastDestination = raycastOrigin + moveDirection * NearObstacleDistance;
 
         foreach (var (intersectingSmallHexTile, _) in HexTerrainUtil.GetIntersectingSmallHexTiles((raycastOrigin, raycastDestination)))
         {
