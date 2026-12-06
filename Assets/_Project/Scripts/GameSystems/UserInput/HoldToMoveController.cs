@@ -46,22 +46,21 @@ public class HoldToMoveController
         var playerFloatHexTile = DeployableEntity.Local != null ? DeployableEntity.Local.LocalFloatCoordinates : Player.Local.LocalFloatCoordinates;
         var playerSmallHexTile = playerFloatHexTile.ParentSmallTile;
 
-        if (DeployableEntity.Local == null) //Hack to upddate player speed when going in and out of water
+        float movementSpeed;
+        if (DeployableEntity.Local == null)
         {
+            // Refresh the player's base speed when going in and out of water.
             Player.Local.UpdateSwim(false);
             Player.Local.UpdateSpeed(false);
+            movementSpeed = Player.Local.SpeedOnPossiblyPavedTile(Player.Local.Speed, playerSmallHexTile);
         }
-
-        var movementSpeed = DeployableEntity.Local != null ? DeployableEntity.Local.Speed : Player.Local.Speed;
-        if (DeployableEntity.Local != null)
+        else
         {
-            // This is not exactly accurate, it's based on the start of the move location but it needs
-            // to be consistent with the moving coroutine
-            movementSpeed = DeployableEntity.Local.UpdateSpeed(DeployableEntity.Local.Coordinates);
+            // Deployable speed already includes pavement. Sample at the segment origin.
+            movementSpeed = DeployableEntity.Local.UpdateSpeed(playerFloatHexTile);
         }
         var playerPosition = playerFloatHexTile.ToCenterPosition();
         var playerLargeHexTile = LargeHexTile.FromPosition(playerPosition, playerFloatHexTile.Dimension);
-        movementSpeed = Player.Local.SpeedOnPossiblyPavedTile(movementSpeed, playerSmallHexTile);
         var leftRaycastOrigin = playerPosition + LeftRotation * moveDirection * PlayerRadius;
         var rightRaycastOrigin = playerPosition + RightRotation * moveDirection * PlayerRadius;
 
