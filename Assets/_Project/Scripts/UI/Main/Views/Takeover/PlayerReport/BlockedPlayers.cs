@@ -10,6 +10,8 @@ namespace BitCraft.UI.Randy
     {
         private static Dictionary<ulong, bool> CachedValues { get; } = new();
 
+        internal static void ClearCache() => CachedValues.Clear();
+
         public static bool IsBlocked(ulong entityId)
         {
             if (!CachedValues.TryGetValue(entityId, out var blocked))
