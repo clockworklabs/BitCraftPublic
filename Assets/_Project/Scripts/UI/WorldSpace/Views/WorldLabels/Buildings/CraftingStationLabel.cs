@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using BitCraft.Spacetime;
 using Motion;
 using RishUI;
@@ -20,7 +21,9 @@ namespace BitCraft.UI.Randy.WorldSpace
                 SpacetimeService.conn.Db.BuildingNicknameState.OnUpdate += Sappy.BuildingNicknameState_OnUpdate;
                 SpacetimeService.conn.Db.ProgressiveActionState.OnInsert += Sappy.ProgressiveActionState_OnInsert;
                 SpacetimeService.conn.Db.ProgressiveActionState.OnUpdate += Sappy.ProgressiveActionState_OnUpdate;
-                SpacetimeService.conn.Db.ProgressiveActionState.OnBeforeDelete += Sappy.ProgressiveActionState_OnBeforeDelete;
+                SpacetimeService.conn.Db.ProgressiveActionState.OnDelete += Sappy.ProgressiveActionState_OnDelete;
+                SpacetimeService.conn.Db.PublicProgressiveActionState.OnInsert += Sappy.OnPublicCraftChanged;
+                SpacetimeService.conn.Db.PublicProgressiveActionState.OnDelete += Sappy.OnPublicCraftChanged;
                 SpacetimeService.conn.Db.PassiveCraftState.OnInsert += Sappy.PassiveCraftState_OnInsert;
                 SpacetimeService.conn.Db.PassiveCraftState.OnUpdate += Sappy.PassiveCraftState_OnUpdate;
                 SpacetimeService.conn.Db.PassiveCraftState.OnDelete += Sappy.PassiveCraftState_OnDelete;
@@ -33,7 +36,9 @@ namespace BitCraft.UI.Randy.WorldSpace
                 SpacetimeService.conn.Db.BuildingNicknameState.OnUpdate -= Sappy.BuildingNicknameState_OnUpdate;
                 SpacetimeService.conn.Db.ProgressiveActionState.OnInsert -= Sappy.ProgressiveActionState_OnInsert;
                 SpacetimeService.conn.Db.ProgressiveActionState.OnUpdate -= Sappy.ProgressiveActionState_OnUpdate;
-                SpacetimeService.conn.Db.ProgressiveActionState.OnBeforeDelete -= Sappy.ProgressiveActionState_OnBeforeDelete;
+                SpacetimeService.conn.Db.ProgressiveActionState.OnDelete -= Sappy.ProgressiveActionState_OnDelete;
+                SpacetimeService.conn.Db.PublicProgressiveActionState.OnInsert -= Sappy.OnPublicCraftChanged;
+                SpacetimeService.conn.Db.PublicProgressiveActionState.OnDelete -= Sappy.OnPublicCraftChanged;
                 SpacetimeService.conn.Db.PassiveCraftState.OnInsert -= Sappy.PassiveCraftState_OnInsert;
                 SpacetimeService.conn.Db.PassiveCraftState.OnUpdate -= Sappy.PassiveCraftState_OnUpdate;
                 SpacetimeService.conn.Db.PassiveCraftState.OnDelete -= Sappy.PassiveCraftState_OnDelete;
@@ -44,6 +49,10 @@ namespace BitCraft.UI.Randy.WorldSpace
 
             void IPropsListener<CraftingStationLabelProps>.PropsDidChange(CraftingStationLabelProps? prev)
             {
+                if (!prev.HasValue || prev.Value.entityId != Props.entityId || prev.Value.showCraftsRequiringHelp != Props.showCraftsRequiringHelp)
+                {
+                    RefreshRequestingHelpCount();
+                }
                 if (prev.HasValue && prev.Value.entityId == Props.entityId) return;
 
                 SetupStaticData();
@@ -51,42 +60,23 @@ namespace BitCraft.UI.Randy.WorldSpace
 
                 foreach (var state in SpacetimeService.conn.Db.ProgressiveActionState.BuildingEntityId.Filter(Props.entityId))
                 {
-                    if (state.RecipeId <= 0)
+                    if (state.RecipeId <= 0 || state.OwnerEntityId != Player.LocalEntityId)
                     {
                         continue;
                     }
 
-                    if (state.OwnerEntityId != Player.LocalEntityId)
+                    switch (state.GetStatus())
                     {
-                        if (!Props.showCraftsRequiringHelp || SpacetimeService.conn.Db.PublicProgressiveActionState.EntityId.Find(state.EntityId) == null)
-                        {
-                            continue;
-                        }
-                    }
-
-                    var status = state.GetStatus();
-                    if (state.OwnerEntityId == Player.LocalEntityId)
-                    {
-                        switch (status)
-                        {
-                            case ProgressiveActionStatus.Completed:
-                                IncreaseCompletedCount();
-                                break;
-                            case ProgressiveActionStatus.Active:
-                                ActiveProgressiveActions.Add(state.EntityId);
-                                IncreaseProcessingCount();
-                                break;
-                            case ProgressiveActionStatus.Suspended:
-                                IncreaseInactiveCount();
-                                break;
-                        }
-                    }
-                    else
-                    {
-                        if (status != ProgressiveActionStatus.Completed)
-                        {
-                            IncreaseRequestingHelpCount();
-                        }
+                        case ProgressiveActionStatus.Completed:
+                            IncreaseCompletedCount();
+                            break;
+                        case ProgressiveActionStatus.Active:
+                            ActiveProgressiveActions.Add(state.EntityId);
+                            IncreaseProcessingCount();
+                            break;
+                        case ProgressiveActionStatus.Suspended:
+                            IncreaseInactiveCount();
+                            break;
                     }
                 }
 
@@ -154,139 +144,100 @@ namespace BitCraft.UI.Randy.WorldSpace
             [SapTarget(typeof(RemoteTableHandle<EventContext, ProgressiveActionState>.RowEventHandler))]
             private void ProgressiveActionState_OnInsert(EventContext context, ProgressiveActionState row)
             {
-                if (row.BuildingEntityId != Props.entityId || row.RecipeId <= 0 || row.OwnerEntityId != Player.LocalEntityId) return;
-                if (row.BuildingEntityId != Props.entityId || row.RecipeId <= 0) return;
-
+                if (row.BuildingEntityId != Props.entityId) return;
                 if (row.OwnerEntityId != Player.LocalEntityId)
                 {
-                    if (!Props.showCraftsRequiringHelp || SpacetimeService.conn.Db.PublicProgressiveActionState.EntityId.Find(row.EntityId) == null)
-                    {
-                        return;
-                    }
+                    if (Props.showCraftsRequiringHelp && IsUnfinished(row)) RefreshRequestingHelpCount();
+                    return;
                 }
 
-                var status = row.GetStatus();
-                if (row.OwnerEntityId == Player.LocalEntityId)
+                switch (row.GetStatus())
                 {
-                    switch (status)
-                    {
-                        case ProgressiveActionStatus.Completed:
-                            IncreaseCompletedCount();
-                            break;
-                        case ProgressiveActionStatus.Active:
-                            ActiveProgressiveActions.Add(row.EntityId);
-                            IncreaseProcessingCount();
-                            break;
-                        case ProgressiveActionStatus.Suspended:
-                            IncreaseInactiveCount();
-                            break;
-                    }
-                }
-                else
-                {
-                    if (status != ProgressiveActionStatus.Completed)
-                    {
-                        IncreaseRequestingHelpCount();
-                    }
+                    case ProgressiveActionStatus.Completed:
+                        IncreaseCompletedCount();
+                        break;
+                    case ProgressiveActionStatus.Active:
+                        ActiveProgressiveActions.Add(row.EntityId);
+                        IncreaseProcessingCount();
+                        break;
+                    case ProgressiveActionStatus.Suspended:
+                        IncreaseInactiveCount();
+                        break;
                 }
             }
 
             [SapTarget(typeof(RemoteTableHandle<EventContext, ProgressiveActionState>.UpdateEventHandler))]
             private void ProgressiveActionState_OnUpdate(EventContext context, ProgressiveActionState oldRow, ProgressiveActionState newRow)
             {
-                if (newRow.BuildingEntityId != Props.entityId || newRow.OwnerEntityId != Player.LocalEntityId) return;
                 if (newRow.BuildingEntityId != Props.entityId) return;
-
                 if (newRow.OwnerEntityId != Player.LocalEntityId)
                 {
-                    if (!Props.showCraftsRequiringHelp || SpacetimeService.conn.Db.PublicProgressiveActionState.EntityId.Find(newRow.EntityId) == null)
-                    {
-                        return;
-                    }
+                    if (Props.showCraftsRequiringHelp && IsUnfinished(oldRow) != IsUnfinished(newRow)) RefreshRequestingHelpCount();
+                    return;
                 }
 
                 var newStatus = newRow.GetStatus();
                 var oldStatus = oldRow.GetStatus();
-
                 if (newStatus == oldStatus) return;
 
-                if (newRow.OwnerEntityId == Player.LocalEntityId)
+                switch (newStatus)
                 {
-                    switch (newStatus)
-                    {
-                        case ProgressiveActionStatus.Completed:
-                            IncreaseCompletedCount();
-                            break;
-                        case ProgressiveActionStatus.Active:
-                            ActiveProgressiveActions.Add(newRow.EntityId);
-                            IncreaseProcessingCount();
-                            break;
-                        case ProgressiveActionStatus.Suspended:
-                            IncreaseInactiveCount();
-                            break;
-                    }
-
-                    switch (oldStatus)
-                    {
-                        case ProgressiveActionStatus.Completed:
-                            DecreaseCompletedCount();
-                            break;
-                        case ProgressiveActionStatus.Active:
-                            ActiveProgressiveActions.Remove(newRow.EntityId);
-                            DecreaseProcessingCount();
-                            break;
-                        case ProgressiveActionStatus.Suspended:
-                            DecreaseInactiveCount();
-                            break;
-                    }
+                    case ProgressiveActionStatus.Completed:
+                        IncreaseCompletedCount();
+                        break;
+                    case ProgressiveActionStatus.Active:
+                        ActiveProgressiveActions.Add(newRow.EntityId);
+                        IncreaseProcessingCount();
+                        break;
+                    case ProgressiveActionStatus.Suspended:
+                        IncreaseInactiveCount();
+                        break;
                 }
-                else
+
+                switch (oldStatus)
                 {
-                    if (newStatus == ProgressiveActionStatus.Completed)
-                    {
-                        DecreaseRequestingHelpCount();
-                    }
+                    case ProgressiveActionStatus.Completed:
+                        DecreaseCompletedCount();
+                        break;
+                    case ProgressiveActionStatus.Active:
+                        ActiveProgressiveActions.Remove(newRow.EntityId);
+                        DecreaseProcessingCount();
+                        break;
+                    case ProgressiveActionStatus.Suspended:
+                        DecreaseInactiveCount();
+                        break;
                 }
             }
 
             [SapTarget(typeof(RemoteTableHandle<EventContext, ProgressiveActionState>.RowEventHandler))]
-            private void ProgressiveActionState_OnBeforeDelete(EventContext context, ProgressiveActionState row)
+            private void ProgressiveActionState_OnDelete(EventContext context, ProgressiveActionState row)
             {
-                if (row.BuildingEntityId != Props.entityId || row.RecipeId <= 0 || row.OwnerEntityId != Player.LocalEntityId) return;
-
+                if (row.BuildingEntityId != Props.entityId) return;
                 if (row.OwnerEntityId != Player.LocalEntityId)
                 {
-                    if (!Props.showCraftsRequiringHelp || SpacetimeService.conn.Db.PublicProgressiveActionState.EntityId.Find(row.EntityId) == null)
-                    {
-                        return;
-                    }
+                    if (Props.showCraftsRequiringHelp && IsUnfinished(row)) RefreshRequestingHelpCount();
+                    return;
                 }
 
-                var status = row.GetStatus();
-                if (row.OwnerEntityId == Player.LocalEntityId)
+                switch (row.GetStatus())
                 {
-                    switch (status)
-                    {
-                        case ProgressiveActionStatus.Completed:
-                            DecreaseCompletedCount();
-                            break;
-                        case ProgressiveActionStatus.Active:
-                            ActiveProgressiveActions.Remove(row.EntityId);
-                            DecreaseProcessingCount();
-                            break;
-                        case ProgressiveActionStatus.Suspended:
-                            DecreaseInactiveCount();
-                            break;
-                    }
+                    case ProgressiveActionStatus.Completed:
+                        DecreaseCompletedCount();
+                        break;
+                    case ProgressiveActionStatus.Active:
+                        ActiveProgressiveActions.Remove(row.EntityId);
+                        DecreaseProcessingCount();
+                        break;
+                    case ProgressiveActionStatus.Suspended:
+                        DecreaseInactiveCount();
+                        break;
                 }
-                else
-                {
-                    if (status != ProgressiveActionStatus.Completed)
-                    {
-                        // Only decrease count if it wasn't already decreased on completion
-                        DecreaseRequestingHelpCount();
-                    }
-                }
+            }
+
+            [SapTarget(typeof(RemoteTableHandle<EventContext, PublicProgressiveActionState>.RowEventHandler))]
+            private void OnPublicCraftChanged(EventContext context, PublicProgressiveActionState row)
+            {
+                if (row.BuildingEntityId == Props.entityId && row.OwnerEntityId != Player.LocalEntityId) RefreshRequestingHelpCount();
             }
 
             [SapTarget(typeof(RemoteTableHandle<EventContext, PassiveCraftState>.RowEventHandler))]
@@ -385,8 +336,20 @@ namespace BitCraft.UI.Randy.WorldSpace
             private void IncreaseInactiveCount() => SetInactiveCount(State.inactiveCount + 1);
             private void DecreaseInactiveCount() => SetInactiveCount(State.inactiveCount - 1);
 
-            private void IncreaseRequestingHelpCount() => SetRequestingHelpCount(State.requestingHelpCount + 1);
-            private void DecreaseRequestingHelpCount() => SetRequestingHelpCount(State.requestingHelpCount - 1);
+            private void RefreshRequestingHelpCount()
+            {
+                var count = Props.showCraftsRequiringHelp
+                    ? SpacetimeService.conn.Db.PublicProgressiveActionState.BuildingEntityId.Filter(Props.entityId)
+                        .Count(row => row.OwnerEntityId != Player.LocalEntityId &&
+                                      ProgressiveActionState.TryGet(row.EntityId, out var action) &&
+                                      action.BuildingEntityId == Props.entityId && IsUnfinished(action))
+                    : 0;
+                SetRequestingHelpCount(count);
+            }
+
+            private static bool IsUnfinished(ProgressiveActionState action) =>
+                action.GetStatus() is ProgressiveActionStatus.Active or ProgressiveActionStatus.Suspended;
+
             [SapTarget]
             private void CheckForInactiveActions()
             {
