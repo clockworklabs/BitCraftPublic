@@ -1,5 +1,4 @@
-﻿using System;
-using BitCraft.Spacetime;
+﻿using BitCraft.Spacetime;
 using Motion;
 using RishUI;
 using Roots;
@@ -47,7 +46,7 @@ namespace BitCraft.UI.Randy
                 if (!SkillDesc.TryGet(Props.skillId, out var skill)) return Element.Null;
 
                 var value = Props.targetValue;
-                var level = ExperienceStack.LevelForExperience(Mathf.FloorToInt(value));
+                var level = ExperienceStack.LevelForExperience(value);
                 var max = ExperienceStack.ExperienceForLevel(level + 1);
 
                 var icon = Icon.Create(
@@ -60,11 +59,13 @@ namespace BitCraft.UI.Randy
                     outlineClassName: "text-azure",
                     showOutline: Props.type == Type.NameTag);
 
+                var min = ExperienceStack.ExperienceForLevel(level);
+                var atMaxLevel = level == ExperienceStack.MaxLevel;
                 var progressBar = XPProgressBar.Create(
+                    key: (ulong)level,
                     type: Props.type,
-                    startValue: Props.startValue,
-                    targetValue: value,
-                    onExpiration: SappyProps.OnExpiration);
+                    startValue: atMaxLevel ? 1f : Mathf.Max(0, Props.startValue - min) / (float)(max - min),
+                    targetValue: atMaxLevel ? 1f : (value - min) / (float)(max - min));
 
                 var content = Props.type == Type.NameTag
                     ? HStack.Create(
@@ -147,9 +148,6 @@ namespace BitCraft.UI.Randy
             public int startValue;
             public int targetValue;
             public Notification.Type type;
-
-            [IgnoreComparison]
-            public Action onExpiration;
         }
 
         [RishValueType]

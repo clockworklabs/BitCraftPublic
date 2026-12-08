@@ -1,7 +1,7 @@
-using System.Linq;
+using System.Collections.Generic;
 using BitCraft.Spacetime;
+using Motion;
 using RishUI;
-using RishUI.MemoryManagement;
 using Sappy;
 using SpacetimeDB;
 
@@ -9,6 +9,10 @@ namespace BitCraft.UI.Randy
 {
     public partial class XPNotifications : RishElement<XPNotificationsProps, XPNotificationsState>, IMountingListener, IPropsListener
     {
+        private const float DisplaySeconds = 2.5f;
+        private readonly List<NotificationDetails> _pending = new();
+        private CountdownId _expiration;
+
         public enum Position { HUD, NameTag }
 
         void IMountingListener.ElementDidMount()
@@ -20,6 +24,8 @@ namespace BitCraft.UI.Randy
         {
             SpacetimeService.conn.Db.ExperienceState.OnUpdate -= Sappy.OnExperienceUpdate;
             UserPrefs.ShowExperienceBarOnCharacter.ValueChanged -= Sappy.OnPositionPrefChanged;
+            _expiration.Stop();
+            _pending.Clear();
         }
 
         void IPropsListener.PropsDidChange()
@@ -61,8 +67,7 @@ namespace BitCraft.UI.Randy
                 },
                 skillId: notification.skillId,
                 startValue: notification.startValue,
-                targetValue: notification.targetValue,
-                onExpiration: Sappy.Dequeue);
+                targetValue: notification.targetValue);
         }
 
         [SapTarget(typeof(RemoteTableHandle<EventContext, ExperienceState>.UpdateEventHandler))]
@@ -100,56 +105,43 @@ namespace BitCraft.UI.Randy
 
         private void Enqueue(NotificationDetails notification)
         {
-            using (ManagedContext.New())
+            if (State.currentNotification is not NotificationDetails current || current.skillId == notification.skillId)
             {
-                var notifications = new RishList<NotificationDetails> { State.notifications };
-
-                if (notifications.Count > 0)
-                {
-                    var latestIndex = notifications.Count - 1;
-                    var latest = notifications[latestIndex];
-                    if (latest.skillId == notification.skillId)
-                    {
-                        notifications[latestIndex] = new NotificationDetails
-                        {
-                            skillId = notification.skillId,
-                            startValue = latest.startValue,
-                            targetValue = notification.targetValue
-                        };
-                    }
-                }
-                else
-                {
-                    notifications.Add(notification);
-                }
-
-                SetNotifications(notifications);
-                if (State.currentNotification == null)
-                {
-                    Dequeue();
-                }
+                SetCurrentNotification(notification);
+                // Keep the active skill visible on repeated gains, but let waiting skills take their turn.
+                if (_pending.Count == 0) RestartExpiration();
+                return;
             }
+
+            for (int i = 0; i < _pending.Count; i++)
+            {
+                if (_pending[i].skillId != notification.skillId) continue;
+
+                notification.startValue = _pending[i].startValue;
+                _pending[i] = notification;
+                return;
+            }
+            _pending.Add(notification);
+        }
+
+        private void RestartExpiration()
+        {
+            _expiration.Stop();
+            _expiration = DoMotion.Countdown(DisplaySeconds, Sappy.Dequeue);
         }
 
         [SapTarget]
         private void Dequeue()
         {
-            if (State.notifications.Count <= 0)
+            if (_pending.Count == 0)
             {
                 SetCurrentNotification(null);
                 return;
             }
-            SetCurrentNotification(State.notifications[0]);
 
-            using (ManagedContext.New())
-            {
-                var notifications = new RishList<NotificationDetails>();
-                for (int i = 1, n = State.notifications.Count; i < n; i++)
-                {
-                    notifications.Add(State.notifications[i]);
-                }
-                SetNotifications(notifications);
-            }
+            SetCurrentNotification(_pending[0]);
+            _pending.RemoveAt(0);
+            RestartExpiration();
         }
     }
 
@@ -163,7 +155,6 @@ namespace BitCraft.UI.Randy
     public struct XPNotificationsState
     {
         public bool show;
-        public RishList<NotificationDetails> notifications;
         public NotificationDetails? currentNotification;
     }
 

@@ -1,8 +1,5 @@
-﻿using System;
-using BitCraft.Spacetime;
-using Motion;
+﻿using Motion;
 using RishUI;
-using UnityEngine;
 
 namespace BitCraft.UI.Randy
 {
@@ -20,7 +17,7 @@ namespace BitCraft.UI.Randy
                 }
 
                 AnimationId.Stop();
-                AnimationId = DoMotion.Tween(GetValue, SetValue, Props.targetValue, duration: 2.5f, Ease.ExpoOut).OnComplete(SappyProps.OnExpiration);
+                AnimationId = DoMotion.Tween(GetValue, SetValue, Props.targetValue, duration: DisplaySeconds, Ease.ExpoOut);
             }
             void IPropsListener.PropsWillChange()
             {
@@ -31,25 +28,9 @@ namespace BitCraft.UI.Randy
             {
                 if (Props.type == Notification.Type.CompressedHUD) return Element.Null;
 
-                var level = ExperienceStack.LevelForExperience(Mathf.FloorToInt(State.value));
-
-                float v;
-                if (level == ExperienceStack.MaxLevel)
-                {
-                    v = 1;
-                }
-                else
-                {
-                    var min = ExperienceStack.ExperienceForLevel(level);
-                    var max = ExperienceStack.ExperienceForLevel(level + 1);
-
-                    v = (State.value - min) / (max - min);
-                }
-
                 var vertical = Props.type != Notification.Type.NameTag;
 
                 return ProgressBar.Create(
-                    key: (ulong)level,
                     context: UIContext.HUD,
                     className: "flex-grow-1",
                     vertical: vertical,
@@ -59,7 +40,7 @@ namespace BitCraft.UI.Randy
                     color: vertical
                         ? ProgressBar.Color.Green
                         : ProgressBar.Color.Blue,
-                    value: v);
+                    value: State.value);
             }
 
             private float GetValue() => State.value;
@@ -69,11 +50,8 @@ namespace BitCraft.UI.Randy
         public struct XPProgressBarProps
         {
             public Notification.Type type;
-            public int startValue;
-            public int targetValue;
-
-            [IgnoreComparison]
-            public Action onExpiration;
+            public float startValue;
+            public float targetValue;
         }
 
         [RishValueType]
