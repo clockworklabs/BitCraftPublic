@@ -1919,7 +1919,11 @@ public class RequestManager
     public void Terraform(LargeHexTile terrainCoordinates, int delta, bool startNew, ulong? previousTimestamp = null)
     {
         var recipe = TerraformHandler.GetTerraformRecipe(terrainCoordinates, delta);
-        var delay = recipe?.TimePerAction ?? 0f;
+        var stats = SpacetimeService.conn.Db.CharacterStatsState.EntityId.Find(Player.LocalEntityId);
+        var skillSpeed = stats.GetSkillSpeed(SkillType.Construction);
+        var buildSpeed = stats.GetStat(CharacterStatType.BuildingSpeed);
+        var buildTimeMultiplier = 1f / (skillSpeed + buildSpeed - 1f);
+        var delay = (recipe?.TimePerAction ?? 0f) * buildTimeMultiplier;
         var (serverStartTimestamp, serverEndTimestamp, clientEndTimestamp) = GetRequestTiming(previousTimestamp, delay);
 
         ProcessPlayerQueueRequest(PlayerActionType.Terraform.GetLayer(),
