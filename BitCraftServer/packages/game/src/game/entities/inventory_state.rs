@@ -1058,9 +1058,12 @@ impl InventoryState {
             } else {
                 0
             };
-            discovery.acquire_item(ctx, item_stack.item_id);
             let empire_currency_amount = if coin_amount == 0 { item_stack.quantity } else { 0 };
-            InventoryState::add_to_player_wallet_and_commit(ctx, player_entity_id, coin_amount, empire_currency_amount);
+            if !InventoryState::add_to_player_wallet_and_commit(ctx, player_entity_id, coin_amount, empire_currency_amount) {
+                return false;
+            }
+            discovery.acquire_item(ctx, item_stack.item_id);
+            item_stack.quantity = 0;
             return true;
         }
 
