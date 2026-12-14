@@ -47,8 +47,34 @@ public static partial class WorldPathFinder
     private const float MAX_DISTANCE_MULTIPLIER_FORWARD = 0.3f; //How far pathfinding is allowed to go beyond start->target vector
     private const float MIN_TARGET_DISTANCE = 10 * 2 * HexMetrics.OuterRadius; //Minimum area to consider for short paths
 
+    //Land pathfinding cost model: costs are travel time in seconds
+    private const float TRANSITION_RESTART_PENALTY = 0.15f; //Seconds lost re-accelerating after a climb / drop / swim transition. Tunable
+    private const float SHORTCUT_TIME_TOLERANCE = 0.02f; //Seconds. Path smoothing may not make a stretch slower than the A* route by more than this
+    private const float ROAD_EDGE_SPEED_FACTOR = 0.9f; //Planning only: the outer tiles of a road count as this much slower, so routes keep to the middle. Higher penalties zigzag
+    private const float ROAD_CLEARANCE = 1.5f; //World units. Smoothing keeps this far to either side of the line on the road too
+    private const float OFF_ROAD_TOLERANCE = 0.1f; //World units. Smoothing may not take a stretch off the road by more than this compared to the A* route
+    private const int BLOCKED_NODES_BEFORE_STRIDE = 40; //Smoothing: after this many blocked path nodes in a row...
+    private const int BLOCKED_STRIDE = 8; //...only every so many is checked (and the last one), until one is open again
+    private const int COARSE_MAX_NODES = 16000; //Large tiles the coarse (heuristic) pass may close per pathfind. A* toward the start: ~12k for a 160-tile click
+    private const int COARSE_GOAL_RADIUS_TILES = 10; //Large tiles. The coarse A* aims at a disk this big around the start (covers the fine search's reach)
+    private const int CACHE_SHRINK_THRESHOLD = 4096; //Per-pathfind caches bigger than this are replaced instead of cleared
+    private const int COARSE_MIN_DISTANCE = 3; //Large tiles. Shorter paths skip the coarse pass
+
     #region Misc stuff that shouldn't be here
     public static float TravelTime(FloatHexTile start, FloatHexTile end, MoveType moveType, float speed, float runningFactor)
+    {
+        var transitionDuration = TransitionDuration(moveType);
+        if (transitionDuration > 0f)
+        {
+            return transitionDuration;
+        }
+
+        var distance = (start.ToCenterPosition() - end.ToCenterPosition()).magnitude;
+        return distance / (speed * runningFactor);
+    }
+
+    //Fixed duration of a transition move, 0 for regular moves. Shared by TravelTime and pathfinding costs so they always agree
+    public static float TransitionDuration(MoveType moveType)
     {
         switch (moveType)
         {
@@ -63,8 +89,7 @@ public static partial class WorldPathFinder
             case MoveType.Down1Swim:
                 return MoveAnimator.DOWN1_SWIM_DURATION;
             default:
-                var distance = (start.ToCenterPosition() - end.ToCenterPosition()).magnitude;
-                return distance / (speed * runningFactor);
+                return 0f;
         }
     }
 
@@ -196,6 +221,31 @@ public static partial class WorldPathFinder
         CurrentSpeedSettings = LocalPlayerSpeedSettings();
     }
 
+    //Land pathfinding: pick the speed list that matches who is moving, and reset per-pathfind caches
+    private static void UpdateCachedValues(PathfindingDesc settings)
+    {
+        CachedRegion = WorldRegionState.Region;
+        IsLocalPlayerPathfind = settings != null && LocalPlayerSettings()?.Id == settings.Id;
+        //Pets and auto-following mounts are not the local player: using the local player's (possibly boat) speeds for them made land look impassable
+        CurrentSpeedSettings = IsLocalPlayerPathfind ? LocalPlayerSpeedSettings() : ParametersDesc.Values.DefaultSpeed;
+        CachedGroundSpeed = Mathf.Max(DEFAULT_SPEED, MovementSpeed.GetSpeedForSurfaceType(CurrentSpeedSettings, (byte)SurfaceType.Ground));
+
+        //A big coarse pass can grow these to ~16k entries; replace them then, so later small pathfinds (pets) don't clear big bucket arrays
+        if (SurfaceSpeedCache.Count > CACHE_SHRINK_THRESHOLD) SurfaceSpeedCache = new Dictionary<LargeHexTile, (float, bool)>(1000); else SurfaceSpeedCache.Clear();
+        if (OptSpeedCache.Count > CACHE_SHRINK_THRESHOLD) OptSpeedCache = new Dictionary<LargeHexTile, float>(1000); else OptSpeedCache.Clear();
+        if (TransitionTimeCache.Count > CACHE_SHRINK_THRESHOLD) TransitionTimeCache = new Dictionary<(LargeHexTile, LargeHexTile), (float, bool)>(1000); else TransitionTimeCache.Clear();
+        if (FineEdgeIndex.Count > CACHE_SHRINK_THRESHOLD) FineEdgeIndex = new Dictionary<FloatHexTile, (int, int)>(1000); else FineEdgeIndex.Clear();
+        if (FineEdgePool.Count > CACHE_SHRINK_THRESHOLD) FineEdgePool = new List<PathFinder<FloatHexTile>.Edge>(1000); else FineEdgePool.Clear();
+        if (DiagonalEdgeCost.Count > CACHE_SHRINK_THRESHOLD) DiagonalEdgeCost = new Dictionary<(FloatHexTile, FloatHexTile), float>(1000); else DiagonalEdgeCost.Clear();
+        FineDiagonalCount = 0;
+        if (SearchSpeedCache.Count > CACHE_SHRINK_THRESHOLD) SearchSpeedCache = new Dictionary<FloatHexTile, float>(1000); else SearchSpeedCache.Clear();
+        if (RoadPlanCache.Count > CACHE_SHRINK_THRESHOLD) RoadPlanCache = new Dictionary<SmallHexTile, float>(1000); else RoadPlanCache.Clear();
+        if (RoadEdgeCache.Count > CACHE_SHRINK_THRESHOLD) RoadEdgeCache = new Dictionary<SmallHexTile, bool>(1000); else RoadEdgeCache.Clear();
+        if (RoadBonusCache.Count > CACHE_SHRINK_THRESHOLD) RoadBonusCache = new Dictionary<SmallHexTile, bool>(1000); else RoadBonusCache.Clear();
+        RouteUsesRoad = false;
+        CoarseActive = false;
+    }
+
     private static void InitLocalValues(FloatHexTile startTile, FloatHexTile targetTile)
     {
         StartPosition = startTile.ToCenterPositionVector2();
@@ -222,7 +272,7 @@ public static partial class WorldPathFinder
         Func<FloatHexTile, SmallHexTile, bool> shouldContinue = null
     )
     {
-        UpdateCachedValues();
+        UpdateCachedValues(settings);
         //Leaving this here for now as it's helpful for reproducing issues
         // DAB Note: need a better way to do that... but that's way too much traces coming from all the mobs
         if (!settings.IsPet())
@@ -314,9 +364,11 @@ public static partial class WorldPathFinder
             var startTileOwnerEntityId = FootprintTileState.GetOwnerEntityId(startTile.ParentSmallTile);
             TerrainChunks.TryGetElevation(targetTile.ParentLargeTile, out int targetElevation);
             var dimension = Dimensions.CurrentDimension;
+            RunCoarsePass(startTile, targetTile, allTargetTiles, settings, dimension);
+            var fineTimer = IsLocalPlayerPathfind ? System.Diagnostics.Stopwatch.StartNew() : null;
             var nodes = PathFinder<FloatHexTile>.Walk(
                 startTile,
-                cell => HScoreSmallTile(cell, targetTile, targetCellShouldSwim),
+                cell => HScoreTravelTime(cell, targetTile),
                 cell => EdgesForSmallTile(cell, dimension, settings, checkLightCache),
                 cell =>
                 {
@@ -365,6 +417,10 @@ public static partial class WorldPathFinder
                 maxNodes, /*max nodes*/
                 FloatTilePathfindingState
             );
+            if (IsLocalPlayerPathfind)
+            {
+                Log.Verbose($"Fine pass: {nodes.Count} small tiles closed, {FineDiagonalCount} diagonal edges, {fineTimer.Elapsed.TotalMilliseconds:0.0} ms");
+            }
 
 #if DEBUG_PATHFINDING
             LastOutput.AStarNodes = nodes;
@@ -384,6 +440,68 @@ public static partial class WorldPathFinder
             }
 
             var closestTile = closestTileNullable.Value;
+            //Plain move, target not reached: end the partial path where the travel-time heuristic says the least time is left,
+            //not at the straight-line closest node. With the coarse pass this follows the route around a lake bend instead
+            //of stopping at the bottom of it; with the fallback heuristic it matches straight-line distance
+            if (IsLocalPlayerPathfind && distanceFromTarget == 0f && allTargetTiles == null && closestTileDistance > distanceFromTarget)
+            {
+                var bestH = float.MaxValue;
+                var bestDistance = float.MaxValue;
+                var bestG = float.MaxValue;
+                FloatHexTile? best = null;
+                //When the coarse pass reached the start, end only on tiles it closed (exact times), never on a tile whose
+                //value is just a bound. Falls back to every node if none qualifies
+                bool exactOnly = CoarseActive && CoarseStartReached;
+                if (exactOnly)
+                {
+                    exactOnly = false;
+                    foreach (var node in nodes.Values)
+                    {
+                        if (CoarseClosed.ContainsKey(node.Coord.ParentLargeTile))
+                        {
+                            exactOnly = true;
+                            break;
+                        }
+                    }
+                }
+                foreach (var node in nodes.Values)
+                {
+                    var cell = node.Coord;
+                    if (exactOnly && !CoarseClosed.ContainsKey(cell.ParentLargeTile))
+                    {
+                        continue;
+                    }
+                    var cellSmall = cell.ParentSmallTile;
+                    if (HasHitboxFootprint(cellSmall) && FootprintTileState.GetOwnerEntityId(cellSmall) != startTileOwnerEntityId)
+                    {
+                        continue;
+                    }
+                    if (shouldContinue(cell, cellSmall))
+                    {
+                        continue;
+                    }
+                    var h = node.HScore;
+                    if (exactOnly && h > 0f && CoarseClosed.TryGetValue(cell.ParentLargeTile, out var exactTime))
+                    {
+                        h = exactTime; //HScore subtracts a slack that is larger on slow tiles: next to a road or a shore it would prefer the slow side
+                    }
+                    var distance = cell.DistanceTo(pathfindingTarget);
+                    //Ties are common: one H per large tile, and H is 0 near the target
+                    if (h < bestH || (h == bestH && (distance < bestDistance || (distance == bestDistance && node.GScore < bestG))))
+                    {
+                        bestH = h;
+                        bestDistance = distance;
+                        bestG = node.GScore;
+                        best = cell;
+                    }
+                }
+                if (best.HasValue)
+                {
+                    closestTile = best.Value;
+                    TerrainChunks.TryGetElevation(closestTile.ParentLargeTile, out int bestElevation);
+                    closestElevationDiff = Mathf.Abs(bestElevation - targetElevation);
+                }
+            }
             var targetNode = nodes[closestTile];
             var pathGrid = PathFinder<FloatHexTile>.PathToNode(startTile, targetNode, FloatTilePathfindingState);
             AssertPathValidity(pathGrid, a => a, "Grid");
@@ -391,9 +509,22 @@ public static partial class WorldPathFinder
             LastOutput.PathOnGrid = pathGrid;
 #endif
 
+            //Travel time from the start to each grid node, re-summed from edge costs. Not read from GScore:
+            //PathFinder.Walk re-parents closed nodes without re-expanding them, so descendants' GScores can be stale
+            float[] pathTimes = null;
+            if (pathGrid != null && pathGrid.Count > 1)
+            {
+                pathTimes = new float[pathGrid.Count];
+                for (int i = 1; i < pathGrid.Count; i++)
+                {
+                    pathTimes[i] = pathTimes[i - 1] + StepTime(pathGrid[i - 1], pathGrid[i]);
+                }
+            }
+
             float playerRadius = HexMetrics.InnerRadius / 2;
             var ogmTarget = CalculateOgmTargetTile(targetTile, closestTile, playerRadius, distanceFromTarget, allTargetTiles);
-            var ogmPath = GetOffGridPath(startTile, ogmTarget, pathGrid, playerRadius, distanceFromTarget, settings, IsTileWalkable, false);
+            var smoothTimer = IsLocalPlayerPathfind ? System.Diagnostics.Stopwatch.StartNew() : null;
+            var ogmPath = GetOffGridPath(startTile, ogmTarget, pathGrid, playerRadius, distanceFromTarget, settings, IsTileWalkable, false, pathTimes);
             LastPath = ogmPath;
             AssertPathValidity(ogmPath, a => a, "Off-grid");
 #if DEBUG_PATHFINDING
@@ -401,6 +532,10 @@ public static partial class WorldPathFinder
 #endif
 
             var path = PostProcessPath(ogmPath, playerRadius, settings, IsTileWalkable, false);
+            if (IsLocalPlayerPathfind)
+            {
+                Log.Verbose($"Smoothing: {pathGrid?.Count ?? 0} -> {path.Count} nodes, road {RouteUsesRoad}, {smoothTimer.Elapsed.TotalMilliseconds:0.0} ms");
+            }
 
             //sw.Stop();
             //Debug.Log(sw.ElapsedMilliseconds);
@@ -800,7 +935,7 @@ public static partial class WorldPathFinder
 
     #region Theta*
     private static List<FloatHexTile> GetOffGridPath(FloatHexTile startTile, FloatHexTile targetTile, List<FloatHexTile> pathGrid, float playerRadius, float distanceFromTarget,
-        PathfindingDesc settings, Func<SmallHexTile, bool> isTileWalkable, bool isNautical)
+        PathfindingDesc settings, Func<SmallHexTile, bool> isTileWalkable, bool isNautical, float[] pathTimes = null)
     {
         if (pathGrid == null)
         {
@@ -810,7 +945,7 @@ public static partial class WorldPathFinder
         List<FloatHexTile> pathOffGrid;
         if (pathGrid.Count > 1)
         {
-            pathOffGrid = MakePathOffGrid(targetTile, pathGrid, playerRadius, settings, isTileWalkable, isNautical);
+            pathOffGrid = MakePathOffGrid(targetTile, pathGrid, playerRadius, settings, isTileWalkable, isNautical, pathTimes);
         }
         else //Player walking within small tile
         {
@@ -846,11 +981,10 @@ public static partial class WorldPathFinder
     }
 
     private static Dictionary<long, bool> ThetaStarProcessedTiles = new Dictionary<long, bool>(1000);
-    private static Dictionary<long, bool> ThetaStarPavedTiles = new Dictionary<long, bool>(1000);
     private static Dictionary<LargeHexTile, (int elevation, int waterLevel, int playerElevation, bool isSubmerged)> ThetaStarTerrain = new Dictionary<LargeHexTile, (int, int, int, bool)>(1000);
     private static Dictionary<long, bool> ThetaStarTileShouldSwim = new Dictionary<long, bool>(1000);
     private static List<FloatHexTile> MakePathOffGrid(FloatHexTile target, List<FloatHexTile> path, float playerRadius, PathfindingDesc settings,
-        Func<SmallHexTile, bool> isTileWalkable, bool isNautical)
+        Func<SmallHexTile, bool> isTileWalkable, bool isNautical, float[] pathTimes = null)
     {
         //Theta* with a few custom bells and whistles
 
@@ -859,30 +993,35 @@ public static partial class WorldPathFinder
         var start = path[0];
         r.Add(start);
         int lastAddedIndex = 0;
+        var addedIndices = new List<int>(path.Count / 2) { 0 }; //Path index of each node in r (target excluded)
         var lastAddedTile = start; //start and path[0] are the same tile, so you're guaranteed a circle cast
         var lastTile = path[1];
+        //Distance off the road from the start to each path node. Null when the rule does not apply (boats, pets, no road on the route)
+        float[] pathOffRoad = null;
+        if (!isNautical && IsLocalPlayerPathfind && pathTimes != null && path.Exists(tile => HasRoadBonus(tile.ParentSmallTile)))
+        {
+            RouteUsesRoad = true;
+            pathOffRoad = new float[path.Count];
+            for (int i = 1; i < path.Count; i++)
+            {
+                pathOffRoad[i] = pathOffRoad[i - 1] + OffRoadLength(path[i - 1].ToCenterPositionVector2(), path[i].ToCenterPositionVector2(), start.Dimension);
+            }
+        }
+        var shortcuts = new List<int>();
+        bool leavesRoad(FloatHexTile a, FloatHexTile b, float routeOffRoad)
+        {
+            float limit = routeOffRoad + OFF_ROAD_TOLERANCE;
+            return OffRoadLength(a.ToCenterPositionVector2(), b.ToCenterPositionVector2(), a.Dimension, limit) > limit;
+        }
         int expectedWaterTransitions = 0; //We should make sure not to add any extra walk<->swim transitions. This counter keeps track of A* transitions and uses it when simplifying path
 
         ThetaStarProcessedTiles.Clear();
         ThetaStarTerrain.Clear();
-        ThetaStarPavedTiles.Clear();
         ThetaStarTileShouldSwim.Clear();
 
         #region Helper methods
         Func<SmallHexTile, SmallHexTile, bool> canTransitionSmallTile = (start, next) => CanTransitionSmallTile(start, next, isTileWalkable);
         HexTerrain.RaycastOnGridDelegate<LargeHexTile> canTransitionLargeTile = (start, next, p1, p2) => CanTransitionLargeTile(start, next, isNautical, settings);
-        Func<SmallHexTile, SmallHexTile, bool> areAllTilesPaved = (start, next) =>
-        {
-            var hashNext = next.GetLongHashCode();
-            if (!ThetaStarPavedTiles.TryGetValue(hashNext, out var isPaved))
-            {
-                var pavement = PavedTileState.GetComponentAtLocation(next);
-                isPaved = pavement != null;
-                ThetaStarPavedTiles.Add(hashNext, isPaved);
-            }
-
-            return isPaved;
-        };
         int countWaterTransitions(FloatHexTile start, FloatHexTile end, bool isNautical)
         {
             int curWaterTransitions = 0;
@@ -906,9 +1045,10 @@ public static partial class WorldPathFinder
             });
             return curWaterTransitions;
         }
-        void addPathNode(FloatHexTile tile)
+        void addPathNode(FloatHexTile tile, int pathIndex)
         {
             r.Add(tile);
+            addedIndices.Add(pathIndex);
             lastAddedTile = tile;
             expectedWaterTransitions = 0;
         }
@@ -972,12 +1112,13 @@ public static partial class WorldPathFinder
         #endregion
 
         processNextTile(start, lastTile, isNautical);
-        bool hasPavedTiles = PavedTileState.GetComponentAtLocation(lastAddedTile.ParentSmallTile) != null;
         int lastValidIndex = 0;
         //bool wasNodeAdded = false;
         while (lastAddedIndex < path.Count - 1)
         {
             lastValidIndex = lastAddedIndex + 1; //We can always go to the next node
+            shortcuts.Clear();
+            int blockedInARow = 0;
             //Find the furthest point we can raycast to
             for (int i = lastValidIndex + 1; i < path.Count; i++)
             {
@@ -986,27 +1127,50 @@ public static partial class WorldPathFinder
                 //Used to prevent unnecessary water transitions
                 processNextTile(lastTile, curTile, isNautical);
 
-                if (!checkSegmentCircleCast(lastAddedTile, curTile, isNautical)) //Obstacle or unnecessary water transition in the way
+                //Checking the whole rest of a long path from every corner froze the game for most of a second on a winding shore. It can't
+                //just stop: on open ground the grid path bows out, and one tree can hide a long stretch of it but not the far end
+                if (!isNautical && IsLocalPlayerPathfind && blockedInARow >= BLOCKED_NODES_BEFORE_STRIDE && i % BLOCKED_STRIDE != 0 && i != path.Count - 1)
                 {
                     continue;
                 }
-                else if (hasPavedTiles &&  //We're on paved path. Ensure we prioritize staying on it
-                    RayCast(lastAddedTile, curTile, areAllTilesPaved)) //Check if all tiles are paved (otherwise we're either transitioning onto unpaved tiles or there are unpaved tiles as a result of path optimization)
+
+                if (!checkSegmentCircleCast(lastAddedTile, curTile, isNautical)) //Obstacle or unnecessary water transition in the way
                 {
-                    lastValidIndex = i;
+                    blockedInARow++;
+                    continue;
                 }
-                else
+                blockedInARow = 0;
+
+                //A shortcut must not be slower than the route A* found (e.g. leaving a road, crossing water, dropping off a ledge).
+                //Stop looking further ahead once one is: on a curving road every later shortcut would be checked and rejected too
+                if (pathTimes != null &&
+                    SegmentTravelTime(lastAddedTile, curTile) > pathTimes[i] - pathTimes[lastAddedIndex] + SHORTCUT_TIME_TOLERANCE)
+                {
+                    break;
+                }
+
+                if (pathOffRoad != null)
+                {
+                    shortcuts.Add(i);
+                    continue;
+                }
+                lastValidIndex = i;
+            }
+
+            //On roads: take the furthest shortcut that does not clip the grass where the route stays on the road, even if that would
+            //be a little faster. From the far end, so a straight road needs one check, not one per tile
+            for (int s = shortcuts.Count - 1; s >= 0; s--)
+            {
+                int i = shortcuts[s];
+                if (!leavesRoad(lastAddedTile, path[i], pathOffRoad[i] - pathOffRoad[lastAddedIndex]))
                 {
                     lastValidIndex = i;
-                    if (PavedTileState.GetComponentAtLocation(curTile.ParentSmallTile) != null)  //Transitioning onto a paved tile. Ensure node is added
-                    {
-                        hasPavedTiles = true;
-                    }
+                    break;
                 }
             }
 
             lastTile = lastAddedTile = path[lastValidIndex];
-            addPathNode(lastTile);
+            addPathNode(lastTile, lastValidIndex);
             lastAddedIndex = lastValidIndex;
             if (lastValidIndex < path.Count - 1) //Make sure we don't miss any water transitions
             {
@@ -1015,7 +1179,16 @@ public static partial class WorldPathFinder
         }
 
         processNextTile(lastTile, target, isNautical);
-        if (checkSegmentCircleCast(r[^2], target, isNautical))
+        bool finalShortcutIsFastEnough = pathTimes == null || r.Count < 2 ||
+            SegmentTravelTime(r[^2], target) <=
+                pathTimes[^1] - pathTimes[addedIndices[^2]] + SegmentTravelTime(path[^1], target) + SHORTCUT_TIME_TOLERANCE;
+        if (finalShortcutIsFastEnough && pathOffRoad != null && r.Count >= 2)
+        {
+            float routeOffRoad = pathOffRoad[^1] - pathOffRoad[addedIndices[^2]] +
+                OffRoadLength(path[^1].ToCenterPositionVector2(), target.ToCenterPositionVector2(), target.Dimension);
+            finalShortcutIsFastEnough = !leavesRoad(r[^2], target, routeOffRoad);
+        }
+        if (finalShortcutIsFastEnough && checkSegmentCircleCast(r[^2], target, isNautical))
         {
             r[^1] = target;
         }
@@ -1179,7 +1352,7 @@ public static partial class WorldPathFinder
         const float MAX_CUT_DISTANCE = 20f; //Cuts that are too long wouldn't make path look much better, but will take a lot of iterations to process
         const float MIN_SEGMENT_DISTANCE = 0.1f; //Discard nodes that create short segments
         const float MIN_SEGMENT_DISTANCE_SQR = MIN_SEGMENT_DISTANCE * MIN_SEGMENT_DISTANCE;
-        const float STEPS_PER_SEGMENT = 5; //How many points along the segment to check
+        const int STEPS_PER_SEGMENT = 5; //How many points along the segment to check
 
         float playerRadiusSqr = playerRadius * playerRadius;
         uint dimension = path[0].Position.Dimension;
@@ -1241,6 +1414,10 @@ public static partial class WorldPathFinder
         }
         #endregion
 
+        var legTime1 = new float[STEPS_PER_SEGMENT + 1];
+        var legTime2 = new float[STEPS_PER_SEGMENT + 1];
+        var legOffRoad1 = new float[STEPS_PER_SEGMENT + 1];
+        var legOffRoad2 = new float[STEPS_PER_SEGMENT + 1];
         List<PathfindingResult.PathNode> r = new List<PathfindingResult.PathNode>(path.Count * 2);
         r.Add(path[0]);
         Vector2 lastAdded = path[0].Position.ToCenterPositionVector2();
@@ -1298,6 +1475,25 @@ public static partial class WorldPathFinder
                 int bestj2 = 0;
                 float bestScore = -1f;
 
+                //Costs of the two legs a cut replaces, by how much of them it cuts off (the same for every j1 / j2 pairing)
+                bool checkTime = !isNautical;
+                bool checkRoad = !isNautical && RouteUsesRoad;
+                for (int j = 1; j <= STEPS_PER_SEGMENT; j++)
+                {
+                    var leg1 = v2 + d1 * (j * maxDistance1 / STEPS_PER_SEGMENT);
+                    var leg2 = v2 + d2 * (j * maxDistance2 / STEPS_PER_SEGMENT);
+                    if (checkTime)
+                    {
+                        legTime1[j] = SegmentTravelTime(leg1, v2, dimension);
+                        legTime2[j] = SegmentTravelTime(v2, leg2, dimension);
+                    }
+                    if (checkRoad)
+                    {
+                        legOffRoad1[j] = OffRoadLength(leg1, v2, dimension);
+                        legOffRoad2[j] = OffRoadLength(v2, leg2, dimension);
+                    }
+                }
+
                 //Find best cut possible by picking a few points on each segment and evaluating resulting cuts
                 for (int j1 = 1; j1 <= STEPS_PER_SEGMENT; j1++)
                 {
@@ -1319,6 +1515,20 @@ public static partial class WorldPathFinder
                             if (distance < MIN_CUT_DISTANCE)
                             {
                                 continue;
+                            }
+
+                            //Don't cut a corner if the cut is slower than going round it (e.g. cutting a road corner across rough ground)
+                            if (checkTime && SegmentTravelTime(ip1, ip2, dimension) > legTime1[j1] + legTime2[j2] + SHORTCUT_TIME_TOLERANCE)
+                            {
+                                continue;
+                            }
+                            if (checkRoad)
+                            {
+                                float offRoadLimit = legOffRoad1[j1] + legOffRoad2[j2] + OFF_ROAD_TOLERANCE;
+                                if (OffRoadLength(ip1, ip2, dimension, offRoadLimit) > offRoadLimit)
+                                {
+                                    continue;
+                                }
                             }
 
                             var av1 = ip2 - ip1;
@@ -2176,7 +2386,157 @@ public static partial class WorldPathFinder
     //}
 
 
+    #region Diagonal steps (local player)
+    //On a 6-neighbor hex grid an off-axis road is a staircase up to 2/sqrt(3) longer than the road really walks, which eats most of
+    //the paving bonus: the search hopped onto grass and the smoothing then accepted grass chords across bends.
+    //So the local player's search also gets straight "diagonal" steps u -> v across the shared edge of two common neighbors m1, m2.
+    private static List<PathFinder<FloatHexTile>.Edge> FineEdgePool = new List<PathFinder<FloatHexTile>.Edge>(1000); //Neighbor edges of every tile seen this search
+    private static Dictionary<FloatHexTile, (int start, int count)> FineEdgeIndex = new Dictionary<FloatHexTile, (int, int)>(1000); //Tile -> its range in FineEdgePool
+    private static Dictionary<(FloatHexTile, FloatHexTile), float> DiagonalEdgeCost = new Dictionary<(FloatHexTile, FloatHexTile), float>(1000); //Cost of every diagonal yielded this search
+    private static int FineDiagonalCount;
+    //Scratch for one tile's diagonal candidates. Safe as a static: filled and drained before the first diagonal is yielded
+    private static readonly List<(FloatHexTile v, float inv1, float inv2, int middles, bool offRoadMiddle)> DiagonalScratch = new List<(FloatHexTile, float, float, int, bool)>(36);
+    private static readonly List<FloatHexTile> GeometricNeighborScratch = new List<FloatHexTile>(6);
+    private static readonly List<PathFinder<FloatHexTile>.Edge> DiagonalOut = new List<PathFinder<FloatHexTile>.Edge>(6);
+
     private static IEnumerable<PathFinder<FloatHexTile>.Edge> EdgesForSmallTile(FloatHexTile tile, DimensionDescriptionState dimensionDesc, PathfindingDesc settings, bool checkLightCache)
+    {
+        if (!IsLocalPlayerPathfind) //Pets and auto-following mounts: unchanged
+        {
+            return NeighborEdgesForSmallTile(tile, dimensionDesc, settings, checkLightCache);
+        }
+        return EdgesWithDiagonals(tile, dimensionDesc, settings, checkLightCache);
+    }
+
+    //A tile's legal neighbor edges, computed once per search
+    private static (int start, int count) CachedNeighborEdges(FloatHexTile tile, DimensionDescriptionState dimensionDesc, PathfindingDesc settings, bool checkLightCache)
+    {
+        if (FineEdgeIndex.TryGetValue(tile, out var range))
+        {
+            return range;
+        }
+        int start = FineEdgePool.Count;
+        foreach (var edge in NeighborEdgesForSmallTile(tile, dimensionDesc, settings, checkLightCache))
+        {
+            FineEdgePool.Add(edge);
+        }
+        range = (start, FineEdgePool.Count - start);
+        FineEdgeIndex[tile] = range;
+        return range;
+    }
+
+    private static IEnumerable<PathFinder<FloatHexTile>.Edge> EdgesWithDiagonals(FloatHexTile tile, DimensionDescriptionState dimensionDesc, PathfindingDesc settings, bool checkLightCache)
+    {
+        var (start, count) = CachedNeighborEdges(tile, dimensionDesc, settings, checkLightCache);
+        for (int i = start; i < start + count; i++)
+        {
+            yield return FineEdgePool[i];
+        }
+
+        ComputeDiagonals(tile, start, count, dimensionDesc, settings, checkLightCache);
+        for (int i = 0; i < DiagonalOut.Count; i++)
+        {
+            yield return DiagonalOut[i];
+        }
+    }
+
+    //Fills DiagonalOut with u's diagonal edges. Pool indices, not references: the pool can grow while middles are expanded
+    private static void ComputeDiagonals(FloatHexTile tile, int start, int count, DimensionDescriptionState dimensionDesc, PathfindingDesc settings, bool checkLightCache)
+    {
+        DiagonalOut.Clear();
+        var (uSmall, uLarge) = tile.ParentSmallAndLargeTiles();
+        if (HasHitboxFootprint(uSmall)) //Escaping a building or resource: single steps only
+        {
+            return;
+        }
+
+        DiagonalScratch.Clear();
+        for (int i = start; i < start + count; i++)
+        {
+            var m = FineEdgePool[i].Value;
+            var mLarge = m.ParentLargeTile;
+            if (mLarge != uLarge && RequiresTransition(uLarge, mLarge)) //Plain walking only: climbs, drops and swims stay single steps
+            {
+                continue;
+            }
+            float invM = 1f / SpeedOnTile(m);
+            bool mOffRoad = !HasRoadBonus(m.ParentSmallTile);
+            var (mStart, mCount) = CachedNeighborEdges(m, dimensionDesc, settings, checkLightCache);
+            for (int k = mStart; k < mStart + mCount; k++)
+            {
+                var v = FineEdgePool[k].Value;
+                //Same small tile: an off-center start or a corner sub-tile reaching its own small tile's canonical node
+                if (v.Equals(tile) || v.ParentSmallTile == uSmall)
+                {
+                    continue;
+                }
+                var vLarge = v.ParentLargeTile;
+                if (vLarge != mLarge && RequiresTransition(mLarge, vLarge))
+                {
+                    continue;
+                }
+                int j = 0;
+                while (j < DiagonalScratch.Count && !DiagonalScratch[j].v.Equals(v))
+                {
+                    j++;
+                }
+                if (j == DiagonalScratch.Count)
+                {
+                    DiagonalScratch.Add((v, invM, float.MaxValue, 1, mOffRoad));
+                }
+                else
+                {
+                    //Keep the two smallest inverse speeds (on a true diagonal there are exactly two middles)
+                    var c = DiagonalScratch[j];
+                    if (invM < c.inv1) { c.inv2 = c.inv1; c.inv1 = invM; }
+                    else if (invM < c.inv2) { c.inv2 = invM; }
+                    c.middles++;
+                    c.offRoadMiddle |= mOffRoad;
+                    DiagonalScratch[j] = c;
+                }
+            }
+        }
+
+        if (DiagonalScratch.Count == 0)
+        {
+            return;
+        }
+
+        //Geometric neighbors, legal or not: a blocked direct step must not come back as a "diagonal"
+        GeometricNeighborScratch.Clear();
+        foreach (var n in NeighborsForTile(tile, uSmall))
+        {
+            GeometricNeighborScratch.Add(n);
+        }
+
+        var uPos = tile.ToCenterPositionVector2();
+        float invU = 1f / SpeedOnTile(tile);
+        bool uOnRoad = HasRoadBonus(uSmall);
+        foreach (var c in DiagonalScratch)
+        {
+            if (c.middles < 2 || GeometricNeighborScratch.Contains(c.v))
+            {
+                continue;
+            }
+            //A diagonal runs along the border of its two middles. From road to road with grass on one side it would clip the notch
+            //between two paved large tiles (paving a large tile leaves its corners bare): go through the road tiles instead.
+            //Allowed on one-tile-wide paths: without it those count as a staircase, 15% too long, and lose against the grass
+            if (c.offRoadMiddle && uOnRoad && HasRoadBonus(c.v.ParentSmallTile) &&
+                !(IsOneTilePath(uSmall) && IsOneTilePath(c.v.ParentSmallTile)))
+            {
+                continue;
+            }
+            //Length 3 * OuterRadius: one OuterRadius in u, one along the m1/m2 shared edge, one in v
+            float distance = (c.v.ToCenterPositionVector2() - uPos).magnitude;
+            float cost = distance * (2f * invU + c.inv1 + c.inv2 + 2f / SpeedOnTile(c.v)) / 6f;
+            DiagonalEdgeCost[(tile, c.v)] = cost;
+            FineDiagonalCount++;
+            DiagonalOut.Add(new PathFinder<FloatHexTile>.Edge { Distance = cost, Value = c.v });
+        }
+    }
+    #endregion
+
+    private static IEnumerable<PathFinder<FloatHexTile>.Edge> NeighborEdgesForSmallTile(FloatHexTile tile, DimensionDescriptionState dimensionDesc, PathfindingDesc settings, bool checkLightCache)
     {
         var smallTile = tile.ParentSmallTile;
         var largeTile = tile.ParentLargeTile;
@@ -2246,17 +2606,9 @@ public static partial class WorldPathFinder
             }
 
             PathFinder<FloatHexTile>.Edge x = default;
-            x.Distance = TravelDistanceNeighborTile(tile, neighbor, neighborSmallTile, neighborTerrainChunk.GetWaterBodyType(neighborIndex), WaterDepth(neighborElevation, neighborWaterLevel));
+            x.Distance = EdgeTime(tile, neighbor); //Travel time in seconds, including climb / drop / swim transitions
             x.Value = neighbor;
-            //!!! If you change distance here you may also need to make a similar change to how HScore is calculated !!!
-            if (largeTile != neighborLargeTile)
-            {
-                bool neighborShouldSwim = ShouldSwim(neighborElevation, neighborWaterLevel);
-                if (ShouldSwim(cellElevation, cellWaterLevel) != neighborShouldSwim)
-                {
-                    x.Distance += WALK_SWIM_TRANSITION_PUNISHMENT;
-                }
-            }
+            //!!! If you change cost here you may also need to change HScoreTravelTime and RunCoarsePass !!!
 
             #region Debug
             //Leaving this here as it's useful for debugging
@@ -2580,6 +2932,728 @@ public static partial class WorldPathFinder
 
         return distance;
     }
+
+    #region Travel-time cost model (land)
+    //Land pathfinding costs are travel time in seconds, using the speeds the server validates moves against (player_move.rs):
+    //surface speed from the speed list, x the paving tile's MovementMultiplier stat, plus the extra time climb / drop / swim
+    //transitions take. A coarse reverse Dijkstra over large tiles (RunCoarsePass) gives the fine A* a terrain-aware heuristic.
+
+    private static bool IsLocalPlayerPathfind;
+    private static float CachedGroundSpeed = DEFAULT_SPEED;
+    private static readonly Dictionary<int, float> PavingSpeedMultipliers = new Dictionary<int, float>(); //Static data, filled lazily
+    private static Dictionary<LargeHexTile, (float speed, bool isDry)> SurfaceSpeedCache = new Dictionary<LargeHexTile, (float, bool)>(1000);
+    private static Dictionary<LargeHexTile, float> OptSpeedCache = new Dictionary<LargeHexTile, float>(1000);
+    private static Dictionary<(LargeHexTile, LargeHexTile), (float extra, bool requiresTransition)> TransitionTimeCache = new Dictionary<(LargeHexTile, LargeHexTile), (float, bool)>(1000);
+
+    private static float PavingSpeedMultiplier(int tileTypeId)
+    {
+        if (PavingSpeedMultipliers.TryGetValue(tileTypeId, out var multiplier))
+        {
+            return multiplier;
+        }
+        if (!PavingTileDesc.TryGet(tileTypeId, out var desc))
+        {
+            return 1f; //Not cached: static data may not be loaded yet
+        }
+
+        multiplier = 1f;
+        //All live pavings use a percentage stat, which the server applies as speed * (1 + value), unclamped
+        if (desc.TryGetStatModifier(CharacterStatType.MovementMultiplier, out var stat))
+        {
+            multiplier = stat.ApplyToValue(1f);
+        }
+        PavingSpeedMultipliers[tileTypeId] = multiplier;
+        return multiplier;
+    }
+
+    //Not cached: the lookup is one probe of PavedTileState's in-memory location dictionary, and caching misses grew
+    //by 13 entries per coarse tile
+    private static float PavingMultiplierAt(SmallHexTile tile)
+    {
+        var pavement = PavedTileState.GetComponentAtLocation(tile);
+        return pavement != null ? PavingSpeedMultiplier(pavement.TileTypeId) : 1f;
+    }
+
+    private static float? MaxPavingMultiplierCached; //Static data
+    //Largest speed multiplier any paving type gives. Null if static data is not loaded yet
+    private static float? MaxPavingMultiplier()
+    {
+        if (MaxPavingMultiplierCached.HasValue)
+        {
+            return MaxPavingMultiplierCached;
+        }
+        float best = 1f;
+        int count = 0;
+        foreach (var desc in PavingTileDesc.Enumerator)
+        {
+            count++;
+            if (desc.TryGetStatModifier(CharacterStatType.MovementMultiplier, out var stat))
+            {
+                best = Mathf.Max(best, stat.ApplyToValue(1f));
+            }
+        }
+        if (count == 0)
+        {
+            return null;
+        }
+        MaxPavingMultiplierCached = best;
+        return best;
+    }
+
+    //Speed of a large tile's surface (no paving), and whether it is dry enough for paving to count
+    private static (float speed, bool isDry) SurfaceInfo(LargeHexTile tile)
+    {
+        if (!SurfaceSpeedCache.TryGetValue(tile, out var info))
+        {
+            var depth = TerrainChunks.GetWaterDepthInt(tile);
+            var speed = Mathf.Max(0.01f, MovementSpeed.GetSpeedForSurfaceType(CurrentSpeedSettings, TerrainChunks.GetSurfaceType(tile), depth));
+            info = (speed, depth <= 0);
+            SurfaceSpeedCache[tile] = info;
+        }
+        return info;
+    }
+
+    //Tile speeds for the current search: a fine pass asks ~20-30 times per expanded node, mostly for the same few dozen tiles.
+    //Cleared in UpdateCachedValues.
+    private static Dictionary<FloatHexTile, float> SearchSpeedCache = new Dictionary<FloatHexTile, float>(1000);
+
+    private static float SpeedOnTile(FloatHexTile tile)
+    {
+        if (!SearchSpeedCache.TryGetValue(tile, out var speed))
+        {
+            speed = ComputeSpeedOnTile(tile);
+            SearchSpeedCache[tile] = speed;
+        }
+        return speed;
+    }
+
+    private static float ComputeSpeedOnTile(FloatHexTile tile)
+    {
+        var (smallTile, largeTile) = tile.ParentSmallAndLargeTiles();
+        var (speed, isDry) = SurfaceInfo(largeTile);
+        return isDry ? speed * RoadPlanMultiplier(smallTile) : speed;
+    }
+
+    #region Keep to the middle of roads
+    //Planning-only costs: they change which route is picked, never how fast anyone moves. Local player only.
+    //A tile is only penalized if a better, more central one is next to it. Narrow roads are all edge:
+    //penalizing those would just make them less attractive and push routes off the road.
+    private static Dictionary<SmallHexTile, float> RoadPlanCache = new Dictionary<SmallHexTile, float>(1000); //Paving multiplier, reduced on road edges
+    private static Dictionary<SmallHexTile, bool> RoadEdgeCache = new Dictionary<SmallHexTile, bool>(1000);
+    private static Dictionary<SmallHexTile, bool> RoadBonusCache = new Dictionary<SmallHexTile, bool>(1000);
+    private static bool RouteUsesRoad; //This search's land route touches a road, so smoothing has to check for leaving it
+
+    private static float RoadPlanMultiplier(SmallHexTile tile)
+    {
+        if (!IsLocalPlayerPathfind)
+        {
+            return PavingMultiplierAt(tile);
+        }
+        if (RoadPlanCache.TryGetValue(tile, out var multiplier))
+        {
+            return multiplier;
+        }
+
+        multiplier = PavingMultiplierAt(tile);
+        if (multiplier > 1f && IsRoadEdge(tile))
+        {
+            foreach (var direction in HexDirectionExtensions.Flat)
+            {
+                var neighbor = tile.Neighbor(direction);
+                if (HasRoadBonus(neighbor) && !IsRoadEdge(neighbor))
+                {
+                    multiplier = Mathf.Max(1f, multiplier * ROAD_EDGE_SPEED_FACTOR); //Never worse than leaving the road
+                    break;
+                }
+            }
+        }
+        RoadPlanCache[tile] = multiplier;
+        return multiplier;
+    }
+
+    private static bool HasRoadBonus(SmallHexTile tile)
+    {
+        if (!RoadBonusCache.TryGetValue(tile, out var hasBonus))
+        {
+            hasBonus = PavingMultiplierAt(tile) > 1f;
+            RoadBonusCache[tile] = hasBonus;
+        }
+        return hasBonus;
+    }
+
+    private static bool IsOneTilePath(SmallHexTile tile)
+    {
+        int paved = 0;
+        foreach (var direction in HexDirectionExtensions.Flat)
+        {
+            if (HasRoadBonus(tile.Neighbor(direction)))
+            {
+                paved++;
+            }
+        }
+        return paved <= 2;
+    }
+
+    //How much of a straight segment is off the road, averaged over the line itself and one ROAD_CLEARANCE to either side.
+    //Stops early once over the limit
+    private static float OffRoadLength(Vector2 a, Vector2 b, uint dimension, float limit = float.MaxValue)
+    {
+        var delta = b - a;
+        var length = delta.magnitude;
+        if (length < 0.0001f)
+        {
+            return 0f;
+        }
+        var side = new Vector2(-delta.y, delta.x) * (ROAD_CLEARANCE / length);
+        int steps = Mathf.Max(1, Mathf.CeilToInt(length / (HexMetrics.InnerRadius / 2f)));
+        float perSample = length / (steps * 3);
+        float offRoad = 0f;
+        for (int s = 0; s < steps; s++)
+        {
+            var p = a + delta * ((s + 0.5f) / steps);
+            for (int k = -1; k <= 1; k++)
+            {
+                if (!HasRoadBonus(SmallHexTile.FromPosition(p + side * k, dimension)))
+                {
+                    offRoad += perSample;
+                    if (offRoad > limit)
+                    {
+                        return offRoad;
+                    }
+                }
+            }
+        }
+        return offRoad;
+    }
+
+    //A paved tile with at least one neighbor that gives no speed bonus
+    private static bool IsRoadEdge(SmallHexTile tile)
+    {
+        if (RoadEdgeCache.TryGetValue(tile, out var isEdge))
+        {
+            return isEdge;
+        }
+        foreach (var direction in HexDirectionExtensions.Flat)
+        {
+            if (!HasRoadBonus(tile.Neighbor(direction)))
+            {
+                isEdge = true;
+                break;
+            }
+        }
+        RoadEdgeCache[tile] = isEdge;
+        return isEdge;
+    }
+    #endregion
+
+    //Extra seconds a climb / drop / swim transition between two large tiles costs over walking the ground its animation covers
+    private static float TransitionExtraTime(LargeHexTile from, LargeHexTile to) => TransitionInfo(from, to).extra;
+
+    //Whether moving between two large tiles plays a transition animation at all (extra time can be 0 even when it does)
+    private static bool RequiresTransition(LargeHexTile from, LargeHexTile to) => TransitionInfo(from, to).requiresTransition;
+
+    private static (float extra, bool requiresTransition) TransitionInfo(LargeHexTile from, LargeHexTile to)
+    {
+        if (TransitionTimeCache.TryGetValue((from, to), out var info))
+        {
+            return info;
+        }
+
+        float extra = 0f;
+        bool requiresTransition = false;
+        if (CurrentSettings != null && DoTilesRequireTransition(from, to, CurrentSettings, out var startOffset, out var endOffset, out var moveType))
+        {
+            requiresTransition = true;
+            var duration = TransitionDuration(moveType); //0 for Walk / None / FinishMove
+            if (duration > 0f)
+            {
+                extra = Mathf.Max(0f, duration + TRANSITION_RESTART_PENALTY - startOffset / SurfaceInfo(from).speed - endOffset / SurfaceInfo(to).speed);
+            }
+        }
+        info = (extra, requiresTransition);
+        TransitionTimeCache[(from, to)] = info;
+        return info;
+    }
+
+    //Fine A* edge cost, also used to re-sum path times. If you change this, check HScoreTravelTime and RunCoarsePass too
+    private static float EdgeTime(FloatHexTile from, FloatHexTile to)
+    {
+        var distance = (from.ToCenterPositionVector2() - to.ToCenterPositionVector2()).magnitude;
+        var time = distance * 0.5f * (1f / SpeedOnTile(from) + 1f / SpeedOnTile(to));
+        var fromLarge = from.ParentLargeTile;
+        var toLarge = to.ParentLargeTile;
+        if (fromLarge != toLarge)
+        {
+            time += TransitionExtraTime(fromLarge, toLarge);
+        }
+        return time;
+    }
+
+    //Cost of one grid step of a found path: the diagonal's own cost if the search took a diagonal edge, else EdgeTime
+    private static float StepTime(FloatHexTile from, FloatHexTile to) =>
+        DiagonalEdgeCost.TryGetValue((from, to), out var cost) ? cost : EdgeTime(from, to);
+
+    private static float SegmentTravelTime(FloatHexTile a, FloatHexTile b) => SegmentTravelTime(a.ToCenterPositionVector2(), b.ToCenterPositionVector2(), a.Dimension);
+
+    //Time to walk a straight segment: speed sampled every InnerRadius, plus transitions at each large-tile crossing
+    private static float SegmentTravelTime(Vector2 a, Vector2 b, uint dimension)
+    {
+        var length = (b - a).magnitude;
+        if (length < 0.0001f)
+        {
+            return 0f;
+        }
+
+        int steps = Mathf.Max(1, Mathf.CeilToInt(length / HexMetrics.InnerRadius));
+        float stepLength = length / steps;
+        float time = 0f;
+        for (int s = 0; s < steps; s++)
+        {
+            var p = Vector2.Lerp(a, b, (s + 0.5f) / steps);
+            time += stepLength / ComputeSpeedOnTile(FloatHexTile.FromPosition(p, dimension)); //Arbitrary sample positions: never cached
+        }
+        HexTerrain.RaycastOnLargeGrid(a, b, dimension, (from, to, p1, p2) =>
+        {
+            time += TransitionExtraTime(from, to);
+            return true;
+        });
+        return time;
+    }
+
+    //Fine A* heuristic (land)
+    private static float HScoreTravelTime(FloatHexTile tile, FloatHexTile targetTile)
+    {
+        //Hex metric at ground speed: exact for straight grid moves on open ground, so the search stays a narrow beam there
+        float fallback = tile.DistanceTo(targetTile) * 2f * HexMetrics.InnerRadius / CachedGroundSpeed;
+        if (!CoarseActive || !CoarseStartReached)
+        {
+            return fallback;
+        }
+
+        var largeTile = tile.ParentLargeTile;
+        //Coarse times run center to center; both this node and the target can be anywhere in their large tiles
+        float slack = HexMetrics.TerrainOuterRadius / OptSpeed(largeTile) + HexMetrics.TerrainOuterRadius / CoarseMinSeedOptSpeed;
+        if (CoarseClosed.TryGetValue(largeTile, out var coarseG))
+        {
+            return Mathf.Max(0f, coarseG - slack);
+        }
+        if (CoarseFrontierF.HasValue)
+        {
+            //A* with a consistent heuristic closes tiles in F order, so an unclosed tile n has g*(n) >= frontier F - h(n).
+            //h is 0 inside the goal disk, so near the start this bound is flat and never below the start's own time
+            return Mathf.Max(fallback, CoarseFrontierF.Value - CoarseH(largeTile) - slack);
+        }
+        return fallback;
+    }
+    #endregion
+
+    #region Coarse pass (heuristic for land pathfinding)
+    private static bool CoarseActive;
+    private static bool CoarseStartReached;
+    private static float? CoarseFrontierF;
+    private static float CoarseVMax = DEFAULT_SPEED; //Upper bound on any coarse edge's speed, so CoarseH never overestimates
+    private static Vector2 CoarseStartPosition;
+    private static float CoarseMinSeedOptSpeed = DEFAULT_SPEED;
+    private static readonly Dictionary<LargeHexTile, float> CoarseClosed = new Dictionary<LargeHexTile, float>(COARSE_MAX_NODES);
+    private static readonly Dictionary<LargeHexTile, float> CoarseBestG = new Dictionary<LargeHexTile, float>(COARSE_MAX_NODES);
+    private static readonly List<(float F, float G, LargeHexTile Tile)> CoarseHeap = new List<(float, float, LargeHexTile)>(COARSE_MAX_NODES);
+    private static readonly HashSet<LargeHexTile> CoarseSeeds = new HashSet<LargeHexTile>();
+    private static List<(int dx, int dz)> LargeTileSmallOffsets; //The 13 small tiles of a large tile (7 inner + 6 corners), relative to its center tile
+    private static bool LargeTileSmallOffsetsValid;
+
+    //Fastest a large tile can be crossed: its surface speed, x the best paving on any of its small tiles if it is dry.
+    //Optimistic on purpose (paving is per small tile), so coarse times stay a lower bound
+    private static float OptSpeed(LargeHexTile tile)
+    {
+        if (OptSpeedCache.TryGetValue(tile, out var speed))
+        {
+            return speed;
+        }
+
+        var (surfaceSpeed, isDry) = SurfaceInfo(tile);
+        speed = surfaceSpeed;
+        if (isDry)
+        {
+            float best = 1f;
+            if (EnsureLargeTileSmallOffsets(tile))
+            {
+                var center = tile.CenterTile.Coordinates;
+                for (int i = 0; i < LargeTileSmallOffsets.Count; i++)
+                {
+                    var (dx, dz) = LargeTileSmallOffsets[i];
+                    best = Mathf.Max(best, PavingMultiplierAt(new SmallHexTile(center.X + dx, center.Z + dz, tile.Dimension)));
+                }
+            }
+            else
+            {
+                foreach (var smallTile in FloatingPlatformDesc.TilesOnCell(tile))
+                {
+                    best = Mathf.Max(best, PavingMultiplierAt(smallTile));
+                }
+            }
+            speed *= best;
+        }
+        OptSpeedCache[tile] = speed;
+        return speed;
+    }
+
+    //Builds the small-tile offset table once and checks it against a neighboring tile before trusting it.
+    //Returns false if membership is not translation-invariant, in which case callers use FloatingPlatformDesc.TilesOnCell
+    private static bool EnsureLargeTileSmallOffsets(LargeHexTile tile)
+    {
+        if (LargeTileSmallOffsets == null)
+        {
+            var center = tile.CenterTile.Coordinates;
+            LargeTileSmallOffsets = FloatingPlatformDesc.TilesOnCell(tile).Select(t => (t.Coordinates.X - center.X, t.Coordinates.Z - center.Z)).ToList();
+            var other = tile.Neighbor(HexDirectionExtensions.Flat[0]);
+            var otherCenter = other.CenterTile.Coordinates;
+            var expected = new HashSet<long>(FloatingPlatformDesc.TilesOnCell(other).Select(t => t.GetLongHashCode()));
+            LargeTileSmallOffsetsValid = expected.Count == LargeTileSmallOffsets.Count &&
+                LargeTileSmallOffsets.All(o => expected.Contains(new SmallHexTile(otherCenter.X + o.dx, otherCenter.Z + o.dz, other.Dimension).GetLongHashCode()));
+        }
+        return LargeTileSmallOffsetsValid;
+    }
+
+    //Covers every small tile the fine search can reach in this large tile: in range if its center or any corner is
+    private static bool IsCoarseTileInRegion(LargeHexTile tile, DimensionDescriptionState dimensionDesc)
+    {
+        if (TerrainChunks.GetTerrainChunk(tile) == null || !Dimensions.IsInBounds(dimensionDesc, tile))
+        {
+            return false;
+        }
+        var center = tile.ToCenterPosition2();
+        if (IsTileInRange(center))
+        {
+            return true;
+        }
+        for (int i = 0; i < 6; i++) //LargeHexTileCorners2D[6] repeats [0]
+        {
+            if (IsTileInRange(center + HexMetrics.LargeHexTileCorners2D[i]))
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    //Reverse Dijkstra over large tiles, from the target(s) toward the start, in travel time. Runs once per pathfind, before the fine A*
+    private static void RunCoarsePass(FloatHexTile startTile, FloatHexTile targetTile, HashSet<SmallHexTile> allTargetTiles, PathfindingDesc settings, DimensionDescriptionState dimensionDesc)
+    {
+        CoarseActive = false;
+        CoarseStartReached = false;
+        CoarseFrontierF = null;
+        CoarseClosed.Clear();
+        CoarseBestG.Clear();
+        CoarseHeap.Clear();
+        CoarseSeeds.Clear();
+
+        //Only the local player's own pathfinds (on foot or on their deployable). Pets and auto-following mounts pathfind every 0.5 s
+        if (!IsLocalPlayerPathfind)
+        {
+            return;
+        }
+        var coarseTimer = System.Diagnostics.Stopwatch.StartNew();
+
+        var startCell = startTile.ParentLargeTile;
+        if (allTargetTiles != null && allTargetTiles.Count > 0)
+        {
+            foreach (var target in allTargetTiles)
+            {
+                CoarseSeeds.Add(target.ParentLargeTile);
+            }
+        }
+        else
+        {
+            CoarseSeeds.Add(targetTile.ParentLargeTile);
+        }
+
+        int minDistance = int.MaxValue;
+        float minSeedSpeed = float.MaxValue;
+        foreach (var seed in CoarseSeeds)
+        {
+            minDistance = Math.Min(minDistance, seed.DistanceTo(startCell));
+            minSeedSpeed = Mathf.Min(minSeedSpeed, OptSpeed(seed));
+        }
+        if (minDistance <= COARSE_MIN_DISTANCE)
+        {
+            return; //Short path: the fallback heuristic is good enough
+        }
+
+        CoarseActive = true;
+        CoarseMinSeedOptSpeed = minSeedSpeed;
+        //A* toward the start: the heuristic needs the fastest speed any coarse edge can have (surface x best paving)
+        float maxSurfaceSpeed = CachedGroundSpeed;
+        foreach (var movementSpeed in CurrentSpeedSettings)
+        {
+            maxSurfaceSpeed = Mathf.Max(maxSurfaceSpeed, movementSpeed.Speed);
+        }
+        CoarseVMax = maxSurfaceSpeed * (MaxPavingMultiplier() ?? 2f); //Too high only weakens the heuristic
+        CoarseStartPosition = startCell.ToCenterPosition2();
+        //The client only holds terrain near the player. A target outside it can't seed the search; instead seed the
+        //edge of the loaded terrain with the straight-line ground-speed time from there to the target
+        CoarseUnknownSeeds.Clear();
+        foreach (var seed in CoarseSeeds)
+        {
+            if (!TerrainChunks.ElevationAndWaterLevelInt(seed, out _, out _))
+            {
+                CoarseUnknownSeeds.Add(seed);
+                continue;
+            }
+            CoarseBestG[seed] = 0f;
+            CoarseHeapPush(CoarseH(seed), 0f, seed);
+        }
+        int edgeSeeds = CoarseUnknownSeeds.Count > 0 ? AddEdgeSeeds(startCell, settings, dimensionDesc) : 0;
+        if (edgeSeeds > 0)
+        {
+            //Slack term in HScoreTravelTime: the search's sources are now the edge tiles too
+            foreach (var seed in CoarseBestG.Keys)
+            {
+                minSeedSpeed = Mathf.Min(minSeedSpeed, OptSpeed(seed));
+            }
+            CoarseMinSeedOptSpeed = minSeedSpeed;
+        }
+
+        const float coarseStep = 2f * HexMetrics.TerrainInnerRadius; //Center to center distance of neighboring large tiles
+        while (CoarseHeap.Count > 0 && CoarseClosed.Count < COARSE_MAX_NODES)
+        {
+            var (_, g, tile) = CoarseHeapPop();
+            if (CoarseClosed.ContainsKey(tile) || g > CoarseBestG[tile])
+            {
+                continue; //Stale heap entry
+            }
+            CoarseClosed[tile] = g;
+
+            if (!TerrainChunks.ElevationAndWaterLevelInt(tile, out int tileElevation, out int tileWaterLevel))
+            {
+                continue;
+            }
+            int tilePlayerElevation = TerrainChunks.PlayerSurfaceElevationInt(tileElevation, tileWaterLevel);
+            bool tileIsSubmerged = tileWaterLevel > tileElevation;
+            bool tileShouldSwim = ShouldSwim(tileElevation, tileWaterLevel);
+
+            foreach (var direction in HexDirectionExtensions.Flat)
+            {
+                var neighbor = tile.Neighbor(direction);
+                if (CoarseClosed.ContainsKey(neighbor) || !IsCoarseTileInRegion(neighbor, dimensionDesc) ||
+                    !TerrainChunks.ElevationAndWaterLevelInt(neighbor, out int neighborElevation, out int neighborWaterLevel))
+                {
+                    continue;
+                }
+                if (neighbor != startCell && !CanWalkInWater(WaterDepth(neighborElevation, neighborWaterLevel), settings))
+                {
+                    continue;
+                }
+
+                //The search runs backwards, so the player would move neighbor -> tile. Same argument order as EdgesForSmallTile (current, next)
+                int neighborPlayerElevation = TerrainChunks.PlayerSurfaceElevationInt(neighborElevation, neighborWaterLevel);
+                bool neighborIsSubmerged = neighborWaterLevel > neighborElevation;
+                if (IsImpassableCliff(neighborPlayerElevation, tilePlayerElevation, neighborIsSubmerged, tileIsSubmerged, neighborWaterLevel, tileWaterLevel, settings))
+                {
+                    continue;
+                }
+
+                float cost = coarseStep * 0.5f * (1f / OptSpeed(neighbor) + 1f / OptSpeed(tile));
+                if (neighborElevation != tileElevation || ShouldSwim(neighborElevation, neighborWaterLevel) != tileShouldSwim)
+                {
+                    cost += TransitionExtraTime(neighbor, tile);
+                }
+
+                var newG = g + cost;
+                if (!CoarseBestG.TryGetValue(neighbor, out var oldG) || newG < oldG)
+                {
+                    CoarseBestG[neighbor] = newG;
+                    CoarseHeapPush(newG + CoarseH(neighbor), newG, neighbor);
+                }
+            }
+
+            if (tile == startCell)
+            {
+                CoarseStartReached = true;
+                break;
+            }
+        }
+
+        //Smallest time still waiting in the open set: a lower bound for every tile the pass did not close
+        while (CoarseHeap.Count > 0)
+        {
+            var top = CoarseHeap[0];
+            if (CoarseClosed.ContainsKey(top.Tile) || top.G > CoarseBestG[top.Tile])
+            {
+                CoarseHeapPop();
+                continue;
+            }
+            CoarseFrontierF = top.F;
+            break;
+        }
+
+        coarseTimer.Stop();
+        Log.Verbose($"Coarse pass: {CoarseClosed.Count} large tiles closed, start reached {CoarseStartReached}, {coarseTimer.Elapsed.TotalMilliseconds:0.0} ms, distance {minDistance} large tiles, edge seeds {edgeSeeds}");
+    }
+
+    private static readonly List<LargeHexTile> CoarseUnknownSeeds = new List<LargeHexTile>();
+    private static readonly HashSet<(int, int)> CoarseLoadedChunks = new HashSet<(int, int)>();
+
+    //A chunk the player could walk into that the client has not loaded (outside the subscription window, inside the world)
+    private static bool IsMissingInBoundsChunk(int chunkX, int chunkZ)
+    {
+        return !CoarseLoadedChunks.Contains((chunkX, chunkZ)) &&
+               chunkX >= CachedRegion.RegionMinChunkX && chunkX <= CachedRegion.RegionMaxChunkX &&
+               chunkZ >= CachedRegion.RegionMinChunkZ && chunkZ <= CachedRegion.RegionMaxChunkZ;
+    }
+
+    //Seeds every walkable loaded tile next to unloaded in-bounds terrain, at the straight-line ground-speed time to the
+    //nearest unknown target. Overworld only: other dimensions are a single chunk with no unloaded neighbors.
+    //Returns the number of seeds pushed
+    private static int AddEdgeSeeds(LargeHexTile startCell, PathfindingDesc settings, DimensionDescriptionState dimensionDesc)
+    {
+        var dimension = startCell.Dimension;
+        if (dimension != Dimensions.OVERWORLD)
+        {
+            return 0;
+        }
+
+        CoarseLoadedChunks.Clear();
+        foreach (var chunk in SpacetimeService.conn.Db.TerrainChunkState.Iter())
+        {
+            if (chunk.Dimension == dimension)
+            {
+                CoarseLoadedChunks.Add((chunk.ChunkX, chunk.ChunkZ));
+            }
+        }
+
+        const float coarseStep = 2f * HexMetrics.TerrainInnerRadius;
+        int pushed = 0;
+        foreach (var chunk in SpacetimeService.conn.Db.TerrainChunkState.Iter())
+        {
+            if (chunk.Dimension != dimension)
+            {
+                continue;
+            }
+            bool hasMissingNeighbor = false;
+            for (int dx = -1; dx <= 1 && !hasMissingNeighbor; dx++)
+            {
+                for (int dz = -1; dz <= 1; dz++)
+                {
+                    if ((dx != 0 || dz != 0) && IsMissingInBoundsChunk(chunk.ChunkX + dx, chunk.ChunkZ + dz))
+                    {
+                        hasMissingNeighbor = true;
+                        break;
+                    }
+                }
+            }
+            if (!hasMissingNeighbor)
+            {
+                continue; //Interior chunk of the window
+            }
+
+            for (int lz = 0; lz < TerrainChunkState.Height; lz++)
+            {
+                for (int lx = 0; lx < TerrainChunkState.Width; lx++)
+                {
+                    if (lx != 0 && lx != TerrainChunkState.Width - 1 && lz != 0 && lz != TerrainChunkState.Height - 1)
+                    {
+                        continue; //Only border tiles can touch another chunk
+                    }
+                    var tile = LargeHexTile.FromOffsetCoordinates(chunk.ChunkX * TerrainChunkState.Width + lx, chunk.ChunkZ * TerrainChunkState.Height + lz, dimension);
+                    bool isEdge = false;
+                    foreach (var direction in HexDirectionExtensions.Flat)
+                    {
+                        var neighborChunk = tile.Neighbor(direction).ChunkCoordinates;
+                        if ((neighborChunk.X != chunk.ChunkX || neighborChunk.Z != chunk.ChunkZ) && IsMissingInBoundsChunk(neighborChunk.X, neighborChunk.Z))
+                        {
+                            isEdge = true;
+                            break;
+                        }
+                    }
+                    if (!isEdge || !IsCoarseTileInRegion(tile, dimensionDesc))
+                    {
+                        continue;
+                    }
+                    var index = chunk.GetIndex(tile);
+                    if (!CanWalkInWater(WaterDepth(chunk.GetElevation(index), chunk.GetWaterLevelInt(index)), settings))
+                    {
+                        continue;
+                    }
+
+                    float g0 = float.MaxValue;
+                    foreach (var unknown in CoarseUnknownSeeds)
+                    {
+                        g0 = Mathf.Min(g0, tile.DistanceTo(unknown) * coarseStep / CachedGroundSpeed);
+                    }
+                    if (CoarseBestG.TryGetValue(tile, out var existing) && existing <= g0)
+                    {
+                        continue;
+                    }
+                    CoarseBestG[tile] = g0;
+                    CoarseHeapPush(g0 + CoarseH(tile), g0, tile);
+                    pushed++;
+                }
+            }
+        }
+        return pushed;
+    }
+
+    //Time lower bound from a large tile to the goal disk around the start (A* heuristic of the reverse coarse search).
+    //Consistent: neighbors are exactly one coarse step apart and every coarse edge costs at least coarseStep / CoarseVMax
+    private static float CoarseH(LargeHexTile tile)
+    {
+        float distance = (tile.ToCenterPosition2() - CoarseStartPosition).magnitude - COARSE_GOAL_RADIUS_TILES * 2f * HexMetrics.TerrainInnerRadius;
+        return distance > 0f ? distance / CoarseVMax : 0f;
+    }
+
+    private static bool CoarseHeapLess(int a, int b)
+    {
+        var x = CoarseHeap[a];
+        var y = CoarseHeap[b];
+        return x.F < y.F || (x.F == y.F && x.G < y.G);
+    }
+
+    private static void CoarseHeapPush(float f, float g, LargeHexTile tile)
+    {
+        CoarseHeap.Add((f, g, tile));
+        int i = CoarseHeap.Count - 1;
+        while (i > 0)
+        {
+            int parent = (i - 1) / 2;
+            if (!CoarseHeapLess(i, parent))
+            {
+                break;
+            }
+            (CoarseHeap[parent], CoarseHeap[i]) = (CoarseHeap[i], CoarseHeap[parent]);
+            i = parent;
+        }
+    }
+
+    private static (float F, float G, LargeHexTile Tile) CoarseHeapPop()
+    {
+        var top = CoarseHeap[0];
+        int last = CoarseHeap.Count - 1;
+        CoarseHeap[0] = CoarseHeap[last];
+        CoarseHeap.RemoveAt(last);
+        int i = 0;
+        while (true)
+        {
+            int left = 2 * i + 1;
+            int right = left + 1;
+            int smallest = i;
+            if (left < CoarseHeap.Count && CoarseHeapLess(left, smallest))
+            {
+                smallest = left;
+            }
+            if (right < CoarseHeap.Count && CoarseHeapLess(right, smallest))
+            {
+                smallest = right;
+            }
+            if (smallest == i)
+            {
+                break;
+            }
+            (CoarseHeap[smallest], CoarseHeap[i]) = (CoarseHeap[i], CoarseHeap[smallest]);
+            i = smallest;
+        }
+        return top;
+    }
+    #endregion
 
     public static bool IsImpassableCliff(LargeHexTile current, LargeHexTile neighbor, PathfindingDesc settings)
     {
