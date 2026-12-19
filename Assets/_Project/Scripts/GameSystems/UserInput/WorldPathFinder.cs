@@ -175,6 +175,10 @@ public static partial class WorldPathFinder
         public List<PathNode> Path;
         public FloatHexTile ClosestTile;
         public PathfindingDesc Settings;
+        //Estimated seconds left to the target from the start and from the returned path's end. Only filled in leg mode
+        public float? StartEstimate;
+        public float? EndEstimate;
+        public bool UsedPavingWindow; //Search was confined to the loaded-paving window (leg mode, local player, started in its center chunk)
 
         public struct PathNode
         {
@@ -238,6 +242,8 @@ public static partial class WorldPathFinder
         if (FineEdgePool.Count > CACHE_SHRINK_THRESHOLD) FineEdgePool = new List<PathFinder<FloatHexTile>.Edge>(1000); else FineEdgePool.Clear();
         if (DiagonalEdgeCost.Count > CACHE_SHRINK_THRESHOLD) DiagonalEdgeCost = new Dictionary<(FloatHexTile, FloatHexTile), float>(1000); else DiagonalEdgeCost.Clear();
         FineDiagonalCount = 0;
+        if (WindowWallTiles.Count > CACHE_SHRINK_THRESHOLD) WindowWallTiles = new HashSet<FloatHexTile>(); else WindowWallTiles.Clear();
+        PavingWindowActive = false;
         if (SearchSpeedCache.Count > CACHE_SHRINK_THRESHOLD) SearchSpeedCache = new Dictionary<FloatHexTile, float>(1000); else SearchSpeedCache.Clear();
         if (RoadPlanCache.Count > CACHE_SHRINK_THRESHOLD) RoadPlanCache = new Dictionary<SmallHexTile, float>(1000); else RoadPlanCache.Clear();
         if (RoadEdgeCache.Count > CACHE_SHRINK_THRESHOLD) RoadEdgeCache = new Dictionary<SmallHexTile, bool>(1000); else RoadEdgeCache.Clear();
@@ -269,10 +275,16 @@ public static partial class WorldPathFinder
         int maxNodes = -1,
         float distanceFromTarget = 1,
         HashSet<SmallHexTile> allTargetTiles = null,
-        Func<FloatHexTile, SmallHexTile, bool> shouldContinue = null
+        Func<FloatHexTile, SmallHexTile, bool> shouldContinue = null,
+        bool legMode = false
     )
     {
         UpdateCachedValues(settings);
+        //Only from the window's center chunk (>= 32 large tiles to its border). Elsewhere, e.g. while the subscription for a
+        //newly entered chunk is still loading, the search is unrestricted as before
+        PavingWindowCenter = SubscriptionQueries.CurrentChunkCoords;
+        PavingWindowActive = legMode && IsLocalPlayerPathfind && startTile.Dimension == Dimensions.OVERWORLD &&
+                             ChunkCoordinates.FromLargeHexTile(startTile.ParentLargeTile) == PavingWindowCenter;
         //Leaving this here for now as it's helpful for reproducing issues
         // DAB Note: need a better way to do that... but that's way too much traces coming from all the mobs
         if (!settings.IsPet())
@@ -449,6 +461,14 @@ public static partial class WorldPathFinder
                 var bestDistance = float.MaxValue;
                 var bestG = float.MaxValue;
                 FloatHexTile? best = null;
+                //Target beyond the paving window: if the search reached the window wall, leave through the exit with the least
+                //estimated total time (time to the wall + estimate beyond). Min-H alone picks any wall tile nearer the target,
+                //because the search keeps spending its budget along the wall
+                bool preferWall = PavingWindowActive && WindowWallTiles.Count > 0 && !IsInPavingWindow(pathfindingTarget.ParentLargeTile);
+                var wallBestF = float.MaxValue;
+                var wallBestH = float.MaxValue;
+                var wallBestG = float.MaxValue;
+                FloatHexTile? wallBest = null;
                 //When the coarse pass reached the start, end only on tiles it closed (exact times), never on a tile whose
                 //value is just a bound. Falls back to every node if none qualifies
                 bool exactOnly = CoarseActive && CoarseStartReached;
@@ -480,10 +500,21 @@ public static partial class WorldPathFinder
                     {
                         continue;
                     }
-                    var h = node.HScore;
-                    if (exactOnly && h > 0f && CoarseClosed.TryGetValue(cell.ParentLargeTile, out var exactTime))
+                    //HScore subtracts a slack that is larger on slow tiles: next to a road or a shore it would prefer the slow side
+                    float exactTime = 0f;
+                    bool hasExactTime = exactOnly && CoarseClosed.TryGetValue(cell.ParentLargeTile, out exactTime);
+                    var h = hasExactTime && node.HScore > 0f ? exactTime : node.HScore; //Keep 0 near the target, where the distance decides
+                    if (preferWall && WindowWallTiles.Contains(cell))
                     {
-                        h = exactTime; //HScore subtracts a slack that is larger on slow tiles: next to a road or a shore it would prefer the slow side
+                        var wallH = hasExactTime ? exactTime : node.HScore; //The target is outside the window, so this time is never 0
+                        var f = node.GScore + wallH;
+                        if (f < wallBestF || (f == wallBestF && (wallH < wallBestH || (wallH == wallBestH && node.GScore < wallBestG))))
+                        {
+                            wallBestF = f;
+                            wallBestH = wallH;
+                            wallBestG = node.GScore;
+                            wallBest = cell;
+                        }
                     }
                     var distance = cell.DistanceTo(pathfindingTarget);
                     //Ties are common: one H per large tile, and H is 0 near the target
@@ -494,6 +525,10 @@ public static partial class WorldPathFinder
                         bestG = node.GScore;
                         best = cell;
                     }
+                }
+                if (wallBest.HasValue)
+                {
+                    best = wallBest;
                 }
                 if (best.HasValue)
                 {
@@ -544,13 +579,25 @@ public static partial class WorldPathFinder
             //BitCraft.MapToolsRenderer.Instance.GeneratePathfindingChunkCellOutputMesh(SmallTilePathfindingState.ClosedDict);
             //BitCraft.MapToolsRenderer.Instance.GeneratePathfindingTileOutputMesh();
 
+            //Progress numbers for leg mode, from the returned (post-processed) path end, while this pathfind's coarse data is current
+            float? startEstimate = null;
+            float? endEstimate = null;
+            if (legMode && path != null && path.Count > 0)
+            {
+                startEstimate = HScoreTravelTime(startTile, targetTile);
+                endEstimate = HScoreTravelTime(path[^1].Position, targetTile);
+            }
+
             ResetValues();
             return new PathfindingResult()
             {
                 FoundPathToTarget = FinalDistanceToTarget(ogmTarget, targetTile, allTargetTiles) <= distanceFromTarget && closestElevationDiff <= maxCliffHeight,
                 Path = path,
                 ClosestTile = closestTile,
-                Settings = settings
+                Settings = settings,
+                StartEstimate = startEstimate,
+                EndEstimate = endEstimate,
+                UsedPavingWindow = PavingWindowActive
             };
         }
         catch (Exception e)
@@ -565,14 +612,14 @@ public static partial class WorldPathFinder
         }
     }
 
-    public static PathfindingResult ShortestPath(FloatHexTile startTile, FloatHexTile targetTile, PathfindingDesc pathfindingSettings = null)
+    public static PathfindingResult ShortestPath(FloatHexTile startTile, FloatHexTile targetTile, PathfindingDesc pathfindingSettings = null, bool legMode = false)
     {
         if (pathfindingSettings == null)
         {
             pathfindingSettings = LocalPlayerSettings();
         }
 
-        var result = PathfindInternal(startTile, targetTile, pathfindingSettings, false, distanceFromTarget: 0);
+        var result = PathfindInternal(startTile, targetTile, pathfindingSettings, false, distanceFromTarget: 0, legMode: legMode);
         return result;
     }
 
@@ -2394,6 +2441,22 @@ public static partial class WorldPathFinder
     private static Dictionary<FloatHexTile, (int start, int count)> FineEdgeIndex = new Dictionary<FloatHexTile, (int, int)>(1000); //Tile -> its range in FineEdgePool
     private static Dictionary<(FloatHexTile, FloatHexTile), float> DiagonalEdgeCost = new Dictionary<(FloatHexTile, FloatHexTile), float>(1000); //Cost of every diagonal yielded this search
     private static int FineDiagonalCount;
+
+    //Paving window: entities (incl. paving) are only loaded for the player's chunk +-EntityChunkRadius, terrain for +-2.
+    //Leg searches must not plan through the terrain-only ring, where every road looks like grass.
+    private static bool PavingWindowActive;
+    private static ChunkCoordinates PavingWindowCenter;
+    private static HashSet<FloatHexTile> WindowWallTiles = new HashSet<FloatHexTile>(); //Tiles whose step out of the window was legal but cut off
+
+    private static bool IsChunkInPavingWindow(int chunkX, int chunkZ) =>
+        Math.Abs(chunkX - PavingWindowCenter.X) <= SubscriptionQueries.EntityChunkRadius &&
+        Math.Abs(chunkZ - PavingWindowCenter.Z) <= SubscriptionQueries.EntityChunkRadius;
+
+    private static bool IsInPavingWindow(LargeHexTile tile)
+    {
+        var chunk = ChunkCoordinates.FromLargeHexTile(tile);
+        return IsChunkInPavingWindow(chunk.X, chunk.Z);
+    }
     //Scratch for one tile's diagonal candidates. Safe as a static: filled and drained before the first diagonal is yielded
     private static readonly List<(FloatHexTile v, float inv1, float inv2, int middles, bool offRoadMiddle)> DiagonalScratch = new List<(FloatHexTile, float, float, int, bool)>(36);
     private static readonly List<FloatHexTile> GeometricNeighborScratch = new List<FloatHexTile>(6);
@@ -2602,6 +2665,12 @@ public static partial class WorldPathFinder
             }
             if (impassable)
             {
+                continue;
+            }
+            //After the passability checks, so a tile facing a cliff or deep water across the border is never an exit
+            if (PavingWindowActive && !IsChunkInPavingWindow(neighborTerrainChunk.ChunkX, neighborTerrainChunk.ChunkZ))
+            {
+                WindowWallTiles.Add(tile);
                 continue;
             }
 
@@ -3272,7 +3341,12 @@ public static partial class WorldPathFinder
 
         var (surfaceSpeed, isDry) = SurfaceInfo(tile);
         speed = surfaceSpeed;
-        if (isDry)
+        if (isDry && PavingWindowActive && !IsInPavingWindow(tile))
+        {
+            //Paving is not loaded here: unknown, not absent. Optimistic keeps the coarse heuristic admissible
+            speed *= MaxPavingMultiplier() ?? 1f;
+        }
+        else if (isDry)
         {
             float best = 1f;
             if (EnsureLargeTileSmallOffsets(tile))
