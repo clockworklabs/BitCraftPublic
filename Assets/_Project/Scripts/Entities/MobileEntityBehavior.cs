@@ -26,6 +26,17 @@ public class MobileEntityBehavior : MonoBehaviour
 
     public bool IsMoving => CurPathToFollowIndex < PathToFollow.Count - 1;
     public bool HasMoreMoveSegments => CurPathToFollowIndex < PathToFollow.Count - 2;
+    //Number of local moves that actually started (StartLocalMove got past its early returns). Lets callers prove a move began
+    public int LocalMoveStarts { get; private set; }
+    //True at a waypoint when the segment that just finished was a Walk and the one about to start is the path's last and a Walk
+    public bool NextSegmentIsFinalWalk => CurMoveType == WorldPathFinder.MoveType.Walk &&
+                                          CurPathToFollowIndex + 1 == PathToFollow.Count - 2 &&
+                                          PathToFollow[CurPathToFollowIndex + 2].MoveType == WorldPathFinder.MoveType.Walk;
+    //True at a waypoint when the segment that just finished was a Walk and the next one exists and is a Walk
+    public bool NextSegmentIsWalk => CurMoveType == WorldPathFinder.MoveType.Walk &&
+                                     CurPathToFollowIndex + 2 < PathToFollow.Count &&
+                                     PathToFollow[CurPathToFollowIndex + 2].MoveType == WorldPathFinder.MoveType.Walk;
+    public bool IsMoveCompleteAction(Action action) => action != null && ReferenceEquals(OnMoveCompleteAction, action);
     public bool WasLastMoveCanceled { get; private set; }
 
     // Need to continue fetching the local model position until we are sure that the server updated the MobileEntityState value. 1 second should be enough to compensate for the lag.
@@ -148,6 +159,7 @@ public class MobileEntityBehavior : MonoBehaviour
         }
         else
         {
+            LocalMoveStarts++;
             MoveNextNode();
             enabled = true;
         }
@@ -359,6 +371,16 @@ public class MobileEntityBehavior : MonoBehaviour
 
                 return; //Otherwise we may end up calling MoveNextNode before queued action is processed and cause animations to freak out
             }
+        }
+
+        //Long-distance moves are split into legs: just before a partial path's final segment starts, the next leg may replace it.
+        //Done here, at a completed waypoint and before MoveNextNode sends the final segment, so the switch is the same
+        //"path ended, new path started" sequence as finishing a walk and clicking again
+        if (IsLocal && !IsAutoFollow && (Entity is Player || Entity is DeployableEntity) && LocalPlayerAction.TryContinueLegsAtNode(this))
+        {
+            UpdateLocalMobileEntityEntry();
+            Entity.OnMovingToNextNode(); //Keeps Player.UpdateSwim() at this node boundary
+            return;
         }
 
         MoveNextNode();
