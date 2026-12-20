@@ -414,6 +414,10 @@ public class DeployableEntity : MonoBehaviour, IMobileEntityOwner, IOutline, IEn
 
     public void StopMove(bool sendToServer = true, bool cancelAnimations = true)
     {
+        if (this == Local)
+        {
+            LocalPlayerAction.EndLegs(); //Any explicit stop ends a mounted multi-leg click
+        }
         if (cancelAnimations)
         {
             InterruptMoveAnimation();
@@ -559,7 +563,14 @@ public class DeployableEntity : MonoBehaviour, IMobileEntityOwner, IOutline, IEn
 
     public void RefreshPosition() => MobileEntity?.RefreshPosition();
 
-    public void CancelMove(ReducerEventContext ev) => MobileEntity?.CancelMove(ev);
+    public void CancelMove(ReducerEventContext ev)
+    {
+        if (this == Local)
+        {
+            LocalPlayerAction.EndLegs(); //Server rejected a move: don't keep riding a multi-leg click
+        }
+        MobileEntity?.CancelMove(ev);
+    }
 
     public void InterpolateMove(Reducer reducer, FloatHexTile origin, FloatHexTile destination) => MobileEntity?.InterpolateMove(reducer, origin, destination, () => InterruptMoveAnimation());
 

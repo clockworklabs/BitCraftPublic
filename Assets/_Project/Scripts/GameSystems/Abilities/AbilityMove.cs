@@ -97,7 +97,7 @@ public class AbilityMove : AbilityBase
         else
         {
             var movementType = Player.Local.Deployable.Description.MovementType;
-            pathFound = LocalPlayerAction.FollowDeployablePathTo(Target, movementType);
+            pathFound = LocalPlayerAction.FollowDeployablePathTo(Target, movementType, allowLegs: true);
             if (pathFound)
             {
                 PlayerActionController.Shared.HighlightCell(Target);
@@ -131,7 +131,7 @@ public class AbilityMove : AbilityBase
         }
         else
         {
-            pathFound = LocalPlayerAction.FollowPathTo(Target);
+            pathFound = LocalPlayerAction.FollowPathTo(Target, allowLegs: true); //Long-distance moves are split into legs
             if (pathFound)
             {
                 PlayerActionController.Shared.HighlightCell(Target);

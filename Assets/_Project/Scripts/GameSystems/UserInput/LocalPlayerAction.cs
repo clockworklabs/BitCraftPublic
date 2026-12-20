@@ -39,6 +39,7 @@ public class LocalPlayerAction : MonoBehaviour
 
     public static void ClearPath()
     {
+        EndLegs();
         Path = new List<WorldPathFinder.PathfindingResult.PathNode>();
         StartedNewMove?.Invoke(Path);
     }
@@ -48,8 +49,12 @@ public class LocalPlayerAction : MonoBehaviour
         OnPlayerInitiatedMove?.Invoke(destination);
     }
 
-    public static bool FollowPath(WorldPathFinder.PathfindingResult path, System.Action onMoveComplete = null)
+    public static bool FollowPath(WorldPathFinder.PathfindingResult path, System.Action onMoveComplete = null, bool keepCallbackOnPartial = false)
     {
+        if (!keepCallbackOnPartial)
+        {
+            EndLegs(); //Any move that is not the next leg of a long-distance move ends its leg chain
+        }
         if (BlockMovement || Player.Local.Animator.TraversalAnimator.IsPlayingBlockingTransition)
         {
             return false;
@@ -69,7 +74,7 @@ public class LocalPlayerAction : MonoBehaviour
 
         Path = path.Path;
         StartedNewMove?.Invoke(Path);
-        if (!path.FoundPathToTarget)//Only callback on success
+        if (!path.FoundPathToTarget && !keepCallbackOnPartial)//Only callback on success
         {
             onMoveComplete = null;
         }
@@ -159,8 +164,9 @@ public class LocalPlayerAction : MonoBehaviour
         return true;
     }
 
-    public static bool FollowPathTo(FloatHexTile target, System.Action callback = null)
+    public static bool FollowPathTo(FloatHexTile target, System.Action callback = null, bool allowLegs = false)
     {
+        EndLegs();
         if (BlockMovement)
         {
             return false;
@@ -172,13 +178,418 @@ public class LocalPlayerAction : MonoBehaviour
         }
 
         var start = LocalFloatCoordinates;
-        var path = WorldPathFinder.ShortestPath(start, target);
+        if (!allowLegs || _player.Deployable != null || !CanMoveNow())
+        {
+            var singlePath = WorldPathFinder.ShortestPath(start, target);
+            FollowPath(singlePath, callback);
+            return singlePath.FoundPathToTarget;
+        }
+
+        var path = WorldPathFinder.ShortestPath(start, target, legMode: true);
+        if ((!path.FoundPathToTarget && MakesProgress(path)) || IsBlindPathBeyondWindow(path, target))
+        {
+            //Too far for one search budget: walk it in legs
+            if (!WindowHandlerSubscribed)
+            {
+                SubscriptionQueries.OnSubscriptionsUpdated += OnSubscriptionsUpdated;
+                WindowHandlerSubscribed = true;
+            }
+            LegsActive = true;
+            LegDeployableId = 0;
+            LegTarget = target;
+            LegCallback = callback;
+            LegCount = 0;
+            WindowReplans = 0;
+            return StartLeg(path);
+        }
+
         FollowPath(path, callback);
         return path.FoundPathToTarget;
     }
 
-    public static bool FollowDeployablePathTo(FloatHexTile target, MovementType movementType, System.Action onMoveComplete = null)
+    #region Long-distance moves, split into legs
+    //A click too far for one pathfind's node budget is walked as a chain of ordinary pathfinds ("legs"), each to the
+    //original target. Just before a leg's final segment starts (MobileEntityBehavior hook) the next leg is planned from
+    //where the player stands. The chain ends when a leg reaches the target, makes no progress, hits MAX_LEGS, or the
+    //player does anything else (any other move, stop, teleport, WASD, ClearPath).
+    private const int MAX_LEGS = 40;
+    private const float MIN_LEG_PROGRESS_SECONDS = 1f; //A leg must cut the estimated travel time left by at least this
+
+    private static bool LegsActive;
+    private static FloatHexTile LegTarget;
+    private static System.Action LegCallback;
+    private static System.Action LegContinuation; //Move-complete action of the current leg; a distinct instance per leg
+    private static int LegCount;
+    private static int LegGeneration; //Bumped on every leg start and on EndLegs, so stale continuations do nothing
+    private static int LegPendingGeneration; //0 = none. Set when a leg ended without a preemptive re-plan
+
+    //Paving window re-plans: paving is only loaded for the player's chunk +-1, so legs are planned inside that window and
+    //re-planned at the next waypoint once it has moved.
+    private const int MAX_WINDOW_REPLANS = 40; //Per click; window re-plans do not count against MAX_LEGS
+    private const int WINDOW_REPLAN_MIN_LARGE_TILES = 16; //A road along a chunk seam must not re-plan every few tiles
+    private static bool LegWindowDirty;
+    private static ChunkCoordinates LegPlannedCenter;
+    private static LargeHexTile LegPlannedTile;
+    private static bool LegPlanWasBlind; //Last leg plan could not use the paving window (start was not in its center chunk)
+    private static int WindowReplans;
+    private static bool WindowHandlerSubscribed;
+
+    //Loop guard: from different loaded windows the best way on can differ, so a chain can turn back and forth between two
+    //places. Coming back to where a plan started: first finish legs without window re-plans, then give up
+    private const int LEG_LOOP_RETURN_LARGE_TILES = 4; //This close to an earlier plan's start...
+    private const int LEG_LOOP_AWAY_LARGE_TILES = 12; //...after a plan started this far from it
+    private static readonly System.Collections.Generic.List<LargeHexTile> LegPlanStarts = new System.Collections.Generic.List<LargeHexTile>();
+    private static bool LegLoopSeen;
+
+    private static bool IsBackAtEarlierPlan()
     {
+        var here = LocalFloatCoordinates.ParentLargeTile;
+        bool wasAway = false;
+        for (int i = LegPlanStarts.Count - 1; i >= 0; i--)
+        {
+            int distance = LegPlanStarts[i].DistanceTo(here);
+            if (wasAway && distance <= LEG_LOOP_RETURN_LARGE_TILES)
+            {
+                return true;
+            }
+            wasAway |= distance >= LEG_LOOP_AWAY_LARGE_TILES;
+        }
+        return false;
+    }
+
+    //Mounted chains (land mounts): the same legs, moving the mount.
+    private static ulong LegDeployableId; //0 = on foot
+
+    //The mover is still the one the chain started with (and, for a mount, the player is still driving it)
+    private static bool LegMoverValid(ulong deployableId)
+    {
+        if (_player == null || (_player.Deployable?.EntityId ?? 0) != deployableId)
+        {
+            return false;
+        }
+        return deployableId == 0 ||
+               (DeployableEntity.Local != null && DeployableEntity.Local.EntityId == deployableId && !_player.IsPassenger);
+    }
+
+    private static bool CanMoverMoveNow(ulong deployableId)
+    {
+        if (deployableId == 0)
+        {
+            return CanMoveNow();
+        }
+        //Mounts ignore player speed modifiers, so no movement-multiplier check
+        var player = Player.Local;
+        return player != null && player.State != null && !player.State.Incapacitated && !BlockMovement && LegMoverValid(deployableId);
+    }
+
+    private static MobileEntityBehavior LegMoverBehavior() =>
+        LegDeployableId != 0 ? DeployableEntity.Local?.MobileEntity : Player.Local?._mobileEntityBehavior;
+
+    //A stopped mount whose move did not end through FollowDeployablePath's wrapper must still end the driver's animation
+    private static void SettleMount()
+    {
+        var mount = DeployableEntity.Local;
+        if (mount != null && !mount.IsMoving)
+        {
+            mount.InterruptMoveAnimation();
+        }
+    }
+
+    //FollowDeployablePath returns true even when StartMove refused (incapacitated, not local). Prove the move started.
+    //wrapCallback: end the driver's animation at arrival, as FollowDeployablePath does; leg continuations are passed bare
+    //so the move-complete identity check holds
+    private static bool FollowDeployablePathAndProveStart(WorldPathFinder.PathfindingResult path, System.Action onComplete, bool wrapCallback)
+    {
+        var mount = DeployableEntity.Local;
+        if (path.Path == null || path.Path.Count < 2 || mount == null || mount.MobileEntity == null)
+        {
+            return false;
+        }
+        var behavior = mount.MobileEntity;
+        var startsBefore = behavior.LocalMoveStarts;
+        Path = path.Path;
+        StartedNewMove?.Invoke(Path);
+        mount.StartMove(path.Path, wrapCallback ? () => { DeployableEntity.Local?.InterruptMoveAnimation(); onComplete?.Invoke(); } : onComplete);
+        return behavior.LocalMoveStarts != startsBefore && behavior.IsMoving;
+    }
+
+    private static void OnSubscriptionsUpdated()
+    {
+        if (LegsActive && SubscriptionQueries.CurrentChunkCoords != LegPlannedCenter)
+        {
+            LegWindowDirty = true;
+        }
+    }
+
+    //A search that could not use the paving window (subscription for the player's chunk still loading) found a target
+    //beyond the window: walk it as a leg, so the window re-plan corrects it once paving arrives, instead of walking it blind
+    private static bool IsBlindPathBeyondWindow(WorldPathFinder.PathfindingResult path, FloatHexTile target)
+    {
+        //MakesProgress: arrival and sub-second hops fall through to the normal found-target handling, which ends the chain
+        if (!path.FoundPathToTarget || path.UsedPavingWindow || !MakesProgress(path) || target.Dimension != Dimensions.OVERWORLD)
+        {
+            return false;
+        }
+        var chunk = ChunkCoordinates.FromLargeHexTile(target.ParentLargeTile);
+        var center = SubscriptionQueries.CurrentChunkCoords;
+        return System.Math.Abs(chunk.X - center.X) > SubscriptionQueries.EntityChunkRadius ||
+               System.Math.Abs(chunk.Z - center.Z) > SubscriptionQueries.EntityChunkRadius;
+    }
+
+    private static void NoteLegPlan()
+    {
+        LegWindowDirty = false;
+        LegPlannedCenter = SubscriptionQueries.CurrentChunkCoords;
+        LegPlannedTile = LocalFloatCoordinates.ParentLargeTile;
+    }
+
+    public static void EndLegs()
+    {
+        if (LegDeployableId != 0 && LegPendingGeneration != 0)
+        {
+            SettleMount(); //A mount leg arrived and was waiting for its continuation
+        }
+        LegDeployableId = 0;
+        LegsActive = false;
+        LegGeneration++;
+        LegPendingGeneration = 0;
+        LegWindowDirty = false;
+        LegPlanWasBlind = false;
+        WindowReplans = 0;
+        LegPlanStarts.Clear();
+        LegLoopSeen = false;
+        LegContinuation = null;
+        LegCallback = null;
+    }
+
+    //Same conditions under which Player.StartMove / StartLocalMove silently refuse to move
+    private static bool CanMoveNow()
+    {
+        var player = Player.Local;
+        return player != null && player.State != null && !player.State.Incapacitated && !BlockMovement &&
+               CharacterStatsState.Stat(Player.LocalEntityId, CharacterStatType.MovementMultiplier) > 0.01f;
+    }
+
+    private static bool MakesProgress(WorldPathFinder.PathfindingResult path)
+    {
+        //Compared within one pathfind only: estimates from different legs may use different heuristics
+        return path.Path != null && path.Path.Count >= 2 &&
+               path.StartEstimate.HasValue && path.EndEstimate.HasValue &&
+               path.StartEstimate.Value - path.EndEstimate.Value >= MIN_LEG_PROGRESS_SECONDS;
+    }
+
+    //FollowPath can return true without starting a move (path too short, incapacitated, zero speed). Prove it started
+    private static bool FollowPathAndProveStart(WorldPathFinder.PathfindingResult path, System.Action onMoveComplete, bool keepCallbackOnPartial)
+    {
+        var behavior = Player.Local != null ? Player.Local._mobileEntityBehavior : null;
+        if (behavior == null)
+        {
+            return false;
+        }
+        var startsBefore = behavior.LocalMoveStarts;
+        var followed = FollowPath(path, onMoveComplete, keepCallbackOnPartial);
+        return followed && behavior.LocalMoveStarts != startsBefore && behavior.IsMoving;
+    }
+
+    //windowRefresh: re-planned because the paving window moved; counted against MAX_WINDOW_REPLANS, not MAX_LEGS
+    private static bool StartLeg(WorldPathFinder.PathfindingResult path, bool windowRefresh = false)
+    {
+        LegGeneration++;
+        var generation = LegGeneration;
+        bool started;
+        if (LegDeployableId != 0)
+        {
+            LegContinuation = () =>
+            {
+                if (!LegsActive || generation != LegGeneration)
+                {
+                    DeployableEntity.Local?.InterruptMoveAnimation(); //Chain already ended: arrive like a normal mounted move
+                }
+                OnLegFinished(generation);
+            };
+            started = FollowDeployablePathAndProveStart(path, LegContinuation, false);
+        }
+        else
+        {
+            LegContinuation = () => OnLegFinished(generation); //Capturing closure: a new delegate instance per leg
+            started = FollowPathAndProveStart(path, LegContinuation, true);
+        }
+        if (!started)
+        {
+            EndLegs();
+            return false;
+        }
+        if (windowRefresh)
+        {
+            WindowReplans++;
+        }
+        else
+        {
+            LegCount++;
+        }
+        LegPlanWasBlind = !path.UsedPavingWindow;
+        NoteLegPlan();
+        LegPlanStarts.Add(LegPlannedTile);
+        var window = LegPlanWasBlind ? "blind" : $"({LegPlannedCenter.X}, {LegPlannedCenter.Z})";
+        Log.Verbose($"Click-to-move {(LegDeployableId != 0 ? "mount " : "")}{(windowRefresh ? "re-plan" : "leg")} {(windowRefresh ? WindowReplans : LegCount)} towards {LegTarget}: estimate {path.StartEstimate:0.0}s -> {path.EndEstimate:0.0}s, paving window {window}");
+        return true;
+    }
+
+    //Called by MobileEntityBehavior at a completed waypoint, before the next segment starts. True only if a new move started
+    public static bool TryContinueLegsAtNode(MobileEntityBehavior behavior)
+    {
+        if (!LegsActive || behavior == null || Player.Local == null || behavior != LegMoverBehavior())
+        {
+            return false;
+        }
+        if (!behavior.IsMoveCompleteAction(LegContinuation))
+        {
+            return false;
+        }
+        if (LegDeployableId == 0 && Player.Local.Animator.TraversalAnimator.IsPlayingBlockingTransition)
+        {
+            return false;
+        }
+        if (behavior.NextSegmentIsFinalWalk)
+        {
+            return ContinueLegs(true);
+        }
+        //Paving window moved: re-plan with the new paving once the subscription for the player's own chunk has completed
+        //(otherwise the search could not use the window and would plan blind)
+        if (LegWindowDirty && !LegLoopSeen && behavior.NextSegmentIsWalk && WindowReplans < MAX_WINDOW_REPLANS &&
+            ChunkCoordinates.FromLargeHexTile(LocalFloatCoordinates.ParentLargeTile) == SubscriptionQueries.CurrentChunkCoords &&
+            (LegPlanWasBlind || LocalFloatCoordinates.ParentLargeTile.DistanceTo(LegPlannedTile) >= WINDOW_REPLAN_MIN_LARGE_TILES))
+        {
+            Log.Verbose($"Click-to-move re-plan: paving window moved to ({SubscriptionQueries.CurrentChunkCoords.X}, {SubscriptionQueries.CurrentChunkCoords.Z})");
+            return ContinueLegs(true, windowOnly: true);
+        }
+        return false;
+    }
+
+    private static void OnLegFinished(int generation)
+    {
+        //Never start a move in-line here: MobileEntityBehavior clears the callback and disables itself right after this
+        if (LegsActive && generation == LegGeneration)
+        {
+            LegPendingGeneration = generation;
+        }
+    }
+
+    private void Update()
+    {
+        if (LegPendingGeneration == 0)
+        {
+            return;
+        }
+        var generation = LegPendingGeneration;
+        LegPendingGeneration = 0;
+        if (LegsActive && generation == LegGeneration)
+        {
+            ContinueLegs(false);
+        }
+    }
+
+    private void OnDestroy()
+    {
+        EndLegs();
+    }
+
+    //preemptive: called at a waypoint while the current leg is still moving; false: the leg already ended.
+    //windowOnly: a paving-window refresh mid-leg. Failure must not end the chain: the current leg keeps walking and its
+    //own end-of-leg re-plan still happens
+    private static bool ContinueLegs(bool preemptive, bool windowOnly = false)
+    {
+        bool isMount = LegDeployableId != 0; //Captured before anything below calls EndLegs (which resets it)
+        bool started = ContinueLegsCore(preemptive, windowOnly, isMount);
+        if (!started && !preemptive && isMount)
+        {
+            SettleMount(); //The leg already ended and nothing new started
+        }
+        return started;
+    }
+
+    private static bool ContinueLegsCore(bool preemptive, bool windowOnly, bool isMount)
+    {
+        if (windowOnly && LegsActive && !LegMoverValid(LegDeployableId))
+        {
+            EndLegs(); //Dismounted / switched mounts: the chain cannot continue
+            return false;
+        }
+        bool blocked = !LegsActive || _player == null || !LegMoverValid(LegDeployableId) || !CanMoverMoveNow(LegDeployableId) ||
+                       LocalFloatCoordinates.ParentSmallTile.Dimension != LegTarget.ParentSmallTile.Dimension;
+        if (windowOnly && blocked)
+        {
+            if (LegsActive)
+            {
+                NoteLegPlan(); //Window seen; the current plan stays
+            }
+            return false;
+        }
+        if (blocked || (!windowOnly && LegCount >= MAX_LEGS)) //Window re-plans are capped by MAX_WINDOW_REPLANS instead
+        {
+            EndLegs();
+            return false;
+        }
+
+        var path = WorldPathFinder.ShortestPath(LocalFloatCoordinates, LegTarget, legMode: true);
+        if (IsBlindPathBeyondWindow(path, LegTarget))
+        {
+            return StartLeg(path, windowOnly);
+        }
+        if (path.FoundPathToTarget)
+        {
+            var callback = LegCallback;
+            EndLegs();
+            if (path.Path == null || path.Path.Count < 2)
+            {
+                if (!preemptive)
+                {
+                    if (isMount)
+                    {
+                        DeployableEntity.Local?.InterruptMoveAnimation();
+                        callback?.Invoke(); //Already there: arrive like a normal mounted move
+                    }
+                    else
+                    {
+                        FollowPath(path, callback); //Already there: invokes the callback like a normal arrival
+                    }
+                }
+                return false; //Preemptive: the current leg's final segment runs normally
+            }
+            return isMount ? FollowDeployablePathAndProveStart(path, callback, true) : FollowPathAndProveStart(path, callback, false);
+        }
+
+        bool giveUp = false;
+        if (IsBackAtEarlierPlan())
+        {
+            giveUp = LegLoopSeen;
+            LegLoopSeen = true;
+            LegPlanStarts.Clear(); //Only another full loop counts, not a second plan on this same return
+            Log.Verbose($"Click-to-move towards {LegTarget}: back where an earlier leg was planned, {(giveUp ? "giving up" : "no more window re-plans")}");
+            if (windowOnly)
+            {
+                NoteLegPlan();
+                return false; //The current leg goes on to its end
+            }
+        }
+        if (!giveUp && MakesProgress(path))
+        {
+            return StartLeg(path, windowOnly);
+        }
+
+        if (windowOnly)
+        {
+            NoteLegPlan(); //Window seen; the current plan stays
+            return false;
+        }
+        EndLegs();
+        return false;
+    }
+    #endregion
+
+    public static bool FollowDeployablePathTo(FloatHexTile target, MovementType movementType, System.Action onMoveComplete = null, bool allowLegs = false)
+    {
+        EndLegs();
         if (!Dimensions.IsInBounds(target.ParentSmallTile))
         {
             // Tried to clamp but the raft does funny things when hold-clicking against the boundaries of the world
@@ -194,7 +605,30 @@ public class LocalPlayerAction : MonoBehaviour
         WorldPathFinder.PathfindingResult path;
         if (movementType is MovementType.Ground or MovementType.Amphibious)
         {
-            path = WorldPathFinder.ShortestPath(start, target);
+            if (allowLegs && CanMoverMoveNow(deployableId))
+            {
+                path = WorldPathFinder.ShortestPath(start, target, legMode: true);
+                if ((!path.FoundPathToTarget && MakesProgress(path)) || IsBlindPathBeyondWindow(path, target))
+                {
+                    //Too far for one search budget: ride it in legs
+                    if (!WindowHandlerSubscribed)
+                    {
+                        SubscriptionQueries.OnSubscriptionsUpdated += OnSubscriptionsUpdated;
+                        WindowHandlerSubscribed = true;
+                    }
+                    LegsActive = true;
+                    LegDeployableId = deployableId;
+                    LegTarget = target;
+                    LegCallback = onMoveComplete;
+                    LegCount = 0;
+                    WindowReplans = 0;
+                    return StartLeg(path);
+                }
+            }
+            else
+            {
+                path = WorldPathFinder.ShortestPath(start, target);
+            }
         }
         else
         {
@@ -274,6 +708,7 @@ public class LocalPlayerAction : MonoBehaviour
 
     public static bool FollowDeployablePath(WorldPathFinder.PathfindingResult path, System.Action onMoveComplete = null)
     {
+        EndLegs();
         if (path.Path == null || path.Path.Count < 2)
         {
             if (path.FoundPathToTarget)

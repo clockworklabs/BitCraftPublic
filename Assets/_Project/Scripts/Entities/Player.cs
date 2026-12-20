@@ -1322,6 +1322,10 @@ public class Player : MonoBehaviour, IOutline, IEquatable<Player>, IActionCooldo
 
     public void CancelMove(ReducerEventContext ev)
     {
+        if (IsLocalPlayer)
+        {
+            LocalPlayerAction.EndLegs(); //Server rejected a move: don't keep walking a multi-leg click
+        }
         Animator.TraversalAnimator.SetTargetSpeed(0f);
         _mobileEntityBehavior?.CancelMove(ev);
     }
@@ -1502,6 +1506,11 @@ public class Player : MonoBehaviour, IOutline, IEquatable<Player>, IActionCooldo
 
     public void StopMove(bool sendToServer = true, bool cancelAnimations = true, bool checkIncapacitated = true)
     {
+        if (IsLocalPlayer)
+        {
+            LocalPlayerAction.EndLegs(); //Any explicit stop ends a multi-leg click
+        }
+
         if (Deployable != null && !IsPassenger)
         {
             Deployable.StopMove(sendToServer, cancelAnimations);
@@ -1671,6 +1680,7 @@ public class Player : MonoBehaviour, IOutline, IEquatable<Player>, IActionCooldo
 
         if (IsLocalPlayer)
         {
+            LocalPlayerAction.EndLegs(); //Not every teleport path calls ClearPath
             Animator.TraversalAnimator.CancelBlockingTransition();
             LocalPlayerAction.BlockMovement = false;
             enabled = true;
