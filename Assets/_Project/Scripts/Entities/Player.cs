@@ -390,6 +390,7 @@ public class Player : MonoBehaviour, IOutline, IEquatable<Player>, IActionCooldo
             Local = this;
         }
         compassLocalPosition = prospectingCompassAnchor.localPosition;
+        compassLocalScale = prospectingCompassAnchor.localScale;
     }
 
     public void SetAggressiveMarker(bool active)
@@ -801,14 +802,22 @@ public class Player : MonoBehaviour, IOutline, IEquatable<Player>, IActionCooldo
     [SerializeField]
     private TextMeshPro prospectingCompassDistance;
     private Vector3 compassLocalPosition;
+    private Vector3 compassLocalScale;
     private float interruptProspectingIn;
     private Coroutine prospectingCoroutine;
     private Coroutine prospectingFastTrackCoroutine;
 
+    private void ShowProspectingAnchor()
+    {
+        prospectingCompassAnchor.SetParent(null, true);
+        // Once detached, use the prefab scale so the mount's transform cannot compound across displays.
+        prospectingCompassAnchor.localScale = compassLocalScale;
+        prospectingCompassAnchor.gameObject.SetActive(true);
+    }
+
     IEnumerator ShowProspectingResult(ProspectingState prospecting)
     {
-        prospectingCompassAnchor.gameObject.SetActive(true);
-        prospectingCompassAnchor.SetParent(null, true);
+        ShowProspectingAnchor();
         prospectingCompassAnchor.transform.position = transform.position + compassLocalPosition;
         prospectingCompassDistance.text = Mathf.CeilToInt(prospecting.ToNextNode).ToString();
 
@@ -847,8 +856,7 @@ public class Player : MonoBehaviour, IOutline, IEquatable<Player>, IActionCooldo
 
     IEnumerator FastTrackProspecting()
     {
-        prospectingCompassAnchor.gameObject.SetActive(true);
-        prospectingCompassAnchor.SetParent(null, true);
+        ShowProspectingAnchor();
 
         while (true)
         {
