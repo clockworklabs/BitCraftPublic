@@ -61,6 +61,12 @@ public class RequestManager
         public Action Resume; // Action to resume
     }
 
+    private sealed class CraftCompletionCall : QueuedReducerCall
+    {
+        public ulong? StartTimestamp;
+        public ulong FinishTimestamp;
+    }
+
     // List of actions to resume after a reconnect
     private readonly List<Action> _resumeAfterReconnect = new();
 
@@ -109,7 +115,17 @@ public class RequestManager
     {
         SpacetimeService.conn.Db.PlayerActionState.OnUpdate += PlayerActionState_OnUpdate;
         SpacetimeService.conn.Db.HealthState.OnUpdate += HealthState_OnUpdate;
+        connection.Reducers.OnCraftInitiateStart += (context, _) => HandleCraftStartEnergyFailure(context);
+        connection.Reducers.OnCraftContinueStart += (context, _) => HandleCraftStartEnergyFailure(context);
         SpacetimeService.OnConnect -= OnConnect;
+    }
+
+    private static void HandleCraftStartEnergyFailure(ReducerEventContext context)
+    {
+        if (context.Event.Status is Status.OutOfEnergy)
+        {
+            GeneralTransactionHandler.OnTransactionError(UserState.GetPlayerEntityId(context), context.Event.Reducer.GetType(), "out of energy");
+        }
     }
 
     private void HealthState_OnUpdate(EventContext dbEvent, HealthState oldValue, HealthState newValue)
@@ -124,14 +140,27 @@ public class RequestManager
 
     private void PlayerActionState_OnUpdate(EventContext dbEvent, PlayerActionState oldValue, PlayerActionState newValue)
     {
-        if (newValue.EntityId == Player.LocalEntityId &&
-            newValue.LastActionResult != PlayerActionResult.Success)
+        if (newValue.EntityId != Player.LocalEntityId) return;
+
+        if (newValue.LastActionResult != PlayerActionResult.Success)
         {
             if (!newValue.ClientCancel)
             {
                 // A cancel also means cancelling the whole queue
                 InterruptLocalAction(newValue.Layer);
             }
+            return;
+        }
+
+        // Use the duration confirmed by the server for this swing. Buffs can change before the start is processed.
+        var data = GetData(newValue.Layer);
+        if (newValue.ActionType == PlayerActionType.Craft && !newValue.WasConsumed &&
+            data.QueuedCalls.TryPeek(out var nextRequest) && nextRequest is CraftCompletionCall craft && craft.StartTimestamp == newValue.StartTime &&
+            dbEvent.Event is Event<Reducer>.Reducer reducerEvent && reducerEvent.ReducerEvent.Reducer.GetType() == data.OngoingReducerType)
+        {
+            craft.StartTimestamp = null;
+            craft.FinishTimestamp = newValue.StartTime + newValue.Duration;
+            craft.EndTimeStamp = Time.time + Mathf.Max(0f, ((long)craft.FinishTimestamp - ServerTime.CurrentTime) / 1000f);
         }
     }
 
@@ -547,38 +576,21 @@ public class RequestManager
 
     public void StartCraft(int recipeId, ulong buildingEntityId, int count, bool isPublic)
     {
-        var recipe = CraftingRecipeDesc.Get(recipeId);
-        var stats = SpacetimeService.conn.Db.CharacterStatsState.EntityId.Find(Player.LocalEntityId);
-        var skillSpeed = stats.GetSkillSpeed(recipe.GetSkillType());
-        var craftingSpeed = stats.GetStat(CharacterStatType.CraftingSpeed);
-        var craftTimeMultiplier = 1f / (skillSpeed + craftingSpeed - 1f);
-        var duration = recipe.TimeRequirement * craftTimeMultiplier;
+        QueueCraftSwing(
+            buildingEntityId,
+            typeof(Reducer.CraftInitiateStart),
+            typeof(Reducer.CraftInitiate),
+            timestamp => SpacetimeService.conn.Reducers.CraftInitiateStart(CreateRequest(timestamp)),
+            timestamp => SpacetimeService.conn.Reducers.CraftInitiate(CreateRequest(timestamp)));
 
-        ProcessPlayerQueueRequest(PlayerActionType.Craft.GetLayer(),
-            new QueuedReducerCall()
-            {
-                Call = () => SpacetimeService.conn.Reducers.CraftInitiateStart(CreateRequest()),
-                ReducerType = typeof(Reducer.CraftInitiateStart)
-            },
-            new QueuedReducerCall()
-            {
-                Call = () => SpacetimeService.conn.Reducers.CraftInitiate(CreateRequest()),
-                Type = PlayerActionType.Craft,
-                EndTimeStamp = Time.time + duration,
-                Target = buildingEntityId, // not verified on server, but used to differentiate similar crafts
-                ReducerType = typeof(Reducer.CraftInitiate)
-            }
-        );
-        return;
-
-        PlayerCraftInitiateRequest CreateRequest()
+        PlayerCraftInitiateRequest CreateRequest(ulong timestamp)
         {
             var request = new PlayerCraftInitiateRequest
             {
                 RecipeId = recipeId,
                 BuildingEntityId = buildingEntityId,
                 Count = count,
-                Timestamp = (ulong)ServerTime.CurrentTime,
+                Timestamp = timestamp,
                 IsPublic = isPublic
             };
             return request;
@@ -609,33 +621,14 @@ public class RequestManager
 
     public void ContinueCraft(ulong progressiveActionEntityId, ulong? previousTimestamp = null)
     {
-        var action = ProgressiveActionState.Get(progressiveActionEntityId);
-        var recipeId = action.RecipeId;
-        var recipe = CraftingRecipeDesc.Get(recipeId);
-        var stats = SpacetimeService.conn.Db.CharacterStatsState.EntityId.Find(Player.LocalEntityId);
-        var skillSpeed = stats.GetSkillSpeed(recipe.GetSkillType());
-        var craftingSpeed = stats.GetStat(CharacterStatType.CraftingSpeed);
-        var craftTimeMultiplier = 1f / (skillSpeed + craftingSpeed - 1f);
-        var delay = recipe.TimeRequirement * craftTimeMultiplier;
-        var (serverStartTimestamp, serverEndTimestamp, clientEndTimestamp) = GetRequestTiming(previousTimestamp, delay);
-
-        ProcessPlayerQueueRequest(PlayerActionType.Craft.GetLayer(),
-            new QueuedReducerCall()
-            {
-                Call = () => SpacetimeService.conn.Reducers.CraftContinueStart(CreateRequest(serverStartTimestamp)),
-                ReducerType = typeof(Reducer.CraftContinueStart)
-            },
-            new QueuedReducerCall()
-            {
-                Call = () => SpacetimeService.conn.Reducers.CraftContinue(CreateRequest(serverEndTimestamp)),
-                Type = PlayerActionType.Craft,
-                EndTimeStamp = clientEndTimestamp,
-                Target = progressiveActionEntityId, // not verified on server, but used to differentiate similar crafts
-                ReducerType = typeof(Reducer.CraftContinue),
-                Resume = () => ResumeCraft(progressiveActionEntityId),
-            }
-        );
-        return;
+        QueueCraftSwing(
+            progressiveActionEntityId,
+            typeof(Reducer.CraftContinueStart),
+            typeof(Reducer.CraftContinue),
+            timestamp => SpacetimeService.conn.Reducers.CraftContinueStart(CreateRequest(timestamp)),
+            timestamp => SpacetimeService.conn.Reducers.CraftContinue(CreateRequest(timestamp)),
+            previousTimestamp,
+            () => ResumeCraft(progressiveActionEntityId));
 
         PlayerCraftContinueRequest CreateRequest(ulong timestamp)
         {
@@ -646,6 +639,33 @@ public class RequestManager
             };
             return request;
         }
+    }
+
+    private void QueueCraftSwing(ulong target, Type startReducerType, Type finishReducerType, Action<ulong> start, Action<ulong> finish,
+        ulong? previousTimestamp = null, Action resume = null)
+    {
+        var completion = new CraftCompletionCall
+        {
+            Type = PlayerActionType.Craft,
+            Target = target,
+            ReducerType = finishReducerType,
+            Resume = resume,
+            // The action state update supplies the server's duration for this swing.
+            EndTimeStamp = float.PositiveInfinity,
+        };
+        // A late finish must advance the timestamp used to start the next swing.
+        completion.Call = () => finish(Math.Max(completion.FinishTimestamp, (ulong)ServerTime.CurrentTime));
+
+        ProcessPlayerQueueRequest(PlayerActionType.Craft.GetLayer(), new QueuedReducerCall
+        {
+            Call = () =>
+            {
+                var timestamp = previousTimestamp ?? (ulong)ServerTime.CurrentTime;
+                completion.StartTimestamp = timestamp;
+                start(timestamp);
+            },
+            ReducerType = startReducerType,
+        }, completion);
     }
 
     public void CollectCraft(ulong pocketId, int recipeId)
