@@ -1,5 +1,4 @@
 using System;
-using System.Linq;
 using BitCraft.Spacetime;
 using RishUI;
 using RishUI.MemoryManagement;
@@ -37,7 +36,7 @@ namespace BitCraft.UI.Randy
                 }
 
                 SetupDescriptionId(BuildingState.Get(Props.entityId));
-                SetupProjects(SpacetimeService.conn.Db.PassiveCraftState.BuildingEntityId.Filter(Props.entityId).ToArray());
+                SetupProjects();
             }
 
             void IPropsListener<CraftingPassiveProjectsProps>.PropsWillChange() { }
@@ -176,38 +175,38 @@ namespace BitCraft.UI.Randy
 
             private void SetupDescriptionId(BuildingState state) => SetDescriptionId(state?.BuildingDescriptionId ?? 0);
 
-            private void SetupProjects(PassiveCraftState[] states)
+            private void SetupProjects()
             {
-                SetQueuedProjects(RishList<ulong>.Null);
-                SetProcessingProjects(RishList<ulong>.Null);
-                SetCompletedProjects(RishList<ulong>.Null);
-
-                if (states != null)
+                using (ManagedContext.New())
                 {
-                    foreach (var state in states)
+                    var queuedProjects = new RishList<ulong>();
+                    var processingProjects = new RishList<ulong>();
+                    var completedProjects = new RishList<ulong>();
+                    var processingCount = 0;
+                    foreach (var state in SpacetimeService.conn.Db.PassiveCraftState.BuildingEntityId.Filter(Props.entityId))
                     {
+                        if (state.Status == PassiveCraftStatus.Processing) processingCount++;
                         if (state.OwnerEntityId != Player.LocalEntityId) continue;
                         switch (state.Status)
                         {
                             case PassiveCraftStatus.Queued:
-                                AddQueuedProject(state.EntityId);
+                                queuedProjects.Add(state.EntityId);
                                 break;
                             case PassiveCraftStatus.Processing:
-                                AddProcessingProject(state.EntityId);
+                                processingProjects.Add(state.EntityId);
                                 break;
                             case PassiveCraftStatus.Complete:
-                                AddCompletedProject(state.EntityId);
+                                completedProjects.Add(state.EntityId);
                                 break;
                             default:
                                 throw new ArgumentOutOfRangeException();
                         }
                     }
 
-                    SetProcessingCount(states.Count(s => s.Status == PassiveCraftStatus.Processing));
-                }
-                else
-                {
-                    SetProcessingCount(0);
+                    SetQueuedProjects(queuedProjects);
+                    SetProcessingProjects(processingProjects);
+                    SetCompletedProjects(completedProjects);
+                    SetProcessingCount(processingCount);
                 }
             }
 
