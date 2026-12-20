@@ -392,7 +392,7 @@ public static partial class WorldPathFinder
 #endif
 
             float playerRadius = HexMetrics.InnerRadius / 2;
-            var ogmTarget = CalculateOgmTargetTile(targetTile, closestTile, playerRadius, distanceFromTarget, allTargetTiles);
+            var ogmTarget = CalculateOgmTargetTile(targetTile, closestTile, playerRadius, distanceFromTarget, allTargetTiles, false);
             var ogmPath = GetOffGridPath(startTile, ogmTarget, pathGrid, playerRadius, distanceFromTarget, settings, IsTileWalkable, false);
             LastPath = ogmPath;
             AssertPathValidity(ogmPath, a => a, "Off-grid");
@@ -412,7 +412,7 @@ public static partial class WorldPathFinder
             ResetValues();
             return new PathfindingResult()
             {
-                FoundPathToTarget = FinalDistanceToTarget(ogmTarget, targetTile, allTargetTiles) <= distanceFromTarget && closestElevationDiff <= maxCliffHeight,
+                FoundPathToTarget = path.Count > 0 && FinalDistanceToTarget(path[^1].Position, targetTile, allTargetTiles) <= distanceFromTarget + 0.001f && closestElevationDiff <= maxCliffHeight,
                 Path = path,
                 ClosestTile = closestTile,
                 Settings = settings
@@ -620,7 +620,7 @@ public static partial class WorldPathFinder
 #endif
 
             float playerRadius = HexMetrics.InnerRadius;
-            var ogmTarget = CalculateOgmTargetTile(targetTile, closestTile, playerRadius, distanceFromTarget, allTargetTiles);
+            var ogmTarget = CalculateOgmTargetTile(targetTile, closestTile, playerRadius, distanceFromTarget, allTargetTiles, true);
             var ogmPath = GetOffGridPath(startTile, ogmTarget, pathGrid, playerRadius, distanceFromTarget, settings, IsTileWalkableNautical, true);
             LastPath = ogmPath;
             AssertPathValidity(ogmPath, a => a, "Off-grid");
@@ -640,7 +640,7 @@ public static partial class WorldPathFinder
             ResetValues();
             return new PathfindingResult()
             {
-                FoundPathToTarget = FinalDistanceToTarget(ogmTarget, targetTile, allTargetTiles) <= distanceFromTarget,
+                FoundPathToTarget = path.Count > 0 && FinalDistanceToTarget(path[^1].Position, targetTile, allTargetTiles) <= distanceFromTarget + 0.001f,
                 Path = path,
                 ClosestTile = closestTile,
                 Settings = settings
@@ -723,7 +723,7 @@ public static partial class WorldPathFinder
         return !HasHitboxFootprint(tile);
     }
 
-    private static FloatHexTile CalculateOgmTargetTile(FloatHexTile originalTarget, FloatHexTile lastTile, float playerRadius, float distanceFromTarget, HashSet<SmallHexTile> allTargetTiles = null)
+    private static FloatHexTile CalculateOgmTargetTile(FloatHexTile originalTarget, FloatHexTile lastTile, float playerRadius, float distanceFromTarget, HashSet<SmallHexTile> allTargetTiles, bool isNautical)
     {
         var lastSmall = lastTile.ParentSmallTile;
         if (allTargetTiles == null || allTargetTiles.Count == 0)
@@ -751,7 +751,7 @@ public static partial class WorldPathFinder
         }
         //When pathfinder can't find path to target it returns closest node to target.
         //This method returns a point WITHIN that tile that's closest to target but not too close so player doesn't clip into objects
-        if (lastSmall.IsCorner && IsUnwalkableCorner(lastSmall))
+        if (lastSmall.IsCorner && IsUnwalkableCorner(lastSmall, isNautical))
         {
             return lastTile; //Don't mess with unwalkable corners
         }
@@ -806,6 +806,12 @@ public static partial class WorldPathFinder
         {
             return new List<FloatHexTile>(0);
         }
+
+        // Reset per-search terrain data even when the entire path is in one small tile.
+        ThetaStarProcessedTiles.Clear();
+        ThetaStarTerrain.Clear();
+        ThetaStarPavedTiles.Clear();
+        ThetaStarTileShouldSwim.Clear();
 
         List<FloatHexTile> pathOffGrid;
         if (pathGrid.Count > 1)
@@ -862,11 +868,6 @@ public static partial class WorldPathFinder
         var lastAddedTile = start; //start and path[0] are the same tile, so you're guaranteed a circle cast
         var lastTile = path[1];
         int expectedWaterTransitions = 0; //We should make sure not to add any extra walk<->swim transitions. This counter keeps track of A* transitions and uses it when simplifying path
-
-        ThetaStarProcessedTiles.Clear();
-        ThetaStarTerrain.Clear();
-        ThetaStarPavedTiles.Clear();
-        ThetaStarTileShouldSwim.Clear();
 
         #region Helper methods
         Func<SmallHexTile, SmallHexTile, bool> canTransitionSmallTile = (start, next) => CanTransitionSmallTile(start, next, isTileWalkable);
@@ -1509,7 +1510,9 @@ public static partial class WorldPathFinder
             {
                 var dirFromCenter = p - lastLargeTile.ToCenterPosition2();
                 var otherLargeTile = LargeHexTile.FromPosition(p + dirFromCenter, dimension);
-                if (!IsImpassableCliff(lastLargeTile, otherLargeTile, settings))
+                if (isNautical
+                    ? CanTransitionLargeTile(lastLargeTile, otherLargeTile, true, settings)
+                    : !IsImpassableCliff(lastLargeTile, otherLargeTile, settings))
                 {
                     break; // We can stop on this edge
                 }
@@ -2537,9 +2540,16 @@ public static partial class WorldPathFinder
             }
 
             var settings = CurrentSettings;
-            if (elevation1 > waterLevel1 | elevation2 > waterLevel2 | elevation3 > waterLevel3)
+            if (elevation1 >= waterLevel1 | elevation2 >= waterLevel2 | elevation3 >= waterLevel3)
             {
-                return true; //Corner is part-land
+                return true; // At least one tile is not submerged.
+            }
+
+            if (!CanWalkInWater(WaterDepth(elevation1, waterLevel1), settings) ||
+                !CanWalkInWater(WaterDepth(elevation2, waterLevel2), settings) ||
+                !CanWalkInWater(WaterDepth(elevation3, waterLevel3), settings))
+            {
+                return true; // The corner touches water outside the vessel's depth limits.
             }
 
             return IsImpassableWaterCliff(waterLevel1, waterLevel2, settings) ||

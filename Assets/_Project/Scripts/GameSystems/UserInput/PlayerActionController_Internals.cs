@@ -72,6 +72,7 @@ public partial class PlayerActionController : MonoBehaviour
     private bool _raycastInterceptedByCollider;
     private ActionType QueuedActionType;
     private FloatHexTile? QueuedActionTarget;
+    private HexDirection? QueuedWallDirection;
     public bool HasQueuedAction => QueuedActionTarget.HasValue;
     public HoldToMoveController HoldToMoveController { get; private set; }
     private float _primaryPressedTimestamp;
@@ -436,8 +437,10 @@ public partial class PlayerActionController : MonoBehaviour
         var target = RaycastFloat(_positionOfLastTrigger, type);
         if (target.HasValue)
         {
+            // Only local-world raycasts can provide a cliff side for this click.
+            HexDirection? wallDirection = !_cameraController.ShowingMap && CursorOnSideOfCliff ? CursorWallDirection : null;
             OnGroundClick?.Invoke(target.Value);
-            OnSelectImmediate(type, target.Value);
+            OnSelectImmediate(type, target.Value, wallDirection);
         }
         return target;
     }
@@ -519,20 +522,23 @@ public partial class PlayerActionController : MonoBehaviour
         {
             var type = QueuedActionType;
             var target = QueuedActionTarget.Value;
+            var wallDirection = QueuedWallDirection;
             ClearQueuedAction();
-            OnSelect(type, target);
+            OnSelect(type, target, wallDirection: wallDirection);
         }
     }
 
-    private void QueueAction(ActionType type, FloatHexTile target)
+    private void QueueAction(ActionType type, FloatHexTile target, HexDirection? wallDirection)
     {
         QueuedActionType = type;
         QueuedActionTarget = target;
+        QueuedWallDirection = wallDirection;
     }
 
     private void ClearQueuedAction()
     {
         QueuedActionTarget = null;
+        QueuedWallDirection = null;
     }
 
     public void CancelMoveInstant()

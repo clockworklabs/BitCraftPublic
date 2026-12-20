@@ -15,9 +15,9 @@ public class AbilityMove : AbilityBase
 
     protected override float ActivationRange => -100f; // Always do the pathfinding unless there's no position delta. Negative value to overrule the deployable radius.
 
-    public AbilityMove(FloatHexTile target, bool moveToNeighbor)
+    public AbilityMove(FloatHexTile target, bool moveToNeighbor, HexDirection? wallDirection = null)
     {
-        _target = CalculateMoveTargetForWallClick(target);
+        _target = CalculateMoveTargetForWallClick(target, wallDirection);
         MoveToNeighbor = moveToNeighbor;
     }
 
@@ -46,17 +46,16 @@ public class AbilityMove : AbilityBase
         // Move is all about pathfinding to destination, which is handled below.
     }
 
-    private FloatHexTile CalculateMoveTargetForWallClick(FloatHexTile ogTarget)
+    private static FloatHexTile CalculateMoveTargetForWallClick(FloatHexTile ogTarget, HexDirection? wallDirection)
     {
-        if (!PlayerActionController.Shared.CursorOnSideOfCliff)
+        if (!wallDirection.HasValue)
         {
             return ogTarget;
         }
 
         //Move target away from wall
         FloatHexTile r = ogTarget;
-        var wallDirection = PlayerActionController.Shared.CursorWallDirection;
-        var directionNormal = HexMetrics.VertDirectionMultipliers2D[(int)wallDirection];
+        var directionNormal = HexMetrics.VertDirectionMultipliers2D[(int)wallDirection.Value];
         var v = ogTarget.ToCenterPositionVector2();
         v += directionNormal * HexMetrics.InnerRadius;
         r = FloatHexTile.FromPosition(v, ogTarget.Dimension);
@@ -88,7 +87,7 @@ public class AbilityMove : AbilityBase
         {
             // Note: this shouldn't happen with deployable movement?
             var movementType = Player.Local.Deployable.Description.MovementType;
-            pathFound = LocalPlayerAction.FollowDeployablePathTo(Target, movementType);
+            pathFound = LocalPlayerAction.FollowDeployablePathTo(Target, movementType, out var reachedTarget) && reachedTarget;
             if (pathFound && LocalPlayerAction.Path.Count > 0)
             {
                 PlayerActionController.Shared.HighlightCell(LocalPlayerAction.Path.Last().Position);
@@ -97,7 +96,7 @@ public class AbilityMove : AbilityBase
         else
         {
             var movementType = Player.Local.Deployable.Description.MovementType;
-            pathFound = LocalPlayerAction.FollowDeployablePathTo(Target, movementType);
+            pathFound = LocalPlayerAction.FollowDeployablePathTo(Target, movementType, out var reachedTarget) && reachedTarget;
             if (pathFound)
             {
                 PlayerActionController.Shared.HighlightCell(Target);
