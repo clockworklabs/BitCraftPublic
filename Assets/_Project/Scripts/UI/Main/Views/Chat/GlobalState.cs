@@ -21,6 +21,7 @@ namespace BitCraft.UI.Randy
         public static partial class GlobalState
         {
             private const int LocalChatMaxRadius = UserPrefs.MinRenderDistance;
+            private const int HistoryWindowSeconds = 24 * 60 * 60;
 
             public static event Action<int> OnDirtyTab;
             public static event Action OnTargetsUpdate;
@@ -56,6 +57,7 @@ namespace BitCraft.UI.Randy
             private static void RuntimeInitializeOnLoad()
             {
                 GameInitializer.onLoadingProgress += OnLoadingProgress;
+                GameInitializer.OnDisconnectToTitleScreen += ClearMessages;
             }
 
             private static void OnLoadingProgress(float value, string message)
@@ -115,7 +117,7 @@ namespace BitCraft.UI.Randy
                 SpacetimeService.conn.Db.ChatMessageState.OnDelete -= ChatMessageState_OnDelete;
                 SpacetimeService.conn.Db.ChatMessageState.OnUpdate -= ChatMessageState_OnUpdate;
                 SpacetimeService.conn.Db.MobileEntityState.OnUpdate -= MobileEntityState_OnUpdate;
-                PlayerChatChannels.OnChannelsUpdate.Add(Sappy.SetChannels);
+                PlayerChatChannels.OnChannelsUpdate.Remove(Sappy.SetChannels);
                 MainSceneController.OnExperienceGained -= OnExperienceGained;
                 LevelUpEffectManager.OnLevelUpNearby -= OnLevelUpNearby;
                 Player.OnItemExtracted -= OnItemAcquired;
@@ -128,12 +130,65 @@ namespace BitCraft.UI.Randy
 
             private static void Init()
             {
+                SetLocationBasedState(MobileEntityState.Get(Player.LocalEntityId));
+                SetChannels(PlayerChatChannels.GetChannels());
+                LoadRecentMessages();
                 SetupTab0();
                 SetupTab1();
                 SetupTab2();
+            }
 
-                SetLocationBasedState(MobileEntityState.Get(Player.LocalEntityId));
-                SetChannels(PlayerChatChannels.GetChannels());
+            private static void LoadRecentMessages()
+            {
+                var cutoff = ServerTime.CurrentTime / 1000 - HistoryWindowSeconds;
+                var knownIds = new HashSet<ulong>(AllMessages.Select(message => message.entityId));
+                var previousCount = AllMessages.Count;
+
+                void AddHistory(MessageData? message)
+                {
+                    if (message is { } data && knownIds.Add(data.entityId))
+                    {
+                        AllMessages.Add(data);
+                    }
+                }
+
+                foreach (var row in SpacetimeService.conn.Db.ChatMessageState.Iter())
+                {
+                    if (row.Timestamp >= cutoff && row.ChannelId != (int)ChatChannel.Local)
+                    {
+                        AddHistory(ReadChatMessage(row));
+                    }
+                }
+                foreach (var row in SpacetimeService.global.Db.ChatMessageState.Iter())
+                {
+                    if (row.Timestamp >= cutoff)
+                    {
+                        AddHistory(ReadTargetedMessage(row, false));
+                    }
+                }
+                foreach (var row in SpacetimeService.global.Db.DirectMessageState.Iter())
+                {
+                    if (row.Timestamp >= cutoff)
+                    {
+                        AddHistory(ReadDirectMessage(row, false));
+                    }
+                }
+
+                if (AllMessages.Count != previousCount)
+                {
+                    AllMessages.Sort((left, right) => left.timestamp.CompareTo(right.timestamp));
+                }
+            }
+
+            private static void ClearMessages()
+            {
+                AllMessages.Clear();
+                BlockedPlayers.ClearCache();
+                foreach (var messages in TabMessages)
+                {
+                    messages.Clear();
+                }
+                PlayerToReply = default;
             }
 
             public static IReadOnlyList<MessageData> GetMessages(int tabIndex) => ReadOnlyTabMessages[tabIndex];
@@ -189,29 +244,27 @@ namespace BitCraft.UI.Randy
 
             private static void ChatMessageState_OnInsert(EventContext ctx, ChatMessageState insertedValue)
             {
+                if (ReadChatMessage(insertedValue) is { } message) Add(message);
+            }
+
+            private static MessageData? ReadChatMessage(ChatMessageState insertedValue)
+            {
                 var channel = (ChatChannel)insertedValue.ChannelId;
 
                 if (BlockedPlayers.IsBlocked(insertedValue.OwnerEntityId))
                 {
-                    return;
+                    return null;
                 }
 
-                if (insertedValue.OwnerEntityId != Player.LocalEntityId)
+                if (insertedValue.OwnerEntityId != Player.LocalEntityId && channel == ChatChannel.Local &&
+                    (!MobileEntityState.TryGet(insertedValue.OwnerEntityId, out var authorMobileEntity) ||
+                     authorMobileEntity.Dimension != LocalPlayerDimension ||
+                     authorMobileEntity.Location.ParentLargeTile.DistanceTo(LocalPlayerLocation) > LocalChatMaxRadius))
                 {
-                    if (BlockedPlayers.IsBlocked(insertedValue.OwnerEntityId))
-                    {
-                        return;
-                    }
-
-                    if (channel == ChatChannel.Local && (!MobileEntityState.TryGet(insertedValue.OwnerEntityId, out var authorMobileEntity) ||
-                                                         authorMobileEntity.Dimension != LocalPlayerDimension ||
-                                                         authorMobileEntity.Location.ParentLargeTile.DistanceTo(LocalPlayerLocation) > LocalChatMaxRadius))
-                    {
-                        return;
-                    }
+                    return null;
                 }
 
-                var message = new MessageData
+                return new MessageData
                 {
                     entityId = insertedValue.EntityId,
                     timestamp = DateTime.Now - TimeSpan.FromMilliseconds(ServerTime.CurrentTime - (long)insertedValue.Timestamp * 1000),
@@ -223,8 +276,6 @@ namespace BitCraft.UI.Randy
                     script = insertedValue.Script,
                     titleId = insertedValue.TitleId,
                 };
-
-                Add(message);
             }
             private static void ChatMessageState_OnUpdate(EventContext context, ChatMessageState oldValue, ChatMessageState newValue)
             {
@@ -268,28 +319,35 @@ namespace BitCraft.UI.Randy
 
             private static void TargetedChatMessageState_OnInsert(Global.EventContext ctx, Global.ChatMessageState insertedValue)
             {
+                if (ReadTargetedMessage(insertedValue, true) is { } message) Add(message);
+            }
+
+            private static MessageData? ReadTargetedMessage(Global.ChatMessageState insertedValue, bool updateReplyTarget)
+            {
                 var ownerEntityId = insertedValue.OwnerEntityId;
                 var targetEntityId = insertedValue.TargetId;
                 if (ownerEntityId != Player.LocalEntityId && targetEntityId != Player.LocalEntityId && !SubscribedChannels.Contains(targetEntityId))
                 {
-                    return;
+                    return null;
                 }
 
                 if (BlockedPlayers.IsBlocked(ownerEntityId))
                 {
-                    return;
+                    return null;
                 }
 
                 ChatTarget target;
                 if (targetEntityId == Player.LocalEntityId)
                 {
-                    PlayerToReply = new ChatTarget
+                    if (updateReplyTarget)
                     {
-                        entityId = ownerEntityId,
-                        //name = insertedValue.Username, //I18N
-                        name = insertedValue.Username[(insertedValue.Username.IndexOf('/') + 1)..],
-                        type = ChatTargetType.Player
-                    };
+                        PlayerToReply = new ChatTarget
+                        {
+                            entityId = ownerEntityId,
+                            name = insertedValue.Username[(insertedValue.Username.IndexOf('/') + 1)..],
+                            type = ChatTargetType.Player
+                        };
+                    }
 
                     target = new ChatTarget
                     {
@@ -309,7 +367,7 @@ namespace BitCraft.UI.Randy
                     }
                 }
 
-                var message = new MessageData
+                return new MessageData
                 {
                     entityId = insertedValue.EntityId,
                     timestamp = DateTime.Now - TimeSpan.FromMilliseconds(ServerTime.CurrentTime - (long)insertedValue.Timestamp * 1000),
@@ -321,8 +379,6 @@ namespace BitCraft.UI.Randy
                     script = insertedValue.Script,
                     titleId = insertedValue.TitleId,
                 };
-
-                Add(message);
             }
             private static void TargetedChatMessageState_OnUpdate(Global.EventContext context, Global.ChatMessageState oldValue, Global.ChatMessageState newValue)
             {
@@ -368,16 +424,21 @@ namespace BitCraft.UI.Randy
             // TODO: We can get rid of this once we fix RLS (or use Views) and use ChatMessageState for DMs
             private static void DirectMessageState_OnInsert(Global.EventContext ctx, Global.DirectMessageState insertedValue)
             {
+                if (ReadDirectMessage(insertedValue, true) is { } message) Add(message);
+            }
+
+            private static MessageData? ReadDirectMessage(Global.DirectMessageState insertedValue, bool updateReplyTarget)
+            {
                 var ownerEntityId = insertedValue.SenderEntityId;
                 var targetEntityId = insertedValue.ReceiverEntityId;
                 if (ownerEntityId != Player.LocalEntityId && targetEntityId != Player.LocalEntityId)
                 {
-                    return;
+                    return null;
                 }
 
                 if (BlockedPlayers.IsBlocked(ownerEntityId))
                 {
-                    return;
+                    return null;
                 }
 
                 ChatTarget target;
@@ -394,12 +455,15 @@ namespace BitCraft.UI.Randy
                     }
                     else
                     {
-                        PlayerToReply = new ChatTarget
+                        if (updateReplyTarget)
                         {
-                            entityId = ownerEntityId,
-                            name = insertedValue.Username,
-                            type = ChatTargetType.Player
-                        };
+                            PlayerToReply = new ChatTarget
+                            {
+                                entityId = ownerEntityId,
+                                name = insertedValue.Username,
+                                type = ChatTargetType.Player
+                            };
+                        }
 
                         target = new ChatTarget
                         {
@@ -420,7 +484,7 @@ namespace BitCraft.UI.Randy
                     }
                 }
 
-                var message = new MessageData
+                return new MessageData
                 {
                     entityId = insertedValue.EntityId,
                     timestamp = DateTime.Now - TimeSpan.FromMilliseconds(ServerTime.CurrentTime - (long)insertedValue.Timestamp * 1000),
@@ -432,8 +496,6 @@ namespace BitCraft.UI.Randy
                     script = insertedValue.Script,
                     titleId = insertedValue.TitleId,
                 };
-
-                Add(message);
             }
             // TODO: We can get rid of this once we fix RLS (or use Views) and use ChatMessageState for DMs
             private static void DirectMessageState_OnUpdate(Global.EventContext context, Global.DirectMessageState oldValue, Global.DirectMessageState newValue)
@@ -607,14 +669,21 @@ namespace BitCraft.UI.Randy
             private static void SetChannels(ReadOnlyCollection<ChatChannelData> value)
             {
                 SubscribedChannels.Clear();
+                // Chat history can load before the channel names have been initialized.
+                foreach (var permission in SpacetimeService.global.Db.ChatChannelPermissionState.PlayerEntityId.Filter(Player.LocalEntityId))
+                {
+                    if ((ChatChannelPermission)permission.Rank is ChatChannelPermission.Member or ChatChannelPermission.Officer or ChatChannelPermission.Owner)
+                    {
+                        SubscribedChannels.Add(permission.ChatChannelEntityId);
+                    }
+                }
                 Channels.Clear();
                 ChannelsByEntityId.Clear();
                 foreach (var data in value)
                 {
-                    if (data.rank is not (ChatChannelPermission.Member or ChatChannelPermission.Officer or ChatChannelPermission.Owner)) continue;
                     var entityId = data.entityId;
+                    if (!SubscribedChannels.Contains(entityId)) continue;
                     if (!ChannelsByEntityId.TryAdd(entityId, Channels.Count)) continue;
-                    SubscribedChannels.Add(entityId);
                     var target = new ChatTarget
                     {
                         entityId = entityId,
