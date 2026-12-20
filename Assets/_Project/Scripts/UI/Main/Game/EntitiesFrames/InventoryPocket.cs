@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace BitCraft.UI.Randy
 {
-    public partial class InventoryPocket : RishElement<InventoryPocketProps, InventoryPocketState>, IMountingListener, IPropsListener
+    public partial class InventoryPocket : RishElement<InventoryPocketProps, InventoryPocketState>, IMountingListener, IPropsListener<InventoryPocketProps>
     {
         void IMountingListener.ElementDidMount()
         {
@@ -23,13 +23,21 @@ namespace BitCraft.UI.Randy
             PocketActions.OnUnregistration.Remove(Sappy.OnPocketUnregistered);
         }
 
-        void IPropsListener.PropsDidChange()
+        void IPropsListener<InventoryPocketProps>.PropsDidChange(InventoryPocketProps? prev)
         {
-            var inventory = InventoryState.Get(Props.InventoryEntityId);
+            if (prev.HasValue && prev.Value.pocketKey.Equals(Props.pocketKey))
+            {
+                if (prev.Value.disabled && !Props.disabled)
+                {
+                    SetPrimaryAction(PocketActions.GetDefaultActionTitle(Props.pocketKey));
+                }
+                return;
+            }
 
+            var inventory = InventoryState.Get(Props.InventoryEntityId);
             UpdateState(inventory?.Pockets[Props.pocketIndex]);
         }
-        void IPropsListener.PropsWillChange() { }
+        void IPropsListener<InventoryPocketProps>.PropsWillChange() { }
 
         protected override Element Render()
         {
