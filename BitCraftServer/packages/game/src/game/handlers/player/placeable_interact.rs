@@ -89,9 +89,9 @@ fn event_delay_recipe_id(
             Some(skill) => stats.get_skill_speed(skill),
             None => 1.0,
         };
-        let gathering_speed = stats.get(CharacterStatType::GatheringSpeed).max(1.0);
-        let time_multiplier = 1.0 / (gathering_speed + skill_speed - 1.0).max(0.01);
-        return (Duration::from_secs_f32(recipe.time_requirement * time_multiplier), Some(recipe.id));
+        let gathering_speed = stats.get(CharacterStatType::GatheringSpeed);
+        let action_speed = (gathering_speed + skill_speed - 1.0).max(0.01);
+        return (Duration::from_secs_f32(recipe.time_requirement / action_speed), Some(recipe.id));
     }
 
     (Duration::ZERO, None)
