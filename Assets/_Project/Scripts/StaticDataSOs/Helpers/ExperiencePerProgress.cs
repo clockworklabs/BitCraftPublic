@@ -49,6 +49,9 @@ namespace BitCraft.StaticData
                 .Select(s => new ValueDropdownItem(s.DisplayName, s));
         }
 
+#endif
+
+#if UNITY_EDITOR
         public void CalculateAutoExp(T recipe)
         {
             if (skill == null)
@@ -86,7 +89,7 @@ namespace BitCraft.StaticData
                 return manualExp?.Select(s => s.ToSats()).ToList() ?? new List<ExperienceStackF32>();
             }
 
-#if UNITY_EDITOR && ODIN_INSPECTOR
+#if UNITY_EDITOR
             CalculateAutoExp(recipe);
 #else
             Debug.LogError("You shouldn't be calling ToSats() outside of the editor!");
