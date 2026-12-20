@@ -19,9 +19,9 @@ public class AbilityDeployableOpenStorage : AbilityBase
 
     protected override FloatHexTile Target => MobileEntityState.Get(DeployableEntityId).Location;
 
-    protected override float ActivationRange => ParametersDesc.Values.WithdrawFromDeployablesRange;
+    protected override float ActivationRange => IsBarter ? InteriorModal.DefaultMaxDistance : ParametersDesc.Values.WithdrawFromDeployablesRange;
 
-    private bool IsBarter => DeployableStateV2.Description.Barter > 0;
+    private bool IsBarter => DeployableStateV2?.Description?.Barter > 0;
 
     public AbilityDeployableOpenStorage(ulong deployableEntityId)
     {
@@ -65,8 +65,45 @@ public class AbilityDeployableOpenStorage : AbilityBase
         return true;
     }
 
+    protected override bool Pathfind(Action atDestination)
+    {
+        if (!IsBarter)
+        {
+            return base.Pathfind(atDestination);
+        }
+
+        if (!MobileEntityState.TryGet(DeployableEntityId, out var mobile) || IsWithinShopRange(mobile.Location) || Player.Local.IsPassenger)
+        {
+            return false;
+        }
+
+        var mount = Player.Local.Deployable;
+        if (mount == null)
+        {
+            PlayerPathfinding(atDestination);
+        }
+        else
+        {
+            mount.StopMove();
+            DeployablePathfinding(atDestination, mount.Description.Radius, mount.Description.MovementType);
+        }
+        return true;
+    }
+
+    private bool IsWithinShopRange(FloatHexTile target)
+    {
+        var playerTile = Player.Local.LocalFloatCoordinates.ParentSmallTile;
+        return Player.Local.Deployable?.EntityId == DeployableEntityId ||
+            (playerTile.Dimension == target.Dimension && playerTile.DistanceTo(target.ParentSmallTile) <= InteriorModal.DefaultMaxDistance);
+    }
+
     protected override void Execute()
     {
+        if (IsBarter && (DeployableStateV2.Hidden || !MobileEntityState.TryGet(DeployableEntityId, out var mobile) || !IsWithinShopRange(mobile.Location)))
+        {
+            return;
+        }
+
         PlayerActionController.Shared.CancelMoveInstant();
         UIState.OpenInterior(DeployableEntityId);
         PlayerActionController.Shared.SelectCell(null);
