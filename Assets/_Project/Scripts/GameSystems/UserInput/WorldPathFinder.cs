@@ -2568,13 +2568,13 @@ public static partial class WorldPathFinder
     {
         float distance = startTile.DistanceTo(neighborTile);
 
-        if (neighborWaterDepth <= 0)
+        if (neighborWaterDepth <= 0 &&
+            PavedTileState.TryGetComponentAtLocation(neighborSmallTile, out var pavement) &&
+            PavingTileDesc.TryGet(pavement.TileTypeId, out var pavementDesc) &&
+            pavementDesc.TryGetStatModifier(CharacterStatType.MovementMultiplier, out var movementModifier))
         {
-            var pavement = PavedTileState.GetComponentAtLocation(neighborSmallTile);
-            if (pavement != null)
-            {
-                distance *= 0.75f; //Any paved tile is treated as 75% as far //PavingTile.Get(pavement.EntityComponent.TileTypeId).Tier + 2;
-            }
+            // Edge cost estimates travel time, so faster pavement reduces the cost by the inverse multiplier.
+            distance /= Mathf.Max(0.01f, movementModifier.ApplyToValue(1f));
         }
         distance /= Mathf.Max(0.01f, MovementSpeed.GetSpeedForSurfaceType(CurrentSpeedSettings, neighborSurfaceType, neighborWaterDepth) / DEFAULT_SPEED);
 
