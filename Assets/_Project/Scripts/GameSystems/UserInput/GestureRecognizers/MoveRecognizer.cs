@@ -55,6 +55,18 @@ public class MoveRecognizer
             return false;
         }
 
+        // Map movement has its own input action and must not inherit the
+        // UI-origin state of a local-world movement gesture.
+        if (CameraController.Instance.ShowingMap)
+        {
+            if (!RishInput.HasPointerOver() && HotkeysActions.BasicControls.MoveOnMap.WasPressedThisFrame())
+            {
+                OnRecognize(Mouse.current.position.ReadValue());
+                return true;
+            }
+            return false;
+        }
+
         if (HotkeysActions.BasicControls.MoveToCursor.WasPressedThisFrame())
         {
             InitiatedOnUI = RishInput.HasPointerOver();
@@ -62,16 +74,6 @@ public class MoveRecognizer
 
         if (RishInput.HasPointerOver() || InitiatedOnUI)
         {
-            return false;
-        }
-
-        if (CameraController.Instance.ShowingMap)
-        {
-            if (HotkeysActions.BasicControls.MoveOnMap.WasPressedThisFrame())
-            {
-                OnRecognize(Mouse.current.position.ReadValue());
-                return true;
-            }
             return false;
         }
 
