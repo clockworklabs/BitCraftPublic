@@ -7,7 +7,7 @@ namespace BitCraft.UI.Randy
 {
     public partial class ActionStatus
     {
-        public partial class ExtractProgressiveAction : RishElement<ExtractProgressiveActionProps, ExtractProgressiveActionState>, IMountingListener, IPropsListener
+        public partial class ExtractProgressiveAction : RishElement<ExtractProgressiveActionProps, ExtractProgressiveActionState>, IMountingListener, IPropsListener<ExtractProgressiveActionProps>
         {
             void IMountingListener.ElementDidMount()
             {
@@ -18,11 +18,13 @@ namespace BitCraft.UI.Randy
                 SpacetimeService.conn.Db.ResourceHealthState.OnUpdate -= OnResourceHealthUpdate;
             }
 
-            void IPropsListener.PropsDidChange()
+            void IPropsListener<ExtractProgressiveActionProps>.PropsDidChange(ExtractProgressiveActionProps? prev)
             {
+                if (prev.HasValue && prev.Value.targetEntityId == Props.targetEntityId && prev.Value.recipeId == Props.recipeId) return;
+
                 Setup();
             }
-            void IPropsListener.PropsWillChange() { }
+            void IPropsListener<ExtractProgressiveActionProps>.PropsWillChange() { }
 
             protected override Element Render() => ProgressiveAction.Create(
                 iconSpriteAddress: State.iconSpriteAddress,

@@ -8,7 +8,7 @@ namespace BitCraft.UI.Randy
 {
     public partial class ActionStatus
     {
-        public partial class CraftProgressiveAction : RishElement<CraftProgressiveActionProps, CraftProgressiveActionState>, IMountingListener, IPropsListener
+        public partial class CraftProgressiveAction : RishElement<CraftProgressiveActionProps, CraftProgressiveActionState>, IMountingListener, IPropsListener<CraftProgressiveActionProps>
         {
             void IMountingListener.ElementDidMount()
             {
@@ -19,11 +19,13 @@ namespace BitCraft.UI.Randy
                 SpacetimeService.conn.Db.ProgressiveActionState.OnUpdate -= ProgressiveActionState_OnUpdate;
             }
 
-            void IPropsListener.PropsDidChange()
+            void IPropsListener<CraftProgressiveActionProps>.PropsDidChange(CraftProgressiveActionProps? prev)
             {
+                if (prev.HasValue && prev.Value.targetEntityId == Props.targetEntityId && prev.Value.recipeId == Props.recipeId) return;
+
                 Setup(SpacetimeService.conn.Db.ProgressiveActionState.BuildingEntityId.Filter(Props.targetEntityId).FirstOrDefault(x => x.OwnerEntityId == Player.LocalEntityId && x.RecipeId == Props.recipeId));
             }
-            void IPropsListener.PropsWillChange() { }
+            void IPropsListener<CraftProgressiveActionProps>.PropsWillChange() { }
 
             protected override Element Render() => State.progress > 0
                 ? ProgressiveAction.Create(
@@ -42,8 +44,16 @@ namespace BitCraft.UI.Randy
 
             private void Setup(ProgressiveActionState state)
             {
+                if (state == null)
+                {
+                    SetProgress(0);
+                    SetTotal(0);
+                    SetEstimatedTimeLeft(0);
+                    return;
+                }
+
                 string name, iconSpriteAddress;
-                int toolType, total;
+                int toolType;
                 int skillId;
                 Tier tier;
                 IconSize iconSize;
@@ -51,8 +61,6 @@ namespace BitCraft.UI.Randy
                 {
                     toolType = craftingRecipe.ToolRequirements.FirstOrDefault()?.ToolType ?? 0;
                     skillId = craftingRecipe.LevelRequirements.FirstOrDefault()?.SkillId ?? 0;
-
-                    total = craftingRecipe.ActionsRequired * state?.CraftCount ?? 1;
 
                     var stack = craftingRecipe.CraftedItemStack;
                     switch (stack.ItemType)
@@ -85,8 +93,9 @@ namespace BitCraft.UI.Randy
                             break;
                         default: throw new ArgumentOutOfRangeException();
                     }
-                    var estimatedTimeLeft = ProgressiveActionState.EstimatedTime(craftingRecipe, state?.CraftCount ?? 0, State.progress);
-                    SetEstimatedTimeLeft(estimatedTimeLeft);
+                    SetProgress(state.Progress);
+                    SetTotal(craftingRecipe.ActionsRequired * state.CraftCount);
+                    SetEstimatedTimeLeft(ProgressiveActionState.EstimatedTime(craftingRecipe, state.CraftCount, state.Progress));
                 }
                 else
                 {
@@ -99,7 +108,6 @@ namespace BitCraft.UI.Randy
                 SetTier(tier);
                 SetToolType(toolType);
                 SetSkillId(skillId);
-                SetTotal(total);
             }
 
             private void ProgressiveActionState_OnUpdate(EventContext ctx, ProgressiveActionState oldRow, ProgressiveActionState newRow)
@@ -107,13 +115,6 @@ namespace BitCraft.UI.Randy
                 if (newRow.BuildingEntityId != Props.targetEntityId || !SpacetimeService.IsTriggeredByMyIdentity(ctx) || newRow.RecipeId != Props.recipeId) return;
 
                 Setup(newRow);
-                SetProgress(newRow.Progress);
-
-                if (CraftingRecipeDesc.TryGet(Props.recipeId, out var craftingRecipe))
-                {
-                    var estimatedTimeLeft = ProgressiveActionState.EstimatedTime(craftingRecipe, newRow?.CraftCount ?? 0, State.progress);
-                    SetEstimatedTimeLeft(estimatedTimeLeft);
-                }
             }
         }
 
