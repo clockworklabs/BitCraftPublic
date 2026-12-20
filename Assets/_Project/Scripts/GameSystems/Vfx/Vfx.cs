@@ -38,6 +38,9 @@ namespace BitCraft.VFX
             return instance;
         }
 
+        /// <summary>True when the library has an entry for <paramref name="key"/>; never logs.</summary>
+        public static bool HasKey(string key) => _vfxLibrary != null && !string.IsNullOrEmpty(key) && _vfxLibrary.TryGet(key, out _);
+
         public static VfxInstance PlayOneShot(VfxReference vfxRef, Transform source)
         {
             return PlayOneShot(vfxRef, source.position, source.rotation, source.lossyScale, source.gameObject);

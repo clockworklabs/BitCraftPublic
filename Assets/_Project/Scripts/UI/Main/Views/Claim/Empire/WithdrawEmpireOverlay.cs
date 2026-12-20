@@ -20,7 +20,7 @@ namespace BitCraft.UI.Randy
                 children: new Children
                 {
                     H4.Create(text: "Withdraw from Empire"),
-                    P.Create(text: $"Are you sure you want to withdraw from {I18N.DontLocalize(Props.empireName)} empire."),
+                    P.Create(text: $"Are you sure you want to withdraw from {{0}} empire.|~{I18N.DontLocalize(Props.empireName)}"),
                     HStack.Create(
                         gap: 2,
                         children: new Children

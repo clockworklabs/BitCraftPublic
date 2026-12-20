@@ -1,4 +1,4 @@
-﻿using BitCraft.Global;
+using BitCraft.Global;
 using RishUI;
 using Sappy;
 
@@ -73,7 +73,7 @@ namespace BitCraft.UI.Randy
                                     children: new Children
                                     {
                                         H6.Create(text: Props.data.name),
-                                        P.Create(className: "alpha-70", text: $"{State.membersCount} / {Channels.MAX_MEMBERS_PER_CHAT_CHANNELS}")
+                                        P.Create(className: "alpha-70", text: $"{{0}} / {{1}}|~{State.membersCount}|~{Channels.MAX_MEMBERS_PER_CHAT_CHANNELS}")
                                     }),
                                 P.Create(
                                     className: new ClassName

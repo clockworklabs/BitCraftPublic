@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using BitCraft.Spacetime;
 using RishUI;
@@ -181,7 +181,7 @@ namespace BitCraft.UI.Randy
                                         gap: 2,
                                         children: new Children
                                         {
-                                            H6.Create(text: $"{State.username}'s House"),
+                                            H6.Create(text: $"{{0}}'s House|~{State.username}"),
                                             permission is null or Permission.PendingVisitor
                                                 ? Element.Null
                                                 : IconLabel.Create(

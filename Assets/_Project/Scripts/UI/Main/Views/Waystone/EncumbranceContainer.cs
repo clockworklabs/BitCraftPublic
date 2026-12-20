@@ -1,4 +1,4 @@
-﻿using BitCraft.Spacetime;
+using BitCraft.Spacetime;
 using RishUI;
 using System.Linq;
 
@@ -28,7 +28,7 @@ namespace BitCraft.UI.Randy
                         "align-items-start",
                         "px-3"
                     },
-                    content: IconLabel.Create(icon: BasicIcons.Weight, iconSize: 3, label: $"{State.value:0.##}x")),
+                    content: IconLabel.Create(icon: BasicIcons.Weight, iconSize: 3, label: $"{{0}}x|~{State.value:0.##}")),
                 title: "Encumbrance",
                 text: "Teleportation costs to other regions increase with the fullness of your inventory. Travel within your current region has no inventory surcharge.");
 

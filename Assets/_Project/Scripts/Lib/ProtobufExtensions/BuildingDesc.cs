@@ -246,7 +246,7 @@ namespace BitCraft.Spacetime
                 return null;
             }
 
-            string str = $"<style=h4><b>{building.Name}</b></style>\n<style=h4>Max Health: {building.MaxHealth}</style>\n";
+            string str = $"<style=h4><b>{{0}}</b></style>\n<style=h4>Max Health: {{1}}</style>\n|~{building.Name}|~{building.MaxHealth}";
 
             bool displayedCraftTitle = false;
 
@@ -254,11 +254,11 @@ namespace BitCraft.Spacetime
             {
                 if (f.StorageSlots > 0)
                 {
-                    str = $"{str}<style=h4yellow><b>\n[Storage]</b></style>\n<style=h4>{f.StorageSlots} Slots</style>\n";
+                    str = $"{{0}}<style=h4yellow><b>\n[Storage]</b></style>\n<style=h4>{{1}} Slots</style>\n|~{str}|~{f.StorageSlots}";
                 }
                 if (f.CargoSlots > 0)
                 {
-                    str = $"{str}<style=h4yellow><b>\n[Cargo]</b></style>\n<style=h4>{f.CargoSlots} Slots</style>\n";
+                    str = $"{{0}}<style=h4yellow><b>\n[Cargo]</b></style>\n<style=h4>{{1}} Slots</style>\n|~{str}|~{f.CargoSlots}";
                 }
                 var functionType = BuildingTypeDesc.Get(f.FunctionType);
                 if (functionType.Category == BuildingCategory.Crafting)
@@ -266,18 +266,18 @@ namespace BitCraft.Spacetime
                     if (!displayedCraftTitle)
                     {
                         displayedCraftTitle = true;
-                        str = $"{str}<style=h4yellow><b>\n[Crafting]</b></style>\n";
+                        str = $"{{0}}<style=h4yellow><b>\n[Crafting]</b></style>\n|~{str}";
                     }
-                    str = $"{str}<style=h4>{functionType.Name} Lvl: {f.Level} {(f.CraftingSlots > 0 ? $" - {f.CraftingSlots} Crafting Slots" : "")}</style>\n";
+                    str = $"{{0}}<style=h4>{{1}} Lvl: {{2}} {{3}}</style>\n|~{str}|~{functionType.Name}|~{f.Level}|~{(f.CraftingSlots > 0 ? $" - {{0}} Crafting Slots|~{f.CraftingSlots}" : "")}";
                 }
             }
             if (building.RestedBuffDuration > 0)
             {
-                str = $"{str}<style=h4yellow><b>\n[Bed]</b></style>\n<style=h4>Rested: {TimeFormat.Long(building.RestedBuffDuration)}</style>\n";
+                str = $"{{0}}<style=h4yellow><b>\n[Bed]</b></style>\n<style=h4>Rested: {{1}}</style>\n|~{str}|~{TimeFormat.Long(building.RestedBuffDuration)}";
             }
             if (building.LightRadius > 0)
             {
-                str = $"{str}<style=h4yellow><b>\n[Light]</b></style>\n<style=h4>Radius: {building.LightRadius}</style>\n";
+                str = $"{{0}}<style=h4yellow><b>\n[Light]</b></style>\n<style=h4>Radius: {{1}}</style>\n|~{str}|~{building.LightRadius}";
             }
 
             return str;

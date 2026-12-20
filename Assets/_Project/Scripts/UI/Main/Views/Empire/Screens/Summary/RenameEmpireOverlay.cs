@@ -24,7 +24,7 @@ namespace BitCraft.UI.Randy
                     P.Create(text: "Do you want to rename your empire?"),
                     P.Create(
                         className: "text-red",
-                        text: $"{Spacetime.ParametersDesc.Values.EmpireRenameCurrencyCost} {Spacetime.ItemDesc.EmpireCurrencyName} are required to rename the empire. Those will not be refunded."),
+                        text: $"{{0}} {{1}} are required to rename the empire. Those will not be refunded.|~{Spacetime.ParametersDesc.Values.EmpireRenameCurrencyCost}|~{Spacetime.ItemDesc.EmpireCurrencyName}"),
                     P.Create(text: "Enter the new empire name:"),
                     TextInput.Create(
                         value: State.newName,
@@ -55,7 +55,7 @@ namespace BitCraft.UI.Randy
                     UIState.ShowTakeover(new SimpleTakeover
                     {
                         title = "Are you sure you want to rename your empire?",
-                        message = $"1000 {BitCraft.Spacetime.ItemDesc.EmpireCurrencyName} will be consumed to rename your empire to: {State.newName}.",
+                        message = $"1000 {{0}} will be consumed to rename your empire to: {{1}}.|~{BitCraft.Spacetime.ItemDesc.EmpireCurrencyName}|~{State.newName}",
                         submitText = "Rename",
                         critical = true,
                         className = new ClassName

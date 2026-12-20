@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using BitCraft.Spacetime;
 using RishUI;
 using RishUI.MemoryManagement;
@@ -61,7 +61,7 @@ namespace BitCraft.UI.Randy
                                 children: new Children
                                 {
                                     H6.Create(text: State.claimName, skipI18N: true),
-                                    P.Create(text: $"{State.regionName} (R{State.regionIndex}){(State.playerRegionIndex == State.regionIndex ? " - Current" : null)}")
+                                    P.Create(text: $"{{0}} (R{{1}}){{2}}|~{State.regionName}|~{State.regionIndex}|~{(State.playerRegionIndex == State.regionIndex ? " - Current" : null)}")
                                 }),
                             State.playerRegionIndex != State.regionIndex && State.queueSize > 0
                                 ? Square.Create(

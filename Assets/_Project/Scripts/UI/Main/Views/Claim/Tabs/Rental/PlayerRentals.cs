@@ -32,7 +32,7 @@ namespace BitCraft.UI.Randy
 
             protected override Element Render() => Tiles.Create(
                 claimEntityId: Props.claimEntityId,
-                title: $"Your Rentals ({State.rentals.Count})",
+                title: $"Your Rentals ({{0}})|~{State.rentals.Count}",
                 rentals: State.rentals,
                 onOverlay: OnOverlay);
 

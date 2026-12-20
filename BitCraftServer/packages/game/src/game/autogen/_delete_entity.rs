@@ -56,6 +56,7 @@ use crate::global_search_state;
 use crate::growth_state;
 use crate::health_state;
 use crate::herd_state;
+use crate::infrastructure_fuel_state;
 use crate::interior_collapse_trigger_state;
 use crate::interior_player_count_state;
 use crate::inventory_state;
@@ -175,6 +176,7 @@ pub fn delete_entity(ctx: &ReducerContext, entity_id: u64) {
    ctx.db.growth_state().entity_id().delete(entity_id);
    ctx.db.health_state().entity_id().delete(entity_id);
    ctx.db.herd_state().entity_id().delete(entity_id);
+   ctx.db.infrastructure_fuel_state().entity_id().delete(entity_id);
    ctx.db.interior_collapse_trigger_state().entity_id().delete(entity_id);
    ctx.db.interior_player_count_state().entity_id().delete(entity_id);
    ctx.db.inventory_state().entity_id().delete(entity_id);
@@ -294,6 +296,7 @@ pub fn clear_entity(ctx: &ReducerContext, entity_id: u64) {
    ctx.db.growth_state().entity_id().delete(entity_id);
    ctx.db.health_state().entity_id().delete(entity_id);
    ctx.db.herd_state().entity_id().delete(entity_id);
+   ctx.db.infrastructure_fuel_state().entity_id().delete(entity_id);
    ctx.db.interior_collapse_trigger_state().entity_id().delete(entity_id);
    ctx.db.interior_player_count_state().entity_id().delete(entity_id);
    ctx.db.inventory_state().entity_id().delete(entity_id);

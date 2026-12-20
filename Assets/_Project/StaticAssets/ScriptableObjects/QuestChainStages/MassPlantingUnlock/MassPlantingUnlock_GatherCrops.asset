@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: MassPlantingUnlock_GatherCrops
+  m_EditorClassIdentifier:
+  questTaskPrefix:
+    text: "Gather the crops and kitchen cloth materials Heimlich requested."
+  tasks:
+  - description:
+      text: "Collect 120 <style=highlight>(item=1100010)</style>"
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 10001
+  - description:
+      text: "Collect 600 <style=highlight>(item=1100007)</style>"
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 10002
+  - description:
+      text: "Collect 75 <style=highlight>(item=1100017)</style>"
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 10003
+  questTaskSuffix:
+    text: "These quantities are roughly three full T1 harvests of each crop. Harvest yields vary."
+  tracker:
+    rid: -2
+  showAlternateDescriptionIfTrackerCantFindTarget: 0
+  alternateDescription:
+    text: ""
+  Order: 2
+  <Collection>k__BackingField: Intro/Travelers/Heimlich/MassPlantingUnlock
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 10001
+      type: {class: OnItemInInventory, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        items:
+        - count: 120
+          item: {fileID: 11400000, guid: f6d0dc0871fd4b343bf95c0b55ff8b3e, type: 2}
+    - rid: 10002
+      type: {class: OnItemInInventory, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        items:
+        - count: 600
+          item: {fileID: 11400000, guid: 213324cbd95eac043804b4ebefe9e568, type: 2}
+    - rid: 10003
+      type: {class: OnItemInInventory, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        items:
+        - count: 75
+          item: {fileID: 11400000, guid: 05e1f2838a36e4343a8a3b1ed61847cc, type: 2}

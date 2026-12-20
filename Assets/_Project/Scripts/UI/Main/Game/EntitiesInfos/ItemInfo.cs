@@ -1,4 +1,4 @@
-﻿using System.Globalization;
+using System.Globalization;
 using BitCraft.Spacetime;
 using RishUI;
 using System.Collections.Generic;
@@ -83,7 +83,7 @@ namespace BitCraft.UI.Randy
                 }
             }
 
-            var tag = itemDesc.Tier > 0 ? $"Tier {itemDesc.Tier} {itemDesc.Tag}" : $"{itemDesc.Tag}";
+            var tag = itemDesc.Tier > 0 ? $"Tier {{0}} {{1}}|~{itemDesc.Tier}|~{itemDesc.Tag}" : $"{itemDesc.Tag}";
             if (isEquipment)
             {
                 switch (equipment.Slots[0])
@@ -115,58 +115,58 @@ namespace BitCraft.UI.Randy
                 var deployable = SpacetimeService.conn.Db.DeployableDesc.DeployFromCollectibleId.Find(collectible.Id);
                 if (deployable != null)
                 {
-                    desc = $"{desc}\n\n";
+                    desc = $"{{0}}\n\n|~{desc}";
                     if (deployable.Capacity >= 1)
                     {
-                        desc = $"{desc}Driver Seats: 1\n";
+                        desc = $"{{0}}Driver Seats: 1\n|~{desc}";
                     }
                     if (deployable.Capacity >= 2)
                     {
-                        desc = $"{desc}Passenger Seats: {deployable.Capacity - 1}\n";
+                        desc = $"{{0}}Passenger Seats: {{1}}\n|~{desc}|~{deployable.Capacity - 1}";
                     }
 
                     if (deployable.Capacity > 0)
                     {
                         if (deployable.DeployableType == DeployableType.Boat)
                         {
-                            desc = $"{desc}Speed: {deployable.Speed[(int)SurfaceType.Lake].Speed}\nWater Climb Height: {deployable.Pathfinding.MaxSwimHeightDelta}\n";
+                            desc = $"{{0}}Speed: {{1}}\nWater Climb Height: {{2}}\n|~{desc}|~{deployable.Speed[(int)SurfaceType.Lake].Speed}|~{deployable.Pathfinding.MaxSwimHeightDelta}";
                         }
                         else
                         {
-                            desc = $"{desc}Speed: {deployable.Speed[(int)SurfaceType.Ground].Speed}\n";
+                            desc = $"{{0}}Speed: {{1}}\n|~{desc}|~{deployable.Speed[(int)SurfaceType.Ground].Speed}";
                         }
                     }
                     if (deployable.Storage > 0)
                     {
-                        desc = $"{desc}Item Slots: {deployable.Storage}\nItem Slot Depth: {deployable.ItemSlotSize / 6000}x\n";
+                        desc = $"{{0}}Item Slots: {{1}}\nItem Slot Depth: {{2}}x\n|~{desc}|~{deployable.Storage}|~{deployable.ItemSlotSize / 6000}";
                     }
                     if (deployable.Stockpile > 0)
                     {
-                        desc = $"{desc}Cargo Slots: {deployable.Stockpile}\nCargo Slot Depth: {deployable.CargoSlotSize / 6000}x\n";
+                        desc = $"{{0}}Cargo Slots: {{1}}\nCargo Slot Depth: {{2}}x\n|~{desc}|~{deployable.Stockpile}|~{deployable.CargoSlotSize / 6000}";
                     }
 
                     if (deployable.Stats?.Count > 0)
                     {
-                        desc = $"{desc}{CharacterStatDesc.StatsDetailsString(deployable.Stats)}";
+                        desc = $"{{0}}{{1}}|~{desc}|~{CharacterStatDesc.StatsDetailsString(deployable.Stats)}";
                     }
                 }
             }
 
             if (countCraftingRecipes > 0)
             {
-                desc = $"{desc}\nCrafting Recipes {countCraftingRecipes}";
+                desc = $"{{0}}\nCrafting Recipes {{1}}|~{desc}|~{countCraftingRecipes}";
             }
             if (countConstructionRecipes > 0)
             {
-                desc = $"{desc}\nBuilding Recipes {countConstructionRecipes}";
+                desc = $"{{0}}\nBuilding Recipes {{1}}|~{desc}|~{countConstructionRecipes}";
             }
             if (countConversionRecipes > 0)
             {
-                desc = $"{desc}\nConversion Recipes {countConversionRecipes}";
+                desc = $"{{0}}\nConversion Recipes {{1}}|~{desc}|~{countConversionRecipes}";
             }
             if (countTravelerTrades > 0)
             {
-                desc = $"{desc}\nTraveler Trades {countTravelerTrades}";
+                desc = $"{{0}}\nTraveler Trades {{1}}|~{desc}|~{countTravelerTrades}";
             }
 
             var instructionsStringBuilder = new StringBuilder();
@@ -177,19 +177,19 @@ namespace BitCraft.UI.Randy
             //}
             if (isFood)
             {
-                desc = $"{desc}\n\nShift + E will eat the first item in your inventory\n";
+                desc = $"{{0}}\n\nShift + E will eat the first item in your inventory\n|~{desc}";
             }
             if (isPlaceablePlacementSourceItem)
             {
-                desc = $"{desc}\n\nCan be placed in the world.";
+                desc = $"{{0}}\n\nCan be placed in the world.|~{desc}";
             }
             if (isKnowledgeScroll)
             {
-                desc = $"{desc}\n\nConsuming this will permanently add knowledge to your character.";
+                desc = $"{{0}}\n\nConsuming this will permanently add knowledge to your character.|~{desc}";
             }
             if (isCollectibleDeed)
             {
-                desc = $"{desc}\n\nConsuming this will add a collectible to your vault. Can be converted back to a deed from the vault.";
+                desc = $"{{0}}\n\nConsuming this will add a collectible to your vault. Can be converted back to a deed from the vault.|~{desc}";
             }
             if (isEquipment && equipment.EquipmentBuffId > 0 && equipment.EquipmentBuffChancePerHit > 0 && BuffDesc.TryGet(equipment.EquipmentBuffId, out var equipmentBuff))
             {
@@ -197,9 +197,9 @@ namespace BitCraft.UI.Randy
                 var skillClause = equipment.EquipmentBuffSkillId == (int)SkillType.Any
                     ? string.Empty
                     : SkillDesc.TryGet(equipment.EquipmentBuffSkillId, out var equipmentBuffSkill)
-                        ? $" with every {equipmentBuffSkill.Name} action taken"
+                        ? $" with every {{0}} action taken|~{equipmentBuffSkill.Name}"
                         : string.Empty;
-                desc = $"{desc}\n\n{chancePercent}% chance{skillClause} to give {equipmentBuff.Description} for {TimeFormat.Long(equipmentBuff.Duration)}";
+                desc = $"{{0}}\n\n{{1}}% chance{{2}} to give {{3}} for {{4}}|~{desc}|~{chancePercent}|~{skillClause}|~{equipmentBuff.Description}|~{TimeFormat.Long(equipmentBuff.Duration)}";
             }
 
             // Requirements
@@ -211,7 +211,7 @@ namespace BitCraft.UI.Randy
                     if (equipment.LevelRequirement?.Level > 0 && SkillDesc.TryGet(equipment.LevelRequirement.SkillId, out var skillDesc))
                     {
                         requirements.Add(EntityRequirement.Create(
-                                             text: $"Requires {(skillDesc.Id == 1 ? "any skill at" : skillDesc.Name)} Lvl {equipment.LevelRequirement.Level} to equip",
+                                             text: $"Requires {{0}} Lvl {{1}} to equip|~{(skillDesc.Id == 1 ? "any skill at" : skillDesc.Name)}|~{equipment.LevelRequirement.Level}",
                                              isRequirementMet: equipment.MeetsLevelRequirement()));
                     }
                 }
@@ -220,7 +220,7 @@ namespace BitCraft.UI.Randy
                 {
                     if (AchievementDesc.TryGet(achievementId, out var achievementDesc))
                     {
-                        requirements.Add(EntityRequirement.Create(text: $"Requires Achievement {achievementDesc.Name} to equip", isRequirementMet: achievementDesc.GetCompletion() >= 1f));
+                        requirements.Add(EntityRequirement.Create(text: $"Requires Achievement {{0}} to equip|~{achievementDesc.Name}", isRequirementMet: achievementDesc.GetCompletion() >= 1f));
                     }
                 }
                 foreach (var requirement in equipment.RequiredKnowledges)
@@ -229,7 +229,7 @@ namespace BitCraft.UI.Randy
                     if (knowledgeDesc != null)
                     {
                         var met = Discovery.AcquiredSecondaryKnowledge(requirement);
-                        requirements.Add(EntityRequirement.Create(text: $"Requires {knowledgeDesc.Name} to equip", isRequirementMet: met));
+                        requirements.Add(EntityRequirement.Create(text: $"Requires {{0}} to equip|~{knowledgeDesc.Name}", isRequirementMet: met));
                     }
                 }
             }
@@ -242,7 +242,7 @@ namespace BitCraft.UI.Randy
                     if (knowledgeDesc != null)
                     {
                         var met = Discovery.AcquiredSecondaryKnowledge(requirement);
-                        requirements.Add(EntityRequirement.Create(text: $"Requires {knowledgeDesc.Name} to convert to deed", isRequirementMet: met));
+                        requirements.Add(EntityRequirement.Create(text: $"Requires {{0}} to convert to deed|~{knowledgeDesc.Name}", isRequirementMet: met));
                     }
                 }
                 foreach (var requirement in collectible.RequiredKnowledgesToUse)
@@ -251,7 +251,7 @@ namespace BitCraft.UI.Randy
                     if (knowledgeDesc != null)
                     {
                         var met = Discovery.AcquiredSecondaryKnowledge(requirement);
-                        requirements.Add(EntityRequirement.Create(text: $"Requires {knowledgeDesc.Name} to use", isRequirementMet: met));
+                        requirements.Add(EntityRequirement.Create(text: $"Requires {{0}} to use|~{knowledgeDesc.Name}", isRequirementMet: met));
                     }
                 }
             }
@@ -292,7 +292,7 @@ namespace BitCraft.UI.Randy
                 if (isTool)
                 {
                     var toolType = ToolTypeDesc.Get(tool.ToolType);
-                    stats.Add(EntityStat.FromString($"Can Gather, Hunt and Craft up to tier {tool.Level}"));
+                    stats.Add(EntityStat.FromString($"Can Gather, Hunt and Craft up to tier {{0}}|~{tool.Level}"));
 
                     stats.Add(EntityStat.ToolPower(tool.Power, tool.ToolType, toolType.Name));
                 }
@@ -385,14 +385,52 @@ namespace BitCraft.UI.Randy
                 value = FormatRequiredBiomes(recipe)
             };
 
-            if (recipe.AcceptablePavements is { Count: > 0 })
+            var hasPavementTypes = recipe.AcceptablePavements is { Count: > 0 };
+            var hasPavingRequirement = hasPavementTypes || recipe.RequiredPavingTier >= 0;
+            var hasPlatformRequirement = recipe.AcceptableRiverPlatforms is { Count: > 0 };
+            if (hasPavingRequirement || hasPlatformRequirement)
             {
+                var surfaces = new List<string>();
+                if (hasPavingRequirement)
+                {
+                    var paving = hasPavementTypes
+                        ? string.Join(", ", recipe.AcceptablePavements.Select(id => PavingTileDesc.Get(id)?.Name ?? $"Pavement {{0}}|~{id}"))
+                        : "Any pavement";
+                    if (recipe.RequiredPavingTier > 0)
+                    {
+                        paving += $" (tier {{0}}+ required)|~{recipe.RequiredPavingTier}";
+                    }
+                    surfaces.Add(paving);
+                }
+                if (hasPlatformRequirement)
+                {
+                    surfaces.Add(string.Join(", ", recipe.AcceptableRiverPlatforms.Select(id => BuildingDesc.Get(id)?.Name ?? $"River platform {{0}}|~{id}")));
+                }
                 yield return new EntityStat
                 {
                     icon = BasicIcons.Pin,
-                    name = "Acceptable Pavements",
-                    value = string.Join(", ", recipe.AcceptablePavements
-                        .Select(id => PavingTileDesc.Get(id)?.Name ?? $"Pavement {id}"))
+                    name = hasPlatformRequirement ? "Placement Surface" : "Acceptable Pavements",
+                    value = string.Join(" OR ", surfaces)
+                };
+            }
+
+            if (recipe.MassPlaceable)
+            {
+                var requirements = new List<string>();
+                if (recipe.MassPlaceLevelRequirements != null)
+                {
+                    requirements.AddRange(recipe.MassPlaceLevelRequirements.Select(requirement =>
+                        $"{{0}} level {{1}}|~{SkillDesc.Get(requirement.SkillId)?.Name}|~{requirement.Level}"));
+                }
+                if (recipe.MassPlaceRequiredKnowledges != null)
+                {
+                    requirements.AddRange(recipe.MassPlaceRequiredKnowledges.Select(id => SpacetimeService.conn.Db.SecondaryKnowledgeDesc.Id.Find(id)?.Name ?? $"Knowledge {{0}}|~{id}"));
+                }
+                yield return new EntityStat
+                {
+                    icon = BasicIcons.Pin,
+                    name = "Mass Place",
+                    value = requirements.Count == 0 ? "Available" : $"Requires {{0}} (plus normal placement requirements)|~{string.Join(", ", requirements)}"
                 };
             }
 

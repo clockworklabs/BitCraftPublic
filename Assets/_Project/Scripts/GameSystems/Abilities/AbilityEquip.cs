@@ -91,7 +91,7 @@ public class AbilityEquip : AbilityPocketBase
                     var requiredSkillLevel = equipmentDesc.LevelRequirement.Level;
                     var requiredSkillId = equipmentDesc.LevelRequirement.SkillId;
                     var requiredSkillName = requiredSkillId == (int)SkillType.Any ? "any skill" : SkillDesc.Get(requiredSkillId).Name;
-                    errorMessage = $"You need to be level {requiredSkillLevel} in {requiredSkillName}";
+                    errorMessage = $"You need to be level {{0}} in {{1}}|~{requiredSkillLevel}|~{requiredSkillName}";
                     return false;
                 }
             }

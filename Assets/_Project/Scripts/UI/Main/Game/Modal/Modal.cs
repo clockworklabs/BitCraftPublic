@@ -301,9 +301,9 @@ namespace BitCraft.UI.Randy
                 return false;
             }
 
-            var prefName = $"WindowOffset{key}";
-            xPrefName = $"{prefName}X";
-            yPrefName = $"{prefName}Y";
+            var prefName = $"WindowOffset{{0}}|~{key}";
+            xPrefName = $"{{0}}X|~{prefName}";
+            yPrefName = $"{{0}}Y|~{prefName}";
 
             return true;
         }

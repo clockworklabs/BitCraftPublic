@@ -37,7 +37,7 @@ namespace BitCraft.UI.Randy
                 containerClassName: "flex-grow-1",
                 icon: BasicIcons.Claim,
                 title: "Settlements & Watchtowers",
-                subtitle: $"{State.settlementCount} settlements & {State.rows.Count - State.settlementCount} watchtowers",
+                subtitle: $"{{0}} settlements & {{1}} watchtowers|~{State.settlementCount}|~{State.rows.Count - State.settlementCount}",
                 tableContent: NodesTable.Create(State.rows),
                 footerContent: SmallButton.Create(
                     type: SmallButton.Type.Secondary,

@@ -69,7 +69,7 @@ namespace BitCraft.UI.Randy
                     {
                         title = "Are you sure you want to delete your empire?",
                         message =
-                            $"Donated {ItemDesc.EmpireCurrencyName} will be lost and {ItemDesc.EmpireCurrencyName} spent creating and developing the empire will not be refunded. Additionally, any Hexite Foundry will be destroyed along with its contents.",
+                            $"Donated {{0}} will be lost and {{1}} spent creating and developing the empire will not be refunded. Additionally, any Hexite Foundry will be destroyed along with its contents.|~{ItemDesc.EmpireCurrencyName}|~{ItemDesc.EmpireCurrencyName}",
                         submitText = "Delete",
                         critical = true,
                         className = new ClassName { "text-red", "text-center" },

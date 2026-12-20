@@ -53,7 +53,7 @@ namespace BitCraft.UI.Randy
                                 H1.Create(
                                     className: "mt-3",
                                     text: State.totalDust.ToString("N0")),
-                                H5.Create(text: $"{I18N.DontLocalize(State.empireName)}'s {ItemDesc.EmpireCurrencyName}"),
+                                H5.Create(text: $"{{0}}'s {{1}}|~{I18N.DontLocalize(State.empireName)}|~{ItemDesc.EmpireCurrencyName}"),
                                 Image.Create(
                                     className: new ClassName
                                     {
@@ -61,8 +61,8 @@ namespace BitCraft.UI.Randy
                                         "tint-wine--2"
                                     },
                                     spriteAddress: "UI/claim-supplies-divider"),
-                                P.Create(text: $"Drag and drop <b>{ItemDesc.EmpireCurrencyName}</b> here to donate to the empire.", enableRichText: true),
-                                State.canWithdraw ? SmallButton.Create(label: $"Withdraw {ItemDesc.EmpireCurrencyName}", action: StartWithdraw) : Element.Null,
+                                P.Create(text: $"Drag and drop <b>{{0}}</b> here to donate to the empire.|~{ItemDesc.EmpireCurrencyName}", enableRichText: true),
+                                State.canWithdraw ? SmallButton.Create(label: $"Withdraw {{0}}|~{ItemDesc.EmpireCurrencyName}", action: StartWithdraw) : Element.Null,
                             }),
                         borderDetails: RTLDetails.Complex()),
                     Image.Create(
@@ -194,8 +194,8 @@ namespace BitCraft.UI.Randy
                         {
                             UIState.ShowTakeover(new SimpleTakeover
                             {
-                                title = $"Donate {ItemDesc.EmpireCurrencyName}",
-                                message = $"Are you sure you want to donate {pocket.Contents.Quantity} {ItemDesc.EmpireCurrencyName} to {State.empireName}?",
+                                title = $"Donate {{0}}|~{ItemDesc.EmpireCurrencyName}",
+                                message = $"Are you sure you want to donate {{0}} {{1}} to {{2}}?|~{pocket.Contents.Quantity}|~{ItemDesc.EmpireCurrencyName}|~{State.empireName}",
                                 submitText = "Yes",
                                 submitAction = () => RequestManager.Shared.EmpireDonateItem(key.inventoryEntityId, key.index),
                                 showCancel = true

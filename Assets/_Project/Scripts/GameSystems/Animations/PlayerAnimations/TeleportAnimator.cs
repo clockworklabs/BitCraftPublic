@@ -50,7 +50,7 @@ public class TeleportAnimator : AbstractPlayerActionAnimator
         return new ProgressBarInfo
         {
             seconds = player.BaseActionState.DurationFloat,
-            description = $"Teleporting{teleportLocation}"
+            description = $"Teleporting{{0}}|~{teleportLocation}"
         };
     }
 

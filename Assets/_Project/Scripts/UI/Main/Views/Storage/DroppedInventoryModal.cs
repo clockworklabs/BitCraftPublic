@@ -34,6 +34,7 @@ namespace BitCraft.UI.Randy
 
         protected override Element Render() => InteriorModal.Create(
             entityId: Props.entityId,
+            maxDistance: 4,
             size: StorageUtils.GetModalSize(State.pockets.Count, false),
             title: "Item Pouch",
             doNotPersistPosition: true,
@@ -48,7 +49,7 @@ namespace BitCraft.UI.Randy
                     Div.Create(
                         className: "align-self-center",
                         children: State.ownerEntityId > 0
-                            ? IconLabel.Create(icon: BasicIcons.Lock, label: $"Owned by {State.ownerUsername}")
+                            ? IconLabel.Create(icon: BasicIcons.Lock, label: $"Owned by {{0}}|~{State.ownerUsername}")
                             : IconLabel.Create(icon: BasicIcons.Exclaim, label: "Soon to be despawned"))
                 }));
 

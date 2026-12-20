@@ -53,7 +53,7 @@ namespace BitCraft.UI.Randy
                                     togglePermissionAction: SetMemberPermission),
                                 contentGap: 3)
                             : notFound || State.alreadyMember
-                                ? P.Create(className: "text-red", text: State.alreadyMember ? $"{State.username} is already a member of this claim." : $"No user named '{State.username}' found.")
+                                ? P.Create(className: "text-red", text: State.alreadyMember ? $"{{0}} is already a member of this claim.|~{State.username}" : $"No user named '{{0}}' found.|~{State.username}")
                                 : Element.Null,
                         HStack.Create(
                             gap: 2,

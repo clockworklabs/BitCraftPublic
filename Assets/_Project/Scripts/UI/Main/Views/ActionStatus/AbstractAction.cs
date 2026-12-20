@@ -104,7 +104,7 @@ namespace BitCraft.UI.Randy
                             : Element.Null,
                         Props.duration > 0
                             ? SimpleTooltip.Create(
-                                text: $"Estimated time left: {TimeFormat.Medium(Props.estimatedTimeLeft)}",
+                                text: $"Estimated time left: {{0}}|~{TimeFormat.Medium(Props.estimatedTimeLeft)}",
                                 content: BadgeLabel.Create(badge: BasicIcons.Timer, label: TimeFormat.Short(Props.duration, true, false, 2))
                             )
                             : Element.Null,

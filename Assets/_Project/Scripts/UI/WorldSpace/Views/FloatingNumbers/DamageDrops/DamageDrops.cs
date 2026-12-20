@@ -26,6 +26,7 @@ namespace BitCraft.UI.Randy.WorldSpace
             SpacetimeService.conn.Db.ProjectSiteState.OnUpdate += Sappy.ProjectSiteState_OnUpdate;
             SpacetimeService.conn.Db.ProgressiveActionState.OnUpdate += Sappy.ProgressiveActionState_OnUpdate;
             SpacetimeService.conn.Db.AttackEvent.OnInsert += Sappy.AttackEvent_OnInsert;
+            SpacetimeService.conn.Db.EnvironmentDamageEvent.OnInsert += Sappy.EnvironmentDamageEvent_OnInsert;
             SpacetimeService.conn.Db.ExtractEvent.OnInsert += Sappy.ExtractEvent_OnInsert;
             BackgroundModeManager.Toggled += OnBackgroundModeToggled;
         }
@@ -36,6 +37,7 @@ namespace BitCraft.UI.Randy.WorldSpace
             SpacetimeService.conn.Db.ProjectSiteState.OnUpdate -= Sappy.ProjectSiteState_OnUpdate;
             SpacetimeService.conn.Db.ProgressiveActionState.OnUpdate -= Sappy.ProgressiveActionState_OnUpdate;
             SpacetimeService.conn.Db.AttackEvent.OnInsert -= Sappy.AttackEvent_OnInsert;
+            SpacetimeService.conn.Db.EnvironmentDamageEvent.OnInsert -= Sappy.EnvironmentDamageEvent_OnInsert;
             SpacetimeService.conn.Db.ExtractEvent.OnInsert -= Sappy.ExtractEvent_OnInsert;
             BackgroundModeManager.Toggled -= OnBackgroundModeToggled;
 
@@ -164,6 +166,21 @@ namespace BitCraft.UI.Randy.WorldSpace
                 text = outcome.IsDodge ? "Miss" : Mathf.Abs(outcome.Damage).ToString(),
                 color = outcome.IsDodge ? Drop.Color.Yellow : defenderEntityId == Player.LocalEntityId ? Drop.Color.Red : Drop.Color.Orange,
                 crit = outcome.IsCrit
+            });
+        }
+
+        [SapTarget(typeof(RemoteTableHandle<EventContext, EnvironmentDamageEvent>.RowEventHandler))]
+        private void EnvironmentDamageEvent_OnInsert(EventContext _, EnvironmentDamageEvent damageEvent)
+        {
+            if (damageEvent.PlayerEntityId != Player.LocalEntityId)
+            {
+                return;
+            }
+
+            Add(damageEvent.PlayerEntityId, new DropDetails
+            {
+                text = (-Mathf.CeilToInt(damageEvent.Damage)).ToString(),
+                color = Drop.Color.Red
             });
         }
 

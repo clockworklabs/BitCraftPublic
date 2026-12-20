@@ -35,8 +35,8 @@ namespace BitCraft.UI.Randy
 
             protected override Element Render() => LargeExpandableView.Create(
                 name: I18N.DontLocalize(State.name),
-                description: ClaimState.IsRegionalMarketplace ? null : $"{State.distance} hexes away",
-                metadata: BadgeLabel.Create(badge: BasicIcons.Tag, label: $"{State.listingsCount} Listings"),
+                description: ClaimState.IsRegionalMarketplace ? null : $"{{0}} hexes away|~{State.distance}",
+                metadata: BadgeLabel.Create(badge: BasicIcons.Tag, label: $"{{0}} Listings|~{State.listingsCount}"),
                 buttons: ClaimState.IsRegionalMarketplace
                     ? Element.Null
                     : SmallButton.Create(action: Sappy.ShowOnMap, icon: BasicIcons.Pin, type: SmallButton.Type.Secondary),
@@ -202,7 +202,7 @@ namespace BitCraft.UI.Randy
                             children.Add(SmallExpandableView.Create(
                                 key: (ulong)children.Count,
                                 name: I18N.DontLocalize(name),
-                                metadata: BadgeLabel.Create(badge: BasicIcons.Tag, label: $"{category.Value.Count} Listings"),
+                                metadata: BadgeLabel.Create(badge: BasicIcons.Tag, label: $"{{0}} Listings|~{category.Value.Count}"),
                                 expanded: expanded,
                                 onExpanded: value => ClaimState.SetCategoryExpanded(name, value),
                                 children: expanded ? CreateListings(category.Value) : Children.Null));

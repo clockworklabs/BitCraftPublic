@@ -33,7 +33,7 @@ namespace BitCraft.UI.Randy
             var empireChunks = (double)SpacetimeService.global.Db.EmpireChunkState.EmpireEntityId.Filter(node.EmpireEntityId).Count();
             var territoryUpkeep = assignedChunks * parameters.EmpireWatchtowerUpkeepPerChunk;
             var multiplier = 1 + parameters.EmpireWatchtowerUpkeepPerTotalChunks * empireChunks * empireChunks;
-            SetText($"Watchtower territory cost: {territoryUpkeep:0.########}\nEmpire territory multiplier: {multiplier:0.########}\nTotal cost per hour: {node.Upkeep}");
+            SetText($"Watchtower territory cost: {{0}}\nEmpire territory multiplier: {{1}}\nTotal cost per hour: {{2}}|~{territoryUpkeep:0.########}|~{multiplier:0.########}|~{node.Upkeep}");
         }
     }
 

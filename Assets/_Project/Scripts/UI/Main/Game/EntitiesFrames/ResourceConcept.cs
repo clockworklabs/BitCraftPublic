@@ -17,11 +17,6 @@ namespace BitCraft.UI.Randy
                 );
             }
 
-            if (!resource.CompendiumEntry)
-            {
-                Debug.LogError($"We should never show resource {resource.Name} ({Props.id}).");
-            }
-
             var frame = EntityFrame.Create(
                 size: EntityFrame.Size.Medium,
                 tier: resource.Tier,

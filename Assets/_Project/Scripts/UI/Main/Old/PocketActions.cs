@@ -75,6 +75,7 @@ namespace BitCraft.UI.Randy
                 actions = new ContextualAction[]
                 {
                     new PlacePlaceableOption(),
+                    new MassPlacePlaceableOption(),
                     new TradeOption(),
                     new TransferOption(),
                     new TransferAllOption(),
@@ -618,6 +619,16 @@ namespace BitCraft.UI.Randy
         protected override AbilityBase CreatePocketAbility()
         {
             return new AbilityPlaceablePlace(Index, InventoryEntityId);
+        }
+    }
+
+    public class MassPlacePlaceableOption : ContextualAbility
+    {
+        public MassPlacePlaceableOption() : base(false) { }
+
+        protected override AbilityBase CreatePocketAbility()
+        {
+            return new AbilityPlaceablePlace(Index, InventoryEntityId, massPlace: true);
         }
     }
 

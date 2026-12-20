@@ -40,7 +40,7 @@ namespace BitCraft.UI.Randy
                                 SimpleContextual.Create(
                                 content: SmallButton.Create(
                                     className: "flex-grow-1",
-                                    label: $"Rank {Props.rank + 1} - {I18N.DontLocalize(State.title)}",
+                                    label: $"Rank {{0}} - {{1}}|~{Props.rank + 1}|~{I18N.DontLocalize(State.title)}",
                                     defaultVisualState: Props.isSelected
                                         ? SmallButton.VisualState.Pressed
                                         : SmallButton.VisualState.Normal,
@@ -81,7 +81,7 @@ namespace BitCraft.UI.Randy
                                         type: SmallButton.Type.Secondary,
                                         label: State.availableRankCount == 1
                                             ? "Add Authority (1 opening)"
-                                            : $"Add Authority ({State.availableRankCount} openings)",
+                                            : $"Add Authority ({{0}} openings)|~{State.availableRankCount}",
                                         disabled: State.availableRankCount == 0,
                                         action: OnAddAuthorityButtonClicked),
                                     RankUnlockInfo.Create(rank: Props.rank)

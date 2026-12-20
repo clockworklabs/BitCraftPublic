@@ -55,21 +55,26 @@ namespace BitCraft.UI.Randy
                                 tag: placeable.Tag,
                                 name: placeable.Name,
                                 rarity: placeable.Rarity,
+                                initialTab: Props.initialSelectedEntityId == selected.Value.id ? Props.initialDetailTab : EntityDetailTab.Obtain,
+                                initialInteractionId: Props.initialSelectedEntityId == selected.Value.id ? Props.initialInteractionId : 0,
                                 entityNavigationAction: OnEntityNavigation)
                             : Element.Null
                     });
             }
 
             private void OnEntitySelected(EntityInfo entity) => SetSelectedEntity((EntityInfo?)entity);
-            private void OnEntityNavigation(EntityType type, int id) => Props.entityNavigationAction?.Invoke(type, id);
+            private void OnEntityNavigation(EntityType entityType, int entityId, EntityDetailTab detailTab, int interactionId) =>
+                Props.entityNavigationAction?.Invoke(entityType, entityId, detailTab, interactionId);
         }
 
         [RishValueType]
         public struct PlaceablesScreenProps
         {
             public int initialSelectedEntityId;
+            public EntityDetailTab initialDetailTab;
+            public int initialInteractionId;
             [IgnoreComparison]
-            public Action<EntityType, int> entityNavigationAction;
+            public Action<EntityType, int, EntityDetailTab, int> entityNavigationAction;
         }
 
         [RishValueType]

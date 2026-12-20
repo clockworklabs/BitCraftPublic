@@ -1,4 +1,4 @@
-﻿using BitCraft.Spacetime;
+using BitCraft.Spacetime;
 using RishUI;
 using System;
 using RishUI.MemoryManagement;
@@ -32,11 +32,11 @@ namespace BitCraft.UI.Randy
                     startTime: ServerTime.CurrentTime,
                     nextTickInSeconds: nextTick,
                     remainingInfoText: "remaining before supplies run out",
-                    takeOwnershipText: $"Co-owners can take over claim ownership if less than {TimeFormat.Long(ParametersDesc.Values.CoOwnerTakeOwnershipSupplyTime)} of supplies remain",
+                    takeOwnershipText: $"Co-owners can take over claim ownership if less than {{0}} of supplies remain|~{TimeFormat.Long(ParametersDesc.Values.CoOwnerTakeOwnershipSupplyTime)}",
                     disabled: Props.buildingEntityId == 0,
                     dropInstructions: Props.buildingEntityId != 0
                         ? "Drag and drop <b>Supplies</b> cargo here to charge your claim and prevent structure decay."
-                        : $"<style=highlight>Interact with the Claim Totem</style> to be able to drag and drop <style=highlight><style=inline-icon>{BasicIcons.Supplies}</style>Supplies</style> cargo.",
+                        : $"<style=highlight>Interact with the Claim Totem</style> to be able to drag and drop <style=highlight><style=inline-icon>{{0}}</style>Supplies</style> cargo.|~{BasicIcons.Supplies}",
                     canDrop: CanDropToSupplies,
                     onDrop: OnDropToSupplies);
             }

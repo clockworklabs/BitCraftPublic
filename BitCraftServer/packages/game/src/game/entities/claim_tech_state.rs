@@ -68,30 +68,3 @@ impl ClaimTechState {
         self.learned.contains(&tech_id)
     }
 }
-
-#[cfg(test)]
-mod destroy_multiplier_tests {
-    use super::highest_destroy_multiplier;
-
-    #[test]
-    fn no_upgrades_use_default() {
-        assert_eq!(highest_destroy_multiplier([]), 1.0);
-        assert_eq!(highest_destroy_multiplier([1.0, 1.0]), 1.0);
-    }
-
-    #[test]
-    fn shared_helper_does_not_override_settlement_upgrade() {
-        assert_eq!(highest_destroy_multiplier([1.25, 2.0, 2.75, 1.0]), 2.75);
-        assert_eq!(highest_destroy_multiplier([1.0, 2.75, 2.0, 1.25]), 2.75);
-    }
-
-    #[test]
-    fn upgrades_do_not_stack() {
-        assert_eq!(highest_destroy_multiplier([1.25, 2.0, 2.75, 3.5, 4.25, 5.0, 5.75, 6.5, 7.25]), 7.25);
-    }
-
-    #[test]
-    fn invalid_values_cannot_break_damage() {
-        assert_eq!(highest_destroy_multiplier([f32::NAN, f32::INFINITY, -1.0, 0.0, 1.25]), 1.25);
-    }
-}

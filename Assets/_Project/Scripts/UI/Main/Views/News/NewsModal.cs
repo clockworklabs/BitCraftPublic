@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using BitCraft.Internationalization;
 using Newtonsoft.Json.Linq;
 using RishUI;
 using RishUI.MemoryManagement;
@@ -38,7 +39,7 @@ namespace BitCraft.UI.Randy
 
         private void Refresh()
         {
-            SetRevision(State.revision + 1);
+            Dirty();
             if (selected == null && NewsService.Articles.Count > 0) Select(NewsService.Articles[0]);
         }
 
@@ -108,7 +109,7 @@ namespace BitCraft.UI.Randy
                     if (string.IsNullOrWhiteSpace(text)) continue;
                     var list = (string)block["listItem"];
                     number = list == "number" ? number + 1 : 0;
-                    var prefix = list == "bullet" ? "• " : list == "number" ? $"{number}. " : "";
+                    var prefix = ListPrefix(list, number);
                     var heading = ((string)block["style"])?.StartsWith("h", StringComparison.Ordinal) == true;
                     content.Add(heading
                                     ? ArticleText(text, 44, true)
@@ -183,14 +184,22 @@ namespace BitCraft.UI.Randy
             var daysFromCurrentWeek = (groupDate - currentWeek).Days;
             return daysFromCurrentWeek switch
             {
-                < -7 => $"{-daysFromCurrentWeek / 7} weeks ago",
-                -7 => "1 week ago",
+                < -7 => I18N.Get($"{{0}} weeks ago|~{-daysFromCurrentWeek / 7}"),
+                -7 => I18N.Get("1 week ago"),
                 < 7 => groupDate.ToString("dddd"),
                 _ => FormatPublicationDate(groupDate)
             };
         }
 
         private static string FormatPublicationDate(DateTime date) => date.ToString("MMMM d, yyyy");
+
+        [SkipI18n]
+        private static string ListPrefix(string list, int number) => list switch
+        {
+            "bullet" => "• ",
+            "number" => $"{number}. ",
+            _ => string.Empty
+        };
 
         [RequiresManagedContext]
         private Element Entry(NewsArticle article, float outlineOpacity)
@@ -213,7 +222,7 @@ namespace BitCraft.UI.Randy
                             gap: 2,
                             children: new Children
                             {
-                                H6.Create(text: SafeText(article.Title)),
+                                H6.Create(text: SafeText(article.Title), skipI18N: true),
                                 P.Create(
                                     className: new ClassName { "themed", "text-sea" },
                                     text: FormatPublicationDate(article.Date.LocalDateTime)),
@@ -243,6 +252,7 @@ namespace BitCraft.UI.Randy
         }
 
         [RequiresManagedContext]
+        [SkipI18n]
         private Element ArticleText(string text, int size, bool heading = false, bool centered = false, string colorClass = "text-azure") => Label.Create(
             className: new ClassName { "themed", colorClass },
             style: new Style
@@ -253,6 +263,7 @@ namespace BitCraft.UI.Randy
             },
             text: $"<size={size}><line-height=145%><font-weight={(heading ? 700 : 400)}>{SafeText(text)}</font-weight></line-height></size>");
 
+        [SkipI18n]
         private static string SafeText(string text) => (text ?? "").Replace("<", "‹").Replace(">", "›");
 
         private async void Select(NewsArticle article)
@@ -293,7 +304,6 @@ namespace BitCraft.UI.Randy
     [RishValueType]
     public struct NewsContentState
     {
-        public int revision;
         public bool loading;
         public RishString error;
     }

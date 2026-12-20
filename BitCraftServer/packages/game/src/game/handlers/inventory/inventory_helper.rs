@@ -16,7 +16,7 @@ use crate::{
 };
 
 const MAX_INTERACTION_DISTANCE: i32 = 2;
-const MAX_DEPLOYABLE_INTERACTION_DISTANCE: i32 = 10;
+const MAX_DEPLOYABLE_INTERACTION_DISTANCE: i32 = 15;
 
 fn validate_building(ctx: &ReducerContext, actor_id: u64, player_location: SmallHexTile, building: &BuildingState) -> Result<(), String> {
     // Check building distance from player since the footprint can be massive
@@ -151,7 +151,7 @@ pub fn validate_interact(
         dropped_inventory.validate_interact_and_get_inventory_coordinates(ctx, actor_id)?;
         return Ok(InventoryType::Dropped);
     }
-    Err(format!("Unknown entity type for owner_entity_id {}", owner_entity_id))
+    Err(format!("Unknown entity type for owner_entity_id {{0}}|~{}", owner_entity_id))
 }
 
 pub fn validate_move(target_inventory_type: &InventoryType) -> Result<(), String> {

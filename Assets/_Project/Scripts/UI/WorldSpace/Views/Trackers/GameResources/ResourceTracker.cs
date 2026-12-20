@@ -1,25 +1,20 @@
 using BitCraft.Spacetime;
 using RishUI;
 using Sappy;
-using SpacetimeDB;
 
 namespace BitCraft.UI.Randy.WorldSpace
 {
-    // TODO: We can improve performance by following a pattern similar to DungeonTrackers
     public partial class ResourceTracker : RishElement<ResourceTrackerProps, ResourceTrackerState>, IMountingListener, IPropsListener
     {
         void IMountingListener.ElementDidMount()
         {
-            Player.Local.OnPlayerLargeTileChanged += Sappy.OnPlayerLargeTileChanged;
-            SpacetimeService.conn.Db.ResourceState.OnInsert += Sappy.ResourceState_OnInsert;
-            SpacetimeService.conn.Db.ResourceState.OnDelete += Sappy.ResourceState_OnDelete;
-
+            CompendiumTrackedTargets.Subscribe();
+            CompendiumTrackedTargets.OnTargetChanged.Add(Sappy.OnTargetChanged);
         }
         void IMountingListener.ElementWillUnmount()
         {
-            Player.Local.OnPlayerLargeTileChanged -= Sappy.OnPlayerLargeTileChanged;
-            SpacetimeService.conn.Db.ResourceState.OnInsert -= Sappy.ResourceState_OnInsert;
-            SpacetimeService.conn.Db.ResourceState.OnDelete -= Sappy.ResourceState_OnDelete;
+            CompendiumTrackedTargets.OnTargetChanged.Remove(Sappy.OnTargetChanged);
+            CompendiumTrackedTargets.Unsubscribe();
         }
 
         void IPropsListener.PropsDidChange()
@@ -35,7 +30,7 @@ namespace BitCraft.UI.Randy.WorldSpace
                 forceTracking: true,
                 trackingEntityId: State.entityId,
                 hexTile: State.hexTile,
-                icon: BasicIcons.Track,
+                icon: BasicIcons.DiamondTracking,
                 detailedMapZoom: MapZoom.Map | MapZoom.Minimap,
                 title: State.name,
                 menu: Tracker.SimpleMenu.Create(
@@ -47,61 +42,27 @@ namespace BitCraft.UI.Randy.WorldSpace
                     action: Clear))
             : Element.Null;
 
-        [SapTarget(typeof(RemoteTableHandle<EventContext, ResourceState>.RowEventHandler))]
-        private void ResourceState_OnInsert(EventContext context, ResourceState row)
+        [SapTarget]
+        private void OnTargetChanged(CompendiumTrackingState.CompendiumTrackedEntity entity)
         {
-            if (row.ResourceId != TrackedResourceDescId) return;
+            if (entity.EntityType != EntityType.Resource || entity.DescriptionId != TrackedResourceDescId) return;
 
-            UpdateState();
-        }
-
-        [SapTarget(typeof(RemoteTableHandle<EventContext, ResourceState>.RowEventHandler))]
-        private void ResourceState_OnDelete(EventContext context, ResourceState row)
-        {
-            if (row.EntityId != State.entityId) return;
-
-            UpdateState();
-        }
-
-        [SapTarget(typeof(Player.PlayerLargeTileChangedDelegate))]
-        private void OnPlayerLargeTileChanged(Player player, LargeHexTile prevTile, LargeHexTile newTile)
-        {
             UpdateState();
         }
 
         private void UpdateState()
         {
             var resourceDescId = TrackedResourceDescId;
-            if (resourceDescId == 0 || !ResourceDesc.TryGet(resourceDescId, out var desc))
+            if (resourceDescId == 0 || !ResourceDesc.TryGet(resourceDescId, out var desc) ||
+                !CompendiumTrackedTargets.TryGet(EntityType.Resource, resourceDescId, out var target))
             {
                 SetEntityId(0);
                 return;
             }
 
-            var playerMobileEntity = MobileEntityState.Get(Player.LocalEntityId);
-            var playerLocation = playerMobileEntity.Location;
-            var playerDimension = playerLocation.Dimension;
-            var playerCoordinates = playerLocation.ParentSmallTile;
-
-            ulong nearestId = 0;
-            var nearestDist = int.MaxValue;
-            var nearestCoord = new SmallHexTile();
-
-            foreach (var r in SpacetimeService.conn.Db.ResourceState.ResourceId.Filter(resourceDescId))
-            {
-                if (!LocationState.TryGet(r.EntityId, out var location) || location.Dimension != playerDimension) continue;
-
-                var dist = playerCoordinates.DistanceTo(location.SmallHexTileCoordinates);
-                if (dist >= nearestDist) continue;
-
-                nearestId = r.EntityId;
-                nearestDist = dist;
-                nearestCoord = location.SmallHexTileCoordinates;
-            }
-
-            SetEntityId(nearestId);
+            SetEntityId(target.EntityId);
             SetName(desc.Name);
-            SetHexTile(nearestCoord);
+            SetHexTile(target.HexTile);
         }
 
         [SapTarget]

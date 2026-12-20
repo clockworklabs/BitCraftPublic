@@ -21,7 +21,7 @@ namespace BitCraft.Onboarding.New
                 { "{Username}", _ => GetPlayerName() },
                 
                 // The local player's username highlighted in color.
-                { "{HighlightedUsername}", _ =>  $"<style=highlight>{GetPlayerName()}</style>" },
+                { "{HighlightedUsername}", _ =>  $"<style=highlight>{{0}}</style>|~{GetPlayerName()}" },
                 
                 // The name of the food that was picked up that triggered the OnFoodPickedUp event.
                 { "{TriggeringFood}", _ => TriggeringFood },

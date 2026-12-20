@@ -54,7 +54,7 @@ namespace BitCraft.UI.Randy
                                 H4.Create(text: "Directive Message"),
                                 P.Create(
                                     className: "flex-grow-1",
-                                    text: State.secondsSinceLastUpdate.HasValue ? $"Last updated {TimeFormat.Short(State.secondsSinceLastUpdate.Value, false)} ago" : string.Empty),
+                                    text: State.secondsSinceLastUpdate.HasValue ? $"Last updated {{0}} ago|~{TimeFormat.Short(State.secondsSinceLastUpdate.Value, false)}" : string.Empty),
                                 HStack.Create(
                                     gap: 2,
                                     children: new Children

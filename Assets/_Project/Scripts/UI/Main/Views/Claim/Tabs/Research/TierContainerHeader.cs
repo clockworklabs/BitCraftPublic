@@ -47,7 +47,7 @@ namespace BitCraft.UI.Randy
                             "text-middle-center",
                             "flex-grow-1"
                         },
-                        text: $"Tier {Props.tier} ({learnedTechCount}/{Props.techLearned.Count})");
+                        text: $"Tier {{0}} ({{1}}/{{2}})|~{Props.tier}|~{learnedTechCount}|~{Props.techLearned.Count}");
                 }
                 else
                 {
@@ -67,8 +67,8 @@ namespace BitCraft.UI.Randy
                                 "flex-grow-1"
                             },
                             label: Props.researchingId == tierTechId
-                                ? $"Unlocking Tier {Props.tier}"
-                                : $"Unlock Tier {Props.tier}",
+                                ? $"Unlocking Tier {{0}}|~{Props.tier}"
+                                : $"Unlock Tier {{0}}|~{Props.tier}",
                             disabled: Props.researchingId != 0 || State.blocked,
                             action: OnAction));
                 }

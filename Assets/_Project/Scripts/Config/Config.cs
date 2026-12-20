@@ -78,6 +78,9 @@ namespace BitCraft
     {
         private const string ServersKey = "servers";
 
+        [SerializeField]
+        private int winterStage;
+
         public static bool IsProductionBuild { get; private set; } = false;
 
 #if BITCRAFT_PRODUCTION
@@ -142,6 +145,13 @@ namespace BitCraft
         public static bool FloatingOriginEnabledEnabled => ActiveServer.FloatingOriginEnabled;
 
         public static string WorldMapFilesURL => ActiveServer.WorldMapFilesURL;
+
+        /// <summary>
+        /// Seasonal winter weather: 1 = early snow, 2 = settling snow, 3 = full winter.
+        /// 0, or leaving the key out of the config, turns winter weather off.
+        /// Top-level only (not per server); <see cref="GlobalSnowStartup"/> reads it once at startup.
+        /// </summary>
+        public static int WinterStage => Instance?.winterStage ?? 0;
 
         public static bool UseLocalWorldMapFiles => string.IsNullOrEmpty(WorldMapFilesURL);
 

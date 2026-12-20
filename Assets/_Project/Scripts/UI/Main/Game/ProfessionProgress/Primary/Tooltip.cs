@@ -42,7 +42,7 @@ namespace BitCraft.UI.Randy
                             size: 6,
                             symbol: desc.IconAssetName),
                         H5.Create(text: desc.Name),
-                        H6.Create(text: $"Level {State.level}"),
+                        H6.Create(text: $"Level {{0}}|~{State.level}"),
                         RTL.Create(
                             className: new ClassName
                             {
@@ -52,10 +52,10 @@ namespace BitCraft.UI.Randy
                             customColor: true,
                             size: RTL.Size.S400,
                             details: 2),
-                        P.Create(text: $"{State.nextTargetExperience - State.currentExperience} EXP to Level {State.level + 1}"),
+                        P.Create(text: $"{{0}} EXP to Level {{1}}|~{State.nextTargetExperience - State.currentExperience}|~{State.level + 1}"),
                         ProgressBar.Create(
                             value: State.progress,
-                            label: $"{State.currentExperience} / {State.nextTargetExperience}",
+                            label: $"{{0}} / {{1}}|~{State.currentExperience}|~{State.nextTargetExperience}",
                             color: ProgressBar.Color.Blue),
                         RTL.Create(
                             className: new ClassName

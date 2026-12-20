@@ -7,7 +7,7 @@ using System.Linq;
 
 public class AbilityPlayerDuel : AbilityBase
 {
-    public override string Title => $"Duel {I18N.DontLocalize(PlayerUsernameState.CensoredUsername)} ({PlayerState.Level})";
+    public override string Title => $"Duel {{0}} ({{1}})|~{I18N.DontLocalize(PlayerUsernameState.CensoredUsername)}|~{PlayerState.Level}";
 
     private ulong PlayerEntityId { get; set; }
 

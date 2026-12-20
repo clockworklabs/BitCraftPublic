@@ -25,7 +25,7 @@ namespace BitCraft.UI.Randy
 
         private bool IsSingleNumber => max <= min;
         public bool IsStack => stackSize > 0;
-        public string QuantityLabel => IsSingleNumber ? QuantityFormat.Format(min) : $"{QuantityFormat.Format(min)}-{QuantityFormat.Format(max)}";
+        public string QuantityLabel => IsSingleNumber ? QuantityFormat.Format(min) : $"{{0}}-{{1}}|~{QuantityFormat.Format(min)}|~{QuantityFormat.Format(max)}";
         public string StackSizeLabel => QuantityFormat.Format(stackSize);
         public int Length => QuantityLabel.Length + (IsStack ? StackSizeLabel.Length + 1 : 0);
 

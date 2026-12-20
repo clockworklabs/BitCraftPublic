@@ -69,9 +69,6 @@ namespace BitCraft.UI.Randy.WorldSpace
                     }
                 }
 
-                var tracking = Props.tracking
-                    ? InScreenTracking.Create(mini: MapZoom.Minimap.Evaluate(Props.mapZoom))
-                    : Element.Null;
                 var hoverOverlay = State.hovered && Props.hoverOverlay.IsValid
                     ? Props.hoverOverlay
                     : Element.Null;
@@ -83,7 +80,6 @@ namespace BitCraft.UI.Randy.WorldSpace
                         interactable && State.selected
                             ? Props.pressed
                             : Props.normal,
-                        tracking,
                         info,
                         hoverOverlay
                     });
@@ -98,7 +94,6 @@ namespace BitCraft.UI.Randy.WorldSpace
                     children: new Children
                     {
                         Props.hovered,
-                        tracking,
                         info,
                         hoverOverlay
                     });
@@ -108,7 +103,6 @@ namespace BitCraft.UI.Randy.WorldSpace
                     children: new Children
                     {
                         Props.pressed,
-                        tracking,
                         info,
                         hoverOverlay
                     });
@@ -119,7 +113,6 @@ namespace BitCraft.UI.Randy.WorldSpace
                         children: new Children
                         {
                             Props.content.disabled,
-                            tracking,
                             info,
                             hoverOverlay
                         })
@@ -185,7 +178,6 @@ namespace BitCraft.UI.Randy.WorldSpace
             public SmallHexTile hexTile;
             public TrackerElement content;
             public bool disabled;
-            public bool tracking;
             // public MapZoom? infoMapZoom;
             public RishString title;
             public RishString subtitle;

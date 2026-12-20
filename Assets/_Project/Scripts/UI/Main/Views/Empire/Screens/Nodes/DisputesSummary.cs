@@ -32,7 +32,7 @@ namespace BitCraft.UI.Randy
                 containerClassName: State.totalCount > 0 ? "flex-grow-1" : "empire-disputes-empty",
                 icon: BasicIcons.CrossSwords,
                 title: "Disputes",
-                subtitle: $"{State.totalCount} disputes",
+                subtitle: $"{{0}} disputes|~{State.totalCount}",
                 tableContent: State.totalCount > 0 ? NodesTable.Create(State.rows) : Element.Null,
                 footerContent: State.totalCount > 0
                     ? SmallButton.Create(

@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using BitCraft.Spacetime;
 using HexGridUtil;
 using System.Text;
@@ -27,21 +27,25 @@ namespace BitCraft.UI.Randy
                 var type = SpacetimeService.conn.Db.BuildingTypeDesc.Id.Find(function.FunctionType);
                 switch (type.Category)
                 {
+                    case BuildingCategory.Infrastructure:
+                        tag = type.Name;
+                        desc = $"{{0}}Effect radius: {{1}}\n|~{desc}|~{buildingDesc.InfrastructureRadius}";
+                        break;
                     case BuildingCategory.Crafting:
                         {
-                            tag = $"{type.Name} - Tier {function.Level}";
+                            tag = $"{{0}} - Tier {{1}}|~{type.Name}|~{function.Level}";
                             var isPassive = (function.RefiningSlots + function.RefiningCargoSlots) > 0;
                             var slots = (isPassive) ? function.RefiningSlots : function.CraftingSlots;
                             var passiveactive = (isPassive) ? "Passive Crafting Slots" : "Active Project Slots";
-                            desc = $"{desc}{passiveactive}: {slots}\n";
+                            desc = $"{{0}}{{1}}: {{2}}\n|~{desc}|~{passiveactive}|~{slots}";
                             break;
                         }
                     case BuildingCategory.TerrraformingBase:
                         tag = "Terraforming Site";
-                        instructions = $"{instructions}Can be used to alter the height of terrain";
+                        instructions = $"{{0}}Can be used to alter the height of terrain|~{instructions}";
                         break;
                     case BuildingCategory.Barter:
-                        desc = $"{desc}{type.Name} - Tier {function.Level}\nCan list up to {function.TradeOrders} trades\n";
+                        desc = $"{{0}}{{1}} - Tier {{2}}\nCan list up to {{3}} trades\n|~{desc}|~{type.Name}|~{function.Level}|~{function.TradeOrders}";
                         break;
                     case BuildingCategory.Storage:
                         {
@@ -50,18 +54,18 @@ namespace BitCraft.UI.Randy
                             {
                                 tag = isStockpile ? "Cargo Stockpile" : $"Storage Container";
                             }
-                            var slots = (isStockpile) ? $"{function.CargoSlots} slots, {function.CargoSlotSize / 6000} cargo each" : $"{function.StorageSlots}";
+                            var slots = (isStockpile) ? $"{{0}} slots, {{1}} cargo each|~{function.CargoSlots}|~{function.CargoSlotSize / 6000}" : $"{function.StorageSlots}";
                             var storagestockpile = (isStockpile) ? "Cargo Stockpile" : "Item Storage";
-                            desc = $"{desc}{type.Name} - Tier {function.Level}\n{storagestockpile}: {slots}\n";
+                            desc = $"{{0}}{{1}} - Tier {{2}}\n{{3}}: {{4}}\n|~{desc}|~{type.Name}|~{function.Level}|~{storagestockpile}|~{slots}";
                             break;
                         }
                     case BuildingCategory.Bed:
                         tag = "Player Bed";
-                        instructions = $"{instructions}Can be slept in to quickly regen stats";
+                        instructions = $"{{0}}Can be slept in to quickly regen stats|~{instructions}";
                         break;
                     case BuildingCategory.Residential:
                         tag = "Residential";
-                        instructions = $"{instructions}Can set your home teleport";
+                        instructions = $"{{0}}Can set your home teleport|~{instructions}";
                         break;
                     case BuildingCategory.Ornamental:
                         tag = "Decoration";
@@ -70,7 +74,7 @@ namespace BitCraft.UI.Randy
                         tag = "Foundry";
                         break;
                     case BuildingCategory.PlayerHousing:
-                        instructions = $"{instructions}Housing slots: {function.HousingSlots}\nIncome per slot: {function.HousingIncome}\n";
+                        instructions = $"{{0}}Housing slots: {{1}}\nIncome per slot: {{2}}\n|~{instructions}|~{function.HousingSlots}|~{function.HousingIncome}";
                         break;
                 }
             }
@@ -88,10 +92,10 @@ namespace BitCraft.UI.Randy
                     var interiorInstanceId = SpacetimeService.conn.Db.InteriorSpawnDesc.Id.Find(insideExit).InteriorInstanceId;
                     var shapeId = InteriorInstanceDesc.Get(interiorInstanceId).InteriorShapeId;
                     var size = InteriorShapeDesc.Get(shapeId).InteriorSize();
-                    desc = $"{desc}Interior Size {size} tiles\n";
+                    desc = $"{{0}}Interior Size {{1}} tiles\n|~{desc}|~{size}";
                 }
             }
-            desc = $"{desc}{buildingDesc.Description}";
+            desc = $"{{0}}{{1}}|~{desc}|~{buildingDesc.Description}";
 
             return EntityInfo.Create(
                 showHeader: Props.showHeader,

@@ -48,7 +48,7 @@ namespace BitCraft.UI.Randy
 
                     secondaryInfo = new PropertyProps
                     {
-                        text = $"{State.requiredToolTypeName} {TierFormat.LongName(State.requiredToolTypeTier)}",
+                        text = $"{{0}} {{1}}|~{State.requiredToolTypeName}|~{TierFormat.LongName(State.requiredToolTypeTier)}",
                         icon = sufficed ? BasicIcons.Check : BasicIcons.Cross,
                         iconColor = sufficed ? Property.IconColor.Positive : Property.IconColor.Negative
                     };
@@ -70,7 +70,7 @@ namespace BitCraft.UI.Randy
                     portrait: ConceptPortrait.Create(conceptFrame: CreatureConcept.Create(enemyType: State.enemyType)),
                     name: State.name,
                     progressBar: HealthProgressBar.Create(value: State.health.Value, total: State.maxHealth, entityId: Props.entityId),
-                    primaryInfo: State.tier > 0 ? $"{TierFormat.LongName(State.tier)} - {State.tag}" : State.tag,
+                    primaryInfo: State.tier > 0 ? $"{{0}} - {{1}}|~{TierFormat.LongName(State.tier)}|~{State.tag}" : State.tag,
                     secondaryInfo1: secondaryInfo,
                     badge: State.threatLevel switch
                     {

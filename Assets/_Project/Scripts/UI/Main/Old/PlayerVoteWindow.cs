@@ -201,18 +201,18 @@ namespace BitCraft.UI.Randy
 
         void RenderJoinEmpireOffer()
         {
-            var message = $"<style=p><style=yellow>{I18N.DontLocalize(State.initiatorName)}</style> offers you to join their empire.</style>";
+            var message = $"<style=p><style=yellow>{{0}}</style> offers you to join their empire.</style>|~{I18N.DontLocalize(State.initiatorName)}";
             var settlement = SpacetimeService.global.Db.EmpireSettlementState.BuildingEntityId.Find(State.argument1);
             var empire = SpacetimeService.global.Db.EmpireState.EntityId.Find(settlement.EmpireEntityId);
             if (empire != null)
             {
                 if (empire.CapitalBuildingEntityId == State.argument1)
                 {
-                    message = $"{message}<style=p> All your aligned claims will be passed over to the new empire and will lose all your current titles and privileges.</style>";
+                    message = $"{{0}}<style=p> All your aligned claims will be passed over to the new empire and will lose all your current titles and privileges.</style>|~{message}";
                 }
                 else
                 {
-                    message = $"{message}<style=p> You will leave your current empire and lose your current privileges and titles.</style>";
+                    message = $"{{0}}<style=p> You will leave your current empire and lose your current privileges and titles.</style>|~{message}";
                 }
             }
             var initiatorPlayerData = SpacetimeService.global.Db.EmpirePlayerDataState.EntityId.Find(State.initiatorEntityId);
@@ -223,7 +223,7 @@ namespace BitCraft.UI.Randy
             {
                 UIState.ShowTakeover(new SimpleTakeover
                 {
-                    title = $"Join {I18N.DontLocalize(empireName)}",
+                    title = $"Join {{0}}|~{I18N.DontLocalize(empireName)}",
                     message = message,
                     submitText = "Accept",
                     submitAction = () => Vote(true),
@@ -235,7 +235,7 @@ namespace BitCraft.UI.Randy
 
         void RenderSubmitEmpireOffer()
         {
-            var message = $"<style=p><style=yellow>{I18N.DontLocalize(State.initiatorName)}</style> wants to submit their empire.</style>";
+            var message = $"<style=p><style=yellow>{{0}}</style> wants to submit their empire.</style>|~{I18N.DontLocalize(State.initiatorName)}";
             var empireSettlement = SpacetimeService.global.Db.EmpireSettlementState.BuildingEntityId.Find(State.argument1);
             var empire = SpacetimeService.global.Db.EmpireState.EntityId.Find(empireSettlement.EmpireEntityId);
 
@@ -244,7 +244,7 @@ namespace BitCraft.UI.Randy
             {
                 UIState.ShowTakeover(new SimpleTakeover
                 {
-                    title = $"Annex {I18N.DontLocalize(empire.CensoredName)}",
+                    title = $"Annex {{0}}|~{I18N.DontLocalize(empire.CensoredName)}",
                     message = message,
                     submitText = "Accept",
                     submitAction = () => Vote(true),
@@ -259,7 +259,7 @@ namespace BitCraft.UI.Randy
             var node = SpacetimeService.global.Db.EmpireNodeState.EntityId.Find(State.argument1);
             var chunkCoordinates = node.Location.Coordinates.ChunkCoordinates;
             var region = chunkCoordinates.Region.ToRegionIndex();
-            var message = $"<style=p><style=yellow>{I18N.DontLocalize(State.initiatorName)}</style> wants to offer you ownership of a watchtower located in Chunk {chunkCoordinates.X}, {chunkCoordinates.Z} in Region {region}.</style>";
+            var message = $"<style=p><style=yellow>{{0}}</style> wants to offer you ownership of a watchtower located in Chunk {{1}}, {{2}} in Region {{3}}.</style>|~{I18N.DontLocalize(State.initiatorName)}|~{chunkCoordinates.X}|~{chunkCoordinates.Z}|~{region}";
 
             // This is for the receiving player. Allow to conclude the vote either way.
             using (ManagedContext.New())
@@ -278,14 +278,14 @@ namespace BitCraft.UI.Randy
 
         void RenderDuelOffer()
         {
-            var message = $"<style=p><style=yellow>{I18N.DontLocalize(State.initiatorName)}</style> wants to duel you.</style>";
+            var message = $"<style=p><style=yellow>{{0}}</style> wants to duel you.</style>|~{I18N.DontLocalize(State.initiatorName)}";
 
             // This is for the receiving player. Allow to conclude the vote either way.
             using (ManagedContext.New())
             {
                 UIState.ShowTakeover(new SimpleTakeover
                 {
-                    title = $"Duel {I18N.DontLocalize(State.initiatorName)}",
+                    title = $"Duel {{0}}|~{I18N.DontLocalize(State.initiatorName)}",
                     message = message,
                     submitText = "Accept",
                     submitAction = () => Vote(true),

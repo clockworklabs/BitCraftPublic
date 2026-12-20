@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using BitCraft.Spacetime;
 using RishUI;
 
@@ -10,7 +10,7 @@ namespace BitCraft.UI.Randy
         {
             protected override Element Render() => SimpleConfirmationOverlay.Create(
                 title: "Evict",
-                text: $"Are you sure you want to evict <b>{Props.username}</b> from their home?",
+                text: $"Are you sure you want to evict <b>{{0}}</b> from their home?|~{Props.username}",
                 irreversable: true,
                 confirmButtonText: "Evict",
                 confirmAction: Evict,

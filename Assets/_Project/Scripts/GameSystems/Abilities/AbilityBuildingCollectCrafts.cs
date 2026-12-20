@@ -15,7 +15,7 @@ public class AbilityBuildingCollectCrafts : AbilityBase
             if (count == 1)
                 return "Collect 1 craft";
             else
-                return $"Collect {count} crafts";
+                return $"Collect {{0}} crafts|~{count}";
         }
     }
 

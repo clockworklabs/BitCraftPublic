@@ -1,4 +1,4 @@
-﻿using RishUI;
+using RishUI;
 
 using UnityEngine;
 
@@ -27,7 +27,7 @@ namespace BitCraft.UI.Randy
                             },
                             text: Props.instructions),
                     Props is { durability: not null, maxDurability: not null }
-                        ? P.Create(className: "text-azure--5", text: $"Durability {(float)Props.durability.Value/Props.maxDurability.Value * 100f:0.0}% ({Props.durability.Value}/{Props.maxDurability.Value})")
+                        ? P.Create(className: "text-azure--5", text: $"Durability {{0}}% ({{1}}/{{2}})|~{(float)Props.durability.Value/Props.maxDurability.Value * 100f:0.0}|~{Props.durability.Value}|~{Props.maxDurability.Value}")
                         : Element.Null
                 });
         }

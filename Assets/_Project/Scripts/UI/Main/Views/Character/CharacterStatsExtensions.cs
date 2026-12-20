@@ -241,21 +241,21 @@ namespace BitCraft.UI.Randy
 
         public static string Format(this float value, StatFormat format) => format switch
         {
-            StatFormat.TotalPercentage => $"{value * 100:N0}%",
+            StatFormat.TotalPercentage => $"{{0}}%|~{value * 100:N0}",
             StatFormat.RelativePercentage => value >= 1
-                ? $"+{(value - 1) * 100:N0}%"
-                : $"{(value - 1) * 100:N0}%",
+                ? $"+{{0}}%|~{(value - 1) * 100:N0}"
+                : $"{{0}}%|~{(value - 1) * 100:N0}",
             StatFormat.TotalInteger => $"{value:N0}",
             StatFormat.RelativeInteger => value >= 0
-                ? $"+{value:N0}"
+                ? $"+{{0}}|~{value:N0}"
                 : $"{value:N0}",
             StatFormat.TotalDecimal => $"{value:N2}",
             StatFormat.RelativeDecimal => value >= 0
-                ? $"+{value:N2}"
+                ? $"+{{0}}|~{value:N2}"
                 : $"{value:N2}",
             StatFormat.PerSecond => value >= 0
-                ? $"+{value:N2} / second"
-                : $"{value:N2} / second",
+                ? $"+{{0}} / second|~{value:N2}"
+                : $"{{0}} / second|~{value:N2}",
             StatFormat.Unformatted => $"{value}"
         };
     }

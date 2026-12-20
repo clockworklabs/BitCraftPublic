@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using BitCraft.Spacetime;
 using RishUI;
 
@@ -48,7 +48,7 @@ namespace BitCraft.UI.Randy
                         {
                             BadgeLabel.Create(
                                 badge: BasicIcons.Supplies,
-                                label: $"{techDesc.SuppliesCost} supplies",
+                                label: $"{{0}} supplies|~{techDesc.SuppliesCost}",
                                 bold: true),
                             BadgeLabel.Create(
                                 badge: BasicIcons.Timer,

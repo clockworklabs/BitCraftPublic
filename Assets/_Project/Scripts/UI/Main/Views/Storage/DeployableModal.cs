@@ -77,7 +77,7 @@ namespace BitCraft.UI.Randy
                     }
                     : Element.Null,
                 stayOpenWhenFar: true,
-                maxDistance: 10,
+                maxDistance: 15,
                 onPlayerProximityChanged: Sappy.OnPlayerProximityChanged);
         }
 

@@ -20,6 +20,7 @@ public class AnimateCollectedItem : MonoBehaviour
     private ResourcePool<CollectedItemText> _collectedItemTextPool;
     private Dictionary<HexCoordinates, Queue<ItemInfo>> _animationQueues;
     private Queue<ItemInfo> _playerQueue;
+    private readonly Dictionary<Object, ItemInfo> _iconRequests = new Dictionary<Object, ItemInfo>();
 
     public static AnimateCollectedItem Shared { get; private set; }
 
@@ -98,9 +99,19 @@ public class AnimateCollectedItem : MonoBehaviour
         {
             collectedItemText.icon.gameObject.SetActive(true);
             collectedItemText.collectedItemName.gameObject.SetActive(true);
-            collectedItemText.icon.sprite = ItemAssetManager.GetIcon(itemInfo.id, itemInfo.quantity);
-            collectedItemText.collectedCountText.text = $"<style=p><size=8>+{itemInfo.quantity}</size></style>";
-            collectedItemText.collectedItemName.text = $"<style=p><size=8>{itemInfo.name} ({itemInfo.outcome})</size></style>";
+            // Pooled texts are reused, so only apply a late-loading icon if this text still shows that item.
+            var icon = collectedItemText.icon;
+            _iconRequests[icon] = itemInfo;
+            icon.sprite = ItemAssetManager.DefaultSprite;
+            ItemAssetManager.LoadIcon(itemInfo.id, itemInfo.quantity, sprite =>
+            {
+                if (icon != null && _iconRequests.TryGetValue(icon, out var current) && current == itemInfo)
+                {
+                    icon.sprite = sprite;
+                }
+            });
+            collectedItemText.collectedCountText.text = $"<style=p><size=8>+{{0}}</size></style>|~{itemInfo.quantity}";
+            collectedItemText.collectedItemName.text = $"<style=p><size=8>{{0}} ({{1}})</size></style>|~{itemInfo.name}|~{itemInfo.outcome}";
             collectedItemText.transform.position = position;
         }
         else

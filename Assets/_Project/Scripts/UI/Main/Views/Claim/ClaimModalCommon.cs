@@ -208,7 +208,7 @@ namespace BitCraft.UI.Randy
                 return null;
             }
 
-            return $"{bestSkill.Skill.Title}, Level {bestSkill.Level}";
+            return $"{{0}}, Level {{1}}|~{bestSkill.Skill.Title}|~{bestSkill.Level}";
         }
 
         public static string GetResearchTileIcon(ClaimTechDesc techDesc)
@@ -225,7 +225,7 @@ namespace BitCraft.UI.Randy
 
         public static string GetResearchTechName(ClaimTechDesc techDesc)
         {
-            return $"{GetResearchTechTitle(techDesc)} {GetResearchEffectText(techDesc)}";
+            return $"{{0}} {{1}}|~{GetResearchTechTitle(techDesc)}|~{GetResearchEffectText(techDesc)}";
         }
 
         public static string GetResearchTechTitle(ClaimTechDesc techDesc)
@@ -243,12 +243,12 @@ namespace BitCraft.UI.Randy
         public static string GetResearchEffectText(ClaimTechDesc techDesc)
         {
             if (techDesc.Id == GetResearchTierTechId(techDesc.Tier)) return $"{techDesc.Tier}";
-            if (techDesc.Id == GetResearchToolsTechId(techDesc.Tier)) return $"Tier {techDesc.Tier}";
+            if (techDesc.Id == GetResearchToolsTechId(techDesc.Tier)) return $"Tier {{0}}|~{techDesc.Tier}";
             if (techDesc.Id == GetEmpireTechId()) return "Empire";
 
             if (techDesc.Members > 0) return $"{techDesc.Members}";
             if (techDesc.Area > 0) return $"{techDesc.Area}";
-            if (techDesc.Supplies > 0) return $"+{NumberFormat.ToDisplay(techDesc.Supplies)}";
+            if (techDesc.Supplies > 0) return $"+{{0}}|~{NumberFormat.ToDisplay(techDesc.Supplies)}";
             return $"{techDesc.Tier}";
         }
 

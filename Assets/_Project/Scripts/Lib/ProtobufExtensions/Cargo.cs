@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -40,24 +40,24 @@ namespace BitCraft.Spacetime
             bool discovered = Discovery.DiscoveredCargo(cargo.Id);
             string editorInfo = null;
 #if UNITY_EDITOR
-            editorInfo = $" [{cargo.Id}]";
+            editorInfo = $" [{{0}}]|~{cargo.Id}";
 #endif
-            string str = $"<style=p><style=h4><b>{cargo.Name}</b></style>\n";
+            string str = $"<style=p><style=h4><b>{{0}}</b></style>\n|~{cargo.Name}";
 
             //Discovery State
             if (acquired)
             {
-                str = $"{str}<style=green>[ACQUIRED]</style>\n";
+                str = $"{{0}}<style=green>[ACQUIRED]</style>\n|~{str}";
             }
             else if (discovered)
             {
-                str = $"{str}<style=yellow>[DISCOVERED]</style>\n";
+                str = $"{{0}}<style=yellow>[DISCOVERED]</style>\n|~{str}";
             }
             else
             {
-                str = $"{str}<style=redbig>[UNKNOWN]</style>\n";
+                str = $"{{0}}<style=redbig>[UNKNOWN]</style>\n|~{str}";
             }
-            str = $"{str}<style=h4yellow>[Cargo]</style>\n\n{cargo.Description}\n";
+            str = $"{{0}}<style=h4yellow>[Cargo]</style>\n\n{{1}}\n|~{str}|~{cargo.Description}";
 
             return str;
         }

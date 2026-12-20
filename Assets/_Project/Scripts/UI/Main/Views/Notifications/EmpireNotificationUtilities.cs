@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using BitCraft.Internationalization;
 using BitCraft.Spacetime;
@@ -243,8 +243,8 @@ namespace BitCraft.UI.Randy
             switch (notificationType)
             {
                 // TODO - Shard Donation [or any other item donation] is half supported. Will need an extra enum for ShardDonation and ShardDonationByProxy if we fully support it.
-                case Global.EmpireNotificationType.Donation: return $"{ItemDesc.EmpireCurrencyName} donated";
-                case Global.EmpireNotificationType.DonationByProxy: return $"{ItemDesc.EmpireCurrencyName} gifted by {username}";
+                case Global.EmpireNotificationType.Donation: return $"{{0}} donated|~{ItemDesc.EmpireCurrencyName}";
+                case Global.EmpireNotificationType.DonationByProxy: return $"{{0}} gifted by {{1}}|~{ItemDesc.EmpireCurrencyName}|~{username}";
             }
 
             return string.Empty;

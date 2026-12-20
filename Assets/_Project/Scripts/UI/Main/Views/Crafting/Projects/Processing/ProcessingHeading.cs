@@ -1,4 +1,4 @@
-﻿using RishUI;
+using RishUI;
 
 namespace BitCraft.UI.Randy
 {
@@ -11,7 +11,7 @@ namespace BitCraft.UI.Randy
                 gap: 3,
                 children: new Children
                 {
-                    H4.Create(text: $"{Props.playerCount} Projects"),
+                    H4.Create(text: $"{{0}} Projects|~{Props.playerCount}"),
                     Square.Create(
                         className: new ClassName
                         {
@@ -26,7 +26,7 @@ namespace BitCraft.UI.Randy
                         children: P.Create(
                             text: Props.playerLimitReached
                                 ? "Reached project limit"
-                                : $"Can start {Props.playerLimit - Props.playerCount} projects")),
+                                : $"Can start {{0}} projects|~{Props.playerLimit - Props.playerCount}")),
                     HStack.Create(
                         className: "flex-grow-1",
                         gap: 2,
@@ -59,7 +59,7 @@ namespace BitCraft.UI.Randy
                                         ? "text-red"
                                         : "text-azure"
                                 },
-                                children: P.Create(text: $"{Props.processingCount}/{Props.maxProcessingCount}")),
+                                children: P.Create(text: $"{{0}}/{{1}}|~{Props.processingCount}|~{Props.maxProcessingCount}")),
                             H6.Create(text: "Processing")
                         })
                 });

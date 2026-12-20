@@ -5,7 +5,7 @@ using System;
 
 public class AbilityDeployableStore : AbilityBase
 {
-    public override string Title => $"Collect {DeployableStateV2.Description.Name} to Vault";
+    public override string Title => $"Collect {{0}} to Vault|~{DeployableStateV2.Description.Name}";
 
     private ulong DeployableEntityId { get; set; }
     private DeployableStateV2 DeployableStateV2 => DeployableStateV2.Get(DeployableEntityId);

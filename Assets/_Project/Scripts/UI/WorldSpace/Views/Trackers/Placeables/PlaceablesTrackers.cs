@@ -138,7 +138,8 @@ namespace BitCraft.UI.Randy.WorldSpace
                 return false;
             }
 
-            return state.OwnerEntityId == Player.LocalEntityId || desc.VisibleToOthers;
+            // Only your own placeables are tracked. VisibleToOthers makes a placeable visible in the world, not tracked.
+            return state.OwnerEntityId == Player.LocalEntityId;
         }
 
         private static int FindIndex(ulong entityId) => Placeables.FindIndex(v => v.entityId == entityId);

@@ -495,15 +495,15 @@ namespace BitCraft.UI.Randy
 
             private static void OnExperienceGained(string skillName, int amount)
             {
-                AddSystemChat($"You gained {amount} {skillName} experience");
+                AddSystemChat($"You gained {{0}} {{1}} experience|~{amount}|~{skillName}");
             }
             private static void OnLevelUpNearby(SkillDesc skill, int level, Player player)
             {
-                AddSystemChat($"{I18N.DontLocalize(player.State.CensoredUsername)} has reached level {level} in {skill.Name}!");
+                AddSystemChat($"{{0}} has reached level {{1}} in {{2}}!|~{I18N.DontLocalize(player.State.CensoredUsername)}|~{level}|~{skill.Name}");
             }
             private static void OnItemAcquired(string itemName, int amount)
             {
-                AddSystemChat($"You extracted {amount} {itemName}");
+                AddSystemChat($"You extracted {{0}} {{1}}|~{amount}|~{itemName}");
             }
             private static void OnNPCDialogue(DialogueProps dialogue)
             {

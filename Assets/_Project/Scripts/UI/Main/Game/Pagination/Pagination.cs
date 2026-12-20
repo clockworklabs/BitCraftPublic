@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using RishUI;
 using UnityEngine;
 
@@ -38,7 +38,7 @@ namespace BitCraft.UI.Randy
                             "themed",
                             "text-azure"
                         },
-                        text: Props.totalItemsCount <= 0 ? "No items" : $"{currentRange.x}-{currentRange.y} of {Props.totalItemsCount} items"),
+                        text: Props.totalItemsCount <= 0 ? "No items" : $"{{0}}-{{1}} of {{2}} items|~{currentRange.x}|~{currentRange.y}|~{Props.totalItemsCount}"),
                     HStack.Create(
                         className: buttonsClassName,
                         gap: 3,

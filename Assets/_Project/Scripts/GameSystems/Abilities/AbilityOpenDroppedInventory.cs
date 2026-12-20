@@ -8,7 +8,7 @@ public class AbilityOpenDroppedInventory : AbilityBase
 
     protected FloatHexTile _target;
     protected override FloatHexTile Target => (FloatHexTile)LocationState.Get(DroppedInventoryEntityId).SmallHexTileCoordinates;
-    protected override float ActivationRange => 1;
+    protected override float ActivationRange => 3;
     private ulong DroppedInventoryEntityId { get; set; }
     private DroppedInventoryState DroppedInventoryState => DroppedInventoryState.Get(DroppedInventoryEntityId);
 

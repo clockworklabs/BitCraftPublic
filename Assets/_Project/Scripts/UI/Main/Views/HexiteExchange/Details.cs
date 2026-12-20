@@ -182,7 +182,7 @@ namespace BitCraft.UI.Randy
                                                     ? PromotionBadge.Create(
                                                         color: quantityPromotion ? PromotionBadge.Color.Green : PromotionBadge.Color.Yellow,
                                                         icon: quantityPromotion ? BasicIcons.Star : BasicIcons.Tag,
-                                                        value: quantityPromotion ? $"+{Mathf.CeilToInt((Props.listing.quantity / (float)Props.listing.baseQuantity - 1) * 100)}%" : $"{Mathf.CeilToInt((Props.listing.price / Props.listing.basePrice - 1) * 100)}%")
+                                                        value: quantityPromotion ? $"+{{0}}%|~{Mathf.CeilToInt((Props.listing.quantity / (float)Props.listing.baseQuantity - 1) * 100)}" : $"{{0}}%|~{Mathf.CeilToInt((Props.listing.price / Props.listing.basePrice - 1) * 100)}")
                                                     : Element.Null,
                                                 VStack.Create(
                                                     gap: 5,

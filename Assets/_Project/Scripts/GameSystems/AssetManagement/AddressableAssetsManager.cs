@@ -366,6 +366,11 @@ namespace BitCraft.GameSystems.AssetManagement
             LoadAll<Font>("ui element", sprites => done());
         }
 
+        // Premium item icons are 1024x1024 because the Hexite Exchange shows them large. Preloading all of
+        // them kept several hundred MB of textures resident for the whole session, so they're left to load
+        // when a view first shows them.
+        private const string PremiumIconFolder = "PremiumIcons/";
+
         public static void PreLoadItemSprites(IList<ItemDesc> items, Action done)
         {
             var itemCount = 0;
@@ -373,7 +378,17 @@ namespace BitCraft.GameSystems.AssetManagement
             foreach (var item in items)
             {
                 var pathsAndCounts = AssetPath.ParseAssetPath(item.IconAssetName);
-                var paths = pathsAndCounts.Select(p => p.Item1).ToList();
+                var paths = pathsAndCounts.Select(p => p.Item1).Where(p => !p.StartsWith(PremiumIconFolder)).ToList();
+                if (paths.Count == 0)
+                {
+                    itemCount += 1;
+                    if (itemCount == total)
+                    {
+                        done();
+                    }
+                    continue;
+                }
+
                 AddressableAssetsManager.LoadSprites(paths, sprites =>
                 {
                     itemCount += 1;

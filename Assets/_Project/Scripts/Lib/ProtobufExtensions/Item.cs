@@ -124,46 +124,46 @@ namespace BitCraft.Spacetime
             bool acquired = Discovery.AcquiredItem(item.Id);
             bool discovered = Discovery.DiscoveredItem(item.Id);
             bool isCollectibleDeed = CollectibleDesc.TryGetCollectibleFromItemDeed(item.Id, out var collectible);
-            var countStr = (count > 1) ? $" x{count}" : "";
+            var countStr = (count > 1) ? $" x{{0}}|~{count}" : "";
             string editorInfo = null;
 #if UNITY_EDITOR
-            editorInfo = $" [{item.Id}]";
+            editorInfo = $" [{{0}}]|~{item.Id}";
 #endif
 
-            string str = $"<style=p><style=h4><b>{item.Name}{countStr}{editorInfo}</b></style>\n";
+            string str = $"<style=p><style=h4><b>{{0}}{{1}}{{2}}</b></style>\n|~{item.Name}|~{countStr}|~{editorInfo}";
             if (item.Tier >= 1)
             {
-                str = $"{str}<style=h4yellow>Tier {item.Tier} - {item.Tag}</style>\n";
+                str = $"{{0}}<style=h4yellow>Tier {{1}} - {{2}}</style>\n|~{str}|~{item.Tier}|~{item.Tag}";
             }
             else
             {
-                str = $"{str}<style=h4yellow>{item.Tag}</style>\n";
+                str = $"{{0}}<style=h4yellow>{{1}}</style>\n|~{str}|~{item.Tag}";
             }
             if (isCollectibleDeed)
             {
                 if (collectiblesInVault == 0)
                 {
-                    str = $"{str}<style=red>Not collected</style>\n";
+                    str = $"{{0}}<style=red>Not collected</style>\n|~{str}";
                 }
                 else
                 {
-                    str = $"{str}<style=green>In collection - {collectiblesInVault}</style>\n";
+                    str = $"{{0}}<style=green>In collection - {{1}}</style>\n|~{str}|~{collectiblesInVault}";
                 }
             }
 
             //Discovery State
             if (acquired)
             {
-                str = $"{str}<style=green>[ACQUIRED]</style>\n";
+                str = $"{{0}}<style=green>[ACQUIRED]</style>\n|~{str}";
             }
             else if (discovered)
             {
-                str = $"{str}<style=yellow>[DISCOVERED]</style>\n";
+                str = $"{{0}}<style=yellow>[DISCOVERED]</style>\n|~{str}";
                 foreach (var recipe in CraftingRecipeDesc.Enumerator)
                 {
                     if (recipe.ConsumedItemStacks.Any(itemStack => itemStack.ItemId == item.Id))
                     {
-                        str = $"{str}<style=h4yellow>[Crafting Ingredient]</style>\nAcquiring this item may unlock new crafting recipes!\n\n";
+                        str = $"{{0}}<style=h4yellow>[Crafting Ingredient]</style>\nAcquiring this item may unlock new crafting recipes!\n\n|~{str}";
                         break;
                     }
                 }
@@ -171,32 +171,32 @@ namespace BitCraft.Spacetime
                 {
                     if (recipe.ConsumedItemStacks.Any(itemStack => itemStack.ItemId == item.Id))
                     {
-                        str = $"{str}<style=h4yellow>[Building Ingredient]</style>\nAcquiring this item may unlock new building recipes!\n\n";
+                        str = $"{{0}}<style=h4yellow>[Building Ingredient]</style>\nAcquiring this item may unlock new building recipes!\n\n|~{str}";
                         break;
                     }
                 }
             }
             else
             {
-                str = $"{str}<style=redbig>[UNKNOWN] - IF YOU ARE SEEING THIS SOMETHING IS BROKEN!!</style>\n";
+                str = $"{{0}}<style=redbig>[UNKNOWN] - IF YOU ARE SEEING THIS SOMETHING IS BROKEN!!</style>\n|~{str}";
             }
 
             if (!string.IsNullOrEmpty(item.Description))
             {
-                str = $"{str}{item.Description}\n";
+                str = $"{{0}}{{1}}\n|~{str}|~{item.Description}";
             }
 
             var scroll = KnowledgeScrollDesc.Get(item.Id);
             if (scroll != null)
             {
                 // Check if known?
-                str = $"{str}<style=green>Right-click > Read to permanently gain knowledge\nYou can read the contents of this in the Lore section of your compendium after reading</style>\n";
+                str = $"{{0}}<style=green>Right-click > Read to permanently gain knowledge\nYou can read the contents of this in the Lore section of your compendium after reading</style>\n|~{str}";
             }
 
             var repair = BuildingRepairsDesc.Get(item.Id);
             if (repair != null)
             {
-                str = $"{str}\n<style=h4yellow>[Supplies]</style>\nCan be used to repair a building or supply a claim by {repair.RepairValue} supply\n";
+                str = $"{{0}}\n<style=h4yellow>[Supplies]</style>\nCan be used to repair a building or supply a claim by {{1}} supply\n|~{str}|~{repair.RepairValue}";
             }
 
             var equipment = EquipmentDesc.Get(item.Id);
@@ -207,24 +207,24 @@ namespace BitCraft.Spacetime
 
                 if (tools != null)
                 {
-                    str = $"{str}\n<style=h4yellow>[Equipment - Tool]</style>\n";
+                    str = $"{{0}}\n<style=h4yellow>[Equipment - Tool]</style>\n|~{str}";
                 }
                 else if (weapon != null)
                 {
-                    str = $"{str}\n<style=h4yellow>[Equipment - Weapon]</style>\n";
+                    str = $"{{0}}\n<style=h4yellow>[Equipment - Weapon]</style>\n|~{str}";
                 }
                 else if (equipment.ClothingVisual != null && equipment.Stats.Count > 0)
                 {
-                    str = $"{str}\n<style=h4yellow>[Equipment - Artifact]</style>\n";
+                    str = $"{{0}}\n<style=h4yellow>[Equipment - Artifact]</style>\n|~{str}";
                 }
                 else
                 {
-                    str = $"{str}\n<style=h4yellow>[Equipment - Cosmetic]</style>\n";
+                    str = $"{{0}}\n<style=h4yellow>[Equipment - Cosmetic]</style>\n|~{str}";
                 }
 
                 foreach (var slot in equipment.Slots)
                 {
-                    str = $"{str}{slot} Slot\n";
+                    str = $"{{0}}{{1}} Slot\n|~{str}|~{slot}";
                 }
 
                 var levelRequirement = equipment.LevelRequirement;
@@ -233,29 +233,29 @@ namespace BitCraft.Spacetime
                     var skill = SkillDesc.Get(levelRequirement.SkillId);
                     if (skill != null)
                     {
-                        str = $"{str}Requires {(skill.Id == 1 ? "any skill at" : skill.Name)} Lvl {levelRequirement.Level} to equip\n\n";
+                        str = $"{{0}}Requires {{1}} Lvl {{2}} to equip\n\n|~{str}|~{(skill.Id == 1 ? "any skill at" : skill.Name)}|~{levelRequirement.Level}";
                     }
                 }
 
                 if (tools != null)
                 {
-                    str = $"{str}\t<style=h4yellow>[Tool]</style>\n";
+                    str = $"{{0}}\t<style=h4yellow>[Tool]</style>\n|~{str}";
                     foreach (var tool in tools)
                     {
                         var type = ToolTypeDesc.Get(tool.ToolType);
                         if (type != null)
                         {
-                            str = $"{str}\t{type.Name} - Power: {tool.Power}\n\tCan harvest/craft up to tier {tool.Level}\n";
+                            str = $"{{0}}\t{{1}} - Power: {{2}}\n\tCan harvest/craft up to tier {{3}}\n|~{str}|~{type.Name}|~{tool.Power}|~{tool.Level}";
                         }
                     }
                 }
                 if (weapon != null)
                 {
-                    str = $"{str}\n\t<style=h4yellow>[Weapon]</style>\n";
+                    str = $"{{0}}\n\t<style=h4yellow>[Weapon]</style>\n|~{str}";
                     var type = WeaponTypeDesc.Get(weapon.WeaponType);
                     if (type != null)
                     {
-                        str = $"{str}\t{type.Name}\n";
+                        str = $"{{0}}\t{{1}}\n|~{str}|~{type.Name}";
                     }
                 }
 
@@ -266,36 +266,36 @@ namespace BitCraft.Spacetime
             var food = FoodDesc.Get(item.Id);
             if (food != null)
             {
-                str = $"{str}\n<style=h4yellow>[Consumable]</style>\n";
+                str = $"{{0}}\n<style=h4yellow>[Consumable]</style>\n|~{str}";
                 if (food.UpToHp > 0)
                 {
-                    str = $"{str}Restore Health: +{food.Hp} (up to {food.UpToHp})\n";
+                    str = $"{{0}}Restore Health: +{{1}} (up to {{2}})\n|~{str}|~{food.Hp}|~{food.UpToHp}";
                 }
                 else
                 {
-                    str = $"{str}Restore Health: +{food.Hp}\n";
+                    str = $"{{0}}Restore Health: +{{1}}\n|~{str}|~{food.Hp}";
                 }
                 if (food.UpToStamina > 0)
                 {
-                    str = $"{str}Restore Stamina: +{food.Stamina} (up to {food.UpToStamina})\n";
+                    str = $"{{0}}Restore Stamina: +{{1}} (up to {{2}})\n|~{str}|~{food.Stamina}|~{food.UpToStamina}";
                 }
                 else
                 {
-                    str = $"{str}Restore Stamina: +{food.Stamina}\n";
+                    str = $"{{0}}Restore Stamina: +{{1}}\n|~{str}|~{food.Stamina}";
                 }
-                str = $"{str}Statiation: +{food.Hunger}\n";
+                str = $"{{0}}Statiation: +{{1}}\n|~{str}|~{food.Hunger}";
 
                 //Buffs
-                str = $"{str}\n<style=h4yellow>Gain Effects:</style>\n";
+                str = $"{{0}}\n<style=h4yellow>Gain Effects:</style>\n|~{str}";
                 str = AppendBuffDetails(str, food.Buffs.Select(b => b.BuffId).ToList());
             }
 
             if (isCollectibleDeed)
             {
-                str = @$"{str}\n<style=h4yellow>[Collectible Deed]</style>
+                str = @$"{{0}}\n<style=h4yellow>[Collectible Deed]</style>
 <i><#ffcc00>Right-click to add to vault</color></i>
-{collectible.Name}
-{CollectibleDesc.CategoryNames[collectible.CollectibleType]} - <#{CollectibleDesc.RarityColors[collectible.CollectibleRarity]}>{collectible.CollectibleRarity}</color>\n";
+{{1}}
+{{2}} - <#{{3}}>{{4}}</color>\n|~{str}|~{collectible.Name}|~{CollectibleDesc.CategoryNames[collectible.CollectibleType]}|~{CollectibleDesc.RarityColors[collectible.CollectibleRarity]}|~{collectible.CollectibleRarity}";
             }
 
             return str;
@@ -304,13 +304,13 @@ namespace BitCraft.Spacetime
         private static string AppendStatsDetails(string builder, List<CsvStatEntry> stats)
         {
             var statsStr = CharacterStatDesc.StatsDetailsString(stats, "\t");
-            return $"{builder}{statsStr}";
+            return $"{{0}}{{1}}|~{builder}|~{statsStr}";
         }
 
         private static string AppendBuffDetails(string builder, List<int> buffIds)
         {
             var buffsStr = BuffDesc.BuffDetailsString(buffIds);
-            return $"{builder}{buffsStr}";
+            return $"{{0}}{{1}}|~{builder}|~{buffsStr}";
         }
 
         private static string AppendEquipmentBuffProcDetails(string builder, EquipmentDesc equipment)
@@ -330,10 +330,10 @@ namespace BitCraft.Spacetime
             var skillClause = equipment.EquipmentBuffSkillId == (int)SkillType.Any
                 ? string.Empty
                 : SkillDesc.TryGet(equipment.EquipmentBuffSkillId, out var equipmentBuffSkill)
-                    ? $" with every {equipmentBuffSkill.Name} action taken"
+                    ? $" with every {{0}} action taken|~{equipmentBuffSkill.Name}"
                     : string.Empty;
             var buffStats = CharacterStatDesc.StatsDetailsString(buff.Stats, "\t");
-            return $"{builder}\n<style=h4yellow>Profession Effect:</style>\n{chancePercent}% chance{skillClause} to give <style=h4yellow>{buff.Description}</style> for {TimeFormat.Long(buff.Duration)}\n{buffStats}";
+            return $"{{0}}\n<style=h4yellow>Profession Effect:</style>\n{{1}}% chance{{2}} to give <style=h4yellow>{{3}}</style> for {{4}}\n{{5}}|~{builder}|~{chancePercent}|~{skillClause}|~{buff.Description}|~{TimeFormat.Long(buff.Duration)}|~{buffStats}";
         }
 
         public static int EmpireCurrencyId => SpacetimeService.conn.Db.ItemDesc.Iter().FirstOrDefault(i => i.Tag == "Empire Currency").Id;

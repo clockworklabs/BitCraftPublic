@@ -72,7 +72,7 @@ namespace BitCraft.UI.Randy
                         children: new Children
                         {
                             H4.Create(text: "Create an Empire"),
-                            P.Create(text: $"Your Claim will become the Capital of your Empire. This will consume {ItemDesc.EmpireCurrencyName}."),
+                            P.Create(text: $"Your Claim will become the Capital of your Empire. This will consume {{0}}.|~{ItemDesc.EmpireCurrencyName}"),
                             TextInput.Create(
                                 value: State.empireName,
                                 displayValue: "Empire Name",

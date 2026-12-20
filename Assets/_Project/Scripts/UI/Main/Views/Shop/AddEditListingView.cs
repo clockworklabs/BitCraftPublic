@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using BitCraft.Spacetime;
@@ -158,7 +158,7 @@ namespace BitCraft.UI.Randy
                             {
                                 H5.Create(
                                     className:"flex-grow-1",
-                                    text: $"Offer ({offerCount}/{maxOfferCount})"),
+                                    text: $"Offer ({{0}}/{{1}})|~{offerCount}|~{maxOfferCount}"),
                                 SmallButton.Create(
                                     label:"Add Offer",
                                     action: AddOffer)
@@ -223,7 +223,7 @@ namespace BitCraft.UI.Randy
                             {
                                 H5.Create(
                                     className:"flex-grow-1",
-                                    text: $"Requests ({requiredCount}/{maxRequiredCount})"),
+                                    text: $"Requests ({{0}}/{{1}})|~{requiredCount}|~{maxRequiredCount}"),
                                 SmallButton.Create(
                                     label:"Add Request",
                                     disabled: requiredCount >= maxRequiredCount,

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using BitCraft.Spacetime;
 using RishUI;
@@ -44,13 +44,13 @@ namespace BitCraft.UI.Randy
                 PropertyProps secondaryInfo1;
                 if (State.totalStorageCapacity > 0)
                 {
-                    var iconsText = State.itemsTotalVolume > 0 ? $"{State.itemsPockets}/{State.itemsTotalPockets} Items ({Mathf.FloorToInt(State.itemsVolume / (float)State.itemsTotalVolume * 100)}%)" : string.Empty;
-                    var cargosText = State.cargosTotalVolume > 0 ? $"{State.cargosPockets}/{State.cargosTotalPockets} Cargos ({Mathf.FloorToInt(State.cargosVolume / (float)State.cargosTotalVolume * 100)}%)" : string.Empty;
+                    var iconsText = State.itemsTotalVolume > 0 ? $"{{0}}/{{1}} Items ({{2}}%)|~{State.itemsPockets}|~{State.itemsTotalPockets}|~{Mathf.FloorToInt(State.itemsVolume / (float)State.itemsTotalVolume * 100)}" : string.Empty;
+                    var cargosText = State.cargosTotalVolume > 0 ? $"{{0}}/{{1}} Cargos ({{2}}%)|~{State.cargosPockets}|~{State.cargosTotalPockets}|~{Mathf.FloorToInt(State.cargosVolume / (float)State.cargosTotalVolume * 100)}" : string.Empty;
                     var div = State is { itemsTotalVolume: > 0, cargosTotalVolume: > 0 } ? " | " : string.Empty;
 
                     secondaryInfo1 = new PropertyProps
                     {
-                        text = $"{iconsText}{div}{cargosText}",
+                        text = $"{{0}}{{1}}{{2}}|~{iconsText}|~{div}|~{cargosText}",
                         icon = BasicIcons.Store
                     };
                 }
@@ -64,7 +64,7 @@ namespace BitCraft.UI.Randy
                 {
                     secondaryInfo2 = new PropertyProps
                     {
-                        text = $"{State.passengersCount}/{State.passengersCapacity} Passengers",
+                        text = $"{{0}}/{{1}} Passengers|~{State.passengersCount}|~{State.passengersCapacity}",
                         icon = BasicIcons.User
                     };
                 }
@@ -77,7 +77,7 @@ namespace BitCraft.UI.Randy
                     entityId: Props.entityId,
                     portrait: ConceptPortrait.Create(conceptFrame: CollectibleConcept.Create(id: State.descriptionId)),
                     name: State.name,
-                    primaryInfo: $"Owned by {State.ownerUsername}",
+                    primaryInfo: $"Owned by {{0}}|~{State.ownerUsername}",
                     secondaryInfo1: secondaryInfo1,
                     secondaryInfo2: secondaryInfo2);
             }

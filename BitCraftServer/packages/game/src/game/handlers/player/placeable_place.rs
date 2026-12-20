@@ -53,6 +53,16 @@ fn event_delay_recipe_id(
 #[spacetimedb::reducer]
 #[feature_gate("place")]
 pub fn placeable_place_start(ctx: &ReducerContext, request: PlayerPlaceablePlaceRequest) -> Result<(), String> {
+    start(ctx, request, false)
+}
+
+#[spacetimedb::reducer]
+#[feature_gate("place")]
+pub fn placeable_mass_place_start(ctx: &ReducerContext, request: PlayerPlaceablePlaceRequest) -> Result<(), String> {
+    start(ctx, request, true)
+}
+
+fn start(ctx: &ReducerContext, request: PlayerPlaceablePlaceRequest, mass_place: bool) -> Result<(), String> {
     let actor_id = game_state::actor_id(ctx, true)?;
     PlayerTimestampState::refresh(ctx, actor_id, ctx.timestamp);
 
@@ -67,7 +77,7 @@ pub fn placeable_place_start(ctx: &ReducerContext, request: PlayerPlaceablePlace
         target,
         recipe_id,
         delay,
-        reduce(ctx, actor_id, request, true),
+        reduce(ctx, actor_id, request, true, mass_place),
         request.timestamp,
     );
     if result.is_ok() {
@@ -81,17 +91,33 @@ pub fn placeable_place_start(ctx: &ReducerContext, request: PlayerPlaceablePlace
 #[spacetimedb::reducer]
 #[feature_gate("place")]
 pub fn placeable_place(ctx: &ReducerContext, request: PlayerPlaceablePlaceRequest) -> Result<(), String> {
+    finish(ctx, request, false)
+}
+
+#[spacetimedb::reducer]
+#[feature_gate("place")]
+pub fn placeable_mass_place(ctx: &ReducerContext, request: PlayerPlaceablePlaceRequest) -> Result<(), String> {
+    finish(ctx, request, true)
+}
+
+fn finish(ctx: &ReducerContext, request: PlayerPlaceablePlaceRequest, mass_place: bool) -> Result<(), String> {
     let actor_id = game_state::actor_id(ctx, true)?;
     PlayerTimestampState::refresh(ctx, actor_id, ctx.timestamp);
 
     player_action_helpers::schedule_clear_player_action(
         actor_id,
         PlayerActionType::PlacePlaceable.get_layer(ctx),
-        reduce(ctx, actor_id, request, false),
+        reduce(ctx, actor_id, request, false, mass_place),
     )
 }
 
-fn reduce(ctx: &ReducerContext, actor_id: u64, request: PlayerPlaceablePlaceRequest, dry_run: bool) -> Result<(), String> {
+fn reduce(
+    ctx: &ReducerContext,
+    actor_id: u64,
+    request: PlayerPlaceablePlaceRequest,
+    dry_run: bool,
+    mass_place: bool,
+) -> Result<(), String> {
     HealthState::check_incapacitated(ctx, actor_id, true)?;
 
     PlayerActionState::validate_timestamp_basic(ctx, actor_id, PlayerActionType::PlacePlaceable, request.timestamp)?;
@@ -129,6 +155,20 @@ fn reduce(ctx: &ReducerContext, actor_id: u64, request: PlayerPlaceablePlaceRequ
         ToolDesc::get_required_tool(ctx, actor_id, &recipe.tool_requirements[0])?;
     }
 
+    if mass_place {
+        if !recipe.mass_placeable {
+            return Err("This recipe does not support Mass Place".into());
+        }
+        validate_level_requirements(ctx, actor_id, recipe.mass_place_level_requirements.as_deref().unwrap_or_default())?;
+        validate_knowledges(
+            ctx,
+            actor_id,
+            recipe.mass_place_required_knowledges.as_deref().unwrap_or_default(),
+            &[],
+        )?;
+        return mass_place_tiles(ctx, actor_id, request, &recipe, &placeable_desc, &mut terrain_cache, dry_run);
+    }
+
     validate_location_rules(ctx, &mut terrain_cache, coordinates, &recipe, &placeable_desc)?;
     validate_other_placeable_distance_rules(ctx, coordinates, actor_id, &recipe)?;
     validate_group_rules(ctx, coordinates, actor_id, recipe.placed_placeable_id, &recipe, request, dry_run)?;
@@ -138,7 +178,9 @@ fn reduce(ctx: &ReducerContext, actor_id: u64, request: PlayerPlaceablePlaceRequ
         let input_items = vec![recipe.input_item];
         if InventoryState::withdraw_from_player_inventory_and_nearby_deployables(ctx, actor_id, &input_items, |target| {
             target.distance_to(coordinates)
-        }).is_err() {
+        })
+        .is_err()
+        {
             let item_name = match recipe.input_item.item_type {
                 ItemType::Item => ctx
                     .db
@@ -156,7 +198,7 @@ fn reduce(ctx: &ReducerContext, actor_id: u64, request: PlayerPlaceablePlaceRequ
                     .unwrap_or_else(|| "Unknown cargo".into()),
             };
 
-            return Err(format!("Requires: {} x{}", item_name, recipe.input_item.quantity));
+            return Err(format!("Requires: {{0}} x{{1}}|~{}|~{}", item_name, recipe.input_item.quantity));
         }
 
         PlaceableState::spawn(ctx, placeable_desc.id, actor_id, coordinates, request.facing_direction)?;
@@ -166,6 +208,89 @@ fn reduce(ctx: &ReducerContext, actor_id: u64, request: PlayerPlaceablePlaceRequ
     }
 
     Ok(())
+}
+
+fn mass_place_tiles(
+    ctx: &ReducerContext,
+    actor_id: u64,
+    mut request: PlayerPlaceablePlaceRequest,
+    recipe: &PlaceablePlacementDesc,
+    placeable: &PlaceableDesc,
+    terrain_cache: &mut TerrainChunkCache,
+    dry_run: bool,
+) -> Result<(), String> {
+    let center = SmallHexTile::from(request.coordinates);
+    // Mass Place never replaces existing placeables to make room in a full group.
+    request.replace_oldest_in_full_group = false;
+    if recipe.input_item.quantity <= 0 {
+        return Err("Invalid placement material quantity".into());
+    }
+    let mut placed = 0;
+    let mut error = "No valid tiles to mass place".to_string();
+    // Keep this order in sync with PseudoPlaceable.PlacementTiles.
+    for coordinates in std::iter::once(center).chain(center.neighbors_direct()) {
+        let valid = (|| {
+            validate_location_rules(ctx, terrain_cache, coordinates, recipe, placeable)?;
+            if game_state_filters::has_blocking_footprint(ctx, coordinates)
+                || LocationState::select_all(ctx, &coordinates)
+                    .filter_map(|location| ctx.db.placeable_state().entity_id().find(location.entity_id))
+                    .any(|existing| {
+                        existing.owner_entity_id == actor_id
+                            || ctx.db.placeable_desc().id().find(existing.placeable_id).is_some_and(|desc| desc.visible_to_others)
+                    })
+                || game_state_filters::enemies_in_radius(ctx, coordinates, 0).next().is_some()
+                || !game_state_filters::is_interior_tile_walkable(ctx, coordinates)
+            {
+                return Err("This tile is occupied or blocked".to_string());
+            }
+            if coordinates.is_corner() && !game_state_filters::is_flat_corner(ctx, terrain_cache, coordinates) {
+                return Err("Can't place on uneven ground".to_string());
+            }
+            validate_other_placeable_distance_rules(ctx, coordinates, actor_id, recipe)?;
+            validate_group_rules(ctx, coordinates, actor_id, placeable.id, recipe, request, true)?;
+            validate_building_distance_rules(ctx, coordinates, recipe)
+        })();
+        if let Err(reason) = valid {
+            error = reason;
+            continue;
+        }
+        // The entire batch uses the inventories within reach of its center.
+        if dry_run {
+            let range = ctx.db.parameters_desc().version().find(0).unwrap().withdraw_from_deployables_range;
+            let mut inventories = InventoryState::get_nearby_deployable_inventories(ctx, actor_id, |tile| tile.distance_to(center), range);
+            inventories.extend(InventoryState::get_player_inventory(ctx, actor_id));
+            inventories.extend(InventoryState::get_player_wallet(ctx, actor_id));
+            let quantity: i64 = inventories
+                .iter()
+                .map(|inventory| inventory.count_item_quantity(recipe.input_item.item_id, recipe.input_item.item_type) as i64)
+                .sum();
+            return if quantity >= recipe.input_item.quantity as i64 {
+                Ok(())
+            } else {
+                Err("Not enough materials to mass place".into())
+            };
+        }
+        // Failed withdrawals do not persist partial inventory changes.
+        if InventoryState::withdraw_from_player_inventory_and_nearby_deployables(ctx, actor_id, &[recipe.input_item], |tile| {
+            tile.distance_to(center)
+        })
+        .is_err()
+        {
+            error = "Not enough materials to mass place".into();
+            break;
+        }
+        // Recheck against the database after every spawn so spacing and group limits also apply within the batch.
+        PlaceableState::spawn(ctx, placeable.id, actor_id, coordinates, request.facing_direction)?;
+        if let Some(self_buffs) = &recipe.self_buffs {
+            apply_self_buffs(ctx, actor_id, self_buffs)?;
+        }
+        placed += 1;
+    }
+    if placed > 0 {
+        Ok(())
+    } else {
+        Err(error)
+    }
 }
 
 fn validate_level_requirements(ctx: &ReducerContext, actor_id: u64, level_requirements: &[LevelRequirement]) -> Result<(), String> {
@@ -236,34 +361,7 @@ fn validate_location_rules(
 
     PlaceableState::validate_spawn_terrain(terrain_cache, ctx, coordinates, placeable_desc)?;
 
-    if let Some(acceptable_pavements) = &recipe.acceptable_pavements {
-        if !acceptable_pavements.is_empty()
-            && !PavedTileState::get_at_location(ctx, &coordinates)
-                .is_some_and(|tile| acceptable_pavements.contains(&tile.tile_type_id))
-        {
-            let pavement_name = ctx
-                .db
-                .paving_tile_desc()
-                .id()
-                .find(acceptable_pavements[0])
-                .map(|pavement| pavement.name)
-                .unwrap_or_else(|| "the required pavement".into());
-            return Err(format!("This placeable must be placed on {}!", pavement_name));
-        }
-    }
-
-    if recipe.required_paving_tier >= 0 {
-        let valid = match PavedTileState::get_at_location(ctx, &coordinates) {
-            Some(tile) => ctx.db.paving_tile_desc().id().find(tile.tile_type_id).unwrap().tier >= recipe.required_paving_tier,
-            None => false,
-        };
-        if !valid {
-            if recipe.required_paving_tier == 0 {
-                return Err("This placeable requires paving!".into());
-            }
-            return Err(format!("This placeable requires tier {} paving!", recipe.required_paving_tier));
-        }
-    }
+    validate_surface_rules(ctx, coordinates, recipe)?;
 
     let dimension = unwrap_or_err!(
         ctx.db.dimension_description_state().dimension_id().find(coordinates.dimension),
@@ -274,12 +372,12 @@ fn validate_location_rules(
     }
     if recipe.required_interior_tier > 0 {
         if dimension.interior_instance_id == 0 {
-            return Err(format!("Requires Tier {} interior", recipe.required_interior_tier));
+            return Err(format!("Requires Tier {{0}} interior|~{}", recipe.required_interior_tier));
         }
 
         let interior = ctx.db.interior_instance_desc().id().find(dimension.interior_instance_id).unwrap();
         if interior.tier < recipe.required_interior_tier {
-            return Err(format!("Requires Tier {} interior", recipe.required_interior_tier));
+            return Err(format!("Requires Tier {{0}} interior|~{}", recipe.required_interior_tier));
         }
     }
 
@@ -293,7 +391,7 @@ fn validate_location_rules(
             "This claim is missing its tech tree"
         );
         if claim_tech.max_tier(ctx) < recipe.required_claim_tier {
-            return Err(format!("Requires Tier {} claim", recipe.required_claim_tier));
+            return Err(format!("Requires Tier {{0}} claim|~{}", recipe.required_claim_tier));
         }
     }
 
@@ -308,6 +406,99 @@ fn validate_location_rules(
         && has_footprint_in_radius(ctx, coordinates, recipe.min_distance_to_existing_footprints - 1)
     {
         return Err("Too close to another structure".into());
+    }
+
+    Ok(())
+}
+
+// Every terrain cell touched by the tile must have an acceptable platform to replace the paving requirement.
+fn validate_surface_rules(ctx: &ReducerContext, coordinates: SmallHexTile, recipe: &PlaceablePlacementDesc) -> Result<(), String> {
+    let platforms = recipe.acceptable_river_platforms.as_deref().unwrap_or_default();
+    if !platforms.is_empty()
+        && coordinates.get_terrain_coordinates().into_iter().all(|cell| {
+            game_state_filters::floating_platform_on_cell(ctx, cell)
+                .is_some_and(|building| platforms.contains(&building.building_description_id))
+        })
+    {
+        return Ok(());
+    }
+
+    let paving_result = validate_paving_rules(ctx, coordinates, recipe);
+    if platforms.is_empty() {
+        return paving_result;
+    }
+
+    let requires_paving =
+        recipe.required_paving_tier >= 0 || recipe.acceptable_pavements.as_ref().is_some_and(|pavements| !pavements.is_empty());
+    if requires_paving && paving_result.is_ok() {
+        return Ok(());
+    }
+
+    let platform_names = platforms
+        .iter()
+        .map(|id| {
+            ctx.db
+                .building_desc()
+                .id()
+                .find(*id)
+                .map_or_else(|| "the required river platform".into(), |b| b.name)
+        })
+        .collect::<Vec<_>>()
+        .join(", ");
+    match paving_result {
+        Err(_) => {
+            let pavements = recipe.acceptable_pavements.as_deref().unwrap_or_default();
+            let mut pavement_names = if pavements.is_empty() {
+                "Any".to_string()
+            } else {
+                pavements
+                    .iter()
+                    .map(|id| {
+                        ctx.db
+                            .paving_tile_desc()
+                            .id()
+                            .find(*id)
+                            .map_or_else(|| format!("Pavement {{0}}|~{}", id), |p| p.name)
+                    })
+                    .collect::<Vec<_>>()
+                    .join(", ")
+            };
+            if recipe.required_paving_tier > 0 {
+                pavement_names.push_str(&format!(" (Tier {{0}}+)|~{}", recipe.required_paving_tier));
+            }
+            Err(format!("Requires Pavement: {{0}} or Platform: {{1}}|~{}|~{}", pavement_names, platform_names))
+        }
+        Ok(()) => Err(format!("This placeable requires a river platform: {{0}}.|~{}", platform_names)),
+    }
+}
+
+fn validate_paving_rules(ctx: &ReducerContext, coordinates: SmallHexTile, recipe: &PlaceablePlacementDesc) -> Result<(), String> {
+    if let Some(acceptable_pavements) = &recipe.acceptable_pavements {
+        if !acceptable_pavements.is_empty()
+            && !PavedTileState::get_at_location(ctx, &coordinates).is_some_and(|tile| acceptable_pavements.contains(&tile.tile_type_id))
+        {
+            let pavement_name = ctx
+                .db
+                .paving_tile_desc()
+                .id()
+                .find(acceptable_pavements[0])
+                .map(|pavement| pavement.name)
+                .unwrap_or_else(|| "the required pavement".into());
+            return Err(format!("This placeable must be placed on {{0}}!|~{}", pavement_name));
+        }
+    }
+
+    if recipe.required_paving_tier >= 0 {
+        let valid = match PavedTileState::get_at_location(ctx, &coordinates) {
+            Some(tile) => ctx.db.paving_tile_desc().id().find(tile.tile_type_id).unwrap().tier >= recipe.required_paving_tier,
+            None => false,
+        };
+        if !valid {
+            if recipe.required_paving_tier == 0 {
+                return Err("This placeable requires paving!".into());
+            }
+            return Err(format!("This placeable requires tier {{0}} paving!|~{}", recipe.required_paving_tier));
+        }
     }
 
     Ok(())
@@ -340,7 +531,7 @@ fn validate_group_rules(
 
         if owned_group_placeables.len() >= group.placement_limit as usize {
             if !request.replace_oldest_in_full_group {
-                return Err(format!("You can only place {} {}", group.placement_limit, group.name));
+                return Err(format!("You can only place {{0}} {{1}}|~{}|~{}", group.placement_limit, group.name));
             }
 
             if !dry_run {
@@ -412,6 +603,16 @@ fn validate_building_distance_rules(
 }
 
 fn has_footprint_in_radius(ctx: &ReducerContext, coordinates: SmallHexTile, radius: i32) -> bool {
-    SmallHexTile::coordinates_in_radius_with_center_iter(coordinates, radius)
-        .any(|coord| FootprintTileState::get_at_location(ctx, &coord).next().is_some())
+    SmallHexTile::coordinates_in_radius_with_center_iter(coordinates, radius).any(|coord| {
+        FootprintTileState::get_at_location(ctx, &coord).any(|footprint| {
+            // Completed floating platforms are placement surfaces, not nearby structures.
+            // Ignore all their footprints, including any perimeter tiles.
+            ctx.db
+                .building_state()
+                .entity_id()
+                .find(footprint.owner_entity_id)
+                .and_then(|building| ctx.db.floating_platform_desc().building_id().find(building.building_description_id))
+                .is_none()
+        })
+    })
 }

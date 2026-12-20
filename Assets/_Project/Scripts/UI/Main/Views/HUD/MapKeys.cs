@@ -1,4 +1,4 @@
-﻿using BitCraft.Spacetime;
+using BitCraft.Spacetime;
 using RishUI;
 using Roots;
 using UnityEngine;
@@ -22,7 +22,7 @@ namespace BitCraft.UI.Randy
 
             protected override Element Render()
             {
-                var regionName = State.regionName.IsEmpty ? $"Region {State.regionIndex}" : State.regionName.ToString();
+                var regionName = State.regionName.IsEmpty ? $"Region {{0}}|~{State.regionIndex}" : State.regionName.ToString();
 
                 return MotionDiv.Create(
                     key: 2,
@@ -50,7 +50,7 @@ namespace BitCraft.UI.Randy
                             gap: 3,
                             children: new Children
                             {
-                                H6.Create(className: "map-coordinates", text: $"{regionName} (R{State.regionIndex}) | {State.teleportCoordinates}"),
+                                H6.Create(className: "map-coordinates", text: $"{{0}} (R{{1}}) | {{2}}|~{regionName}|~{State.regionIndex}|~{State.teleportCoordinates}"),
                                 BadgeLabel.Create(badge: BasicIcons.LeftClick, label: "Set destination", bold: true),
                                 BadgeLabel.Create(badge: BasicIcons.ScrollWheel, label: "Zoom", bold: true),
                                 BadgeLabel.Create(badge: BasicIcons.WASD, label: "Pan", bold: true),
@@ -72,7 +72,7 @@ namespace BitCraft.UI.Randy
                                             KeyBadge.Create(keyCode: KeyCode.LeftControl),
                                             H6.Create(text: "+"),
                                             KeyBadge.Create(keyCode: KeyCode.T),
-                                            H6.Create(text: $"Teleport to {State.teleportCoordinates}")
+                                            H6.Create(text: $"Teleport to {{0}}|~{State.teleportCoordinates}")
                                         })
                                     : Element.Null
 #endif

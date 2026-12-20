@@ -1,4 +1,4 @@
-﻿using BitCraft.Spacetime;
+using BitCraft.Spacetime;
 using RishUI;
 using System.Collections.Generic;
 using System.Linq;
@@ -57,7 +57,7 @@ namespace BitCraft.UI.Randy
                 if (knowledgeDesc != null)
                 {
                     var met = Discovery.AcquiredSecondaryKnowledge(requirement);
-                    requirements.Add(EntityRequirement.Create(text: $"Requires {knowledgeDesc.Name} to use", isRequirementMet: met));
+                    requirements.Add(EntityRequirement.Create(text: $"Requires {{0}} to use|~{knowledgeDesc.Name}", isRequirementMet: met));
                 }
             }
             return requirements;

@@ -22,7 +22,7 @@ namespace BitCraft.UI.Randy
                         selectable: true,
                         selected: Props.selected,
                         action: OnClicked),
-                    text: $"{placeable.Name}\n{placeable.Description}",
+                    text: $"{{0}}\n{{1}}|~{placeable.Name}|~{placeable.Description}",
                     showTip: true);
             }
 

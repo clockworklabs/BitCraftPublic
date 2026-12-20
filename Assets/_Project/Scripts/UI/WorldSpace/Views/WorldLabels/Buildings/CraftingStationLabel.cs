@@ -122,13 +122,13 @@ namespace BitCraft.UI.Randy.WorldSpace
                         content: new WorldLabelContent
                         {
                             title = State.title,
-                            detail1 = State.completedCount > 0 ? $"{State.completedCount} Complete" : null,
+                            detail1 = State.completedCount > 0 ? $"{{0}} Complete|~{State.completedCount}" : null,
                             detail2 = State.inactiveCount > 0
-                                ? $"{State.inactiveCount} Inactive"
+                                ? $"{{0}} Inactive|~{State.inactiveCount}"
                                 : State.processingCount > 0
-                                    ? $"{State.processingCount} Crafting"
+                                    ? $"{{0}} Crafting|~{State.processingCount}"
                                     : State.requestingHelpCount > 0
-                                        ? $"{State.requestingHelpCount} Requesting Help"
+                                        ? $"{{0}} Requesting Help|~{State.requestingHelpCount}"
                                         : null,
                             icon = State.icon,
                             greenDetail1 = State.completedCount > 0

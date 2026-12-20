@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using BitCraft.Onboarding.New;
 using BitCraft.Spacetime;
 using BitCraft.StaticData;
@@ -29,7 +29,7 @@ namespace BitCraft.UI.Randy
 
                     if (requirement.type == QuestChainRequirement.Type.QuestChain)
                     {
-                        requiredQuestLinks.Add(P.Create(text: $"(quest={requirement.questChain.id})", parseHyperlinks: true));
+                        requiredQuestLinks.Add(P.Create(text: $"(quest={{0}})|~{requirement.questChain.id}", parseHyperlinks: true));
                     }
                 }
 
@@ -53,7 +53,7 @@ namespace BitCraft.UI.Randy
                             // var label = $"(quest={questDesc.Id})";
                             // unlocksChecklistEntries.Add(new ChecklistEntry(completed, label));
 
-                            unlockQuestsLinks.Add(P.Create(text: $"(quest={questDesc.Id})", parseHyperlinks: true));
+                            unlockQuestsLinks.Add(P.Create(text: $"(quest={{0}})|~{questDesc.Id}", parseHyperlinks: true));
                             break;
                         }
                     }
@@ -102,7 +102,7 @@ namespace BitCraft.UI.Randy
                     gap: 3,
                     children: new Children
                     {
-                        H6.Create(text: $"Requirements ({requirementsMet}/{questChain.requirements.Count})", className: "text-gold"),
+                        H6.Create(text: $"Requirements ({{0}}/{{1}})|~{requirementsMet}|~{questChain.requirements.Count}", className: "text-gold"),
                         Checklist.Create(entries: requirementsChecklistEntries)
                     });
 
@@ -118,7 +118,7 @@ namespace BitCraft.UI.Randy
                     gap: 3,
                     children: new Children
                     {
-                        H6.Create(text: $"Tasks ({completedTasks}/{totalTasks})", className: "text-gold"),
+                        H6.Create(text: $"Tasks ({{0}}/{{1}})|~{completedTasks}|~{totalTasks}", className: "text-gold"),
                         Checklist.Create(entries: tasksChecklistEntries)
                     });
 

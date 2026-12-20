@@ -43,7 +43,7 @@ namespace BitCraft.UI.Randy
                         icon = BasicIcons.Timer
                     },
                     backgroundFill: true,
-                    label: $"{TimeFormat.Numeric(State.secondsLeft)} until eviction");
+                    label: $"{{0}} until eviction|~{TimeFormat.Numeric(State.secondsLeft)}");
             }
 
             private void PlayerHousingEvictPlayerTimer_OnInsert(EventContext context, PlayerHousingEvictPlayerTimer row)

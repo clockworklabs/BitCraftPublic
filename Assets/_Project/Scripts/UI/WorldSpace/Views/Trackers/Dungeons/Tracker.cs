@@ -40,7 +40,7 @@ namespace BitCraft.UI.Randy.WorldSpace
                     pressedColor: Props.isOccupied ? "mud" : default,
                     miniMapZoom: MapZoom.Minimap,
                     title: State.name,
-                    subtitle: $"{(State.tier.HasValue ? $"Tier {State.tier.Value}" : string.Empty)}{(Props.isCollapsed ? $"\n{TimeFormat.Numeric(State.secondsLeft)} until respawn" : null)}")
+                    subtitle: $"{{0}}{{1}}|~{(State.tier.HasValue ? $"Tier {{0}}|~{State.tier.Value}" : string.Empty)}|~{(Props.isCollapsed ? $"\n{{0}} until respawn|~{TimeFormat.Numeric(State.secondsLeft)}" : null)}")
                 : Element.Null;
 
             [SapTarget]

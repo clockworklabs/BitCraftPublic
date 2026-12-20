@@ -234,7 +234,7 @@ public static class GeneralTransactionHandler
         }
 
         UIState.ShowBannerNotification(exception.Message, NotificationSeverity.ReducerError);
-        OnTransactionErrorEvent?.Invoke($"Reducer {reducerEventContext.Event.Reducer.GetType()}", exception.Message);
+        OnTransactionErrorEvent?.Invoke($"Reducer {{0}}|~{reducerEventContext.Event.Reducer.GetType()}", exception.Message);
     }
 
     private static bool HandleStaleConnection(string message)
@@ -293,7 +293,7 @@ public static class GeneralTransactionHandler
             if (!silent && !string.IsNullOrEmpty(message) && !message.StartsWith('~'))
             {
                 UIState.ShowBannerNotification(message, NotificationSeverity.ReducerError);
-                OnTransactionErrorEvent?.Invoke($"Reducer {reducerType}", message);
+                OnTransactionErrorEvent?.Invoke($"Reducer {{0}}|~{reducerType}", message);
             }
 
             LocalPlayerAction.BlockMovement = false;

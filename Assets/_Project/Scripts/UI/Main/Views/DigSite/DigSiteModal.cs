@@ -37,7 +37,7 @@ namespace BitCraft.UI.Randy
                 entityId: Props.buildingId,
                 size: Modal.Size.LG,
                 title: "Terraforming Digsite",
-                subtitle: $"Tier {State.tier}",
+                subtitle: $"Tier {{0}}|~{State.tier}",
                 content: HStack.Create(
                     gap: 3,
                     children: new Children

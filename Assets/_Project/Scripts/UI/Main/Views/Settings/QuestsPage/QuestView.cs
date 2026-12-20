@@ -41,7 +41,7 @@ namespace BitCraft.UI.Randy
                     {
                         continue;
                     }
-                    requirements.Add(P.Create(text: $"Quest Completed: {reqQuestDesc.Name}", className: "text-left"));
+                    requirements.Add(P.Create(text: $"Quest Completed: {{0}}|~{reqQuestDesc.Name}", className: "text-left"));
                 }
 
                 var rewardsItemsChildren = new Children();

@@ -1,4 +1,4 @@
-﻿using BitCraft.Spacetime;
+using BitCraft.Spacetime;
 using BitCraft.UI.Randy;
 using System.Linq;
 
@@ -32,11 +32,11 @@ namespace BitCraft
                 string output;
                 if (dayTime >= 0)
                 {
-                    output = $"Time (Day): {dayTime}s/{ParametersDesc.Values.Daytime}s | Night {ParametersDesc.Values.Nighttime}s";
+                    output = $"Time (Day): {{0}}s/{{1}}s | Night {{2}}s|~{dayTime}|~{ParametersDesc.Values.Daytime}|~{ParametersDesc.Values.Nighttime}";
                 }
                 else
                 {
-                    output = $"Time (Night): {nightTime}s/{ParametersDesc.Values.Nighttime}s | Day {ParametersDesc.Values.Daytime}s";
+                    output = $"Time (Night): {{0}}s/{{1}}s | Day {{2}}s|~{nightTime}|~{ParametersDesc.Values.Nighttime}|~{ParametersDesc.Values.Daytime}";
                 }
                 ChatArea.GlobalState.AddSystemChat(output);
                 UIState.ShowBannerNotification(output, NotificationSeverity.Info);

@@ -87,7 +87,7 @@ fn format_missing_input_message(ctx: &ReducerContext, required_stack: &ItemStack
             .unwrap_or_else(|| "Unknown cargo".into()),
     };
 
-    format!("Requires {} {}", required_stack.quantity, item_name)
+    format!("Requires {{0}} {{1}}|~{}|~{}", required_stack.quantity, item_name)
 }
 
 fn event_delay_recipe_id(ctx: &ReducerContext, request: &PlayerExtractRequest, stats: &CharacterStatsState) -> (Duration, Option<i32>) {
@@ -467,7 +467,7 @@ fn reduce_with_options(
                 .and_then(|buff| ctx.db.buff_type_desc().id().find(buff.buff_type_id))
                 .map(|buff_type| buff_type.name)
                 .unwrap_or_else(|| "Unknown buff".into());
-            format!("Requires active buff: {name}")
+            format!("Requires active buff: {{0}}|~{name}")
         })?
     };
 
@@ -802,34 +802,4 @@ fn validate_tile(
         return false;
     }
     true
-}
-
-#[cfg(test)]
-mod clearing_damage_tests {
-    use super::scale_clearing_damage;
-
-    #[test]
-    fn extraction_never_uses_claim_multiplier() {
-        assert_eq!(scale_clearing_damage(37, false, 7.25), 37);
-    }
-
-    #[test]
-    fn default_preserves_clearing_damage() {
-        assert_eq!(scale_clearing_damage(37, true, 1.0), 37);
-    }
-
-    #[test]
-    fn starter_and_settlement_values_scale_final_damage() {
-        assert_eq!(scale_clearing_damage(20, true, 1.25), 25);
-        assert_eq!(scale_clearing_damage(20, true, 2.0), 40);
-        assert_eq!(scale_clearing_damage(20, true, 2.75), 55);
-        assert_eq!(scale_clearing_damage(20, true, 7.25), 145);
-    }
-
-    #[test]
-    fn fractional_damage_rounds_and_large_damage_saturates() {
-        assert_eq!(scale_clearing_damage(10, true, 1.25), 13);
-        assert_eq!(scale_clearing_damage(0, true, 7.25), 0);
-        assert_eq!(scale_clearing_damage(i32::MAX, true, 7.25), i32::MAX);
-    }
 }

@@ -18,10 +18,10 @@ public class AbilityDeployableMount : AbilityBase
                 _ => isDriver ? "Pull" : "Board"
             };
 
-            var text = $"{verb} {DeployableStateV2.Description.Name}";
+            var text = $"{{0}} {{1}}|~{verb}|~{DeployableStateV2.Description.Name}";
             if (!isDriver)
             {
-                text = $"{text} as passenger";
+                text = $"{{0}} as passenger|~{text}";
             }
             return text;
         }

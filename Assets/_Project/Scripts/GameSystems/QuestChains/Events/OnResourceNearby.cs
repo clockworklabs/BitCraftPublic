@@ -10,6 +10,8 @@ namespace BitCraft.Onboarding.New
         [SerializeField]
         private Resource resource;
 
+        public int ResourceId => resource != null ? resource.id : 0;
+
         [SerializeField]
         private int smallTileDistance = 10;
 

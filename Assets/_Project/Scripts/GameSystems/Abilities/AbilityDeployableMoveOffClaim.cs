@@ -7,7 +7,7 @@ using System;
 
 public class AbilityDeployableMoveOffClaim : AbilityBase
 {
-    public override string Title => $"Move {DeployableStateV2.Description.Name} Off Claim";
+    public override string Title => $"Move {{0}} Off Claim|~{DeployableStateV2.Description.Name}";
     private ulong DeployableEntityId { get; set; }
     private DeployableStateV2 DeployableStateV2 => DeployableStateV2.Get(DeployableEntityId);
 
@@ -71,7 +71,7 @@ public class AbilityDeployableMoveOffClaim : AbilityBase
             UIState.ShowTakeover(new SimpleTakeover
             {
                 title = "Move Off Claim",
-                message = $"Are you sure you want to move '{I18N.DontLocalize(DeployableStateV2.CensoredNickname)}' off claim?",
+                message = $"Are you sure you want to move '{{0}}' off claim?|~{I18N.DontLocalize(DeployableStateV2.CensoredNickname)}",
                 submitText = "Yes",
                 submitAction = () => RequestManager.Shared.MoveDeployableOffClaim(DeployableEntityId),
                 showCancel = true

@@ -10,7 +10,7 @@ namespace BitCraft.UI.Randy
             className: Props.attributes.className,
             style: Props.attributes.style,
             value: Props.value / (float)Props.total,
-            label: !Props.hideLabel ? $"{Props.value}/{Props.total}" : string.Empty,
+            label: !Props.hideLabel ? $"{{0}}/{{1}}|~{Props.value}|~{Props.total}" : string.Empty,
             barStyle: Props.barStyle,
             color: Props.paused ? ProgressBar.Color.Gray : Props.color ?? ProgressBar.Color.Blue,
             borderColor: Props.borderColor,

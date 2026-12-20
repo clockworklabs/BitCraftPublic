@@ -19,7 +19,7 @@ namespace BitCraft.UI.Randy
                 children: new Children
                 {
                     H6.Create(text: Props.title),
-                    P.Create(text: $"{Props.height} height")
+                    P.Create(text: $"{{0}} height|~{Props.height}")
                 });
         }
 

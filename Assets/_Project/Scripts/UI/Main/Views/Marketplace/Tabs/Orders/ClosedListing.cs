@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using BitCraft.Spacetime;
 using RishUI;
@@ -32,7 +32,7 @@ namespace BitCraft.UI.Randy
                 amount: State.quantity,
                 interaction: MarketplaceModal.Listing.InteractionType.Claim,
                 disabled: Props.originClaimEntityId != Props.claimEntityId,
-                disabledTooltipText: $"Visit a marketplace in '{OriginName}' to collect this order",
+                disabledTooltipText: $"Visit a marketplace in '{{0}}' to collect this order|~{OriginName}",
                 rarity: Props.itemType switch
                 {
                     ItemType.Item => ItemDesc.Get(Props.itemId)?.Rarity,
@@ -40,7 +40,7 @@ namespace BitCraft.UI.Randy
                 },
                 action: Sappy.OnAction);
 
-            private string OriginName => ClaimState.Get(Props.originClaimEntityId)?.CensoredName ?? $"Claim {Props.originClaimEntityId}";
+            private string OriginName => ClaimState.Get(Props.originClaimEntityId)?.CensoredName ?? $"Claim {{0}}|~{Props.originClaimEntityId}";
 
             [SapTarget]
             private void OnAction()

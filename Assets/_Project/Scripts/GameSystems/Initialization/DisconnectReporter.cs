@@ -133,17 +133,17 @@ namespace BitCraft
                     var socketException = FindException<System.Net.Sockets.SocketException>(error);
                     if (socketException != null)
                     {
-                        return $"socket_{socketException.SocketErrorCode}";
+                        return $"socket_{{0}}|~{socketException.SocketErrorCode}";
                     }
                 }
 
-                return $"websocket_{webSocketException.WebSocketErrorCode}";
+                return $"websocket_{{0}}|~{webSocketException.WebSocketErrorCode}";
             }
 
             // Older SDK versions wrapped connection rejections in WebSocketException.
             if (error.InnerException is System.Net.WebSockets.WebSocketException innerWebSocketException)
             {
-                return $"rejected_{innerWebSocketException.WebSocketErrorCode}";
+                return $"rejected_{{0}}|~{innerWebSocketException.WebSocketErrorCode}";
             }
 
             return error.GetType().Name;

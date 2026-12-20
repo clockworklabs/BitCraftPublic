@@ -53,6 +53,7 @@ pub enum BuildingCategory {
     PremiumBuilding,
     OneWayWaystone,
     RegionalBank,
+    Infrastructure,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, spacetimedb::SpacetimeType)]
@@ -744,6 +745,14 @@ pub struct PlaceablePlacementDesc {
     pub self_buffs: Option<Vec<PlaceableSelfBuffChance>>,
     #[default(None::<Vec<i32>>)]
     pub acceptable_pavements: Option<Vec<i32>>, // None or empty = any pavement (subject to required_paving_tier).
+    #[default(None::<Vec<i32>>)]
+    pub acceptable_river_platforms: Option<Vec<i32>>, // FloatingPlatformDesc building IDs; alternative to paving requirements.
+    #[default(false)]
+    pub mass_placeable: bool,
+    #[default(None::<Vec<LevelRequirement>>)]
+    pub mass_place_level_requirements: Option<Vec<LevelRequirement>>,
+    #[default(None::<Vec<i32>>)]
+    pub mass_place_required_knowledges: Option<Vec<i32>>,
 }
 
 #[static_data_staging_table(placeable_interaction_desc)]
@@ -898,6 +907,25 @@ pub struct BuildingDesc {
     pub is_ruins: bool,
     pub not_deconstructible: bool,
     pub destroy_on_unclaim: bool,
+    #[default(0)]
+    pub infrastructure_radius: i32,
+    #[default(None::<Vec<i32>>)]
+    pub infrastructure_placeable_interaction_ids: Option<Vec<i32>>,
+    #[default(0.0f32)]
+    pub infrastructure_max_fuel: f32,
+    #[default(0.0f32)]
+    pub infrastructure_fuel_drain_per_hour: f32,
+    #[default(None::<Vec<InfrastructureFuel>>)]
+    pub infrastructure_fuels: Option<Vec<InfrastructureFuel>>,
+    #[default("Fuel")]
+    pub infrastructure_fuel_label: String,
+}
+
+#[derive(Clone, PartialEq, Debug, SpacetimeType)]
+pub struct InfrastructureFuel {
+    pub item_id: i32,
+    pub fuel: f32,
+    pub outputs: Vec<ItemStack>,
 }
 
 #[static_data_staging_table(building_map_icon_desc)]
@@ -2435,6 +2463,7 @@ pub enum ClaimTechType {
 
     StarterTech,
     RegionalBank,
+    IrrigationTech,
 }
 
 #[static_data_staging_table(climb_requirement_desc)]

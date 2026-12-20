@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using BitCraft.Global;
 using RishUI;
 using Roots;
@@ -95,7 +95,7 @@ namespace BitCraft.UI.Randy
                                                 IconLabel.Create(className: "alpha-50", icon: Props.rank.GetIcon(), label: Props.rank.GetName())
                                             }),
                                         State.membersCount > 0
-                                            ? P.Create(className: "alpha-70", text: $"{State.membersCount} / {Channels.MAX_MEMBERS_PER_CHAT_CHANNELS}")
+                                            ? P.Create(className: "alpha-70", text: $"{{0}} / {{1}}|~{State.membersCount}|~{Channels.MAX_MEMBERS_PER_CHAT_CHANNELS}")
                                             : LoadingSpinner.Create()
                                     })
                             }

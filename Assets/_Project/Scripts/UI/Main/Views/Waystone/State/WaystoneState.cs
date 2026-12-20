@@ -169,7 +169,7 @@ namespace BitCraft.UI.Randy
                 RegionName = SpacetimeService.global.Db.WorldRegionNameState.Id.Find(RegionIndex)?.PlayerFacingName;
                 if (string.IsNullOrEmpty(RegionName))
                 {
-                    RegionName = $"Region {RegionIndex}";
+                    RegionName = $"Region {{0}}|~{RegionIndex}";
                 }
                 RegionLowerName = RegionName?.ToLowerInvariant();
 

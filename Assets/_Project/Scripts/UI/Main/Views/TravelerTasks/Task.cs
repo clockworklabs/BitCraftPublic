@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using BitCraft.Spacetime;
 using RishUI;
@@ -243,10 +243,10 @@ namespace BitCraft.UI.Randy
                                     Icon.Create(
                                         size: 5,
                                         symbol: SimplifiedIcons.Tutorials),
-                                    H5.Create(text: $"-{State.rerollCost} {(State.rerollCost == 1 ? "Task" : "Tasks")}"),
+                                    H5.Create(text: $"-{{0}} {{1}}|~{State.rerollCost}|~{(State.rerollCost == 1 ? "Task" : "Tasks")}"),
                                     P.Create(
                                         className: "text-center",
-                                        text: $"Reroll the selected task for the cost of <style=highlight>{State.rerollCost} {(State.rerollCost == 1 ? "Task" : "Tasks")}</style>? This will replace it with a new random task.",
+                                        text: $"Reroll the selected task for the cost of <style=highlight>{{0}} {{1}}</style>? This will replace it with a new random task.|~{State.rerollCost}|~{(State.rerollCost == 1 ? "Task" : "Tasks")}",
                                         enableRichText: true)
                                 }),
                             confirmButtonText: "Reroll",

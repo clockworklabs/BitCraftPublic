@@ -27,7 +27,7 @@ namespace BitCraft.UI.Randy
                         {
                             P.Create(
                                 className: "text-paper",
-                                text: $"If you run into any problems please create a support ticket on the account page of <b>bitcraftonline.com</b> or send an email to <b>{email}</b>.",
+                                text: $"If you run into any problems please create a support ticket on the account page of <b>bitcraftonline.com</b> or send an email to <b>{{0}}</b>.|~{email}",
                                 enableRichText: true),
                             SmallButton.Create(
                                 type: SmallButton.Type.Primary,

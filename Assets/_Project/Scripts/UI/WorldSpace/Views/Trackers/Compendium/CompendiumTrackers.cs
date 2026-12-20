@@ -32,7 +32,7 @@ namespace BitCraft.UI.Randy.WorldSpace
 
             foreach (var descriptionId in CompendiumTrackingState.GetTrackedDescriptionIds(EntityType.Enemy))
             {
-                children.Add(HuntableTracker.Create(
+                children.Add(EnemyTracker.Create(
                     key: Key(EntityType.Enemy, descriptionId),
                     show: Props.showTrackers,
                     descriptionId: descriptionId));

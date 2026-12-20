@@ -1,4 +1,4 @@
-﻿using BitCraft.Spacetime;
+using BitCraft.Spacetime;
 using UnityEngine;
 
 public class StoreDeployableAnimator : AbstractPlayerActionAnimator
@@ -38,7 +38,7 @@ public class StoreDeployableAnimator : AbstractPlayerActionAnimator
         return new ProgressBarInfo
         {
             seconds = player.BaseActionState.DurationFloat,
-            description = $"{(request.Remotely ? "Recovering" : "Storing")} {deployableName}"
+            description = $"{{0}} {{1}}|~{(request.Remotely ? "Recovering" : "Storing")}|~{deployableName}"
         };
     }
 

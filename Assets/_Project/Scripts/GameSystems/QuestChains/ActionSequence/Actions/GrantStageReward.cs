@@ -20,6 +20,8 @@ namespace BitCraft.Onboarding.New
         [SerializeField, ValueDropdown("GetAvailableRewards")]
         private StageRewards reward;
 
+        public int RewardId => reward != null ? reward.id : 0;
+
         public override string Description => "Grants the player a reward in the middle of this chain. The player can never receive the same reward more than once. " +
                                               "Note that the quest chain listed in the reward has to be this quest chain.";
 

@@ -1,4 +1,4 @@
-﻿using RishUI;
+using RishUI;
 using UnityEngine;
 
 namespace BitCraft.UI.Randy
@@ -36,7 +36,7 @@ namespace BitCraft.UI.Randy
                         children: new Children
                         {
                             P.Create(className: "alpha-70", text: Props.title),
-                            P.Create(text: $"{(rate > 0 ? "+" : string.Empty)}{rate:0.##}/{TimeFormat.Short(tick)}")
+                            P.Create(text: $"{{0}}{{1}}/{{2}}|~{(rate > 0 ? "+" : string.Empty)}|~{rate:0.##}|~{TimeFormat.Short(tick)}")
                         }));
             }
         }

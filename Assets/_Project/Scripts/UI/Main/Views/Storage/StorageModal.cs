@@ -57,7 +57,7 @@ namespace BitCraft.UI.Randy
 
             var isEditable = !Props.isPersonal;
             var title = State.nickname.IsEmpty ? buildingDesc.Name : Internationalization.I18N.DontLocalize(State.nickname);
-            var subtitle = isEditable ? $"{TierFormat.LongName(buildingDesc.Level)} {buildingDesc.Name}" : string.Empty;
+            var subtitle = isEditable ? $"{{0}} {{1}}|~{TierFormat.LongName(buildingDesc.Level)}|~{buildingDesc.Name}" : string.Empty;
 
             var storage = VStack.Create(
                 gap: 2,

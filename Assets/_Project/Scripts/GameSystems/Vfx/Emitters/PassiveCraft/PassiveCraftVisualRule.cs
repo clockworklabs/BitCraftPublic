@@ -52,7 +52,7 @@ namespace BitCraft.VFX.Emitters
 
         [ToggleButtons("Any Recipe", "A specific recipe"), LabelText("when"), LabelWidth(60)]
         public bool anyRecipe;
-        
+
         [HideIf(nameof(anyRecipe))]
         [ValueDropdown("GetFilteredRecipes", IsUniqueList = true, DrawDropdownForListElements = false, SortDropdownItems = true)]
         public List<Crafting> recipes;

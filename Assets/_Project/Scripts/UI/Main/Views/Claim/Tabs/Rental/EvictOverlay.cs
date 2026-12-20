@@ -35,7 +35,7 @@ namespace BitCraft.UI.Randy
                     children: new Children
                     {
                         H4.Create(text: "Are you sure?"),
-                        P.Create(text:$"Do you want to evict {State.renterUsername}"),
+                        P.Create(text:$"Do you want to evict {{0}}|~{State.renterUsername}"),
                         H6.Create(text: "They will have 24 hours to vacate their items and buildings before they are cleared."),
                         HStack.Create(
                             gap: 2,

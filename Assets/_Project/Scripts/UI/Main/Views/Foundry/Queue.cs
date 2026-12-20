@@ -43,7 +43,7 @@ namespace BitCraft.UI.Randy
                                 H6.Create(text: "Hexite Capsules"),
                                 P.Create(
                                     text: State.count > 0
-                                        ? $"{TimeFormat.Medium(State.count * ParametersDesc.Values.HexiteCapsuleCraftTimeSeconds)} queue time"
+                                        ? $"{{0}} queue time|~{TimeFormat.Medium(State.count * ParametersDesc.Values.HexiteCapsuleCraftTimeSeconds)}"
                                         : "No queue"),
                                 State.count > 0
                                     ? TimerBar.Create(key: (ulong) State.count, startTimeMs: State.startTimeMs, duration: ParametersDesc.Values.HexiteCapsuleCraftTimeSeconds)

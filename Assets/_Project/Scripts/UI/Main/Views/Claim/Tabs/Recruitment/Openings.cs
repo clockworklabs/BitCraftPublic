@@ -66,7 +66,7 @@ namespace BitCraft.UI.Randy
                                        children: new Children
                                        {
                                            H5.Create(text: Props.skillId == SkillDesc.Any ? "Any Profession" : skillDesc.Name),
-                                           P.Create(text: $"{State.totalOpenings} openings")
+                                           P.Create(text: $"{{0}} openings|~{State.totalOpenings}")
                                        })
                                 }),
 

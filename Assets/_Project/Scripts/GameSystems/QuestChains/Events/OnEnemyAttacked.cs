@@ -10,6 +10,8 @@ namespace BitCraft.Onboarding.New
         [SerializeField]
         private EnemyType enemyType;
 
+        public EnemyType Enemy => enemyType;
+
         [SerializeField]
         private int totalDamageTarget;
 

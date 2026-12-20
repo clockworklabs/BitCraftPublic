@@ -33,7 +33,7 @@ namespace BitCraft.UI.Randy.WorldSpace
                 ? WorldLabel.Create(
                     entityId: Props.entityId,
                     show: Props.show,
-                    content: new WorldLabelContent { title = $"{State.resourceName}: {State.timeLeft}" },
+                    content: new WorldLabelContent { title = $"{{0}}: {{1}}|~{State.resourceName}|~{State.timeLeft}" },
                     yOffset: 4,
                     color: WorldLabel.Color.Paper)
                 : Element.Null;

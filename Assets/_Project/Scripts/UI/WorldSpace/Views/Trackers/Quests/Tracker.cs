@@ -30,7 +30,7 @@ namespace BitCraft.UI.Randy.WorldSpace
                     trackingEntityId: Props.entityId,
                     forceTracking: true,
                     hexTile: State.hexTile,
-                    icon: BasicIcons.Star,
+                    icon: BasicIcons.Scroll,
                     detailedMapZoom: MapZoom.Map | MapZoom.Minimap,
                     // infoMapZoom: MapZoom.MaxZoomIn,
                     subtitle: Props.entityName,

@@ -730,55 +730,55 @@ public class MeshIslandFloodSelectToolMakDungeon : EditorWindow
                 SpatialKey currentKey = new SpatialKey(currentPosition, cellSize);
 
                 for (int dx = -1; dx <= 1; dx++)
-                for (int dy = -1; dy <= 1; dy++)
-                for (int dz = -1; dz <= 1; dz++)
-                {
-                    SpatialKey neighborKey = new SpatialKey
-                    {
-                        x = currentKey.x + dx,
-                        y = currentKey.y + dy,
-                        z = currentKey.z + dz
-                    };
-
-                    if (spatialVertexMap.TryGetValue(neighborKey, out List<int> closeVertices))
-                    {
-                        foreach (int vertexIndex in closeVertices)
+                    for (int dy = -1; dy <= 1; dy++)
+                        for (int dz = -1; dz <= 1; dz++)
                         {
-                            if (Vector3.SqrMagnitude(vertices[vertexIndex] - currentPosition) <= sqrTolerance)
-                                selectedVertexIndices.Add(vertexIndex);
-                        }
-                    }
-
-                    if (!spatialTriangleMap.TryGetValue(neighborKey, out List<int> closeTriangles))
-                        continue;
-
-                    foreach (int neighborTriangle in closeTriangles)
-                    {
-                        if (selectedTriangleIndices.Contains(neighborTriangle))
-                            continue;
-
-                        int neighborBase = neighborTriangle * 3;
-                        if (neighborBase + 2 >= triangles.Length)
-                            continue;
-
-                        bool connected = false;
-                        for (int k = 0; k < 3; k++)
-                        {
-                            Vector3 checkPosition = vertices[triangles[neighborBase + k]];
-                            if (Vector3.SqrMagnitude(checkPosition - currentPosition) <= sqrTolerance)
+                            SpatialKey neighborKey = new SpatialKey
                             {
-                                connected = true;
-                                break;
+                                x = currentKey.x + dx,
+                                y = currentKey.y + dy,
+                                z = currentKey.z + dz
+                            };
+
+                            if (spatialVertexMap.TryGetValue(neighborKey, out List<int> closeVertices))
+                            {
+                                foreach (int vertexIndex in closeVertices)
+                                {
+                                    if (Vector3.SqrMagnitude(vertices[vertexIndex] - currentPosition) <= sqrTolerance)
+                                        selectedVertexIndices.Add(vertexIndex);
+                                }
+                            }
+
+                            if (!spatialTriangleMap.TryGetValue(neighborKey, out List<int> closeTriangles))
+                                continue;
+
+                            foreach (int neighborTriangle in closeTriangles)
+                            {
+                                if (selectedTriangleIndices.Contains(neighborTriangle))
+                                    continue;
+
+                                int neighborBase = neighborTriangle * 3;
+                                if (neighborBase + 2 >= triangles.Length)
+                                    continue;
+
+                                bool connected = false;
+                                for (int k = 0; k < 3; k++)
+                                {
+                                    Vector3 checkPosition = vertices[triangles[neighborBase + k]];
+                                    if (Vector3.SqrMagnitude(checkPosition - currentPosition) <= sqrTolerance)
+                                    {
+                                        connected = true;
+                                        break;
+                                    }
+                                }
+
+                                if (!connected)
+                                    continue;
+
+                                selectedTriangleIndices.Add(neighborTriangle);
+                                queue.Enqueue(neighborTriangle);
                             }
                         }
-
-                        if (!connected)
-                            continue;
-
-                        selectedTriangleIndices.Add(neighborTriangle);
-                        queue.Enqueue(neighborTriangle);
-                    }
-                }
             }
         }
     }

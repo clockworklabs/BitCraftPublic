@@ -1,4 +1,4 @@
-﻿using RishUI;
+using RishUI;
 using RishUI.Events;
 using Roots;
 using UnityEngine;
@@ -56,11 +56,11 @@ namespace BitCraft.UI.Randy
                                 "tooltip-b"
                             },
                             children: SimpleTooltip.Create(
-                                text: $"{builtPercent}% Built",
+                                text: $"{{0}}% Built|~{builtPercent}",
                                 anchor: TooltipAnchor.Bottom,
                                 showTip: true)));
 
-                    materialsLabel = $"{Mathf.FloorToInt(buildablePercent)}% Materials Added";
+                    materialsLabel = $"{{0}}% Materials Added|~{Mathf.FloorToInt(buildablePercent)}";
                 }
                 else
                 {

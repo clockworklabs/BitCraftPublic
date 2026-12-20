@@ -56,7 +56,7 @@ namespace BitCraft.UI.Randy
                         : !State.searchText.IsEmpty
                             ? P.Create(
                                 className: "text-red",
-                                text: $"No empire named \"{State.searchText}\" found.")
+                                text: $"No empire named \"{{0}}\" found.|~{State.searchText}")
                             : Element.Null,
                     HStack.Create(
                         gap: 2,

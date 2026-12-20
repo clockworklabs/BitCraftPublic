@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using RishUI;
 using RishUI.MemoryManagement;
 
@@ -54,7 +54,7 @@ namespace BitCraft.UI.Randy
                         Icon.Create(className: Props.online ? Props.sameRegion ? "text-green" : "text-sea" : "text-fog", symbol: BasicIcons.Diamond, size: 1)
                     },
                     title: Props.username,
-                    metadata: Props.online ? $"{State.regionName} (R{Props.regionIndex})" : "Offline",
+                    metadata: Props.online ? $"{{0}} (R{{1}})|~{State.regionName}|~{Props.regionIndex}" : "Offline",
                     actions: SmallButton.Create(action: Whisper, disabled: !Props.online, icon: BasicIcons.Talk)));
 
             private void AddFavorite() => SpacetimeService.global.Reducers.AddFavoriteFriend(Props.entityId);

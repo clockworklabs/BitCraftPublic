@@ -268,7 +268,7 @@ namespace BitCraft.Spacetime
                 return null;
             }
             var name = SpacetimeService.conn.Db.BuildingDesc.Id.Find(BuildingId)?.Name ?? "platform";
-            return $"You can't have more than {MaxPerPlayer} {name}s placed at once";
+            return $"You can't have more than {{0}} {{1}}s placed at once|~{MaxPerPlayer}|~{name}";
         }
 
         private static bool IsTooCloseToRegionEdge(SmallHexTile center)

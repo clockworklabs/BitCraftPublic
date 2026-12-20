@@ -178,7 +178,7 @@ namespace BitCraft.UI.Randy
                                 P.Create(className: "flex-grow-1", text: item.Name),
                                 P.Create(className: "text-nowrap",
                                     text:
-                                    $"{(modArtifact.Value > 0 ? "+" : "-")}{modArtifact.Value.Format(StatFormat.TotalPercentage)}")
+                                    $"{{0}}{{1}}|~{(modArtifact.Value > 0 ? "+" : "-")}|~{modArtifact.Value.Format(StatFormat.TotalPercentage)}")
                             }));
                     }
 

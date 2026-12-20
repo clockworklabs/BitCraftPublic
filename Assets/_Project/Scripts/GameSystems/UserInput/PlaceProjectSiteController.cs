@@ -47,6 +47,7 @@ public class PlaceProjectSiteController : MonoBehaviour
     private ResourceState _existingResource;
 
     private Feature _curModel;
+    private readonly Feature[] _massPlaceModels = new Feature[6];
 
     private const ulong PROPOSED_ENTITY_ID = 0xffff_fff9;
 
@@ -136,8 +137,12 @@ public class PlaceProjectSiteController : MonoBehaviour
         InitCommon();
     }
 
-    public void Init(PlaceablePlacementDesc placeablePlacementDesc, HexCoordinates center, Action<SmallHexTile, HexDirection> onCompleteAction)
+    public void Init(PlaceablePlacementDesc placeablePlacementDesc, HexCoordinates center, Action<SmallHexTile, HexDirection> onCompleteAction, bool massPlace = false)
     {
+        if (CurrentPseudoEntity != null)
+        {
+            OnPlanningEnded(false);
+        }
         _claim = null;
         _direction = HexDirection.Ne;
         _buildPosition = (SmallHexTile)center;
@@ -147,6 +152,7 @@ public class PlaceProjectSiteController : MonoBehaviour
             PlaceableEntityId = PROPOSED_ENTITY_ID,
             Location = _buildPosition,
             Recipe = placeablePlacementDesc,
+            MassPlace = massPlace,
             OnCompleteAction = onCompleteAction,
         };
 
@@ -188,50 +194,109 @@ public class PlaceProjectSiteController : MonoBehaviour
 
     private IEnumerator WaitForConstructionMaterial()
     {
+        var pseudo = CurrentPseudoEntity;
         while (StaticBlueprintMat == null)
         {
             yield return null;
         }
 
-        CurrentPseudoEntity.CreateFeature(_buildPosition, (f) =>
+        if (CurrentPseudoEntity != pseudo)
         {
-            _curModel = f;
-            foreach (var disabler in _curModel.Model.GetComponentsInChildren<DisableForPseudoEntities>())
+            yield break;
+        }
+        pseudo.CreateFeature(_buildPosition, feature =>
+        {
+            if (CurrentPseudoEntity != pseudo || feature == null)
             {
-                disabler.gameObject.SetActive(false);
+                feature?.DestroyFeature(true);
+                return;
             }
-            foreach (var renderer in _curModel.Model.GetComponentsInChildren<MeshRenderer>())
+            _curModel = feature;
+            PreparePreview(feature);
+            SetLocation(_buildPosition, _direction);
+            FootprintRenderer.AddPseudoFootprint(pseudo, false);
+            if (pseudo is PseudoPlaceable { MassPlace: true })
             {
-                var mats = new Material[renderer.sharedMaterials.Length];
-                for (var x = 0; x < mats.Length; x++)
+                for (var i = 0; i < _massPlaceModels.Length; i++)
                 {
-                    var sharedMat = renderer.sharedMaterials[x];
-
-                    // The blueprint material should not affect fire
-                    if (sharedMat != null && (sharedMat.name == "fire_basic"
-                                              || sharedMat.name == "DirtDecal"))
+                    var index = i;
+                    pseudo.CreateFeature(_buildPosition, neighbor =>
                     {
-                        mats[x] = invisibleMaterial;
-                        continue;
-                    }
-
-                    // Skip hex marker display objects
-                    if (sharedMat != null && sharedMat.name.StartsWith("HexMarker"))
-                    {
-                        continue;
-                    }
-
-                    mats[x] = StaticBlueprintMat;
+                        if (CurrentPseudoEntity != pseudo || neighbor == null)
+                        {
+                            neighbor?.DestroyFeature(true);
+                            return;
+                        }
+                        PreparePreview(neighbor);
+                        _massPlaceModels[index] = neighbor;
+                        UpdateMassPlaceModels();
+                    });
                 }
-
-                renderer.sharedMaterials = mats;
-            }
-
-            foreach (var c in _curModel.Model.GetComponentsInChildren<Collider>())
-            {
-                c.enabled = false;
             }
         });
+    }
+
+    private void PreparePreview(Feature feature)
+    {
+        foreach (var disabler in feature.Model.GetComponentsInChildren<DisableForPseudoEntities>())
+        {
+            disabler.gameObject.SetActive(false);
+        }
+        foreach (var renderer in feature.Model.GetComponentsInChildren<MeshRenderer>())
+        {
+            var mats = new Material[renderer.sharedMaterials.Length];
+            for (var x = 0; x < mats.Length; x++)
+            {
+                var sharedMat = renderer.sharedMaterials[x];
+
+                // The blueprint material should not affect fire
+                if (sharedMat != null && (sharedMat.name == "fire_basic"
+                                          || sharedMat.name == "DirtDecal"))
+                {
+                    mats[x] = invisibleMaterial;
+                    continue;
+                }
+
+                // Skip hex marker display objects
+                if (sharedMat != null && sharedMat.name.StartsWith("HexMarker"))
+                {
+                    continue;
+                }
+
+                mats[x] = StaticBlueprintMat;
+            }
+
+            renderer.sharedMaterials = mats;
+        }
+
+        foreach (var c in feature.Model.GetComponentsInChildren<Collider>())
+        {
+            c.enabled = false;
+        }
+        feature.Canvas.gameObject.SetActive(false);
+        foreach (var renderer in feature.Model.GetComponentsInChildren<MeshRenderer>())
+        {
+            renderer.gameObject.layer = LayerMask.NameToLayer("Footprint");
+        }
+    }
+
+    private void UpdateMassPlaceModels()
+    {
+        if (CurrentPseudoEntity is not PseudoPlaceable { MassPlace: true })
+        {
+            return;
+        }
+        var index = 0;
+        foreach (var tile in _buildPosition.ImmediateNeighbors)
+        {
+            var feature = _massPlaceModels[index++];
+            if (feature == null) continue;
+            var elevation = CurrentPseudoEntity.UseWaterLevel
+                ? TerrainChunkState.GetSurfaceElevation(tile) ?? 0f
+                : TerrainChunks.GetElevation(tile);
+            feature.Model.transform.position = tile.ToCenterPosition(elevation);
+            feature.Model.transform.forward = _direction.Forward();
+        }
     }
 
     public string IsValidPlacement(out bool destroyResourcesWarning)
@@ -283,13 +348,13 @@ public class PlaceProjectSiteController : MonoBehaviour
 
         if (curDimension.InteriorInstanceId == 0)
         {
-            return $"This building required Tier {requiredInteriorTier} interior";
+            return $"This building required Tier {{0}} interior|~{requiredInteriorTier}";
         }
 
         var interior = InteriorInstanceDesc.Get(curDimension.InteriorInstanceId);
         if (interior.Tier < requiredInteriorTier)
         {
-            return $"This building required Tier {requiredInteriorTier} interior";
+            return $"This building required Tier {{0}} interior|~{requiredInteriorTier}";
         }
 
         return null;
@@ -320,15 +385,20 @@ public class PlaceProjectSiteController : MonoBehaviour
     {
         SetBorderVisibilityOverride(false);
 
-        if (_curModel == null)
+        if (CurrentPseudoEntity == null)
         {
             return;
         }
 
         OnPlanningEnding?.Invoke(isSuccessful);
-        _curModel.HideHealthbar();
-        _curModel.DestroyFeature(true);
+        _curModel?.HideHealthbar();
+        _curModel?.DestroyFeature(true);
         _curModel = null;
+        for (var i = 0; i < _massPlaceModels.Length; i++)
+        {
+            _massPlaceModels[i]?.DestroyFeature(true);
+            _massPlaceModels[i] = null;
+        }
 
         BorderRenderer.RemoveBorder(CLAIM_PREVIEW_ID);
 
@@ -398,6 +468,11 @@ public class PlaceProjectSiteController : MonoBehaviour
             FootprintRenderer.AddPseudoFootprint(CurrentPseudoEntity, allowPartiallySubmerged);
             UpdateClaimPreview();
             OnBuildPositionChanged?.Invoke();
+        }
+        if (CurrentPseudoEntity is PseudoPlaceable { MassPlace: true })
+        {
+            UpdateMassPlaceModels();
+            FootprintRenderer.AddPseudoFootprint(CurrentPseudoEntity, false);
         }
     }
 

@@ -37,7 +37,7 @@ namespace BitCraft.UI.Randy
         {
             public EntityType type;
             public int id;
-            public int quantity;
+            public QuantityRange quantity;
             public bool selectable;
 
             [IgnoreComparison]

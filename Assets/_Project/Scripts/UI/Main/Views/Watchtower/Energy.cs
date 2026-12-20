@@ -57,7 +57,7 @@ namespace BitCraft.UI.Randy
                 var decayRatePerSecond = State.upkeep / tick;
                 var decayRatePerDay = Mathf.RoundToInt(decayRatePerSecond * SecondsInADay);
                 var timeLeft = State.secondsLeft;
-                var drainLabel = BadgeLabel.Create(badge: BasicIcons.Decrease, label: $"-{decayRatePerDay} per day");
+                var drainLabel = BadgeLabel.Create(badge: BasicIcons.Decrease, label: $"-{{0}} per day|~{decayRatePerDay}");
 
                 return DropContainer.Create(
                     content: VStack.Create(
@@ -95,7 +95,7 @@ namespace BitCraft.UI.Randy
                                                 },
                                                 text: isEmpty
                                                     ? "Watchtower Unprotected"
-                                                    : $"{maxSupplies} Energy Limit")
+                                                    : $"{{0}} Energy Limit|~{maxSupplies}")
                                         }),
                                     VStack.Create(
                                         className: "align-items-end",
@@ -123,7 +123,7 @@ namespace BitCraft.UI.Randy
                                         decayRatePerDay > 0
                                             ? BadgeLabel.Create(
                                                 badge: BasicIcons.Timer,
-                                                label: $"{TimeFormat.Long(timeLeft)} left")
+                                                label: $"{{0}} left|~{TimeFormat.Long(timeLeft)}")
                                             : Element.Null
                                     })
                         }),

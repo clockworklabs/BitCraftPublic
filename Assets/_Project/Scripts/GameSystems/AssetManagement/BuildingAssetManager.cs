@@ -14,8 +14,54 @@ namespace BitCraft.GameSystems.AssetManagement
         public static Sprite DefaultSprite;
         public static GameObject DefaultModelPrefab;
 
+        /// <summary>
+        /// When true (default), building models load the first time a building of that type spawns,
+        /// instead of all 800+ building prefabs (and every mesh and texture they reference) loading at
+        /// login and staying resident. Building icons were preloaded too but nothing reads them from
+        /// here; UI loads icons by address. Launch with -preload-buildings to restore the old behaviour.
+        /// </summary>
+        public static readonly bool LoadOnDemand =
+            Array.IndexOf(Environment.GetCommandLineArgs(), "-preload-buildings") < 0;
+
+        public static bool IsModelLoaded(int descriptionId) => ModelIndex.ContainsKey(descriptionId);
+
+        /// <summary>
+        /// Loads the building's model if needed. Calls back immediately when it's already loaded,
+        /// otherwise when loading finishes; falls back to <see cref="DefaultModelPrefab"/>.
+        /// </summary>
+        public static void LoadModel(int descriptionId, Action<GameObject> done)
+        {
+            if (ModelIndex.TryGetValue(descriptionId, out var loaded))
+            {
+                done(loaded);
+                return;
+            }
+
+            var building = BuildingDesc.Get(descriptionId);
+            if (building == null)
+            {
+                done(DefaultModelPrefab);
+                return;
+            }
+
+            AddressableAssetsManager.LoadPrefab(building.ModelAssetName, model =>
+            {
+                if (model != null)
+                {
+                    ModelIndex[descriptionId] = model;
+                }
+                done(model != null ? model : DefaultModelPrefab);
+            });
+        }
+
         public static void LoadAssets(Action done)
         {
+            if (LoadOnDemand)
+            {
+                done();
+                return;
+            }
+
             var totalCount = BuildingDesc.Enumerator.Count() * 2;
             var currentCount = 0;
             if (totalCount == 0)

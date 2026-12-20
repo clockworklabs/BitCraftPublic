@@ -58,7 +58,7 @@ namespace BitCraft.UI.Randy
             }
             else if (State.paidSupplies < State.cargoSupplies)
             {
-                warning = $"Be warned that the claim will only pay for {State.paidSupplies} worth of supplies as the donated amount exceeds the claim threshold.";
+                warning = $"Be warned that the claim will only pay for {{0}} worth of supplies as the donated amount exceeds the claim threshold.|~{State.paidSupplies}";
             }
             else
             {

@@ -109,7 +109,7 @@ namespace BitCraft.UI.Randy
 
                         dropdownOptions.Add(new DropdownOption
                         {
-                            label = $"Rank {rankInfo.rank + 1}: {rankInfo.title}",
+                            label = $"Rank {{0}}: {{1}}|~{rankInfo.rank + 1}|~{rankInfo.title}",
                             disabled = rankInfo.rank <= Props.localPlayerRank ||
                                        AuthoritiesState.GetAvailableRankCount(rankInfo.rank) == 0
                         });

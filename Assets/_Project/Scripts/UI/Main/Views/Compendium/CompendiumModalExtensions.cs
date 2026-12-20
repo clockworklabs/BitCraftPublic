@@ -6,6 +6,19 @@ namespace BitCraft.UI.Randy
 {
     public static class CompendiumModalExtensions
     {
+        private static readonly HashSet<byte> HiddenBiomes = new()
+        {
+            (byte)Biome.Dev,
+            (byte)Biome.Cave,
+            (byte)Biome.TropicalCanopy,
+            (byte)Biome.DesertedBeach,
+            (byte)Biome.VolcanicCrag,
+            (byte)Biome.UnchartedOcean
+        };
+
+        public static bool IsVisibleInCompendium(this BiomeDesc biome) =>
+            biome != null && !HiddenBiomes.Contains(biome.BiomeType);
+
         public static string GetIcon(this CompendiumModal.Tab tab) => tab switch
         {
             CompendiumModal.Tab.Items => SimplifiedIcons.Items,
@@ -56,26 +69,6 @@ namespace BitCraft.UI.Randy
             _ => throw new ArgumentOutOfRangeException(nameof(stateFilter), stateFilter, null)
         };
 
-        public static bool IsEqualTo(this CompendiumModal.EntityType entityType, ItemType itemType) => entityType switch
-        {
-            CompendiumModal.EntityType.Item => itemType == ItemType.Item,
-            CompendiumModal.EntityType.Cargo => itemType == ItemType.Cargo,
-            _ => false
-        };
-
-        public static bool ContainsEntity(this ItemStack stack, CompendiumModal.EntityType type, int id)
-        {
-            if (stack.ItemId == id && type.IsEqualTo(stack.ItemType)) return true;
-            if (stack.ItemType != ItemType.Item || !ItemDesc.TryGet(stack.ItemId, out var item) ||
-                item.ItemListId == 0 || !ItemListDesc.TryReduceList(item.ItemListId, false, out var outputs)) return false;
-
-            foreach (var output in outputs)
-            {
-                if (output.id == id && type.IsEqualTo(output.type)) return true;
-            }
-            return false;
-        }
-
         // Match the server's discovery prerequisites: every required knowledge must be acquired.
         public static bool IsRecipeVisible(bool discovered, IEnumerable<int> requiredKnowledges)
         {
@@ -96,43 +89,11 @@ namespace BitCraft.UI.Randy
         public static bool IsVisibleInCompendium(this ConstructionRecipeDesc recipe) =>
             IsRecipeVisible(Discovery.DiscoveredConstruction(recipe.Id), recipe.RequiredKnowledges);
 
-        public static bool IsVisibleInCompendium(this ResourcePlacementRecipeDesc recipe) =>
-            IsRecipeVisible(Discovery.DiscoveredResourcePlacement(recipe.Id), recipe.RequiredKnowledges);
-
         public static bool IsVisibleInCompendium(this PlaceablePlacementDesc recipe) =>
             IsRecipeVisible(false, recipe.RequiredKnowledges);
 
         public static bool IsVisibleInCompendium(this PlaceableInteractionDesc recipe) =>
             IsRecipeVisible(false, recipe.RequiredKnowledges);
-
-        public static IEnumerable<(ItemType type, int id)> GetCompendiumDrops(this EnemyDesc enemy)
-        {
-            var drops = new HashSet<(ItemType type, int id)>();
-            foreach (var entry in enemy.ExtractedItemStacks)
-            {
-                var stack = entry.ItemStack;
-                if (stack == null) continue;
-                if (stack.ItemType == ItemType.Item && ItemDesc.TryGet(stack.ItemId, out var item) && item.ItemListId != 0)
-                {
-                    AddCompendiumLootList(drops, item.ItemListId);
-                }
-                else
-                {
-                    drops.Add((stack.ItemType, stack.ItemId));
-                }
-            }
-            foreach (var contribution in SpacetimeService.conn.Db.ContributionLootDesc.EnemyTypeId.Filter(enemy.EnemyType))
-            {
-                AddCompendiumLootList(drops, contribution.ItemListId);
-            }
-            return drops;
-        }
-
-        private static void AddCompendiumLootList(HashSet<(ItemType type, int id)> drops, int itemListId)
-        {
-            if (!ItemListDesc.TryReduceList(itemListId, false, out var outputs)) return;
-            foreach (var output in outputs) drops.Add((output.type, output.id));
-        }
 
         public static KnowledgeState GetKnowledgeState(this List<KnowledgeEntry> knowledgeEntries, int id)
         {

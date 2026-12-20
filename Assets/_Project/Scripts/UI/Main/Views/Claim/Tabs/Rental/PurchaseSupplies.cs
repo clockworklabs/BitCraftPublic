@@ -115,7 +115,7 @@ namespace BitCraft.UI.Randy
                         UIState.ShowTakeover(new SimpleTakeover
                         {
                             title = "Warning",
-                            message = $"Setting the threshold below {safeTime} will allow other members to take ownership of the settlement when spending supplies.",
+                            message = $"Setting the threshold below {{0}} will allow other members to take ownership of the settlement when spending supplies.|~{safeTime}",
                             submitText = "Ok",
                             showCancel = true,
                             critical = true,

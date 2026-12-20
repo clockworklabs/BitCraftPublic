@@ -73,7 +73,7 @@ namespace BitCraft.UI.Randy
                 foreach (var (skillId, levelRequired) in State.xpRequirements)
                 {
                     if (!SkillDesc.TryGet(skillId, out var skillDesc) || (LocalPlayerSkillLevels.TryGetValue(skillId, out var level) && level >= levelRequired)) continue;
-                    extraRequirements = P.Create(className: "text-red", text: $"Lv. {levelRequired} {skillDesc.Name} Required");
+                    extraRequirements = P.Create(className: "text-red", text: $"Lv. {{0}} {{1}} Required|~{levelRequired}|~{skillDesc.Name}");
                     break;
                 }
             }

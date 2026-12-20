@@ -6,6 +6,7 @@ using RishUI;
 using Roots;
 using Sappy;
 using SpacetimeDB;
+using UnityEngine;
 
 namespace BitCraft.UI.Randy.WorldSpace
 {
@@ -84,6 +85,8 @@ namespace BitCraft.UI.Randy.WorldSpace
                         key: entityId,
                         entityId: entityId,
                         show: Props.showTrackers,
+                        hideHomesteads: Props.hideHomesteads,
+                        tierRange: Props.tierRange,
                         isLocalPlayerHome: LocalPlayerHomeClaimEntityId == entityId,
                         isLocalPlayerTeleport: LocalPlayerQuickTeleportClaimEntityId == entityId));
                 }
@@ -408,6 +411,8 @@ namespace BitCraft.UI.Randy.WorldSpace
     {
         public bool showTrackers;
         public bool hidePlayerClaims;
+        public bool hideHomesteads;
+        public Vector2Int? tierRange;
     }
 
     public struct RuinedTownData

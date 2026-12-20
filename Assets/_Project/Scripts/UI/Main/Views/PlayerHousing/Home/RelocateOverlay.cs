@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using BitCraft.Spacetime;
 using RishUI;
 
@@ -10,7 +10,7 @@ namespace BitCraft.UI.Randy
         {
             protected override Element Render() => SimpleConfirmationOverlay.Create(
                 title: "Relocate",
-                text: Props.relocationMinutes == 0 ? "Relocate your home to this new building?\nAny deployables inside the house will be moved outside and any dropped items will be deleted" : $"Relocate your home to this new building? Your home will be inaccessible for {TimeFormat.Long(Props.relocationMinutes * 60)} while we move your home here and you won't be able to stop this once started.\nAny deployables inside the house will be moved outside and any dropped items will be deleted.\nIf your house is empty, it can be relocated instantly!",
+                text: Props.relocationMinutes == 0 ? "Relocate your home to this new building?\nAny deployables inside the house will be moved outside and any dropped items will be deleted" : $"Relocate your home to this new building? Your home will be inaccessible for {{0}} while we move your home here and you won't be able to stop this once started.\nAny deployables inside the house will be moved outside and any dropped items will be deleted.\nIf your house is empty, it can be relocated instantly!|~{TimeFormat.Long(Props.relocationMinutes * 60)}",
                 irreversable: true,
                 confirmButtonText: "Relocate",
                 confirmAction: Relocate,

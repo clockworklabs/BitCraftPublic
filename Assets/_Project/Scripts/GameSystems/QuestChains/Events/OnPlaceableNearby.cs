@@ -60,7 +60,7 @@ namespace BitCraft.Onboarding.New
             Check();
         }
 
-        private IEnumerable<Placeable> SelectedPlaceables()
+        public IEnumerable<Placeable> SelectedPlaceables()
         {
             if (placeable != null)
             {

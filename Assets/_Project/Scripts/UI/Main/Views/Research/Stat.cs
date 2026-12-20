@@ -1,4 +1,4 @@
-﻿using RishUI;
+using RishUI;
 
 namespace BitCraft.UI.Randy
 {
@@ -21,7 +21,7 @@ namespace BitCraft.UI.Randy
                     H6.Create(text: FormatValue(Props.value)),
                 });
 
-            private string FormatValue(float value) => Props.multiplier ? $"{value:0.##}×" : $"{value:0}";
+            private string FormatValue(float value) => Props.multiplier ? $"{{0}}×|~{value:0.##}" : $"{value:0}";
         }
 
         [RishValueType]

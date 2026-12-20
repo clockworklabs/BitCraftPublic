@@ -1,5 +1,6 @@
 ﻿using BitCraft.Spacetime;
 using BitCraft;
+using BitCraft.GameSystems.AssetManagement;
 using System.Collections.Generic;
 
 public class PseudoBuilding : IPseudoEntity
@@ -35,7 +36,10 @@ public class PseudoBuilding : IPseudoEntity
 
     public void CreateFeature(SmallHexTile buildPosition, System.Action<Feature> onComplete)
     {
-        onComplete.Invoke(VisibleEntityManager.CreateBuildingFeature(State, buildPosition));
+        // Building models load on demand, so the placement preview may need to load its model first.
+        var state = State;
+        BuildingAssetManager.LoadModel(state.BuildingDescriptionId,
+            _ => onComplete.Invoke(VisibleEntityManager.CreateBuildingFeature(state, buildPosition)));
     }
 
     public int RequiredInteriorTier() => Recipe?.RequiredInteriorTier ?? 0; //Recipe is null when moving an existing building

@@ -53,6 +53,9 @@ namespace BitCraft.Tools
         /// <summary>Thins instances with distance from the camera (x, y: near range, z, w: far range), keeping <paramref name="farFraction"/> of them far away.</summary>
         public virtual void SetDistanceDensity(GameObject prefab, Vector4 parameters, float farFraction) { }
 
+        /// <summary>Replaces the materials this prototype is drawn with, without touching the prefab's own renderers.</summary>
+        public abstract void ReplaceMaterials(GameObject prefab, System.Func<Material, Material> replace);
+
         public abstract void Release(GameObject prefab);
 
         /// <summary>Unregisters a prototype created with <see cref="ClonePrototype"/>. The caller destroys the returned object.</summary>
@@ -120,6 +123,23 @@ namespace BitCraft.Tools
             var prototype = GetPrototype(prefab);
             prototype.distanceDensityParameters = parameters;
             prototype.distanceDensityFarFraction = farFraction;
+        }
+
+        public override void ReplaceMaterials(GameObject prefab, System.Func<Material, Material> replace)
+        {
+            var prototype = GetPrototype(prefab);
+            var data = prototype != null ? _manager.GetRuntimeData(prototype) : null;
+            if (data == null)
+            {
+                return;
+            }
+
+            foreach (var lod in data.instanceLODs)
+            foreach (var renderer in lod.renderers)
+            for (var i = 0; i < renderer.materials.Count; i++)
+            {
+                renderer.materials[i] = replace(renderer.materials[i]);
+            }
         }
 
         public override void Release(GameObject prefab)
@@ -216,6 +236,19 @@ namespace BitCraft.Tools
             else
             {
                 Initialize(prefab, matrices);
+            }
+        }
+
+        public override void ReplaceMaterials(GameObject prefab, System.Func<Material, Material> replace)
+        {
+            if (prefab == null || !_prototypes.TryGetValue(prefab, out var prototype))
+            {
+                return;
+            }
+
+            foreach (var item in prototype.Items)
+            {
+                item.Params.material = replace(item.Params.material);
             }
         }
 

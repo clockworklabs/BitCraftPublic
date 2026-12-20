@@ -86,7 +86,7 @@ namespace BitCraft
                             })
                         : Element.Null,
                     invalid
-                        ? P.Create(className: "text-red", text: $"No user named '{Props.searchText}' found.")
+                        ? P.Create(className: "text-red", text: $"No user named '{{0}}' found.|~{Props.searchText}")
                         : Element.Null
                 });
         }

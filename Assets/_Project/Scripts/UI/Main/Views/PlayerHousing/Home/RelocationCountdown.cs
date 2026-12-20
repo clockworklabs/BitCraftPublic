@@ -43,7 +43,7 @@ namespace BitCraft.UI.Randy
                         icon = BasicIcons.Timer
                     },
                     backgroundFill: true,
-                    label: $"{TimeFormat.Numeric(State.secondsLeft)} until moved");
+                    label: $"{{0}} until moved|~{TimeFormat.Numeric(State.secondsLeft)}");
             }
 
             private void PlayerHousingState_OnInsert(EventContext context, PlayerHousingState row)

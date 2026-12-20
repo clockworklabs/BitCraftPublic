@@ -1,4 +1,4 @@
-﻿using BitCraft.Spacetime;
+using BitCraft.Spacetime;
 using RishUI;
 using UnityEngine;
 
@@ -91,7 +91,7 @@ namespace BitCraft.UI.Randy
                         children: new Children
                         {
                             H5.Create(key: 1, text: State.title),
-                            H5.Create(key: 2, text: $"{State.value} / {State.maxValue}")
+                            H5.Create(key: 2, text: $"{{0}} / {{1}}|~{State.value}|~{State.maxValue}")
                         }),
                     P.Create(text: State.description),
                     VStack.Create(

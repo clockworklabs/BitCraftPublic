@@ -80,7 +80,7 @@ namespace BitCraft.UI.Randy
                         gap: 3,
                         children: new Children
                         {
-                            H5.Create(text: $"Reported {StringUtils.SplitAtCapitals(Props.reportContextTypeCode.ToString())}"),
+                            H5.Create(text: $"Reported {{0}}|~{StringUtils.SplitAtCapitals(Props.reportContextTypeCode.ToString())}"),
                             P.Create(className: "alpha-70", text: Props.message, enableRichText: true, skipI18N: true)
                         })
                     : Element.Null,
@@ -199,7 +199,7 @@ namespace BitCraft.UI.Randy
             [RequiresManagedContext]
             public static implicit operator BitCraft.UI.Randy.Takeover(Takeover data) => new()
             {
-                title = $"Report {StringUtils.SplitAtCapitals(data.reportContextTypeCode.ToString())}",
+                title = $"Report {{0}}|~{StringUtils.SplitAtCapitals(data.reportContextTypeCode.ToString())}",
                 content = Create(entityId: data.entityId, message: data.message, reportContextTypeCode: data.reportContextTypeCode),
                 showCancel = false
             };

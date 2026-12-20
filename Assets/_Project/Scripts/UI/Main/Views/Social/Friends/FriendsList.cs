@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -76,7 +76,7 @@ namespace BitCraft.UI.Randy
                 }
                 else if (State.empty)
                 {
-                    content = Empty.Create(className: "flex-grow-1", text: $"No friends yet. Click the <style=inline-icon>{BasicIcons.Plus}</style> to add a friend.");
+                    content = Empty.Create(className: "flex-grow-1", text: $"No friends yet. Click the <style=inline-icon>{{0}}</style> to add a friend.|~{BasicIcons.Plus}");
                 }
                 else
                 {
@@ -144,7 +144,7 @@ namespace BitCraft.UI.Randy
                                                 gap: 3,
                                                 children: new Children
                                                 {
-                                                    H5.Create(text: $"Favorites ({onlineFavoritesCount}/{State.favorites.Count})"),
+                                                    H5.Create(text: $"Favorites ({{0}}/{{1}})|~{onlineFavoritesCount}|~{State.favorites.Count}"),
                                                     FlexibleRTL.Create(className: "flex-grow-1"),
                                                 })
                                             : Element.Null,
@@ -160,7 +160,7 @@ namespace BitCraft.UI.Randy
                                                 gap: 3,
                                                 children: new Children
                                                 {
-                                                    H5.Create(text: $"Friends ({onlineFriendsCount}/{State.regulars.Count})"),
+                                                    H5.Create(text: $"Friends ({{0}}/{{1}})|~{onlineFriendsCount}|~{State.regulars.Count}"),
                                                     FlexibleRTL.Create(className: "flex-grow-1"),
                                                 })
                                             : Element.Null,

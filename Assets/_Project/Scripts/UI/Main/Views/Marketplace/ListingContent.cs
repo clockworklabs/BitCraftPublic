@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using RishUI;
 using Roots;
 using UnityEngine;
@@ -40,7 +40,7 @@ namespace BitCraft.UI.Randy
                                                 "text-right",
                                                 "pr-2"
                                             },
-                                            text: $"{Props.amount} claimable")
+                                            text: $"{{0}} claimable|~{Props.amount}")
                                         : P.Create(
                                             className: new ClassName
                                             {
@@ -49,7 +49,7 @@ namespace BitCraft.UI.Randy
                                                 "pr-2"
                                             },
                                             text: Props.interaction == Listing.InteractionType.Edit
-                                                ? $"{Props.amount} left"
+                                                ? $"{{0}} left|~{Props.amount}"
                                                 : Props.amount > 0 ? $"{Props.amount}" : "-"),
                                     Props.interaction != Listing.InteractionType.Regular
                                         ? StopPointerDownPropagation.Create(

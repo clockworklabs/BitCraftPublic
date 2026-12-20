@@ -76,7 +76,7 @@ namespace BitCraft.UI.Randy
                             children: new Children
                             {
                                 Icon.Create(size: 2, symbol: BasicIcons.Tool),
-                                P.Create(text: $"{TierFormat.LongName(Props.toolTier)} {ToolTypeDesc.Get(Props.toolType).Name}"),
+                                P.Create(text: $"{{0}} {{1}}|~{TierFormat.LongName(Props.toolTier)}|~{ToolTypeDesc.Get(Props.toolType).Name}"),
                                 Props.toolFulfilled
                                     ? SmallBadge.Acquired
                                     : SmallBadge.Insufficient
@@ -110,7 +110,7 @@ namespace BitCraft.UI.Randy
                             children: new Children
                             {
                                 Icon.Create(size: 2, symbol: skillDesc.IconAssetName),
-                                P.Create(text: $"Lv. {Props.skillLevel} {skillDesc.Name}"),
+                                P.Create(text: $"Lv. {{0}} {{1}}|~{Props.skillLevel}|~{skillDesc.Name}"),
                                 icon,
                             })
                     });
@@ -143,7 +143,7 @@ namespace BitCraft.UI.Randy
             protected override Element Render() => VStack.Create(
                 gap: 2,
                 className: "align-items-center",
-                children: new Children { Props.frame, H6.Create(text: $"{Props.quantity}/{Props.target}") });
+                children: new Children { Props.frame, H6.Create(text: $"{{0}}/{{1}}|~{Props.quantity}|~{Props.target}") });
         }
 
         [RishValueType]

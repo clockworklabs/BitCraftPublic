@@ -1,4 +1,4 @@
-﻿using Motion;
+using Motion;
 using RishUI;
 using Roots;
 using Sappy;
@@ -57,7 +57,7 @@ namespace BitCraft.UI.Randy
                                             : "mb-n1",
                                         ComplexContainer.GetBackgroundColorClassName(Props.tooltip)
                                     },
-                                    children: P.Create(text: $"Hold <style=icon>{BasicIcons.Shift}</style> to interact", enableRichText: true)))
+                                    children: P.Create(text: $"Hold <style=icon>{{0}}</style> to interact|~{BasicIcons.Shift}", enableRichText: true)))
                             : Element.Null,
                         hasSecondary
                             ? SecondaryContent.Create(

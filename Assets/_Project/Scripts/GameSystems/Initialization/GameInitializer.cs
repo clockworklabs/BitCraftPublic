@@ -790,7 +790,12 @@ namespace BitCraft
             if (IsFirstInit)
             {
                 QuestChainManager.Instance.Init();
+            }
 
+            yield return CompendiumModal.PrepareInteractions();
+
+            if (IsFirstInit)
+            {
                 yield return StartCoroutine(IntroCinematicController.Instance.Initialize());
             }
             CameraController.Instance.SetActive(true);

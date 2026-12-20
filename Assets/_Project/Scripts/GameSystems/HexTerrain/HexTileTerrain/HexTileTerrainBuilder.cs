@@ -37,6 +37,9 @@ namespace BitCraft.Tools
         private readonly ResourcePool<List<HexTileObject>> _columnsAndSideDecorationsListPool;
         private readonly Dictionary<GameObject, GameObject> _topDecorationPrototypes;
         private readonly int[] _directNeighborElevations = new int[6];
+        private readonly Dictionary<Material, Material> _snowGrassVariants = new();
+        private readonly Dictionary<Material, Material> _snowGrassOriginals = new();
+        private bool _snowGrassMaterialsActive;
 
         private bool _isDirty;
         private int _topDecorationDensity;
@@ -678,6 +681,11 @@ namespace BitCraft.Tools
                 if (matrixArray.HasResized)
                 {
                     _renderer.Initialize(prefab, matrixArray.Items);
+                    if (_snowGrassMaterialsActive && _topDecorationPrototypes.ContainsValue(prefab))
+                    {
+                        _renderer.ReplaceMaterials(prefab, GetSnowGrassVariant);
+                    }
+
                     matrixArray.ResetChangeFlags();
                     continue;
                 }
@@ -706,8 +714,73 @@ namespace BitCraft.Tools
             _isDirty = false;
         }
 
+        /// <summary>
+        /// Draws terrain grass with snow-masked material variants while winter snow is visible, and with the original
+        /// materials otherwise. Only top-decoration prototypes are changed, so tree canopies sharing a material are not.
+        /// </summary>
+        public void SetSnowGrassMaterialsActive(bool active)
+        {
+            if (_snowGrassMaterialsActive == active)
+            {
+                return;
+            }
+
+            _snowGrassMaterialsActive = active;
+            if (!active)
+            {
+                ReleaseSnowGrassMaterials();
+                return;
+            }
+
+            foreach (var prototype in _topDecorationPrototypes.Values)
+            {
+                _renderer.ReplaceMaterials(prototype, GetSnowGrassVariant);
+            }
+        }
+
+        private Material GetSnowGrassVariant(Material original)
+        {
+            if (original == null || _snowGrassOriginals.ContainsKey(original) || !original.HasProperty("_BitCraftGroundGrass"))
+            {
+                return original;
+            }
+
+            if (!_snowGrassVariants.TryGetValue(original, out var variant))
+            {
+                variant = new Material(original) { name = original.name + " (terrain snow mask)", hideFlags = HideFlags.DontSave };
+                variant.SetFloat("_BitCraftGroundGrass", 1);
+                variant.SetFloat("_BitCraftSnowGrassStencil", 64);
+                _snowGrassVariants.Add(original, variant);
+                _snowGrassOriginals.Add(variant, original);
+            }
+
+            return variant;
+        }
+
+        private void ReleaseSnowGrassMaterials()
+        {
+            if (_snowGrassVariants.Count == 0)
+            {
+                return;
+            }
+
+            foreach (var prototype in _topDecorationPrototypes.Values)
+            {
+                _renderer.ReplaceMaterials(prototype, m => m != null && _snowGrassOriginals.TryGetValue(m, out var original) ? original : m);
+            }
+
+            foreach (var variant in _snowGrassVariants.Values)
+            {
+                Object.Destroy(variant);
+            }
+
+            _snowGrassVariants.Clear();
+            _snowGrassOriginals.Clear();
+        }
+
         protected void DestroyAllHexTiles()
         {
+            ReleaseSnowGrassMaterials();
             foreach (var kvp in _matrixArrayByPrefab)
             {
                 kvp.Value.Clear();
@@ -934,6 +1007,7 @@ namespace BitCraft.Tools
 
     public class PlayModeHexTileTerrainBuilder : HexTileTerrainBuilder
     {
+        private bool _snowHidesGrass;
         private readonly HexTerrainData _hexTerrainData;
         private int _radius;
         private LargeHexTile _origin;
@@ -949,7 +1023,8 @@ namespace BitCraft.Tools
 
             HexTerrainColliderManager = new HexTerrainColliderManager(1 + 3 * radius * (radius + 1), terrainRoot);
 
-            SetTopDecorationDensity(UserPrefs.GrassDensity);
+            _snowHidesGrass = GlobalSnowController.HidesGrass;
+            SetTopDecorationDensity(_snowHidesGrass ? 0 : (int)UserPrefs.GrassDensity);
             if (_origin.Dimension == Dimensions.OVERWORLD)
             {
                 SpawnHexTilesInRadius(_origin, _radius);
@@ -964,6 +1039,7 @@ namespace BitCraft.Tools
         public void ReleaseTopDecorations()
         {
             UserPrefs.GrassDensity.ValueChanged -= GrassDensity_OnValueChanged;
+            SetSnowGrassMaterialsActive(false);
             SetTopDecorationDensity(0);
         }
 
@@ -1077,7 +1153,7 @@ namespace BitCraft.Tools
 
         private void GrassDensity_OnValueChanged(int newValue)
         {
-            SetTopDecorationDensity(newValue);
+            SetTopDecorationDensity(_snowHidesGrass ? 0 : newValue);
 
             foreach (var largeHexTile in _origin.CoordinatesInRadius(_radius))
             {
@@ -1085,6 +1161,14 @@ namespace BitCraft.Tools
             }
 
             ScheduleGPUInstancerUpdate();
+        }
+
+        /// <summary>Hides terrain grass under full winter snow cover, restoring the saved Grass Density afterwards.</summary>
+        public void SetSnowGrassHidden(bool hidden)
+        {
+            if (_snowHidesGrass == hidden) return;
+            _snowHidesGrass = hidden;
+            GrassDensity_OnValueChanged(UserPrefs.GrassDensity);
         }
 
         private void DestroyTopDecorations(LocationState locationState, BuildingState buildingState)

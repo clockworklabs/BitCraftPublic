@@ -66,13 +66,13 @@ namespace BitCraft.Spacetime
 
         public string GetNamePhrase()
         {
-            var output1 = $"<style=yellow>{(CraftedItemStacks.Count >= 1 ? CraftedItemStacks[0].Name : null)}</style>";
-            var input1 = ConsumedItemStacks.Count >= 1 ? $"<style=yellow>{ConsumedItemStacks[0].Name}</style>" : null;
-            var input2 = ConsumedItemStacks.Count >= 2 ? $"<style=yellow>{ConsumedItemStacks[1].Name}</style>" : null;
-            var input3 = ConsumedItemStacks.Count >= 3 ? $"<style=yellow>{ConsumedItemStacks[2].Name}</style>" : null;
-            var input4 = ConsumedItemStacks.Count >= 4 ? $"<style=yellow>{ConsumedItemStacks[3].Name}</style>" : null;
-            var input5 = ConsumedItemStacks.Count >= 5 ? $"<style=yellow>{ConsumedItemStacks[4].Name}</style>" : null;
-            var input6 = ConsumedItemStacks.Count >= 6 ? $"<style=yellow>{ConsumedItemStacks[5].Name}</style>" : null;
+            var output1 = $"<style=yellow>{{0}}</style>|~{(CraftedItemStacks.Count >= 1 ? CraftedItemStacks[0].Name : null)}";
+            var input1 = ConsumedItemStacks.Count >= 1 ? $"<style=yellow>{{0}}</style>|~{ConsumedItemStacks[0].Name}" : null;
+            var input2 = ConsumedItemStacks.Count >= 2 ? $"<style=yellow>{{0}}</style>|~{ConsumedItemStacks[1].Name}" : null;
+            var input3 = ConsumedItemStacks.Count >= 3 ? $"<style=yellow>{{0}}</style>|~{ConsumedItemStacks[2].Name}" : null;
+            var input4 = ConsumedItemStacks.Count >= 4 ? $"<style=yellow>{{0}}</style>|~{ConsumedItemStacks[3].Name}" : null;
+            var input5 = ConsumedItemStacks.Count >= 5 ? $"<style=yellow>{{0}}</style>|~{ConsumedItemStacks[4].Name}" : null;
+            var input6 = ConsumedItemStacks.Count >= 6 ? $"<style=yellow>{{0}}</style>|~{ConsumedItemStacks[5].Name}" : null;
             return string.Format(Name, output1, input1, input2, input3, input4, input5, input6);
         }
 

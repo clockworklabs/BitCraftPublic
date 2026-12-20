@@ -1,5 +1,4 @@
-﻿using System;
-using System.Linq;
+using System;
 using BitCraft.Spacetime;
 using RishUI;
 using Sappy;
@@ -17,11 +16,9 @@ namespace BitCraft.UI.Randy
             }
 
             var hasExtractionRecipe = ExtractionRecipeDesc.TryGetFromResource(resourceDesc.Id, out var extractionRecipe);
-            var hasPlacementRecipe = ResourcePlacementRecipeDesc.TryGetByResourceId(resourceDesc.Id, out var resourcePlacementRecipe);
             hasExtractionRecipe = hasExtractionRecipe && (!Props.filterCompendiumRecipes || extractionRecipe.IsVisibleInCompendium());
-            hasPlacementRecipe = hasPlacementRecipe && (!Props.filterCompendiumRecipes || resourcePlacementRecipe.IsVisibleInCompendium());
 
-            var tag = $"{resourceDesc.Tag} - Tier {TierFormat.LongName(resourceDesc.Tier)}";
+            var tag = $"{{0}} - Tier {{1}}|~{resourceDesc.Tag}|~{TierFormat.LongName(resourceDesc.Tier)}";
 
             return EntityInfo.Create(
                 showHeader: Props.showHeader,
@@ -41,17 +38,11 @@ namespace BitCraft.UI.Randy
                 rarity: resourceDesc.Rarity,
                 hideOpenInCompendium: Props.hideOpenInCompendium,
                 type: tag,
-                children: new Children
-                {
-                    (hasExtractionRecipe) ? EntityLoot.Create(
-                            recipeId: extractionRecipe.Id,
-                            isCargo: false,
-                            selectable: Props.selectable,
-                            action: SappyProps.Action)
-                        : Element.Null,
-                    (hasPlacementRecipe) ? EntityResourcePlacementList.Create(recipeId: resourcePlacementRecipe.Id,
-                        selectable: Props.selectable, action: SappyProps.Action) : Element.Null
-                },
+                children: hasExtractionRecipe ? EntityLoot.Create(
+                    recipeId: extractionRecipe.Id,
+                    isCargo: false,
+                    selectable: Props.selectable,
+                    action: SappyProps.Action) : Element.Null,
                 showActions: Props.showActions,
                 primaryAction: Props.primaryAction);
         }

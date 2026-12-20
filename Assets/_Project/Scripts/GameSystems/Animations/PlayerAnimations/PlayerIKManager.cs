@@ -43,7 +43,7 @@ public class PlayerIKManager : MonoBehaviour
 #endif
         animator = GetComponent<Animator>();
         player = GetComponentInParent<Player>();
-        if(player != null)
+        if (player != null)
         {
             player.OnDeployableChanged += Player_OnDeployableChanged;
             Player_OnDeployableChanged(player, player.Deployable);

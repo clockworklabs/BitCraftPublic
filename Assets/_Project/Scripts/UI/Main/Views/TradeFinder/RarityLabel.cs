@@ -1,4 +1,4 @@
-﻿using RishUI;
+using RishUI;
 using UnityEngine.UIElements;
 
 namespace BitCraft.UI.Randy
@@ -53,7 +53,7 @@ namespace BitCraft.UI.Randy
                     SetPreferredSize(null);
                     return;
                 }
-                var preferredSize = Label.MeasureTextSize($"<style=h6><noparse>{Props.rarity.GetName()}</noparse></style>", 200, VisualElement.MeasureMode.AtMost, 0, VisualElement.MeasureMode.Undefined);
+                var preferredSize = Label.MeasureTextSize($"<style=h6><noparse>{{0}}</noparse></style>|~{Props.rarity.GetName()}", 200, VisualElement.MeasureMode.AtMost, 0, VisualElement.MeasureMode.Undefined);
                 SetPreferredSize(preferredSize.x);
             }
         }

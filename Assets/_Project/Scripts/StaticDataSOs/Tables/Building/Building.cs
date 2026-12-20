@@ -53,6 +53,38 @@ namespace BitCraft.StaticData
 
         public int lightRadius;
 
+        private bool IsInfrastructure => functions?.Any(f => f.buildingType != null &&
+            f.buildingType.category == BuildingCategory.Infrastructure) == true;
+
+        [ShowIf(nameof(IsInfrastructure)), MinValue(1)]
+        [InfoBox("Uses the same small-hex radius as lights, centered on the building origin.")]
+        public int infrastructureRadius;
+
+        [ShowIf(nameof(IsInfrastructure)), LabelText("Affected Placeable Interactions")]
+        [InfoBox("Continuously destroys these interactions' source placeables and applies their On Destroy outcomes. No items, XP, costs or buffs. Select one interaction per source placeable.")]
+        public List<PlaceableInteraction> infrastructurePlaceableInteractions;
+
+        [ShowIf(nameof(IsInfrastructure)), MinValue(0)]
+        public float infrastructureMaxFuel;
+
+        [ShowIf(nameof(IsInfrastructure)), MinValue(0)]
+        public float infrastructureFuelDrainPerHour;
+
+        [ShowIf(nameof(IsInfrastructure))]
+        public List<InfrastructureFuelInput> infrastructureFuels;
+
+        [ShowIf(nameof(IsInfrastructure)), LabelText("Infrastructure Fuel Label")]
+        [Tooltip("Display name used throughout the infrastructure UI, for example Water. Blank values use Fuel.")]
+        public string infrastructureFuelLabel = "Fuel";
+
+        [Serializable]
+        public class InfrastructureFuelInput
+        {
+            [Required] public Item item;
+            [MinValue(0.001f)] public float fuel;
+            public List<Stack> outputs;
+        }
+
         [InlineButton(nameof(EditBuildingFootprint), SdfIconType.Pencil, "Edit Footprint")]
         public Footprint footprint;
 
@@ -98,6 +130,11 @@ namespace BitCraft.StaticData
 
         protected override BuildingDesc ToSats()
         {
+            if (!BuildingInfrastructureValidator.Validate(this, out string infrastructureError))
+            {
+                throw new InvalidOperationException($"[{id} - {buildingName}] {infrastructureError}");
+            }
+
             if (!BuildingWallFunctionValidator.Validate(this, out string err))
             {
                 Debug.LogError($"[{id} - {buildingName}] {err}");
@@ -136,6 +173,17 @@ namespace BitCraft.StaticData
                 IsRuins = isRuins,
                 NotDeconstructible = notDeconstructible,
                 DestroyOnUnclaim = destroyOnUnclaim,
+                InfrastructureRadius = infrastructureRadius,
+                InfrastructurePlaceableInteractionIds = infrastructurePlaceableInteractions?.Select(x => x.id).ToList(),
+                InfrastructureMaxFuel = infrastructureMaxFuel,
+                InfrastructureFuelDrainPerHour = infrastructureFuelDrainPerHour,
+                InfrastructureFuelLabel = string.IsNullOrWhiteSpace(infrastructureFuelLabel) ? "Fuel" : infrastructureFuelLabel.Trim(),
+                InfrastructureFuels = infrastructureFuels?.Select(x => new InfrastructureFuel
+                {
+                    ItemId = x.item.id,
+                    Fuel = x.fuel,
+                    Outputs = x.outputs?.Select(s => s.ToSats()).ToList() ?? new List<ItemStack>()
+                }).ToList(),
             };
         }
 

@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class AbilityDebugCopyEntityId : AbilityBase
 {
-    public override string Title => $"{_entityType} - {EntityId}";
+    public override string Title => $"{{0}} - {{1}}|~{_entityType}|~{EntityId}";
     private string _entityType { get; set; }
 
     private ulong EntityId { get; set; }

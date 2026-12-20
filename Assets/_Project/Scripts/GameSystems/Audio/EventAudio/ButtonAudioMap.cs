@@ -27,7 +27,7 @@ namespace BitCraft.Audio
     }
 
     [Serializable]
-    public struct ButtonAudioEntry: IEqualityComparer<ButtonAudioEntry>, ISearchFilterable
+    public struct ButtonAudioEntry : IEqualityComparer<ButtonAudioEntry>, ISearchFilterable
     {
         [HideInInspector]
         public ButtonType Key;

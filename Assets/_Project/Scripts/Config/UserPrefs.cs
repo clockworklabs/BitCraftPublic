@@ -111,6 +111,10 @@ namespace BitCraft
         public const int MinRenderDistance = 16;
         public const int MaxRenderDistance = 36;
 
+        public enum SeasonalWeatherOption { Disabled, Standard, Enhanced }
+        public static readonly UserPrefEnum<SeasonalWeatherOption> SeasonalWeatherEffects = new("Seasonal weather effects", SeasonalWeatherOption.Standard);
+        public static readonly UserPrefBool FallingSnow = new("Falling snow", true);
+        public static readonly UserPrefBool SnowOnResources = new("Snow on resources", true);
         public static readonly UserPrefDisplayMode DisplayMode = new("Display mode", new[] { "Fullscreen", "Borderless", "Windowed" });
         public static readonly UserPrefInt EntityRadius = new("Render Distance", 30, new Vector2Int(MinRenderDistance, MaxRenderDistance));
         public static readonly UserPrefInt GrassDensity = new("Grass density", 30, new Vector2Int(0, 100));
@@ -118,6 +122,7 @@ namespace BitCraft
         public static readonly UserPrefBool DisableBuildingParticles = new("Disable building particles", false);
         public static readonly UserPrefBool DisableResourceParticles = new("Disable resource particles", false);
         public static readonly UserPrefBool DisableBiomeParticles = new("Disable biome particles", false);
+        public static readonly UserPrefBool DisableAtmosphericFog = new("Disable atmospheric fog", false);
         public static readonly UserPrefInt MaxFPS = new("Max FPS", 60, new Vector2Int(30, 360));
         public static readonly UserPrefInt UnfocusedFPS = new("Out of focus FPS limit", 60, new Vector2Int(10, 360));
         public static readonly UserPrefInt UIRefreshRate = new("UI Refresh Rate (FPS)", 30, new Vector2Int(30, 60));
@@ -158,6 +163,9 @@ namespace BitCraft
 
         #region Map
         public static readonly UserPrefBool ShowClaimTrackers = new("Claims", true);
+        public static readonly UserPrefBool ShowHomesteads = new("Homesteads", true);
+        public static readonly UserPrefInt MinimumClaimTier = new("Min Tier", 1, new Vector2Int(1, 10));
+        public static readonly UserPrefInt MaximumClaimTier = new("Max Tier", 10, new Vector2Int(1, 10));
         public static readonly UserPrefBool ShowWatchtowerTrackers = new("Watchtowers", false);
         public static readonly UserPrefBool ShowEmpireTerritory = new("Empires", false);
         public static readonly UserPrefBool AnimateMapTransition = new("Animate Map Transition", true);
@@ -339,14 +347,16 @@ namespace BitCraft
         }
 
         public static string ApiServerUrl => Config.ApiServerUrl;
+        private static string LegacyAuthTokenKey => $"{VersionPrefix}{ApiServerUrl}:{Email}:AuthToken";
+        private static string AuthTokenKey => $"Release:{ApiServerUrl}:{Email}:AuthToken";
 
-        private static string AuthTokenKey => $"{VersionPrefix}{ApiServerUrl}:{Email}:AuthToken";
 
         public static string AuthToken
         {
             get => PlayerPrefs.GetString(AuthTokenKey, string.Empty);
             set
             {
+                PlayerPrefs.DeleteKey(LegacyAuthTokenKey);
                 PlayerPrefs.SetString(AuthTokenKey, value);
 
                 SavePreferences();

@@ -104,7 +104,7 @@ namespace BitCraft.UI.Randy
                         gap: 1,
                         children: new Children
                         {
-                            P.Create(text: $" {Props.inputActionName}:"),
+                            P.Create(text: $" {{0}}:|~{Props.inputActionName}"),
                             P.Create(
                                 className: Props.bindingDisplayString == State.bindingDisplayString ? "text-fog" : string.Empty,
                                 text: State.bindingDisplayString)
@@ -127,7 +127,7 @@ namespace BitCraft.UI.Randy
                     !State.conflictingInputActionName.IsEmpty
                         ? P.Create(
                             className: "text-red",
-                            text: $"Already in use by '{State.conflictingInputActionName}'")
+                            text: $"Already in use by '{{0}}'|~{State.conflictingInputActionName}")
                         : Element.Null,
                     HStack.Create(
                         className: "w-100",

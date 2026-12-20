@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: AlesiThanksForWinterSupplies
+  m_EditorClassIdentifier: 
+  description:
+    text: 
+  onboardingActions:
+  - rid: 100
+  - rid: 101
+  featuresToEnableWhenComplete: 
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 100
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 101
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: "You have brought everything I asked for, little one. These blankets will be well filled, and the warming devices will have energy when they are needed."
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: "The little creatures cannot thank you in words. But a quiet, comfortable sleep is thanks enough for me."
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: "Now, your Equous. As promised, I have adjusted the saddle so it allows a freer stride while keeping the packs secure."
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: "Your companion is ready to travel more swiftly. This Equous III deed is my thanks for the care you have shown."
+        - npc: 8
+          speakerName: Alesi
+          text:
+            text: "Remember to offer your companion that same care on the road, little one. Even the strongest creature needs warmth, rest, and a gentle hand."

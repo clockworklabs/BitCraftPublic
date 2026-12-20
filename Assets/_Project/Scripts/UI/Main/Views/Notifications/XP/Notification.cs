@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using BitCraft.Spacetime;
 using Motion;
 using RishUI;
@@ -129,9 +129,9 @@ namespace BitCraft.UI.Randy
                     tooltipContent: VStack.Create(
                         gap: 1,
                         children: new Children {
-                            H6.Create(text: $"{skill.Name} - Lvl. {level}"),
-                            P.Create(key: 1, text: $"{value}/{max}"),
-                            P.Create(key: 2, text: $"{max - value} EXP to Lvl. {level + 1}")
+                            H6.Create(text: $"{{0}} - Lvl. {{1}}|~{skill.Name}|~{level}"),
+                            P.Create(key: 1, text: $"{{0}}/{{1}}|~{value}|~{max}"),
+                            P.Create(key: 2, text: $"{{0}} EXP to Lvl. {{1}}|~{max - value}|~{level + 1}")
                         }),
                     content: container);
             }

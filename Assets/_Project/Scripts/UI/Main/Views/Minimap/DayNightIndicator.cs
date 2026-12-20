@@ -25,7 +25,7 @@ namespace BitCraft.UI.Randy
             }
 
             protected override Element Render() => SimpleTooltip.Create(
-                text: $"{TimeFormat.Short(State.secondsLeft)} until {(State.isSunAboveHorizon ? "sunset" : "sunrise")}",
+                text: $"{{0}} until {{1}}|~{TimeFormat.Short(State.secondsLeft)}|~{(State.isSunAboveHorizon ? "sunset" : "sunrise")}",
                 anchor: TooltipAnchor.LeftMiddle,
                 content: Div.Create(
                     className: new ClassName

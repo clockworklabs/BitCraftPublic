@@ -37,10 +37,10 @@ namespace BitCraft.UI.Randy
                 children: new Children
                 {
                     H4.Create(text: "Transfer Claim Ownership"),
-                    H6.Create(text: $"Transfer ownership of {I18N.DontLocalize(State.claimName)} to {I18N.DontLocalize(State.username)}?"),
+                    H6.Create(text: $"Transfer ownership of {{0}} to {{1}}?|~{I18N.DontLocalize(State.claimName)}|~{I18N.DontLocalize(State.username)}"),
                     P.Create(
                         className:"text-red",
-                        text: $"This will revoke your owner status and permissions. {(State.isEmpireCapital ? "The new owner will also be able to take control of the empire. ": string.Empty)}You will not be able to undo this action as a member."),
+                        text: $"This will revoke your owner status and permissions. {{0}}You will not be able to undo this action as a member.|~{(State.isEmpireCapital ? "The new owner will also be able to take control of the empire. ": string.Empty)}"),
                     P.Create(text: "You will maintain all other authorizations by default. However, the new owner will be able to manage your permissions once ownership is transferred."),
                     MemberContainer.Create(
                         claimEntityId: Props.claimEntityId,

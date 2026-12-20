@@ -44,7 +44,7 @@ namespace BitCraft.UI.Randy
                                 }
                                 : "text-red"
                         },
-                        text: $"{remaining}/{Props.maxLength}")
+                        text: $"{{0}}/{{1}}|~{remaining}|~{Props.maxLength}")
                     : Element.Null);
         }
     }

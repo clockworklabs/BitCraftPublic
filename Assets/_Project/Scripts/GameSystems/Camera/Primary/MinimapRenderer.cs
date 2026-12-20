@@ -94,7 +94,10 @@ namespace BitCraft
             const float MaxImageSizeInUI = (Size / (MinimapRadius.MinRadius * 2)) * MinimapSizeInUI;
             const float UIResolution = 2160;
 
-            var textureSize = Mathf.CeilToInt(MaxImageSizeInUI * (Screen.height / UIResolution));
+            // Capped: at 1440p and above the formula asks for 3800-5700 px, and every snapshot renders
+            // the whole camera stack at that size.
+            const int MaxTextureSize = 2048;
+            var textureSize = Mathf.Min(Mathf.CeilToInt(MaxImageSizeInUI * (Screen.height / UIResolution)), MaxTextureSize);
 
             Output = new RenderTexture(textureSize, textureSize, 0);
 
@@ -118,9 +121,17 @@ namespace BitCraft
             Camera.targetTexture = Output;
             Camera.orthographicSize = CameraOrthographicSize;
             Camera.backgroundColor = CameraController.Instance.Camera.backgroundColor;
+            // The snapshot needs only the opaque map layer. Skipping post-processing (no volumes apply
+            // anyway), HDR and the depth and opaque copies stops each snapshot from allocating a full
+            // set of extra render targets at minimap size.
             var uac = Camera.GetUniversalAdditionalCameraData();
-            uac.renderPostProcessing = true;
+            uac.renderPostProcessing = false;
             uac.volumeLayerMask = 0;
+            uac.requiresDepthOption = CameraOverrideOption.Off;
+            uac.requiresColorOption = CameraOverrideOption.Off;
+            uac.antialiasing = AntialiasingMode.None;
+            Camera.allowHDR = false;
+            Camera.allowMSAA = false;
             Camera.enabled = false;
 
             transform.rotation = Quaternion.LookRotation(Vector3.down, Vector3.forward);

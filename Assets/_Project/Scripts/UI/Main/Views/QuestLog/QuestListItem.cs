@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using BitCraft.Onboarding.New;
 using BitCraft.Spacetime;
 using RishUI;
@@ -29,7 +29,7 @@ namespace BitCraft.UI.Randy
                         H5.Create(className: Props.questData.IsRecommended
                                 ? new ClassName {"themed", "text-gold", "dm-text-yellow"}
                                 : new ClassName {"text-azure", "themed"},
-                            text: $"{quest.QuestChainName} ({questInfo.complete}/{questInfo.totalQuests})")
+                            text: $"{{0}} ({{1}}/{{2}})|~{quest.QuestChainName}|~{questInfo.complete}|~{questInfo.totalQuests}")
                     });
 
                 return Div.Create(

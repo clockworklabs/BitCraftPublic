@@ -10,7 +10,7 @@ namespace BitCraft.UI.Randy
             className: Props.attributes.className,
             style: Props.attributes.style,
             value: Props.value * 0.01f,
-            label: $"{Props.value}%",
+            label: $"{{0}}%|~{Props.value}",
             color: Props.value < 100 ? Props.paused ? ProgressBar.Color.Gray : Props.color ?? ProgressBar.Color.Blue : ProgressBar.Color.Green,
             steps: Props.steps);
     }

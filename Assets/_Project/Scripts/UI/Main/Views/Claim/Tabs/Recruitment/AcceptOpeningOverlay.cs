@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using BitCraft.Spacetime;
 using RishUI;
 using Roots;
@@ -55,7 +55,7 @@ namespace BitCraft.UI.Randy
                                 H6.Create(text: State.skillId == SkillDesc.Any ?
                                     "Any Profession" :
                                     skillDesc.Name),
-                                P.Create(text: $"Level {State.minLevel}+")
+                                P.Create(text: $"Level {{0}}+|~{State.minLevel}")
                             }),
 
                         HStack.Create(

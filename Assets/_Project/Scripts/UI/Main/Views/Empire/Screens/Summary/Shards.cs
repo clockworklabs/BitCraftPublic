@@ -40,7 +40,7 @@ namespace BitCraft.UI.Randy
                                 H1.Create(
                                     className: "mt-3",
                                     text: State.totalShards.ToString("N0")),
-                                H5.Create(text: $"{I18N.DontLocalize(State.empireName)}'s Shards"),
+                                H5.Create(text: $"{{0}}'s Shards|~{I18N.DontLocalize(State.empireName)}"),
                                 Props.localPlayerRank.HasValue
                                     ? SmallButton.Create(
                                         label: "Donate Shards",

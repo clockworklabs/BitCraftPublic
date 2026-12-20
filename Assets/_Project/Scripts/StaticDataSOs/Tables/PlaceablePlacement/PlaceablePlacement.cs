@@ -32,8 +32,12 @@ namespace BitCraft.StaticData
         public int requiredPavingTier;
 
         [StaticDataFilterable]
-        [InfoBox("Leave empty for no pavement type restriction. Otherwise, placement requires one of these pavements and must also meet Required Paving Tier.")]
+        [InfoBox("Leave empty for no pavement type restriction. Pavement must also meet Required Paving Tier. A matching Acceptable River Platform satisfies both pavement requirements instead.")]
         public List<Paving> acceptablePavements;
+
+        [StaticDataFilterable]
+        [InfoBox("Leave empty for no river platform requirement. Otherwise, requires one of these completed platforms beneath the placement. If pavement requirements are also set, either matching pavement or a matching platform is sufficient.")]
+        public List<FloatingPlatform> acceptableRiverPlatforms;
 
         public int requiredInteriorTier;
 
@@ -56,6 +60,17 @@ namespace BitCraft.StaticData
         public RecipePerformancePicker recipePerformance;
 
         public List<PlaceableSelfBuffChance> selfBuffs;
+
+        [StaticDataFilterable]
+        [LabelText("Mass Place")]
+        [InfoBox("Enables Mass Place: place the center tile and its six neighbors using one placement timer. Normal recipe requirements still apply.")]
+        public bool massPlaceable;
+
+        [ShowIf(nameof(massPlaceable))]
+        public List<SkillAndLevel> massPlaceLevelRequirements;
+
+        [ShowIf(nameof(massPlaceable))]
+        public List<SecondaryKnowledge> massPlaceRequiredKnowledges;
 
         public override string DisplayName => placedPlaceable != null ? placedPlaceable.DisplayName : "=== Null Placeable ===";
 
@@ -89,7 +104,11 @@ namespace BitCraft.StaticData
                 Buildings = buildings?.Select(x => x.id).ToList() ?? new List<int>(),
                 RecipePerformanceId = recipePerformance.GetId(),
                 SelfBuffs = selfBuffs?.Select(x => x.ToSats()).ToList() ?? new List<BitCraft.Spacetime.PlaceableSelfBuffChance>(),
-                AcceptablePavements = acceptablePavements?.Select(x => x.id).ToList() ?? new List<int>()
+                AcceptablePavements = acceptablePavements?.Select(x => x.id).ToList() ?? new List<int>(),
+                AcceptableRiverPlatforms = acceptableRiverPlatforms?.Select(x => x.building.id).ToList() ?? new List<int>(),
+                MassPlaceable = massPlaceable,
+                MassPlaceLevelRequirements = massPlaceLevelRequirements?.Select(x => x.ToSats()).ToList() ?? new List<LevelRequirement>(),
+                MassPlaceRequiredKnowledges = massPlaceRequiredKnowledges?.Select(x => x.id).ToList() ?? new List<int>()
             };
         }
 

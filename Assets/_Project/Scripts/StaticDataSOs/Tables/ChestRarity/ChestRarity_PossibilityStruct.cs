@@ -18,7 +18,7 @@ namespace BitCraft.StaticData
         {
             public LootRarity rarity;
             public float chance;
-            
+
 #if UNITY_EDITOR && ODIN_INSPECTOR
             // Seems like the only way we can pass an InspectorProperty is by making this method static?
             public static string GetListLabel(InspectorProperty prop)

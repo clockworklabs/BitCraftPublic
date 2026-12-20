@@ -129,7 +129,7 @@ namespace BitCraft
             var networkRecording = NetworkMessageRecording.Create(_tableStates, _networkMessages.ToArray());
 
             Directory.CreateDirectory(DirectoryPath);
-            AssetDatabase.CreateAsset(networkRecording, Path.Combine(DirectoryPath, $"{DateTime.Now:yyMMdd-HHmm}.asset"));
+            AssetDatabase.CreateAsset(networkRecording, Path.Combine(DirectoryPath, $"{{0}}.asset|~{DateTime.Now:yyMMdd-HHmm}"));
             Debug.Log($"Saved recording in {DirectoryPath}");
 
             RecordingSaved?.Invoke(networkRecording);

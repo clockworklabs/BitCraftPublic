@@ -30,7 +30,7 @@ namespace BitCraft.UI.Randy
             protected override Element Render() => EmpireStack.Create(
                 title: "Settlements & Watchtowers",
                 icon: BasicIcons.Claim,
-                subtitle: $"{State.settlementCount} settlements & {Math.Max(0, State.rows.Count - State.settlementCount)} watchtowers",
+                subtitle: $"{{0}} settlements & {{1}} watchtowers|~{State.settlementCount}|~{Math.Max(0, State.rows.Count - State.settlementCount)}",
                 searchFilter: State.searchText,
                 content: NodesTable.Create(rows: State.rows, isPaginated: true),
                 backAction: Props.backAction,

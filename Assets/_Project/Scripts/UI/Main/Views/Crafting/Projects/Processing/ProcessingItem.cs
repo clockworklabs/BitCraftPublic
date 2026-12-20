@@ -91,7 +91,7 @@ namespace BitCraft.UI.Randy
                     extraInfo: P.Create(
                         text: State.status switch
                         {
-                            PassiveCraftStatus.Queued => $"Est. {TimeFormat.Short(State.queueTime)}",
+                            PassiveCraftStatus.Queued => $"Est. {{0}}|~{TimeFormat.Short(State.queueTime)}",
                             PassiveCraftStatus.Processing => "Processing",
                             PassiveCraftStatus.Complete => "Completed"
                         }),

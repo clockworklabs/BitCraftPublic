@@ -1,0 +1,471 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3498800886634409595
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3498800886634409592}
+  - component: {fileID: 11400000}
+  m_Layer: 0
+  m_Name: GlobalSnow
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3498800886634409592
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3498800886634409595}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3498800886634409595}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04f423d4f46c4c3fb6f1c0aea36a99eb, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  winterStage: 0
+  earlySnow:
+    groundCoverage: 0.203
+    patchScale: 0.052
+    foliageAndBuildingCoverage: 0.291
+    excludeForagingResources: 1
+    objectMinimumUpNormal: 0.846
+    patchWarp: 0.576
+    patchDetail: 0.495
+    coverage: 0.98
+    snowColor: {r: 0.8745098, g: 0.9607843, b: 1, a: 1}
+    lightingSaturation: 0
+    minimumSnowBrightness: 0.2
+    snowBrightness: 0.91
+    minimumUpNormal: 0.35
+    slopeSoftness: 0.2
+    drawDistance: 700
+    previewInSceneView: 1
+    geometryThickness: 0.566
+    geometryRadius: 64
+    geometryCellSize: 1.28
+    geometryHeightVariation: 0.25
+    geometryPavingFade: 1.39
+    fastNormals: 0
+    receiveShadows: 1
+    maximumFlakes: 3000
+    saturation: 0
+    sceneTint: {r: 0.8431373, g: 0.9803922, b: 1, a: 1}
+    tintStrength: 0.083
+    shadowOpacity: 1
+    fogColor: {r: 1, g: 1, b: 1, a: 1}
+    fogStartDistance: 188.8
+    fogDensity: 0
+    fogMaxOpacity: 1
+    fogLightingResponse: 1
+    snowfall: 1
+    radius: 92
+    height: 100
+    fallSpeed: 3.5
+    flakesPerSecond: 28.8
+    wind: {x: 0.7, y: 0.25}
+    flakeSize: {x: 0.1, y: 0.25}
+    flakeColor: {r: 0.9, g: 0.95, b: 1, a: 0.85}
+    leaveFootprints: 1
+    footprintStepDistance: 2.99
+    footprintLifetime: 3
+    footprintStrength: 0.65
+    footprintSize: {x: 0.7, y: 1.4}
+    footprintFootSeparation: 0.39
+    footprintGroundTolerance: 0.5
+  settlingSnow:
+    groundCoverage: 0.609
+    patchScale: 0.05
+    foliageAndBuildingCoverage: 0.524
+    excludeForagingResources: 1
+    objectMinimumUpNormal: 0.659
+    patchWarp: 0.512
+    patchDetail: 0.381
+    coverage: 0.98
+    snowColor: {r: 0.8745098, g: 0.9607843, b: 1, a: 1}
+    lightingSaturation: 0
+    minimumSnowBrightness: 0.2
+    snowBrightness: 0.91
+    minimumUpNormal: 0.35
+    slopeSoftness: 0.2
+    drawDistance: 700
+    previewInSceneView: 1
+    geometryThickness: 0.566
+    geometryRadius: 64
+    geometryCellSize: 1.28
+    geometryHeightVariation: 0.261
+    geometryPavingFade: 1.39
+    fastNormals: 0
+    receiveShadows: 1
+    maximumFlakes: 3000
+    saturation: -2
+    sceneTint: {r: 0.8431373, g: 0.9803922, b: 1, a: 1}
+    tintStrength: 0.234
+    shadowOpacity: 0.805
+    fogColor: {r: 0.7764706, g: 0.945098, b: 1, a: 1}
+    fogStartDistance: 221.3
+    fogDensity: 0.0019
+    fogMaxOpacity: 0.527
+    fogLightingResponse: 1
+    snowfall: 1
+    radius: 55
+    height: 100
+    fallSpeed: 3.5
+    flakesPerSecond: 41.4
+    wind: {x: 0.7, y: 0.25}
+    flakeSize: {x: 0.1, y: 0.25}
+    flakeColor: {r: 0.9, g: 0.95, b: 1, a: 0.85}
+    leaveFootprints: 1
+    footprintStepDistance: 2.99
+    footprintLifetime: 3
+    footprintStrength: 0.65
+    footprintSize: {x: 0.7, y: 1.4}
+    footprintFootSeparation: 0.39
+    footprintGroundTolerance: 0.5
+  fullWinter:
+    groundCoverage: 1
+    patchScale: 0.07
+    foliageAndBuildingCoverage: 1
+    excludeForagingResources: 1
+    objectMinimumUpNormal: 0.35
+    patchWarp: 0.6
+    patchDetail: 0.25
+    coverage: 0.98
+    snowColor: {r: 0.8745098, g: 0.9607843, b: 1, a: 1}
+    lightingSaturation: 0
+    minimumSnowBrightness: 0.2
+    snowBrightness: 0.91
+    minimumUpNormal: 0.35
+    slopeSoftness: 0.2
+    drawDistance: 700
+    previewInSceneView: 1
+    geometryThickness: 0.566
+    geometryRadius: 64
+    geometryCellSize: 1.28
+    geometryHeightVariation: 0.25
+    geometryPavingFade: 1.39
+    fastNormals: 0
+    receiveShadows: 1
+    maximumFlakes: 3000
+    saturation: -2
+    sceneTint: {r: 0.8431373, g: 0.9803922, b: 1, a: 1}
+    tintStrength: 0.234
+    shadowOpacity: 0.7
+    fogColor: {r: 0.7764706, g: 0.945098, b: 1, a: 1}
+    fogStartDistance: 188.8
+    fogDensity: 0.0056
+    fogMaxOpacity: 1
+    fogLightingResponse: 1
+    snowfall: 1
+    radius: 55
+    height: 100
+    fallSpeed: 3.5
+    flakesPerSecond: 220
+    wind: {x: 0.7, y: 0.25}
+    flakeSize: {x: 0.1, y: 0.25}
+    flakeColor: {r: 0.9, g: 0.95, b: 1, a: 0.85}
+    leaveFootprints: 1
+    footprintStepDistance: 2.99
+    footprintLifetime: 3
+    footprintStrength: 0.65
+    footprintSize: {x: 0.7, y: 1.4}
+    footprintFootSeparation: 0.39
+    footprintGroundTolerance: 0.5
+  worldCamera: {fileID: 0}
+  geometrySnow: 0
+  geometrySnowMaterial: {fileID: 2100000, guid: 609ac489c8c14d739d8805b8f6a3f86b,
+    type: 2}
+  flakeMaterial: {fileID: 2100000, guid: d3332e2aea284c9fb0964ef270befc05, type: 2}
+  followTarget: {fileID: 0}
+  deployableFootprints:
+    enabled: 1
+    drawDistance: 90
+    maximumTrackedDeployables: 16
+    profiles:
+    - name: Nubi goat T1
+      modelAddress: Vehicles/GoatMountT1
+      enabled: 1
+      wheelTracks: 0
+      lifetime: 3
+      strength: 0.65
+      groundTolerance: 0.5
+      stepDistance: 2.5
+      footprintSize: {x: 0.6, y: 0.8}
+      contacts:
+      - {x: -0.65, y: 0, z: 1.1}
+      - {x: 0.65, y: 0, z: 1.1}
+      - {x: -0.65, y: 0, z: -1.1}
+      - {x: 0.65, y: 0, z: -1.1}
+      wheelWidth: 0.28
+      driverFootprints: 1
+      driverFootprintOffset: {x: 0, y: 0, z: 0}
+    - name: Nubi goat T2
+      modelAddress: Vehicles/GoatMountT2
+      enabled: 1
+      wheelTracks: 0
+      lifetime: 3
+      strength: 0.65
+      groundTolerance: 0.5
+      stepDistance: 2.5
+      footprintSize: {x: 0.6, y: 0.8}
+      contacts:
+      - {x: -0.65, y: 0, z: 1.1}
+      - {x: 0.65, y: 0, z: 1.1}
+      - {x: -0.65, y: 0, z: -1.1}
+      - {x: 0.65, y: 0, z: -1.1}
+      wheelWidth: 0.28
+      driverFootprints: 1
+      driverFootprintOffset: {x: 0, y: 0, z: 0}
+    - name: Nubi goat T3
+      modelAddress: Vehicles/GoatMountT3
+      enabled: 1
+      wheelTracks: 0
+      lifetime: 3
+      strength: 0.65
+      groundTolerance: 0.5
+      stepDistance: 2.5
+      footprintSize: {x: 0.6, y: 0.8}
+      contacts:
+      - {x: -0.65, y: 0, z: 1.1}
+      - {x: 0.65, y: 0, z: 1.1}
+      - {x: -0.65, y: 0, z: -1.1}
+      - {x: 0.65, y: 0, z: -1.1}
+      wheelWidth: 0.28
+      driverFootprints: 1
+      driverFootprintOffset: {x: 0, y: 0, z: 0}
+    - name: Nubi goat T4
+      modelAddress: Vehicles/GoatMountT4
+      enabled: 1
+      wheelTracks: 0
+      lifetime: 3
+      strength: 0.65
+      groundTolerance: 0.5
+      stepDistance: 2.5
+      footprintSize: {x: 0.6, y: 0.8}
+      contacts:
+      - {x: -0.65, y: 0, z: 1.1}
+      - {x: 0.65, y: 0, z: 1.1}
+      - {x: -0.65, y: 0, z: -1.1}
+      - {x: 0.65, y: 0, z: -1.1}
+      wheelWidth: 0.28
+      driverFootprints: 1
+      driverFootprintOffset: {x: 0, y: 0, z: 0}
+    - name: Equous T1
+      modelAddress: Vehicles/HorseMountT1
+      enabled: 1
+      wheelTracks: 0
+      lifetime: 3
+      strength: 0.65
+      groundTolerance: 0.5
+      stepDistance: 3
+      footprintSize: {x: 0.8, y: 1}
+      contacts:
+      - {x: -0.8, y: 0, z: 1.6}
+      - {x: 0.8, y: 0, z: 1.6}
+      - {x: -0.8, y: 0, z: -1.5}
+      - {x: 0.8, y: 0, z: -1.5}
+      wheelWidth: 0.28
+      driverFootprints: 1
+      driverFootprintOffset: {x: 0, y: 0, z: 0}
+    - name: Equous T2
+      modelAddress: Vehicles/HorseMountT2
+      enabled: 1
+      wheelTracks: 0
+      lifetime: 3
+      strength: 0.65
+      groundTolerance: 0.5
+      stepDistance: 3
+      footprintSize: {x: 0.8, y: 1}
+      contacts:
+      - {x: -0.8, y: 0, z: 1.6}
+      - {x: 0.8, y: 0, z: 1.6}
+      - {x: -0.8, y: 0, z: -1.5}
+      - {x: 0.8, y: 0, z: -1.5}
+      wheelWidth: 0.28
+      driverFootprints: 1
+      driverFootprintOffset: {x: 0, y: 0, z: 0}
+    - name: Equous T3
+      modelAddress: Vehicles/HorseMountT3
+      enabled: 1
+      wheelTracks: 0
+      lifetime: 3
+      strength: 0.65
+      groundTolerance: 0.5
+      stepDistance: 3
+      footprintSize: {x: 0.8, y: 1}
+      contacts:
+      - {x: -0.8, y: 0, z: 1.6}
+      - {x: 0.8, y: 0, z: 1.6}
+      - {x: -0.8, y: 0, z: -1.5}
+      - {x: 0.8, y: 0, z: -1.5}
+      wheelWidth: 0.28
+      driverFootprints: 1
+      driverFootprintOffset: {x: 0, y: 0, z: 0}
+    - name: Ox
+      modelAddress: Vehicles/BisonMount
+      enabled: 1
+      wheelTracks: 0
+      lifetime: 3
+      strength: 0.65
+      groundTolerance: 0.5
+      stepDistance: 3
+      footprintSize: {x: 1, y: 1.3}
+      contacts:
+      - {x: -1.2, y: 0, z: 1.8}
+      - {x: 1.2, y: 0, z: 1.8}
+      - {x: -1.2, y: 0, z: -1.6}
+      - {x: 1.2, y: 0, z: -1.6}
+      wheelWidth: 0.28
+      driverFootprints: 1
+      driverFootprintOffset: {x: 0, y: 0, z: 0}
+    - name: Cervus / deer T1
+      modelAddress: Vehicles/DeerMountT1
+      enabled: 1
+      wheelTracks: 0
+      lifetime: 3
+      strength: 0.65
+      groundTolerance: 0.5
+      stepDistance: 3
+      footprintSize: {x: 0.7, y: 0.9}
+      contacts:
+      - {x: -0.7, y: 0, z: 1.5}
+      - {x: 0.7, y: 0, z: 1.5}
+      - {x: -0.7, y: 0, z: -1.4}
+      - {x: 0.7, y: 0, z: -1.4}
+      wheelWidth: 0.28
+      driverFootprints: 1
+      driverFootprintOffset: {x: 0, y: 0, z: 0}
+    - name: Cervus / deer T2
+      modelAddress: Vehicles/DeerMountT2
+      enabled: 1
+      wheelTracks: 0
+      lifetime: 3
+      strength: 0.65
+      groundTolerance: 0.5
+      stepDistance: 3
+      footprintSize: {x: 0.7, y: 0.9}
+      contacts:
+      - {x: -0.7, y: 0, z: 1.5}
+      - {x: 0.7, y: 0, z: 1.5}
+      - {x: -0.7, y: 0, z: -1.4}
+      - {x: 0.7, y: 0, z: -1.4}
+      wheelWidth: 0.28
+      driverFootprints: 1
+      driverFootprintOffset: {x: 0, y: 0, z: 0}
+    - name: Terrorbird
+      modelAddress: Vehicles/TerrorbirdMount
+      enabled: 1
+      wheelTracks: 0
+      lifetime: 3
+      strength: 0.65
+      groundTolerance: 0.5
+      stepDistance: 8
+      footprintSize: {x: 1.6, y: 2}
+      contacts:
+      - {x: -0.7, y: 0, z: 0}
+      - {x: 0.7, y: 0, z: 0}
+      wheelWidth: 0.28
+      driverFootprints: 1
+      driverFootprintOffset: {x: 0, y: 0, z: 0}
+    - name: Cart (all tiers / trader cart)
+      modelAddress: Vehicles/Cart
+      enabled: 1
+      wheelTracks: 1
+      lifetime: 3
+      strength: 0.65
+      groundTolerance: 0.5
+      stepDistance: 1.5
+      footprintSize: {x: 0.5, y: 0.8}
+      contacts:
+      - {x: -3.41, y: 0, z: -2.57957}
+      - {x: 3.31, y: 0, z: -2.57957}
+      wheelWidth: 0.625
+      driverFootprints: 1
+      driverFootprintOffset: {x: 0, y: 0, z: 0}
+    - name: Wagon (all tiers)
+      modelAddress: Vehicles/LargeCart
+      enabled: 1
+      wheelTracks: 1
+      lifetime: 3
+      strength: 0.65
+      groundTolerance: 0.5
+      stepDistance: 1.5
+      footprintSize: {x: 0.5, y: 0.8}
+      contacts:
+      - {x: -4.103, y: 0, z: 0.02}
+      - {x: 4.103, y: 0, z: 0.02}
+      - {x: -4.758, y: 0, z: -6.7}
+      - {x: 4.582, y: 0, z: -6.7}
+      wheelWidth: 0.791
+      driverFootprints: 1
+      driverFootprintOffset: {x: 0, y: 0, z: 0}
+    - name: Rickshaw
+      modelAddress: Vehicles/Rickshaw
+      enabled: 1
+      wheelTracks: 1
+      lifetime: 3
+      strength: 0.65
+      groundTolerance: 0.5
+      stepDistance: 1.5
+      footprintSize: {x: 0.5, y: 0.8}
+      contacts:
+      - {x: -2, y: 0, z: -1}
+      - {x: 2, y: 0, z: -1}
+      wheelWidth: 0.28
+      driverFootprints: 1
+      driverFootprintOffset: {x: 0, y: 0, z: 0}
+    otherAnimals:
+      name: Other land mounts
+      modelAddress:
+      enabled: 1
+      wheelTracks: 0
+      lifetime: 3
+      strength: 0.65
+      groundTolerance: 0.5
+      stepDistance: 1.5
+      footprintSize: {x: 0.5, y: 0.8}
+      contacts:
+      - {x: -0.7, y: 0, z: 1}
+      - {x: 0.7, y: 0, z: 1}
+      - {x: -0.7, y: 0, z: -1}
+      - {x: 0.7, y: 0, z: -1}
+      wheelWidth: 0.28
+      driverFootprints: 1
+      driverFootprintOffset: {x: 0, y: 0, z: 0}
+    otherVehicles:
+      name: Other land carts
+      modelAddress:
+      enabled: 1
+      wheelTracks: 1
+      lifetime: 3
+      strength: 0.65
+      groundTolerance: 0.5
+      stepDistance: 1.5
+      footprintSize: {x: 0.5, y: 0.8}
+      contacts:
+      - {x: -2, y: 0, z: -1}
+      - {x: 2, y: 0, z: -1}
+      wheelWidth: 0.28
+      driverFootprints: 1
+      driverFootprintOffset: {x: 0, y: 0, z: 0}

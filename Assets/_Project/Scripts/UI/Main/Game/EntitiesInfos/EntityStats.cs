@@ -1,4 +1,4 @@
-﻿using BitCraft.Spacetime;
+using BitCraft.Spacetime;
 using RishUI;
 
 namespace BitCraft.UI.Randy
@@ -48,7 +48,7 @@ namespace BitCraft.UI.Randy
             {
                 var diff = value - comparisonValue.Value;
                 var positive = diff >= 0;
-                comparison = $"<style={(positive ? "green" : "red")}>{(positive ? "+" : "-")}{diff}";
+                comparison = $"<style={{0}}>{{1}}{{2}}|~{(positive ? "green" : "red")}|~{(positive ? "+" : "-")}|~{diff}";
             }
             else
             {
@@ -59,7 +59,7 @@ namespace BitCraft.UI.Randy
             {
                 icon = BasicIcons.Health,
                 name = "Health",
-                value = $"{comparison}{value}</style>"
+                value = $"{{0}}{{1}}</style>|~{comparison}|~{value}"
             };
         }
 
@@ -70,7 +70,7 @@ namespace BitCraft.UI.Randy
             {
                 var diff = value - comparisonValue.Value;
                 var positive = diff >= 0;
-                comparison = $"<style={(positive ? "green" : "red")}>{(positive ? "+" : "-")}{diff}";
+                comparison = $"<style={{0}}>{{1}}{{2}}|~{(positive ? "green" : "red")}|~{(positive ? "+" : "-")}|~{diff}";
             }
             else
             {
@@ -81,7 +81,7 @@ namespace BitCraft.UI.Randy
             {
                 icon = BasicIcons.Stamina,
                 name = "Stamina",
-                value = $"{comparison}{value}</style>"
+                value = $"{{0}}{{1}}</style>|~{comparison}|~{value}"
             };
         }
 
@@ -92,7 +92,7 @@ namespace BitCraft.UI.Randy
             {
                 var diff = value - comparisonValue.Value;
                 var positive = diff >= 0;
-                comparison = $"<style={(positive ? "red" : "green")}>{(positive ? "+" : "-")}{diff}";
+                comparison = $"<style={{0}}>{{1}}{{2}}|~{(positive ? "red" : "green")}|~{(positive ? "+" : "-")}|~{diff}";
             }
             else
             {
@@ -103,17 +103,17 @@ namespace BitCraft.UI.Randy
             {
                 icon = BasicIcons.SmallStomach,
                 name = "Satiation",
-                value = $"{comparison}{value}</style>"
+                value = $"{{0}}{{1}}</style>|~{comparison}|~{value}"
             };
         }
 
-        public static EntityStat WeaponDamage(string weaponType, int minDamage, int maxDamage) => Damage($"{weaponType} Damage", minDamage, maxDamage);
+        public static EntityStat WeaponDamage(string weaponType, int minDamage, int maxDamage) => Damage($"{{0}} Damage|~{weaponType}", minDamage, maxDamage);
         public static EntityStat Damage(int minDamage, int maxDamage) => Damage($"Damage", minDamage, maxDamage);
         public static EntityStat Damage(string name, int minDamage, int maxDamage) => new()
         {
             icon = BasicIcons.CrossSwords,
             name = name,
-            value = minDamage == maxDamage ? $"{minDamage}" : $"{minDamage} - {maxDamage}"
+            value = minDamage == maxDamage ? $"{minDamage}" : $"{{0}} - {{1}}|~{minDamage}|~{maxDamage}"
         };
 
         public static EntityStat WeaponCooldownMultiplier(float multiplier)
@@ -122,7 +122,7 @@ namespace BitCraft.UI.Randy
             {
                 icon = BasicIcons.Timer,
                 name = "Cooldown Multiplier",
-                value = $"{multiplier}x"
+                value = $"{{0}}x|~{multiplier}"
             };
         }
 
@@ -132,7 +132,7 @@ namespace BitCraft.UI.Randy
             {
                 icon = BasicIcons.Stamina,
                 name = "Stamina Drain",
-                value = $"{multiplier}x"
+                value = $"{{0}}x|~{multiplier}"
             };
         }
 
@@ -162,7 +162,7 @@ namespace BitCraft.UI.Randy
             return new EntityStat
             {
                 icon = icon,
-                name = $"{toolTypeStr} Power",
+                name = $"{{0}} Power|~{toolTypeStr}",
                 value = $"{value}"
             };
         }
@@ -174,7 +174,7 @@ namespace BitCraft.UI.Randy
             {
                 icon = id.GetIconAddress(),
                 name = id.GetTitle(),
-                value = $"{sign}{value}"
+                value = $"{{0}}{{1}}|~{sign}|~{value}"
             };
         }
 
@@ -185,7 +185,7 @@ namespace BitCraft.UI.Randy
             {
                 icon = id.GetIconAddress(),
                 name = id.GetTitle(),
-                value = $"{sign}{value}"
+                value = $"{{0}}{{1}}|~{sign}|~{value}"
             };
         }
 
@@ -196,7 +196,7 @@ namespace BitCraft.UI.Randy
             {
                 icon = id.GetIconAddress(),
                 name = id.GetTitle(),
-                value = $"{sign}{value}/s"
+                value = $"{{0}}{{1}}/s|~{sign}|~{value}"
             };
         }
 
@@ -207,7 +207,7 @@ namespace BitCraft.UI.Randy
             {
                 icon = id.GetIconAddress(),
                 name = id.GetTitle(),
-                value = $"{sign}{value}/s"
+                value = $"{{0}}{{1}}/s|~{sign}|~{value}"
             };
         }
 
@@ -218,7 +218,7 @@ namespace BitCraft.UI.Randy
             {
                 icon = id.GetIconAddress(),
                 name = id.GetTitle(),
-                value = $"{sign}{value * 100}%"
+                value = $"{{0}}{{1}}%|~{sign}|~{value * 100}"
             };
         }
 
@@ -229,7 +229,7 @@ namespace BitCraft.UI.Randy
             {
                 icon = id.GetIconAddress(),
                 name = id.GetTitle(),
-                value = $"{sign}{value * 100}%"
+                value = $"{{0}}{{1}}%|~{sign}|~{value * 100}"
             };
         }
 
@@ -240,7 +240,7 @@ namespace BitCraft.UI.Randy
             {
                 icon = id.GetIconAddress(),
                 name = id.GetTitle(),
-                value = $"{sign}{value}"
+                value = $"{{0}}{{1}}|~{sign}|~{value}"
             };
         }
 
@@ -251,7 +251,7 @@ namespace BitCraft.UI.Randy
             {
                 icon = id.GetIconAddress(),
                 name = id.GetTitle(),
-                value = $"{sign}{value}"
+                value = $"{{0}}{{1}}|~{sign}|~{value}"
             };
         }
 
@@ -262,7 +262,7 @@ namespace BitCraft.UI.Randy
             {
                 icon = id.GetIconAddress(),
                 name = id.GetTitle(),
-                value = $"{sign}{value}"
+                value = $"{{0}}{{1}}|~{sign}|~{value}"
             };
         }
 
@@ -273,7 +273,7 @@ namespace BitCraft.UI.Randy
             {
                 icon = id.GetIconAddress(),
                 name = id.GetTitle(),
-                value = $"{sign}{value}"
+                value = $"{{0}}{{1}}|~{sign}|~{value}"
             };
         }
 
@@ -281,14 +281,14 @@ namespace BitCraft.UI.Randy
         {
             icon = CharacterStatType.Strength.GetIconAddress(),
             name = "Strength",
-            value = $"{value}x"
+            value = $"{{0}}x|~{value}"
         };
 
         public static EntityStat WeaponAccuracyMultiplier(float value) => new()
         {
             icon = CharacterStatType.Accuracy.GetIconAddress(),
             name = "Accuracy",
-            value = $"{value}x"
+            value = $"{{0}}x|~{value}"
         };
 
         public static EntityStat Cooldown(float value) => new EntityStat
@@ -311,7 +311,7 @@ namespace BitCraft.UI.Randy
             {
                 icon = id.GetIconAddress(),
                 name = id.GetTitle(),
-                value = $"{sign}{value * 100}%"
+                value = $"{{0}}{{1}}%|~{sign}|~{value * 100}"
             };
         }
 
@@ -322,7 +322,7 @@ namespace BitCraft.UI.Randy
             {
                 icon = id.GetIconAddress(),
                 name = id.GetTitle(),
-                value = $"{sign}{value}"
+                value = $"{{0}}{{1}}|~{sign}|~{value}"
             };
         }
 
@@ -333,7 +333,7 @@ namespace BitCraft.UI.Randy
             {
                 icon = CharacterStatType.Strength.GetIconAddress(),
                 name = "Strength",
-                value = $"{sign}{value}"
+                value = $"{{0}}{{1}}|~{sign}|~{value}"
             };
         }
 
@@ -344,7 +344,7 @@ namespace BitCraft.UI.Randy
             {
                 icon = id.GetIconAddress(),
                 name = id.GetTitle(),
-                value = $"{sign}{value}"
+                value = $"{{0}}{{1}}|~{sign}|~{value}"
             };
         }
 
@@ -355,7 +355,7 @@ namespace BitCraft.UI.Randy
             {
                 icon = id.GetIconAddress(),
                 name = id.GetTitle(),
-                value = $"{sign}{value}"
+                value = $"{{0}}{{1}}|~{sign}|~{value}"
             };
         }
 
@@ -366,7 +366,7 @@ namespace BitCraft.UI.Randy
             {
                 icon = id.GetIconAddress(),
                 name = id.GetTitle(),
-                value = $"{sign}{value}%"
+                value = $"{{0}}{{1}}%|~{sign}|~{value}"
             };
         }
 
@@ -377,7 +377,7 @@ namespace BitCraft.UI.Randy
             {
                 icon = id.GetIconAddress(),
                 name = id.GetTitle(),
-                value = $"{sign}{value * 100}%"
+                value = $"{{0}}{{1}}%|~{sign}|~{value * 100}"
             };
         }
 
@@ -388,7 +388,7 @@ namespace BitCraft.UI.Randy
             {
                 icon = id.GetIconAddress(),
                 name = id.GetTitle(),
-                value = $"{sign}{value * 100}%"
+                value = $"{{0}}{{1}}%|~{sign}|~{value * 100}"
             };
         }
 
@@ -399,7 +399,7 @@ namespace BitCraft.UI.Randy
             {
                 icon = id.GetIconAddress(),
                 name = id.GetTitle(),
-                value = $"{sign}{value * 100}%"
+                value = $"{{0}}{{1}}%|~{sign}|~{value * 100}"
             };
         }
 
@@ -410,7 +410,7 @@ namespace BitCraft.UI.Randy
             {
                 icon = id.GetIconAddress(),
                 name = id.GetTitle(),
-                value = $"{sign}{value}/s"
+                value = $"{{0}}{{1}}/s|~{sign}|~{value}"
             };
         }
 
@@ -421,7 +421,7 @@ namespace BitCraft.UI.Randy
             {
                 icon = id.GetIconAddress(),
                 name = id.GetTitle(),
-                value = $"{sign}{value}"
+                value = $"{{0}}{{1}}|~{sign}|~{value}"
             };
         }
 
@@ -446,7 +446,7 @@ namespace BitCraft.UI.Randy
             {
                 icon = BasicIcons.Tool,
                 name = "Required Tool",
-                value = $"Tier {tier} {toolTypeDesc.Name}"
+                value = $"Tier {{0}} {{1}}|~{tier}|~{toolTypeDesc.Name}"
             };
         }
 
@@ -464,7 +464,7 @@ namespace BitCraft.UI.Randy
                 return default;
             }
 
-            return new EntityStat { icon = skill.IconAssetName, name = skill.Name, value = $"Level {level}" };
+            return new EntityStat { icon = skill.IconAssetName, name = skill.Name, value = $"Level {{0}}|~{level}" };
         }
 
         public static EntityStat KnowledgeRequirement(string knowledge)
@@ -481,14 +481,14 @@ namespace BitCraft.UI.Randy
         {
             icon = BasicIcons.Placeholder,
             name = "Interior",
-            value = $"Tier {value}"
+            value = $"Tier {{0}}|~{value}"
         };
 
         public static EntityStat PavingRequirement(int value) => value <= 0 ? default : new EntityStat
         {
             icon = BasicIcons.Placeholder,
             name = "Paving",
-            value = $"Tier {value}"
+            value = $"Tier {{0}}|~{value}"
         };
 
         public static EntityStat ClaimTechRequirement(int techId)
@@ -541,7 +541,7 @@ namespace BitCraft.UI.Randy
             {
                 icon = id.GetIconAddress(),
                 name = id.GetTitle(),
-                value = $"{sign}{value}/s"
+                value = $"{{0}}{{1}}/s|~{sign}|~{value}"
             };
         }
 
@@ -552,7 +552,7 @@ namespace BitCraft.UI.Randy
             {
                 icon = id.GetIconAddress(),
                 name = id.GetTitle(),
-                value = $"{sign}{value}/s"
+                value = $"{{0}}{{1}}/s|~{sign}|~{value}"
             };
         }
 
@@ -563,7 +563,7 @@ namespace BitCraft.UI.Randy
             {
                 icon = id.GetIconAddress(),
                 name = id.GetTitle(),
-                value = $"{sign}{value}"
+                value = $"{{0}}{{1}}|~{sign}|~{value}"
             };
         }
 
@@ -591,7 +591,7 @@ namespace BitCraft.UI.Randy
             {
                 icon = id.GetIconAddress(),
                 name = id.GetTitle(),
-                value = $"{sign}{value * 100}%"
+                value = $"{{0}}{{1}}%|~{sign}|~{value * 100}"
             };
         }
 
@@ -602,7 +602,7 @@ namespace BitCraft.UI.Randy
             {
                 icon = id.GetIconAddress(),
                 name = id.GetTitle(),
-                value = $"{sign}{value}"
+                value = $"{{0}}{{1}}|~{sign}|~{value}"
             };
         }
 
@@ -610,7 +610,7 @@ namespace BitCraft.UI.Randy
         {
             icon = id.GetIconAddress(),
             name = id.GetTitle(),
-            value = $"{value * 100}%"
+            value = $"{{0}}%|~{value * 100}"
         };
 
         public static EntityStat FromString(string message)
@@ -675,9 +675,9 @@ namespace BitCraft.UI.Randy
                 case CharacterStatType.ClimbProficiency:
                     return ClimbProficiency(stat.Id, stat.Value);
                 case CharacterStatType.ToolbeltSlots:
-                    return FromGenericStatsString(stat.Id, $"{ToSign(stat.Value)}{stat.Value} Slots");
+                    return FromGenericStatsString(stat.Id, $"{{0}}{{1}} Slots|~{ToSign(stat.Value)}|~{stat.Value}");
                 case CharacterStatType.DefenseLevel:
-                    return FromGenericStatsString(stat.Id, $"{ToSign(stat.Value)}{stat.Value} Level");
+                    return FromGenericStatsString(stat.Id, $"{{0}}{{1}} Level|~{ToSign(stat.Value)}|~{stat.Value}");
                 case CharacterStatType.ForestrySpeed:
                     return FromGenericStatsPercentage(stat.Id, stat.Value);
                 case CharacterStatType.CarpentrySpeed:

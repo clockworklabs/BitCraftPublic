@@ -1,4 +1,4 @@
-﻿using BitCraft.Spacetime;
+using BitCraft.Spacetime;
 using RishUI;
 
 namespace BitCraft.UI.Randy
@@ -103,7 +103,7 @@ namespace BitCraft.UI.Randy
                                                         gap: 2,
                                                         children: new Children
                                                         {
-                                                            H6.Create(className: "px-2", text: $"{claimableBuyOrders} Claimable Orders"),
+                                                            H6.Create(className: "px-2", text: $"{{0}} Claimable Orders|~{claimableBuyOrders}"),
                                                             SmallButton.Create(action: ClaimBuyOrders, label: "Collect Orders")
                                                         })
                                                 })

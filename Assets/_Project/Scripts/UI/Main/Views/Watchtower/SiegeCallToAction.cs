@@ -1,4 +1,4 @@
-﻿using BitCraft.Internationalization;
+using BitCraft.Internationalization;
 using RishUI;
 using Roots;
 
@@ -62,8 +62,8 @@ namespace BitCraft.UI.Randy
                                                     })
                                                 : P.Create(text: Props.state switch
                                                 {
-                                                    State.AboutToWin => $"{I18N.DontLocalize(Props.empireName)} will win in the next battle! Donate energy to ensure conquest.",
-                                                    State.AboutToLose => $"{I18N.DontLocalize(Props.empireName)} will lose in the next battle! Donate energy to continue conquest."
+                                                    State.AboutToWin => $"{{0}} will win in the next battle! Donate energy to ensure conquest.|~{I18N.DontLocalize(Props.empireName)}",
+                                                    State.AboutToLose => $"{{0}} will lose in the next battle! Donate energy to continue conquest.|~{I18N.DontLocalize(Props.empireName)}"
                                                 }))
                                         : Element.Null,
                                     P.Create(

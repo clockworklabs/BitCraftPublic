@@ -102,6 +102,8 @@ Shader "BitCraft/VertexColorStylized"
             #pragma vertex vert
             #pragma fragment frag
 
+            // Shadows.hlsl uses LerpWhiteTo, declared by CommonMaterial.hlsl.
+            #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/CommonMaterial.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Shadows.hlsl"
 
             float3 _LightDirection;

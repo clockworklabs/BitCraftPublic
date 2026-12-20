@@ -1,4 +1,4 @@
-﻿using BitCraft.Spacetime;
+using BitCraft.Spacetime;
 using RishUI;
 using UnityEngine;
 
@@ -28,13 +28,13 @@ namespace BitCraft.UI.Randy
 
             protected override Element Render()
             {
-                var iconsText = State.itemsTotalVolume > 0 ? $"{State.itemsPockets}/{State.itemsTotalPockets} Items ({Mathf.FloorToInt(State.itemsVolume / (float)State.itemsTotalVolume * 100)}%)" : string.Empty;
-                var cargosText = State.cargosTotalVolume > 0 ? $"{State.cargosPockets}/{State.cargosTotalPockets} Cargos ({Mathf.FloorToInt(State.cargosVolume / (float)State.cargosTotalVolume * 100)}%)" : string.Empty;
+                var iconsText = State.itemsTotalVolume > 0 ? $"{{0}}/{{1}} Items ({{2}}%)|~{State.itemsPockets}|~{State.itemsTotalPockets}|~{Mathf.FloorToInt(State.itemsVolume / (float)State.itemsTotalVolume * 100)}" : string.Empty;
+                var cargosText = State.cargosTotalVolume > 0 ? $"{{0}}/{{1}} Cargos ({{2}}%)|~{State.cargosPockets}|~{State.cargosTotalPockets}|~{Mathf.FloorToInt(State.cargosVolume / (float)State.cargosTotalVolume * 100)}" : string.Empty;
                 var div = State is { itemsTotalVolume: > 0, cargosTotalVolume: > 0 } ? " | " : string.Empty;
 
                 var secondaryInfo = new PropertyProps
                 {
-                    text = $"{iconsText}{div}{cargosText}",
+                    text = $"{{0}}{{1}}{{2}}|~{iconsText}|~{div}|~{cargosText}",
                     icon = BasicIcons.Store
                 };
 

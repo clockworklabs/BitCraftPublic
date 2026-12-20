@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using RishUI;
 
 namespace BitCraft.UI.Randy
@@ -25,7 +25,7 @@ namespace BitCraft.UI.Randy
                             Icon.Create(size: 3, symbol: Props.icon),
                             H5.Create(key: 2, text: Props.title),
                             Props.otherNumber > 0
-                                ? P.Create(text: $"+ {Props.otherNumber} other player projects")
+                                ? P.Create(text: $"+ {{0}} other player projects|~{Props.otherNumber}")
                                 : Element.Null,
                             FlexibleRTL.Create(className: "flex-grow-1"),
                             Props.actionLabel.IsEmpty

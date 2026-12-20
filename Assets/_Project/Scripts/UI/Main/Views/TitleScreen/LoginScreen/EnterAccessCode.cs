@@ -54,7 +54,7 @@ namespace BitCraft.UI.Randy
                         className: "alpha-2",
                         spriteAddress: "UI/title-menu-content-divider"),
                     P.Create(
-                        text: $"An access code was sent to <style=highlight>{Props.email}</style>. Please check your email for an access code.",
+                        text: $"An access code was sent to <style=highlight>{{0}}</style>. Please check your email for an access code.|~{Props.email}",
                         enableRichText: true),
                     VStack.Create(
                         gap: 2,

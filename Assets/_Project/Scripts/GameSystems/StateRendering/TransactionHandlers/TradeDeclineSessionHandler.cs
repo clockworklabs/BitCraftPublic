@@ -23,7 +23,7 @@ public class TradeDeclineSessionHandler : TransactionHandler<PlayerTradeDeclineS
         }
 
         var otherPlayer = PlayerState.Get(session.AcceptorEntityId);
-        UIState.ShowBannerNotification($"{I18N.DontLocalize(otherPlayer.CensoredUsername)} declined to trade.", NotificationSeverity.ActionDenied);
+        UIState.ShowBannerNotification($"{{0}} declined to trade.|~{I18N.DontLocalize(otherPlayer.CensoredUsername)}", NotificationSeverity.ActionDenied);
         Player.Local.CancelAllProgressBars();
     }
 }

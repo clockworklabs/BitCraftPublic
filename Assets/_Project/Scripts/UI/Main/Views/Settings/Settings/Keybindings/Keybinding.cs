@@ -36,7 +36,7 @@ namespace BitCraft.UI.Randy
                 var primaryBinding = inputAction.bindings[Props.primaryBindingIndex];
                 if (primaryBinding.isPartOfComposite)
                 {
-                    SetName($"{inputAction.name} {CultureInfo.InvariantCulture.TextInfo.ToTitleCase(primaryBinding.name)}");
+                    SetName($"{{0}} {{1}}|~{inputAction.name}|~{CultureInfo.InvariantCulture.TextInfo.ToTitleCase(primaryBinding.name)}");
                     return;
                 }
 

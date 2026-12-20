@@ -1,4 +1,4 @@
-﻿using BitCraft.Internationalization;
+using BitCraft.Internationalization;
 using RishUI;
 using UnityEngine;
 
@@ -16,7 +16,7 @@ namespace BitCraft.UI.Randy.WorldSpace
                     hexTile: Props.hexTile,
                     name: I18N.DontLocalize(Props.name),
                     tier: Props.tier,
-                    subtitle: $"Aligned with {I18N.DontLocalize(Props.empireName)}",
+                    subtitle: $"Aligned with {{0}}|~{I18N.DontLocalize(Props.empireName)}",
                     isLocalPlayerHome: Props.isLocalPlayerHome,
                     isLocalPlayerTeleport: Props.isLocalPlayerTeleport,
                     waystoneEntityId: Props.waystoneEntityId,

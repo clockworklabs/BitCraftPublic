@@ -4,7 +4,7 @@ using BitCraft.UI.Randy;
 
 public class AbilityClimb : AbilityBase
 {
-    public override string Title => $"Climb {(ElevationDelta >= 0 ? "Up" : "Down")}";
+    public override string Title => $"Climb {{0}}|~{(ElevationDelta >= 0 ? "Up" : "Down")}";
 
     private LargeHexTile TargetedTile { get; set; }
     private HexDirection TargetedSide { get; set; }
@@ -144,7 +144,7 @@ public class AbilityClimb : AbilityBase
         var staminaRequirement = ClimbController.GetStaminaCost(ElevationDelta);
         if (Player.Local.State.Stamina < staminaRequirement)
         {
-            errorMessage = $"Need {staminaRequirement} stamina to climb this cliff";
+            errorMessage = $"Need {{0}} stamina to climb this cliff|~{staminaRequirement}";
             return false;
         }
 
@@ -152,7 +152,7 @@ public class AbilityClimb : AbilityBase
         var climbProficiency = SpacetimeService.conn.Db.CharacterStatsState.EntityId.Find(Player.LocalEntityId)?.GetStat(CharacterStatType.ClimbProficiency) ?? 0f;
         if (climbProficiency < minClimbProficiency)
         {
-            errorMessage = $"Need {minClimbProficiency} climb proficiency";
+            errorMessage = $"Need {{0}} climb proficiency|~{minClimbProficiency}";
             return false;
         }
 

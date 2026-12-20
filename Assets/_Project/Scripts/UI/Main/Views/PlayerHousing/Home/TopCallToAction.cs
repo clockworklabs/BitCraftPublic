@@ -83,7 +83,7 @@ namespace BitCraft.UI.Randy
                                             : "Your House"
                                         : "Move In"),
                                 Props.isHouseEntrance && State.visitorRequestsCount > 0
-                                    ? SmallButton.Create(action: NavigateToVisitorRequests, label: $"Requests ({State.visitorRequestsCount})", type: SmallButton.Type.Secondary)
+                                    ? SmallButton.Create(action: NavigateToVisitorRequests, label: $"Requests ({{0}})|~{State.visitorRequestsCount}", type: SmallButton.Type.Secondary)
                                     : Element.Null,
                                 Props.isHouseEntrance
                                     ? SmallButton.Create(action: NavigateToPermissions, label: "Edit Permissions", type: SmallButton.Type.Secondary)
@@ -118,7 +118,7 @@ namespace BitCraft.UI.Randy
                                     children: new Children
                                     {
                                         H5.Create(text: Props.isHouseEntrance
-                                            ? $"{State.username}'s House"
+                                            ? $"{{0}}'s House|~{State.username}"
                                             : Props.slotsAvailable
                                                 ? State.hasDeed
                                                     ? "Want to Move In?"

@@ -118,7 +118,7 @@ namespace BitCraft.UI.Randy.WorldSpace
                         entityId: Props.entityId,
                         hexTile: State.hexTile,
                         title: I18N.DontLocalize(State.name),
-                        subtitle: $"{I18N.DontLocalize(State.empireName)}'s watchtower",
+                        subtitle: $"{{0}}'s watchtower|~{I18N.DontLocalize(State.empireName)}",
                         actionLabel: State.empireEmperorEntityId == Player.LocalEntityId && !State.underSiege ? "Transfer Ownership" : null,
                         action: Sappy.StartOwnershipTransfer),
                     hoverOverlay: ChunkCoverage.Create(

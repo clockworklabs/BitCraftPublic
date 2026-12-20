@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using BitCraft.Spacetime;
 using SpacetimeDB;
 using UnityEngine;
@@ -46,7 +46,7 @@ public class ActivateCollectibleAnimator : AbstractPlayerActionAnimator
             return new ProgressBarInfo
             {
                 seconds = player.BaseActionState.DurationFloat,
-                description = $"Deploying {collectible.CollectibleDefinition.Name}"
+                description = $"Deploying {{0}}|~{collectible.CollectibleDefinition.Name}"
             };
         }
         return null;

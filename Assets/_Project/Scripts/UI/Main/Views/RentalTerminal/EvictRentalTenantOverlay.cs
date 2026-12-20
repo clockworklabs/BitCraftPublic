@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using BitCraft.Spacetime;
 using RishUI;
 
@@ -42,7 +42,7 @@ namespace BitCraft.UI.Randy
                 children: new Children
                 {
                     H4.Create(text: "Are you sure?"),
-                    P.Create(text:$"Do you want to evict {renterName}"),
+                    P.Create(text:$"Do you want to evict {{0}}|~{renterName}"),
                     H6.Create(text: "They will have 24 hours to vacate their items and buildings before they are cleared."),
                     HStack.Create(
                         gap: 2,

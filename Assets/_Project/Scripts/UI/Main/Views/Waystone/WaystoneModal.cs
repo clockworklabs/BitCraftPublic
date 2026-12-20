@@ -1,4 +1,4 @@
-﻿using BitCraft.Internationalization;
+using BitCraft.Internationalization;
 using BitCraft.Spacetime;
 using RishUI;
 
@@ -82,10 +82,10 @@ namespace BitCraft.UI.Randy
         private string GetName(BuildingNicknameState nicknameState)
         {
             var buildingState = BuildingState.Get(Props.entityId);
-            var claimName = ClaimState.TryGet(buildingState.ClaimEntityId, out var claim) ? $"{I18N.DontLocalize(claim.CensoredName)}'s " : string.Empty;
+            var claimName = ClaimState.TryGet(buildingState.ClaimEntityId, out var claim) ? $"{{0}}'s |~{I18N.DontLocalize(claim.CensoredName)}" : string.Empty;
             var wayStoneName = !string.IsNullOrWhiteSpace(nicknameState?.CensoredNickname) ? I18N.DontLocalize(nicknameState.CensoredNickname) : BuildingDesc.Get(buildingState.BuildingDescriptionId).Name;
 
-            return $"{claimName} {wayStoneName}";
+            return $"{{0}} {{1}}|~{claimName}|~{wayStoneName}";
         }
 
         private void SetClaimEntityId(ulong value)
@@ -113,6 +113,6 @@ namespace BitCraft.UI.Randy
         public RishString claimName;
         public ModalOverlay overlay;
 
-        public RishString name => $"{I18N.DontLocalize(claimName)} WAYSTONE";
+        public RishString name => $"{{0}} WAYSTONE|~{I18N.DontLocalize(claimName)}";
     }
 }

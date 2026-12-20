@@ -1,4 +1,4 @@
-﻿using BitCraft.Onboarding.New;
+using BitCraft.Onboarding.New;
 using RishUI;
 using Roots;
 using Sappy;
@@ -84,7 +84,7 @@ namespace BitCraft.UI.Randy
                         children: new Children
                         {
                             WindArrow.Create(hidden: Props.inInterior),
-                            H5.Create(text: $"N {Props.n}, E {Props.e}"),
+                            H5.Create(text: $"N {{0}}, E {{1}}|~{Props.n}|~{Props.e}"),
                             DayNightIndicator.Create()
                         }),
                 });

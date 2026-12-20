@@ -91,10 +91,10 @@ namespace BitCraft.UI.Randy
                                     className: "align-items-center",
                                     children: new Children
                                     {
-                                        StatLabel.Create(key: 2, icon: BasicIcons.Hexagon, label: $"{State.tilesCount}/{State.tilesMax}"),
-                                        StatLabel.Create(key: 3, icon: BasicIcons.User, label: $"{State.membersCount}/{State.membersMax}"),
-                                        StatLabel.Create(key: 4, icon: BasicIcons.House, label: $"{State.housingOccupied}/{State.housingMax}"),
-                                        StatLabel.Create(key: 5, icon: BasicIcons.Supplies, label: $"{State.suppliesCount}/{State.suppliesMax}"),
+                                        StatLabel.Create(key: 2, icon: BasicIcons.Hexagon, label: $"{{0}}/{{1}}|~{State.tilesCount}|~{State.tilesMax}"),
+                                        StatLabel.Create(key: 3, icon: BasicIcons.User, label: $"{{0}}/{{1}}|~{State.membersCount}|~{State.membersMax}"),
+                                        StatLabel.Create(key: 4, icon: BasicIcons.House, label: $"{{0}}/{{1}}|~{State.housingOccupied}|~{State.housingMax}"),
+                                        StatLabel.Create(key: 5, icon: BasicIcons.Supplies, label: $"{{0}}/{{1}}|~{State.suppliesCount}|~{State.suppliesMax}"),
                                     }),
                                 TabNavigator.Create(
                                     index: State.tabIndex,

@@ -36,7 +36,7 @@ namespace BitCraft.UI.Randy
                                 customColor: true)
                         }),
                     H3.Create(text: "Add Authority"),
-                    P.Create(text: Props.searchedPlayerEntityId == 0 ? "Search for a player by name." : $"Make this player a {I18N.DontLocalize(Props.rankTitle)} in your empire?"),
+                    P.Create(text: Props.searchedPlayerEntityId == 0 ? "Search for a player by name." : $"Make this player a {{0}} in your empire?|~{I18N.DontLocalize(Props.rankTitle)}"),
                 });
         }
 

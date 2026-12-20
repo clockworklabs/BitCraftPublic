@@ -958,7 +958,7 @@ public class RequestManager
         {
             UIState.ShowTakeover(new SimpleTakeover
             {
-                title = $"Leave {I18N.DontLocalize(claim.CensoredName)}",
+                title = $"Leave {{0}}|~{I18N.DontLocalize(claim.CensoredName)}",
                 message = message,
                 submitText = "Leave",
                 showCancel = true,
@@ -1070,7 +1070,7 @@ public class RequestManager
         var queueSize = enabled ? GetQueueSize() : 0;
         UIEvents.RaiseEvent(UIEventType.TeleportRequest);
 
-        var title = queueSize > 0 ? $"Queue {queueSize}" : "Teleport";
+        var title = queueSize > 0 ? $"Queue {{0}}|~{queueSize}" : "Teleport";
 
         string GetMessage()
         {
@@ -1161,7 +1161,7 @@ public class RequestManager
                 UIState.ShowTakeover(new SimpleTakeover
                 {
                     title = "Are you sure you wish to change Region?",
-                    message = $"Teleporting home will take you to <b>{newRegionName} (R{destinationRegion})</b>. Returning where you are now will require teleport energy",
+                    message = $"Teleporting home will take you to <b>{{0}} (R{{1}})</b>. Returning where you are now will require teleport energy|~{newRegionName}|~{destinationRegion}",
                     submitText = "Yes",
                     submitAction = () =>
                     {
@@ -1225,9 +1225,9 @@ public class RequestManager
         var enabled = Player.Local.State.CargoId == 0;
         UIEvents.RaiseEvent(UIEventType.TeleportRequest);
 
-        var title = queueSize > 0 ? $"Queue {queueSize}" : "Teleport";
+        var title = queueSize > 0 ? $"Queue {{0}}|~{queueSize}" : "Teleport";
         var message = enabled
-                ? $"Are you sure you wish to teleport to this waystone?{(queueSize > 0 ? " You will have to wait in queue on the destination region." : string.Empty)}{(Player.Local.Deployable != null ? " Your deployable will stay here." : string.Empty)}"
+                ? $"Are you sure you wish to teleport to this waystone?{{0}}{{1}}|~{(queueSize > 0 ? " You will have to wait in queue on the destination region." : string.Empty)}|~{(Player.Local.Deployable != null ? " Your deployable will stay here." : string.Empty)}"
                 : "Cannot teleport while carrying cargo";
 
         using (ManagedContext.New())
@@ -1356,9 +1356,9 @@ public class RequestManager
             {
                 UIState.ShowTakeover(new SimpleTakeover
                 {
-                    title = remotely ? $"Recover {deployableName}" : "Store deployable",
+                    title = remotely ? $"Recover {{0}}|~{deployableName}" : "Store deployable",
                     message = remotely
-                        ? $"Recover {deployableName} that has become stuck or unreachable. This action will take 30 seconds"
+                        ? $"Recover {{0}} that has become stuck or unreachable. This action will take 30 seconds|~{deployableName}"
                         : "Any passengers and cargo will leave the deployable when storing, are you sure?",
                     submitText = remotely ? "Continue" : "Yes",
                     submitAction = () =>
@@ -1460,7 +1460,7 @@ public class RequestManager
         var buildingState = BuildingState.Get(buildingEntityId);
         var isClaimTotem = buildingState.Description.HasCategory(BuildingCategory.ClaimTotem);
         var isWatchtower = buildingState.Description.HasCategory(BuildingCategory.Watchtower);
-        var message = $"{(isClaimTotem ? "Deconstructing your claim will remove all protections, delete all deposited supplies and all research will be lost." : (isWatchtower ? "Territory as well as all stored energy will be lost." : "Deconstructing this building will delete all stored items and all crafting progress will be lost."))}\n\n Are you sure you wish to continue?";
+        var message = $"{{0}}\n\n Are you sure you wish to continue?|~{(isClaimTotem ? "Deconstructing your claim will remove all protections, delete all deposited supplies and all research will be lost." : (isWatchtower ? "Territory as well as all stored energy will be lost." : "Deconstructing this building will delete all stored items and all crafting progress will be lost."))}";
         void StartDeconstruct()
         {
             var duration = 0f;
@@ -1770,24 +1770,32 @@ public class RequestManager
         );
     }
 
-    public void PlaceablePlace(SmallHexTile coord, PlaceablePlacementDesc placeablePlacementDesc, HexDirection direction, bool replaceOldestInFullGroup = false)
+    public void PlaceablePlace(SmallHexTile coord, PlaceablePlacementDesc placeablePlacementDesc, HexDirection direction, bool replaceOldestInFullGroup = false, bool massPlace = false)
     {
-        var placementTarget = unchecked((ulong)(uint)HashCode.Combine(coord, direction, placeablePlacementDesc.Id));
+        var placementTarget = unchecked((ulong)(uint)HashCode.Combine(coord, direction, placeablePlacementDesc.Id, massPlace));
 
         ProcessPlayerQueueRequest(PlayerActionType.PlacePlaceable.GetLayer(),
             new QueuedReducerCall
             {
-                Call = () => SpacetimeService.conn.Reducers.PlaceablePlaceStart(CreateRequest()),
+                Call = () =>
+                {
+                    if (massPlace) SpacetimeService.conn.Reducers.PlaceableMassPlaceStart(CreateRequest());
+                    else SpacetimeService.conn.Reducers.PlaceablePlaceStart(CreateRequest());
+                },
                 Target = placementTarget,
-                ReducerType = typeof(Reducer.PlaceablePlaceStart)
+                ReducerType = massPlace ? typeof(Reducer.PlaceableMassPlaceStart) : typeof(Reducer.PlaceablePlaceStart)
             },
             new QueuedReducerCall
             {
-                Call = () => SpacetimeService.conn.Reducers.PlaceablePlace(CreateRequest()),
+                Call = () =>
+                {
+                    if (massPlace) SpacetimeService.conn.Reducers.PlaceableMassPlace(CreateRequest());
+                    else SpacetimeService.conn.Reducers.PlaceablePlace(CreateRequest());
+                },
                 Type = PlayerActionType.PlacePlaceable,
                 EndTimeStamp = Time.time + placeablePlacementDesc.RequiredTime,
                 Target = placementTarget,
-                ReducerType = typeof(Reducer.PlaceablePlace)
+                ReducerType = massPlace ? typeof(Reducer.PlaceableMassPlace) : typeof(Reducer.PlaceablePlace)
             }
         );
         return;

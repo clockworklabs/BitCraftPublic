@@ -38,8 +38,8 @@ namespace BitCraft.UI.Randy
                 children: new Children
                 {
                     H4.Create(text: "Remove Member"),
-                    H6.Create(text: $"Remove {I18N.DontLocalize(State.username)} from {I18N.DontLocalize(State.claimName)}."),
-                    P.Create(text: $"This will revoke {I18N.DontLocalize(State.username)}’s ability to interact with any structures encompassed within the claim."),
+                    H6.Create(text: $"Remove {{0}} from {{1}}.|~{I18N.DontLocalize(State.username)}|~{I18N.DontLocalize(State.claimName)}"),
+                    P.Create(text: $"This will revoke {{0}}’s ability to interact with any structures encompassed within the claim.|~{I18N.DontLocalize(State.username)}"),
                     MemberContainer.Create(
                         claimEntityId: Props.claimEntityId,
                         entityId: Props.entityId,

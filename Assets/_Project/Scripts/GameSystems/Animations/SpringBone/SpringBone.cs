@@ -57,11 +57,20 @@ namespace BitCraft.Animations
             public Vector3 InitialLocalPosition;
             public Quaternion InitialLocalRotation;
             public float Length;
+            public int Root;                   // index of this chain's root particle
+
+            public Quaternion AnimatedRotation;
+
+            // Root particles only: the root bone's rigid motion since last frame, which carries the chain
+            // along (translation and rotation, so chains follow the body through turns, not only moves).
+            public Vector3 LastRootPosition;
+            public Quaternion LastRootRotation = Quaternion.identity;
+            public Vector3 MoveFrom;
+            public Vector3 MoveTo;
+            public Quaternion MoveRotation = Quaternion.identity;
         }
 
         private readonly List<Particle> _particles = new();
-        private Vector3 _lastObjectPosition;
-        private Vector3 _objectMove;
         private float _time;
 
         private void OnEnable()
@@ -95,7 +104,6 @@ namespace BitCraft.Animations
                 }
             }
 
-            _lastObjectPosition = transform.position;
             ResetParticles();
         }
 
@@ -106,6 +114,7 @@ namespace BitCraft.Animations
             {
                 Transform = bone,
                 Parent = parent,
+                Root = parent >= 0 ? _particles[parent].Root : index,
                 InitialLocalPosition = bone.localPosition,
                 InitialLocalRotation = bone.localRotation,
             };
@@ -140,7 +149,7 @@ namespace BitCraft.Animations
                     endOffset = m_EndOffset;
                 }
 
-                _particles.Add(new Particle { Parent = index, EndLocalOffset = endOffset });
+                _particles.Add(new Particle { Parent = index, Root = particle.Root, EndLocalOffset = endOffset });
                 particle.ChildCount++;
             }
         }
@@ -151,6 +160,9 @@ namespace BitCraft.Animations
             foreach (var p in _particles)
             {
                 p.Position = p.PreviousPosition = p.AnimatedPosition;
+                p.LastRootPosition = p.MoveFrom = p.MoveTo = p.AnimatedPosition;
+                p.LastRootRotation = p.AnimatedRotation;
+                p.MoveRotation = Quaternion.identity;
             }
         }
 
@@ -180,9 +192,7 @@ namespace BitCraft.Animations
             }
 
             ReadAnimatedPose();
-
-            _objectMove = transform.position - _lastObjectPosition;
-            _lastObjectPosition = transform.position;
+            ComputeRootMotion();
 
             var step = 1f / m_UpdateRate;
             _time += Time.deltaTime;
@@ -194,12 +204,96 @@ namespace BitCraft.Animations
                 steps++;
             }
 
-            if (steps == MaxStepsPerFrame)
+            if (steps == 0)
+            {
+                SkipUpdate();
+            }
+            else if (steps == MaxStepsPerFrame)
             {
                 _time = 0f;
             }
 
             ApplyToBones();
+        }
+
+        private void ComputeRootMotion()
+        {
+            foreach (var p in _particles)
+            {
+                if (p.Parent >= 0)
+                {
+                    continue;
+                }
+
+                p.MoveFrom = p.LastRootPosition;
+                p.MoveTo = p.AnimatedPosition;
+                p.MoveRotation = p.AnimatedRotation * Quaternion.Inverse(p.LastRootRotation);
+                p.LastRootPosition = p.AnimatedPosition;
+                p.LastRootRotation = p.AnimatedRotation;
+            }
+        }
+
+        // Moves a particle (and its previous position, so no velocity is added) rigidly with its chain root's
+        // motion since last frame. weight 1 = fully along, 0 = stays where it is in world space.
+        private void CarryWithRoot(Particle p, float weight)
+        {
+            if (weight <= 0f)
+            {
+                return;
+            }
+
+            var root = _particles[p.Root];
+            var rotation = Quaternion.Slerp(Quaternion.identity, root.MoveRotation, weight);
+            var pivot = root.MoveFrom;
+            var destination = Vector3.Lerp(root.MoveFrom, root.MoveTo, weight);
+            p.Position = destination + rotation * (p.Position - pivot);
+            p.PreviousPosition = destination + rotation * (p.PreviousPosition - pivot);
+        }
+
+        // Frames with no simulation step (frame rate above m_UpdateRate) would otherwise aim the bones at
+        // positions left behind by the moving, turning body, making chains flick between steps.
+        // Carry the particles along with their root and re-apply the shape constraints instead.
+        private void SkipUpdate()
+        {
+            foreach (var p in _particles)
+            {
+                if (p.Parent < 0)
+                {
+                    p.PreviousPosition = p.Position = p.AnimatedPosition;
+                    continue;
+                }
+
+                CarryWithRoot(p, 1f);
+
+                var parent = _particles[p.Parent];
+                var target = parent.Position + (p.AnimatedPosition - parent.AnimatedPosition);
+                ApplyStiffness(p, target);
+                KeepLength(p, parent);
+            }
+        }
+
+        private void ApplyStiffness(Particle p, Vector3 target)
+        {
+            if (m_Stiffness <= 0f)
+            {
+                return;
+            }
+
+            var maxDrift = p.Length * (1f - m_Stiffness) * 2f;
+            var drift = p.Position - target;
+            if (drift.sqrMagnitude > maxDrift * maxDrift)
+            {
+                p.Position = target + drift.normalized * maxDrift;
+            }
+        }
+
+        private static void KeepLength(Particle p, Particle parent)
+        {
+            var fromParent = p.Position - parent.Position;
+            if (fromParent.sqrMagnitude > 1e-12f)
+            {
+                p.Position = parent.Position + fromParent.normalized * p.Length;
+            }
         }
 
         private void ReadAnimatedPose()
@@ -209,6 +303,7 @@ namespace BitCraft.Animations
                 if (p.Transform != null)
                 {
                     p.AnimatedPosition = p.Transform.position;
+                    p.AnimatedRotation = p.Transform.rotation;
                 }
                 else
                 {
@@ -225,7 +320,6 @@ namespace BitCraft.Animations
         private void Simulate(float dt, bool firstStep)
         {
             var external = (m_Gravity + m_Force) * (dt * dt);
-            var inertMove = firstStep ? _objectMove * m_Inert : Vector3.zero;
 
             foreach (var p in _particles)
             {
@@ -236,9 +330,14 @@ namespace BitCraft.Animations
                     continue;
                 }
 
+                if (firstStep)
+                {
+                    CarryWithRoot(p, m_Inert);
+                }
+
                 var velocity = (p.Position - p.PreviousPosition) * (1f - m_Damping);
-                p.PreviousPosition = p.Position + inertMove;
-                p.Position += velocity + external + inertMove;
+                p.PreviousPosition = p.Position;
+                p.Position += velocity + external;
             }
 
             foreach (var p in _particles)
@@ -254,15 +353,7 @@ namespace BitCraft.Animations
 
                 p.Position += (target - p.Position) * m_Elasticity;
 
-                if (m_Stiffness > 0f)
-                {
-                    var maxDrift = p.Length * (1f - m_Stiffness) * 2f;
-                    var drift = p.Position - target;
-                    if (drift.sqrMagnitude > maxDrift * maxDrift)
-                    {
-                        p.Position = target + drift.normalized * maxDrift;
-                    }
-                }
+                ApplyStiffness(p, target);
 
                 foreach (var collider in m_Colliders)
                 {
@@ -272,11 +363,7 @@ namespace BitCraft.Animations
                     }
                 }
 
-                var fromParent = p.Position - parent.Position;
-                if (fromParent.sqrMagnitude > 1e-12f)
-                {
-                    p.Position = parent.Position + fromParent.normalized * p.Length;
-                }
+                KeepLength(p, parent);
             }
         }
 
@@ -295,14 +382,18 @@ namespace BitCraft.Animations
                     continue;
                 }
 
-                var animatedDirection = p.AnimatedPosition - parent.AnimatedPosition;
-                var simulatedDirection = Vector3.Lerp(p.AnimatedPosition, p.Position, m_BlendWeight) - parent.Transform.position;
-                if (animatedDirection.sqrMagnitude < 1e-12f || simulatedDirection.sqrMagnitude < 1e-12f)
+                // Measure the child's direction now, after ancestors further up the chain were rotated this
+                // frame: the animated direction is stale by then and would apply their rotation a second time.
+                var parentPosition = parent.Transform.position;
+                var currentChild = p.Transform != null ? p.Transform.position : parent.Transform.TransformPoint(p.EndLocalOffset);
+                var currentDirection = currentChild - parentPosition;
+                var simulatedDirection = Vector3.Lerp(currentChild, p.Position, m_BlendWeight) - parentPosition;
+                if (currentDirection.sqrMagnitude < 1e-12f || simulatedDirection.sqrMagnitude < 1e-12f)
                 {
                     continue;
                 }
 
-                parent.Transform.rotation = Quaternion.FromToRotation(animatedDirection, simulatedDirection) * parent.Transform.rotation;
+                parent.Transform.rotation = Quaternion.FromToRotation(currentDirection, simulatedDirection) * parent.Transform.rotation;
             }
         }
     }

@@ -1,13 +1,13 @@
-use bitcraft_macro::feature_gate;
 use crate::game::discovery::Discovery;
 use crate::game::entities::building_state::InventoryState;
 use crate::game::game_state;
 use crate::messages::action_request::PlayerConvertDeedToCollectibleRequest;
 use crate::messages::components::*;
 use crate::messages::game_util::ItemType;
-use crate::messages::static_data::premium_item_desc;
+use crate::messages::static_data::CollectibleType;
 use crate::{collectible_desc, equipment_desc, unwrap_or_err, AchievementDesc};
-use spacetimedb::{ReducerContext, Table};
+use bitcraft_macro::feature_gate;
+use spacetimedb::ReducerContext;
 
 #[spacetimedb::reducer]
 #[feature_gate]
@@ -47,11 +47,7 @@ pub fn convert_deed_to_collectible(ctx: &ReducerContext, request: PlayerConvertD
         }
     }
 
-    let is_premium_item = ctx
-        .db
-        .premium_item_desc()
-        .iter()
-        .any(|prem| prem.collectible_ids.contains(&collectible.id));
+    let is_premium_item = collectible.collectible_type == CollectibleType::PremiumItem;
     let count = if is_premium_item { stack.quantity } else { 1 };
     stack.quantity -= count;
 

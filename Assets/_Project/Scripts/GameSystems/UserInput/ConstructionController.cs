@@ -160,13 +160,14 @@ namespace BitCraft
             }
         }
 
-        public static void BeginPlaceablePlacement(SmallHexTile target, PlaceablePlacementDesc recipe)
+        public static void BeginPlaceablePlacement(SmallHexTile target, PlaceablePlacementDesc recipe, bool massPlace = false)
         {
             PlaceablePlacementRecipe = recipe;
             MainSceneController.Shared.BeginPlaceablePlacementMode(
                 target,
                 recipe,
-                (coord, direction) => LocalPlayerAction.PlacePlaceable(coord, direction, recipe)
+                (coord, direction) => LocalPlayerAction.PlacePlaceable(coord, direction, recipe, massPlace),
+                massPlace
             );
         }
 

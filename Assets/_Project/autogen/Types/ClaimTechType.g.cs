@@ -38,5 +38,6 @@ namespace BitCraft.Spacetime
         DestinationWaystones,
         StarterTech,
         RegionalBank,
+        IrrigationTech,
     }
 }

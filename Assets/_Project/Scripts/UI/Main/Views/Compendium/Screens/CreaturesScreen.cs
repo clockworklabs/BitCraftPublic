@@ -75,6 +75,8 @@ namespace BitCraft.UI.Randy
                                     tag: enemyDesc.Tag,
                                     name: State.selectedEntity.Value.name,
                                     rarity: enemyDesc.Rarity,
+                                    initialTab: Props.initialSelectedEntityId == State.selectedEntity.Value.id ? Props.initialDetailTab : EntityDetailTab.Obtain,
+                                    initialInteractionId: Props.initialSelectedEntityId == State.selectedEntity.Value.id ? Props.initialInteractionId : 0,
                                     entityNavigationAction: OnEntityNavigation)
                                 : Element.Null
                         })
@@ -155,16 +157,19 @@ namespace BitCraft.UI.Randy
                 }
             }
 
-            private void OnEntityNavigation(EntityType entityType, int entityId) => Props.entityNavigationAction?.Invoke(entityType, entityId);
+            private void OnEntityNavigation(EntityType entityType, int entityId, EntityDetailTab detailTab, int interactionId) =>
+                Props.entityNavigationAction?.Invoke(entityType, entityId, detailTab, interactionId);
         }
 
         [RishValueType]
         public struct CreaturesScreenProps
         {
             public int initialSelectedEntityId;
+            public EntityDetailTab initialDetailTab;
+            public int initialInteractionId;
 
             [IgnoreComparison]
-            public Action<EntityType, int> entityNavigationAction;
+            public Action<EntityType, int, EntityDetailTab, int> entityNavigationAction;
         }
 
         [RishValueType]

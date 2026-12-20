@@ -443,7 +443,7 @@ public class LocalPlayerAction : MonoBehaviour
         });
     }
 
-    public static void PlacePlaceable(SmallHexTile target, HexDirection direction, PlaceablePlacementDesc placeablePlacementDesc)
+    public static void PlacePlaceable(SmallHexTile target, HexDirection direction, PlaceablePlacementDesc placeablePlacementDesc, bool massPlace = false)
     {
         var start = LocalFloatCoordinates;
         var placementFootprint = new HashSet<SmallHexTile>(1) { target };
@@ -459,7 +459,7 @@ public class LocalPlayerAction : MonoBehaviour
                 Player.Local.transform.forward = forward;
             }
 
-            SubmitPlaceablePlacement(target, direction, placeablePlacementDesc);
+            SubmitPlaceablePlacement(target, direction, placeablePlacementDesc, massPlace);
         });
     }
 
@@ -469,15 +469,20 @@ public class LocalPlayerAction : MonoBehaviour
         SubmitPlaceablePlacement(Player.Local.LocalFloatCoordinates.ParentSmallTile, HexDirection.Ne, placeablePlacementDesc);
     }
 
-    private static void SubmitPlaceablePlacement(SmallHexTile target, HexDirection direction, PlaceablePlacementDesc placeablePlacementDesc)
+    private static void SubmitPlaceablePlacement(SmallHexTile target, HexDirection direction, PlaceablePlacementDesc placeablePlacementDesc, bool massPlace = false)
     {
+        if (massPlace)
+        {
+            RequestManager.Shared.PlaceablePlace(target, placeablePlacementDesc, direction, massPlace: true);
+            return;
+        }
         if (TryGetFullPlaceableGroup(placeablePlacementDesc, out var fullPlaceableGroup))
         {
             using (ManagedContext.New())
             {
                 UIState.ShowTakeover(new SimpleTakeover
                 {
-                    title = $"{fullPlaceableGroup.Name} limit reached",
+                    title = $"{{0}} limit reached|~{fullPlaceableGroup.Name}",
                     message = "Do you want to replace the oldest one with this new placement?",
                     submitText = "Replace",
                     submitAction = () => RequestManager.Shared.PlaceablePlace(target, placeablePlacementDesc, direction, true),
@@ -710,7 +715,7 @@ public class LocalPlayerAction : MonoBehaviour
             return; // No dropped inventory Location found, exit
         }
 
-        const float inventoryInteractDistance = 1.0f;
+        const float inventoryInteractDistance = 3.0f;
         var path = WorldPathFinder.ShortestPathToNeighbor(start, targetFloat.ParentSmallTile, distanceFromTarget: inventoryInteractDistance);
         if (!path.FoundPathToTarget && path.Path.Count > 0 && path.Path[^1].Position.DistanceTo(targetFloat) <= inventoryInteractDistance)
         {

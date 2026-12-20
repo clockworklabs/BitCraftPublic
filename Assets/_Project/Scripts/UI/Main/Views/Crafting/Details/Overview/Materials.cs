@@ -57,7 +57,7 @@ namespace BitCraft.UI.Randy
                                 children: new Children
                                 {
                                     frame,
-                                    H6.Create(text: started ? $"{required}" : $"{count}/{required}")
+                                    H6.Create(text: started ? $"{required}" : $"{{0}}/{{1}}|~{count}|~{required}")
                                 }));
                         }
 

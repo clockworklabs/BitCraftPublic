@@ -36,7 +36,7 @@ public class AbilityExtract : AbilityBase
 
         if (!Player.Local.State.CanExtract())
         {
-            errorMessage = $"You haven't learn to {Recipe.VerbPhrase} yet";
+            errorMessage = $"You haven't learn to {{0}} yet|~{Recipe.VerbPhrase}";
             return false;
         }
 
@@ -77,7 +77,7 @@ public class AbilityExtract : AbilityBase
         {
             if (!Player.Local.Deployable.Description.AllowPassengerExtract && Player.Local.IsPassenger)
             {
-                errorMessage = $"Can't {Recipe.VerbPhrase} from this deployable";
+                errorMessage = $"Can't {{0}} from this deployable|~{Recipe.VerbPhrase}";
                 return false;
             }
             /*
@@ -93,7 +93,7 @@ public class AbilityExtract : AbilityBase
             {
                 if ((Player.Local.Deployable.Description.MovementType == MovementType.Water) != isSubmerged)
                 {
-                    errorMessage = $"Can't {Recipe.VerbPhrase} from this deployable";
+                    errorMessage = $"Can't {{0}} from this deployable|~{Recipe.VerbPhrase}";
                     return false;
                 }
             }
@@ -135,7 +135,7 @@ public class AbilityExtract : AbilityBase
         var canInteract = ClaimState.CanInteractWithTile(Target.ParentSmallTile, ClaimPermission.Build);
         if (!canInteract && !ClaimState.GetClaimDescOnTile(Target.ParentSmallTile).Neutral)
         {
-            errorMessage = $"You don't have the permission to {Recipe.VerbPhrase} on this claim.";
+            errorMessage = $"You don't have the permission to {{0}} on this claim.|~{Recipe.VerbPhrase}";
             return false;
         }
 
@@ -148,7 +148,7 @@ public class AbilityExtract : AbilityBase
                 {
                     var buff = BuffDesc.Get(requirement.BuffId);
                     var buffName = buff == null ? "Unknown buff" : SpacetimeService.conn.Db.BuffTypeDesc.Id.Find(buff.BuffTypeId)?.Name ?? "Unknown buff";
-                    errorMessage = $"Requires active buff: {buffName}";
+                    errorMessage = $"Requires active buff: {{0}}|~{buffName}";
                     return false;
                 }
             }
@@ -184,13 +184,13 @@ public class AbilityExtract : AbilityBase
             var tier = Recipe.ToolRequirements[0].Level;
             if (tier > 1)
             {
-                errorMessage = $"Requires a Tier {tier} {tool} equipped to {Recipe.VerbPhrase}";
+                errorMessage = $"Requires a Tier {{0}} {{1}} equipped to {{2}}|~{tier}|~{tool}|~{Recipe.VerbPhrase}";
                 return false;
             }
             else
             {
-                errorMessage = vowel ? $"Requires an {tool} equipped to {Recipe.VerbPhrase}" :
-                    $"Requires a {tool} equipped to {Recipe.VerbPhrase}";
+                errorMessage = vowel ? $"Requires an {{0}} equipped to {{1}}|~{tool}|~{Recipe.VerbPhrase}" :
+                    $"Requires a {{0}} equipped to {{1}}|~{tool}|~{Recipe.VerbPhrase}";
             }
             return false;
         }
@@ -207,11 +207,11 @@ public class AbilityExtract : AbilityBase
         {
             if (skill.SkillType == (int)SkillType.Any)
             {
-                errorMessage = $"Level {playerSkillLevel} too low\nRequires level {skillLevel} in any skill";
+                errorMessage = $"Level {{0}} too low\nRequires level {{1}} in any skill|~{playerSkillLevel}|~{skillLevel}";
             }
             else
             {
-                errorMessage = $"{skillName} level {playerSkillLevel} too low\nRequires {skillName} level {skillLevel}";
+                errorMessage = $"{{0}} level {{1}} too low\nRequires {{2}} level {{3}}|~{skillName}|~{playerSkillLevel}|~{skillName}|~{skillLevel}";
             }
             return false;
         }
@@ -226,7 +226,7 @@ public class AbilityExtract : AbilityBase
                 var itemName = inputStack.ItemType == ItemType.Item
                     ? ItemDesc.Get(inputStack.ItemId).Name
                     : CargoDesc.Get(inputStack.ItemId).Name;
-                errorMessage = $"Requires {inputStack.Quantity} {itemName} (you have {ownedQuantity})";
+                errorMessage = $"Requires {{0}} {{1}} (you have {{2}})|~{inputStack.Quantity}|~{itemName}|~{ownedQuantity}";
                 return false;
             }
         }

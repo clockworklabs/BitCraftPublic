@@ -15,7 +15,7 @@ namespace BitCraft.UI.Randy
                 itemId: Props.itemId,
                 itemType: Props.itemType,
                 quantity: Props.quantity,
-                description: $"{Props.quantity} / {Props.quantity + Props.remaining} bought",
+                description: $"{{0}} / {{1}} bought|~{Props.quantity}|~{Props.quantity + Props.remaining}",
                 buildingName: "Collect at marketplace",
                 claimEntityId: Props.claimEntityId);
         }

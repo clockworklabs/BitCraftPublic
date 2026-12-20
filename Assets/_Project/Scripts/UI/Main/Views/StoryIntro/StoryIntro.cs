@@ -156,7 +156,7 @@ namespace BitCraft.UI.Randy
                                 {
                                     SmallButton.Create(action: GoToPrevious, disabled: isFirst, icon: BasicIcons.ArrowLeft, soundType: ButtonType.StoryIntroPage),
                                     HStack.Create(className: "align-items-center", gap: 3, children: dots),
-                                    H5.Create(text: $"{PageIndex + 1} / {Pages.Length}"),
+                                    H5.Create(text: $"{{0}} / {{1}}|~{PageIndex + 1}|~{Pages.Length}"),
                                     SmallButton.Create(action: GoToNext, disabled: isLast, icon: BasicIcons.ArrowRight, soundType: ButtonType.StoryIntroPage)
                                 }),
                             HStack.Create(

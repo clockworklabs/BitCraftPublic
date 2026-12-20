@@ -1,4 +1,4 @@
-﻿using BitCraft.Internationalization;
+using BitCraft.Internationalization;
 using RishUI;
 using Sappy;
 
@@ -15,7 +15,7 @@ namespace BitCraft.UI.Randy
                 foreach (var piece in pieces)
                 {
                     children.Add(Inspector.Create(
-                        title: $"Piece {children.Count + 1}",
+                        title: $"Piece {{0}}|~{children.Count + 1}",
                         text: piece,
                         editable: !Props.languageHashCode.HasValue || Props.languageHashCode.Value == State.languageHashCode,
                         languageHashCode: State.languageHashCode));

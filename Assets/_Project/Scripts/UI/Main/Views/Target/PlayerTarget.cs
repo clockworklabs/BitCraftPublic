@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using BitCraft.Spacetime;
 using RishUI;
 using Roots;
@@ -65,7 +65,7 @@ namespace BitCraft.UI.Randy
                 secondaryInfo1: State.empireEntityId > 0
                     ? new PropertyProps
                     {
-                        text = $"{State.empireTitle} of {State.empireName}"
+                        text = $"{{0}} of {{1}}|~{State.empireTitle}|~{State.empireName}"
                     }
                     : default,
                 buffsEntityId: Props.entityId);

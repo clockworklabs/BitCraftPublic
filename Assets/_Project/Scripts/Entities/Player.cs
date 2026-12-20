@@ -759,7 +759,7 @@ public class Player : MonoBehaviour, IOutline, IEquatable<Player>, IActionCooldo
                 else
                 {
                     // Uncovering a bread crumb
-                    message = $"{((oldRow.OngoingStep == newRow.OngoingStep - 1) ? prospectingDesc.BreadcrumbFoundMessage : prospectingDesc.BreadcrumbFoundBySomeoneElseMessage)} {newRow.OngoingStep} / {newRow.TotalSteps - 1}";
+                    message = $"{{0}} {{1}} / {{2}}|~{((oldRow.OngoingStep == newRow.OngoingStep - 1) ? prospectingDesc.BreadcrumbFoundMessage : prospectingDesc.BreadcrumbFoundBySomeoneElseMessage)}|~{newRow.OngoingStep}|~{newRow.TotalSteps - 1}";
                 }
                 UIState.ShowBannerNotification(message, NotificationSeverity.Info);
             }
@@ -1176,18 +1176,18 @@ public class Player : MonoBehaviour, IOutline, IEquatable<Player>, IActionCooldo
 
             if (insertedValue.ConvertInto == 0)
             {
-                message = $"Your {oldItemName} reached 0 durability and broke";
+                message = $"Your {{0}} reached 0 durability and broke|~{oldItemName}";
             }
             else
             {
                 var newItemName = SpacetimeService.conn.Db.ItemDesc.Id.Find(insertedValue.ConvertInto).Name;
                 if (insertedValue.StillEquipped || insertedValue.AddedToInventory)
                 {
-                    message = $"Your {oldItemName} reached 0 durability and became a {newItemName}";
+                    message = $"Your {{0}} reached 0 durability and became a {{1}}|~{oldItemName}|~{newItemName}";
                 }
                 else
                 {
-                    message = $"Your {oldItemName} reached 0 durability and became a {newItemName} and fell on the ground";
+                    message = $"Your {{0}} reached 0 durability and became a {{1}} and fell on the ground|~{oldItemName}|~{newItemName}";
                 }
             }
             Log.Info(message);

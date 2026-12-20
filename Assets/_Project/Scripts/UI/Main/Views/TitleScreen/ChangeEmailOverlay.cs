@@ -27,7 +27,7 @@ namespace BitCraft.UI.Randy
                         size: RTL.Size.S600),
                     P.Create(
                         className: "text-center",
-                        text: State.isSuccessful ? $"Your email address <style=highlight>{State.email}</style> is now linked to your BitCraft Online account." : State.hasRequestedAccessCode ? $"An access key was sent to <style=highlight>{State.email}</style>. Please check your email for an access code." : "Please enter the <style=highlight>email address</style> you want to link to your account.",
+                        text: State.isSuccessful ? $"Your email address <style=highlight>{{0}}</style> is now linked to your BitCraft Online account.|~{State.email}" : State.hasRequestedAccessCode ? $"An access key was sent to <style=highlight>{{0}}</style>. Please check your email for an access code.|~{State.email}" : "Please enter the <style=highlight>email address</style> you want to link to your account.",
                         enableRichText: true),
                     !State.isSuccessful
                         ? TextInput.Create(

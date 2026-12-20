@@ -26,13 +26,13 @@ namespace BitCraft
                 var resourceEntityId = resource.EntityId;
 
                 var expectedYield = YieldCalculator.GetYield(playerSkillLevel, skillLevel);
-                tooltip = $"{resourceDesc.Name} - Tier {resourceDesc.Tier} {resourceDesc.Tag}";
+                tooltip = $"{{0}} - Tier {{1}} {{2}}|~{resourceDesc.Name}|~{resourceDesc.Tier}|~{resourceDesc.Tag}";
                 var valid = true;
 
                 if (clearFromClaim && ClaimState.GetClaimDescOnTile(target) == null)
                 {
                     error = $"This command can only be used on a claim.";
-                    tooltip = $"{tooltip}\n{error}";
+                    tooltip = $"{{0}}\n{{1}}|~{tooltip}|~{error}";
                     return false;
 
                 }
@@ -44,7 +44,7 @@ namespace BitCraft
                 if (!canInteract)
                 {
                     error = $"You don't have permission to interact on this claim.";
-                    tooltip = $"{tooltip}\n{error}";
+                    tooltip = $"{{0}}\n{{1}}|~{tooltip}|~{error}";
                     valid = false;
                 }
                 else
@@ -87,7 +87,7 @@ namespace BitCraft
                         {
                             if (Player.Local.IsSwimming)
                             {
-                                error = $"Can't {recipe.VerbPhrase} while swimming";
+                                error = $"Can't {{0}} while swimming|~{recipe.VerbPhrase}";
                             }
                             else
                             {
@@ -109,16 +109,16 @@ namespace BitCraft
                                 var tier = recipe.ToolRequirements[0].Level;
                                 if (tier > 1)
                                 {
-                                    error = $"Requires a Tier {tier} {tool} equipped to {recipe.VerbPhrase}";
+                                    error = $"Requires a Tier {{0}} {{1}} equipped to {{2}}|~{tier}|~{tool}|~{recipe.VerbPhrase}";
                                 }
                                 else
                                 {
-                                    error = vowel ? $"Requires an {tool} equipped to {recipe.VerbPhrase}" :
-                                        $"Requires a {tool} equipped to {recipe.VerbPhrase}";
+                                    error = vowel ? $"Requires an {{0}} equipped to {{1}}|~{tool}|~{recipe.VerbPhrase}" :
+                                        $"Requires a {{0}} equipped to {{1}}|~{tool}|~{recipe.VerbPhrase}";
                                 }
                             }
 
-                            tooltip = $"{tooltip}\n{error}";
+                            tooltip = $"{{0}}\n{{1}}|~{tooltip}|~{error}";
                             valid = false;
                         }
                     }
@@ -129,13 +129,13 @@ namespace BitCraft
                         {
                             if (skill.SkillType == (int)SkillType.Any)
                             {
-                                error = $"Level {playerSkillLevel} too low";
-                                tooltip = $"{tooltip}\n{error}\nRequires level {skillLevel} in any skill";
+                                error = $"Level {{0}} too low|~{playerSkillLevel}";
+                                tooltip = $"{{0}}\n{{1}}\nRequires level {{2}} in any skill|~{tooltip}|~{error}|~{skillLevel}";
                             }
                             else
                             {
-                                error = $"{skillName} level {playerSkillLevel} too low";
-                                tooltip = $"{tooltip}\n{error}\nRequires {skillName} level {skillLevel}";
+                                error = $"{{0}} level {{1}} too low|~{skillName}|~{playerSkillLevel}";
+                                tooltip = $"{{0}}\n{{1}}\nRequires {{2}} level {{3}}|~{tooltip}|~{error}|~{skillName}|~{skillLevel}";
                             }
                             valid = false;
                         }
@@ -146,8 +146,8 @@ namespace BitCraft
                             {
                                 if (inventories.Sum(x => x.QuantityOf(inputStack.ItemType, inputStack.ItemId)) < inputStack.Quantity)
                                 {
-                                    error = $"Missing {(inputStack.ItemType == ItemType.Item ? ItemDesc.Get(inputStack.ItemId).Name : CargoDesc.Get(inputStack.ItemId).Name)}";
-                                    tooltip = $"{tooltip}\n{error}";
+                                    error = $"Missing {{0}}|~{(inputStack.ItemType == ItemType.Item ? ItemDesc.Get(inputStack.ItemId).Name : CargoDesc.Get(inputStack.ItemId).Name)}";
+                                    tooltip = $"{{0}}\n{{1}}|~{tooltip}|~{error}";
                                     valid = false;
                                 }
                             }
@@ -159,22 +159,22 @@ namespace BitCraft
                                 {
                                     if (skill.SkillType == (int)SkillType.Any)
                                     {
-                                        tooltip = $"{tooltip}\nCurrent level {playerSkillLevel}\nRequires level {skillLevel} in any skill";
+                                        tooltip = $"{{0}}\nCurrent level {{1}}\nRequires level {{2}} in any skill|~{tooltip}|~{playerSkillLevel}|~{skillLevel}";
                                     }
                                     else
                                     {
-                                        tooltip = $"{tooltip}\nCurrent {skillName} level {playerSkillLevel}\nRequires {skillName} level {skillLevel}";
+                                        tooltip = $"{{0}}\nCurrent {{1}} level {{2}}\nRequires {{3}} level {{4}}|~{tooltip}|~{skillName}|~{playerSkillLevel}|~{skillName}|~{skillLevel}";
                                     }
                                 }
                                 else
                                 {
                                     if (skill.SkillType == (int)SkillType.Any)
                                     {
-                                        tooltip = $"{tooltip}\nCurrent level {playerSkillLevel}";
+                                        tooltip = $"{{0}}\nCurrent level {{1}}|~{tooltip}|~{playerSkillLevel}";
                                     }
                                     else
                                     {
-                                        tooltip = $"{tooltip}\nCurrent {skillName} level {playerSkillLevel}";
+                                        tooltip = $"{{0}}\nCurrent {{1}} level {{2}}|~{tooltip}|~{skillName}|~{playerSkillLevel}";
                                     }
                                 }
                             }

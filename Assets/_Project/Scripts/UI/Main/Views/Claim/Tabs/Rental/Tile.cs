@@ -62,11 +62,11 @@ namespace BitCraft.UI.Randy
                 var buildingName = rentBuildingDesc.Name;
 
                 var underEviction = rent.EvictionTimestamp.HasValue;
-                var evictedText = $"{TimeFormat.Short(86400)} to vacate if evicted";
+                var evictedText = $"{{0}} to vacate if evicted|~{TimeFormat.Short(86400)}";
                 if (underEviction)
                 {
                     var evictionEndTime = (long)rent.EvictionTimestamp.Value.MicrosecondsSinceUnixEpoch / 1000;
-                    evictedText = $"{TimeFormat.Short((evictionEndTime - ServerTime.CurrentTime) / 1000)} left before eviction";
+                    evictedText = $"{{0}} left before eviction|~{TimeFormat.Short((evictionEndTime - ServerTime.CurrentTime) / 1000)}";
                 }
 
 
@@ -106,7 +106,7 @@ namespace BitCraft.UI.Randy
                 var coinDeposit = (int)(rent.DailyRent * 2);
                 var evictionCompensation = rent.DailyRent * ParametersDesc.Values.RentEvictionCompensation;
 
-                var costText = isCoOwner && isRented ? $"{evictionCompensation} Eviction Fee" : $"{coinDeposit} Deposit";
+                var costText = isCoOwner && isRented ? $"{{0}} Eviction Fee|~{evictionCompensation}" : $"{{0}} Deposit|~{coinDeposit}";
                 return HStack.Create(
                     className: new ClassName()
                     {
@@ -126,7 +126,7 @@ namespace BitCraft.UI.Randy
                             },
                             children: new Children
                             {
-                                H6.Create(text: $"{rent.DailyRent} / Day"),
+                                H6.Create(text: $"{{0}} / Day|~{rent.DailyRent}"),
                                 P.Create(text: costText)
                             })
                     });

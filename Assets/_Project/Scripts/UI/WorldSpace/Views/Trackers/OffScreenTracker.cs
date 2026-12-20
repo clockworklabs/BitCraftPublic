@@ -1,8 +1,6 @@
 ﻿using RishUI;
-using Roots;
 using UnityEngine;
 using UnityEngine.UIElements;
-using Image = Roots.Image;
 
 namespace BitCraft.UI.Randy.WorldSpace
 {
@@ -10,7 +8,7 @@ namespace BitCraft.UI.Randy.WorldSpace
     {
         public partial class OffScreenTracker : RishElement<OffScreenTrackerProps, OffScreenTrackerState>, IMountingListener
         {
-            private App.Root App { get; set; }
+            private WorldSpaceContext Viewport { get; set; }
             private WorldSpaceContext.Holder Holder { get; set; }
 
             public OffScreenTracker()
@@ -20,103 +18,90 @@ namespace BitCraft.UI.Randy.WorldSpace
 
             void IMountingListener.ElementDidMount()
             {
-                App = GetFirstAncestorOfType<App.Root>();
+                Viewport = GetFirstAncestorOfType<WorldSpaceContext>();
                 Holder = GetFirstAncestorOfType<WorldSpaceContext.Holder>();
 
                 Holder?.RegisterCallback<GeometryChangedEvent>(OnGeometry);
+                Viewport?.RegisterCallback<GeometryChangedEvent>(OnGeometry);
             }
+
             void IMountingListener.ElementWillUnmount()
             {
                 Holder?.UnregisterCallback<GeometryChangedEvent>(OnGeometry);
+                Viewport?.UnregisterCallback<GeometryChangedEvent>(OnGeometry);
             }
 
             protected override Element Render()
             {
-                const string normalColor = "yellow";
-                const string hoveredColor = "mustard";
-                const string pressedColor = "mud";
-
-                var icon = Props.icon.IsEmpty ? BasicIcons.Placeholder : Props.icon.value;
-
-                var tracker = CircularTracker.Content.Create(
-                    state: MapTrackerState.Normal,
-                    icon: icon,
-                    normalColor: normalColor,
-                    hoveredColor: hoveredColor,
-                    pressedColor: pressedColor);
-
-                if (Props.interactable)
-                {
-                    tracker = AbstractButton.Create(
-                        action: Action,
-                        normal: Div.Create(
-                            className: "pointer-detection",
-                            children: tracker),
-                        hovered: Div.Create(
-                            className: "pointer-detection",
-                            children: CircularTracker.Content.Create(
-                                state: MapTrackerState.Hovered,
-                                icon: icon,
-                                normalColor: normalColor,
-                                hoveredColor: hoveredColor,
-                                pressedColor: pressedColor)),
-                        pressed: Div.Create(
-                            className: "pointer-detection",
-                            children: CircularTracker.Content.Create(
-                                state: MapTrackerState.Pressed,
-                                icon: icon,
-                                normalColor: normalColor,
-                                hoveredColor: hoveredColor,
-                                pressedColor: pressedColor)));
-                }
-
-                return Div.Create(
+                var icon = Props.questTracking
+                    ? BasicIcons.Scroll
+                    : Props.icon.IsEmpty
+                        ? BasicIcons.Placeholder
+                        : Props.icon.value;
+                return Roots.Div.Create(
                     children: new Children
                     {
-                        State.rotation.HasValue
-                            ? Image.Create(
+                        Props.showArrow && State.rotation is float rotation
+                            ? Roots.Image.Create(
                                 className: new ClassName
                                 {
-                                    "off-screen-tracker-arrow",
+                                    "tracker-direction-arrow",
                                     "position-absolute",
-                                    "translate-y",
-                                    "tint-mud"
+                                    "top-50",
+                                    "left-50",
+                                    "translate-middle",
+                                    "pointer-none",
+                                    Props.questTracking ? "tint-mud" : "tint-indigo"
                                 },
-                                style: new Style
-                                {
-                                    rotate = State.rotation.Value
-                                },
+                                style: new Style { rotate = rotation },
                                 spriteAddress: "UI/map-marker-tracking-arrow-container-stroke-outer",
-                                children: Image.Create(
+                                children: Roots.Image.Create(
                                     className: new ClassName
                                     {
                                         "absolute-fill",
                                         "tint-white"
                                     },
                                     spriteAddress: "UI/map-marker-tracking-arrow-container-stroke-inner",
-                                    children: Image.Create(
+                                    children: Roots.Image.Create(
                                         className: new ClassName
                                         {
                                             "absolute-fill",
-                                            "tint-yellow"
+                                            Props.questTracking ? "tint-yellow" : "tint-azure"
                                         },
                                         spriteAddress: "UI/map-marker-tracking-arrow-fill")))
                             : Element.Null,
-                        tracker
+                        Props.questTracking
+                            ? Roots.Div.Create(
+                                className: new ClassName
+                                {
+                                    "circular-tracker-quest",
+                                    "position-absolute"
+                                },
+                                children: new Children
+                                {
+                                    Icon.Create(
+                                        className: "text-yellow",
+                                        size: 5,
+                                        symbol: SimplifiedIcons.Pattern5,
+                                        showOutline: true,
+                                        outlineClassName: "text-mud")
+                                })
+                            : Element.Null,
+                        CircularTracker.Content.Create(
+                            icon: icon,
+                            normalColor: Props.questTracking ? "yellow" : "azure",
+                            pressedColor: Props.questTracking ? "mud" : "indigo")
                     });
             }
 
-            private void Action() => CameraController.Instance.GoToMap(Props.hexTile, Props.offset);
-
-            private void OnGeometry(GeometryChangedEvent evt) => SetupRotation();
-
-            private void SetupRotation()
+            private void OnGeometry(GeometryChangedEvent evt)
             {
-                var worldPosition = LocalToWorld(ContentRect.center);
-                var toCenter = worldPosition - App.WorldLayout.center;
-                var angle = Vector2.SignedAngle(Vector2.up, toCenter);
+                if (Viewport == null) return;
 
-                SetRotation(angle);
+                var markerPosition = Viewport.WorldToLocal(LocalToWorld(ContentRect.center));
+                var direction = markerPosition - Viewport.ContentRect.center;
+                // The sprite points down, which is positive Y in the viewport.
+                SetRotation(Vector2.SignedAngle(Vector2.up, direction));
             }
         }
 
@@ -124,9 +109,8 @@ namespace BitCraft.UI.Randy.WorldSpace
         public struct OffScreenTrackerProps
         {
             public RishString icon;
-            public bool interactable;
-            public SmallHexTile hexTile;
-            public Vector3 offset;
+            public bool questTracking;
+            public bool showArrow;
         }
 
         [RishValueType]

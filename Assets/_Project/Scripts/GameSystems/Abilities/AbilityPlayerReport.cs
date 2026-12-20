@@ -8,7 +8,7 @@ using System.Linq;
 
 public class AbilityPlayerReport : AbilityBase
 {
-    public override string Title => $"Report {I18N.DontLocalize(PlayerUsernameState.CensoredUsername)} ({PlayerState.Level})";
+    public override string Title => $"Report {{0}} ({{1}})|~{I18N.DontLocalize(PlayerUsernameState.CensoredUsername)}|~{PlayerState.Level}";
 
     private ulong PlayerEntityId { get; set; }
 

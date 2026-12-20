@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f275d4d0e1945f8ae29825108c073ca, type: 3}
+  m_Name: GatherClothAndEnergy
+  m_EditorClassIdentifier: 
+  questTaskPrefix:
+    text: "Alesi needs cloth to finish the blankets and energy for her ancient warming devices."
+  tasks:
+  - description:
+      text: "Acquire 2 <style=highlight>(item=579543248)</style>"
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 100
+  - description:
+      text: "Acquire 25 <style=highlight>(item=3090002)</style>"
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 101
+  - description:
+      text: "Acquire 50 <style=highlight>(item=828972621)</style>"
+    <Optional>k__BackingField: 0
+    completionEvent:
+      rid: 102
+  questTaskSuffix:
+    text: "These supplies may be acquired beforehand or traded from other players."
+  tracker:
+    rid: -2
+  showAlternateDescriptionIfTrackerCantFindTarget: 0
+  alternateDescription:
+    text: ""
+  Order: 0
+  <Collection>k__BackingField: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 100
+      type: {class: OnItemInInventory, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        items:
+        - count: 2
+          item: {fileID: 11400000, guid: 5d557d893875c2e4a964ee29699563dc, type: 2}
+    - rid: 101
+      type: {class: OnItemInInventory, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        items:
+        - count: 25
+          item: {fileID: 11400000, guid: 8364286026fc7c24984c4a07a90d41d1, type: 2}
+    - rid: 102
+      type: {class: OnItemInInventory, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        mode: 0
+        items:
+        - count: 50
+          item: {fileID: 11400000, guid: 11279f433b0ffd14d8f4cdfca45658a2, type: 2}
+    - rid: -2
+      type: {class: , ns: , asm: }

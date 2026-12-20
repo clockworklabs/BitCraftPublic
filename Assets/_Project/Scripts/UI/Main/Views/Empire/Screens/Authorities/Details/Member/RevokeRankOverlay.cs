@@ -32,8 +32,8 @@ namespace BitCraft.UI.Randy
                     H4.Create(text: "Revoke Rank"),
                     H6.Create(
                         className: "text-red",
-                        text: $"This action will revoke both {Props.playerName}'s title and authorizations within your empire."),
-                    P.Create(text: $"Do you want to revoke Rank {Props.rank}, \"{Props.rankTitle}\", from {Props.playerName}?"),
+                        text: $"This action will revoke both {{0}}'s title and authorizations within your empire.|~{Props.playerName}"),
+                    P.Create(text: $"Do you want to revoke Rank {{0}}, \"{{1}}\", from {{2}}?|~{Props.rank}|~{Props.rankTitle}|~{Props.playerName}"),
                     HStack.Create(
                         gap: 2,
                         children: new Children

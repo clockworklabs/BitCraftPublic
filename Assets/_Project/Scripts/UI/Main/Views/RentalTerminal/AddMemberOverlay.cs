@@ -74,7 +74,7 @@ namespace BitCraft.UI.Randy
                 switch (State.addMemberStatus)
                 {
                     case AddMemberStatusCode.UserDoesNotExist:
-                        return P.Create(className: "text-red", text: $"No user named '{State.inputText}' found.");
+                        return P.Create(className: "text-red", text: $"No user named '{{0}}' found.|~{State.inputText}");
                     //note: this is not in comp, so it's been disabled. Might be useful.
                     case AddMemberStatusCode.UserAlreadyAdded:
                     // return P.Create(className: "text-red", text: $"{State.memberData.UserName} is already a trusted guest.");

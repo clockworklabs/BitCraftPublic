@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using BitCraft.Spacetime;
@@ -234,7 +234,7 @@ namespace BitCraft.UI.Randy
                     {
                         title = "Price has increased",
                         message =
-                            $"The price for the selected quantity has increased, are you sure you wish to buy {State.quantity} items for a total of {unitPrice}?",
+                            $"The price for the selected quantity has increased, are you sure you wish to buy {{0}} items for a total of {{1}}?|~{State.quantity}|~{unitPrice}",
                         submitText = "Buy",
                         irreversible = true,
                         submitAction = () =>

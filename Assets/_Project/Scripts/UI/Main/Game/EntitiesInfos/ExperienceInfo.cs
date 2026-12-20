@@ -1,4 +1,4 @@
-﻿using RishUI;
+using RishUI;
 using BitCraft.Spacetime;
 
 
@@ -17,7 +17,7 @@ namespace BitCraft.UI.Randy
                 showHeader: Props.showHeader,
                 // tier: 1,
                 frame: /*Props.showHeader && Props.showFrame ? PavingConcept.Create(id: pavingDesc.Id) : */Element.Null,
-                title: $"{Props.amount} {skillDesc.Name} Experience",
+                title: $"{{0}} {{1}} Experience|~{Props.amount}|~{skillDesc.Name}",
                 //rarity: pavingDesc.Rarity,
                 // children: new Children
                 // {

@@ -1,7 +1,6 @@
 using BitCraft.Spacetime;
 using RishUI;
 using Sappy;
-using SpacetimeDB;
 
 namespace BitCraft.UI.Randy.WorldSpace
 {
@@ -9,17 +8,14 @@ namespace BitCraft.UI.Randy.WorldSpace
     {
         void IMountingListener.ElementDidMount()
         {
-            Player.Local.OnPlayerLargeTileChanged += Sappy.OnPlayerLargeTileChanged;
-            SpacetimeService.conn.Db.BuildingState.OnInsert += Sappy.BuildingState_OnInsert;
-            SpacetimeService.conn.Db.BuildingState.OnDelete += Sappy.BuildingState_OnDelete;
-
+            CompendiumTrackedTargets.Subscribe();
+            CompendiumTrackedTargets.OnTargetChanged.Add(Sappy.OnTargetChanged);
         }
 
         void IMountingListener.ElementWillUnmount()
         {
-            Player.Local.OnPlayerLargeTileChanged -= Sappy.OnPlayerLargeTileChanged;
-            SpacetimeService.conn.Db.BuildingState.OnInsert -= Sappy.BuildingState_OnInsert;
-            SpacetimeService.conn.Db.BuildingState.OnDelete -= Sappy.BuildingState_OnDelete;
+            CompendiumTrackedTargets.OnTargetChanged.Remove(Sappy.OnTargetChanged);
+            CompendiumTrackedTargets.Unsubscribe();
         }
 
         void IPropsListener.PropsDidChange()
@@ -35,7 +31,7 @@ namespace BitCraft.UI.Randy.WorldSpace
                 forceTracking: true,
                 trackingEntityId: State.entityId,
                 hexTile: State.hexTile,
-                icon: BasicIcons.Track,
+                icon: BasicIcons.Castle,
                 detailedMapZoom: MapZoom.Map | MapZoom.Minimap,
                 title: State.name,
                 menu: Tracker.SimpleMenu.Create(
@@ -50,62 +46,26 @@ namespace BitCraft.UI.Randy.WorldSpace
         [SapTarget]
         private void Clear() => CompendiumTrackingState.Clear(EntityType.Building, Props.descriptionId);
 
-        [SapTarget(typeof(RemoteTableHandle<EventContext, BuildingState>.RowEventHandler))]
-        private void BuildingState_OnInsert(EventContext context, BuildingState row)
+        [SapTarget]
+        private void OnTargetChanged(CompendiumTrackingState.CompendiumTrackedEntity entity)
         {
-            if (row.BuildingDescriptionId == Props.descriptionId)
-            {
-                UpdateState();
-            }
-        }
+            if (entity.EntityType != EntityType.Building || entity.DescriptionId != Props.descriptionId) return;
 
-        [SapTarget(typeof(RemoteTableHandle<EventContext, BuildingState>.RowEventHandler))]
-        private void BuildingState_OnDelete(EventContext context, BuildingState row)
-        {
-            if (row.EntityId == State.entityId)
-            {
-                UpdateState();
-            }
-        }
-
-        [SapTarget(typeof(Player.PlayerLargeTileChangedDelegate))]
-        private void OnPlayerLargeTileChanged(Player player, LargeHexTile previousTile, LargeHexTile newTile)
-        {
             UpdateState();
         }
 
         private void UpdateState()
         {
-            if (!BuildingDesc.TryGet(Props.descriptionId, out var description))
+            if (!BuildingDesc.TryGet(Props.descriptionId, out var description) ||
+                !CompendiumTrackedTargets.TryGet(EntityType.Building, Props.descriptionId, out var target))
             {
                 SetEntityId(0);
                 return;
             }
 
-            var playerMobileEntity = MobileEntityState.Get(Player.LocalEntityId);
-            var playerLocation = playerMobileEntity.Location;
-            var playerDimension = playerLocation.Dimension;
-            var playerCoordinates = playerLocation.ParentSmallTile;
-
-            ulong nearestId = 0;
-            var nearestDistance = int.MaxValue;
-            var nearestCoordinates = new SmallHexTile();
-
-            foreach (var building in SpacetimeService.conn.Db.BuildingState.BuildingDescriptionId.Filter(Props.descriptionId))
-            {
-                if (!LocationState.TryGet(building.EntityId, out var location) || location.Dimension != playerDimension) continue;
-
-                var distance = playerCoordinates.DistanceTo(location.SmallHexTileCoordinates);
-                if (distance >= nearestDistance) continue;
-
-                nearestId = building.EntityId;
-                nearestDistance = distance;
-                nearestCoordinates = location.SmallHexTileCoordinates;
-            }
-
-            SetEntityId(nearestId);
+            SetEntityId(target.EntityId);
             SetName(description.Name);
-            SetHexTile(nearestCoordinates);
+            SetHexTile(target.HexTile);
         }
     }
 

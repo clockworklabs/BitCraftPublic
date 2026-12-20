@@ -7,7 +7,7 @@ using System.Linq;
 
 public class AbilityPlayerOpenTrade : AbilityBase
 {
-    public override string Title => $"Trade with {I18N.DontLocalize(CensoredUserName)} ({PlayerState.Level})";
+    public override string Title => $"Trade with {{0}} ({{1}})|~{I18N.DontLocalize(CensoredUserName)}|~{PlayerState.Level}";
 
     private ulong PlayerEntityId { get; set; }
 

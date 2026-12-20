@@ -27,7 +27,7 @@ namespace BitCraft.UI.Randy
                 children: new Children
                 {
                     H4.Create(text: "Move capital"),
-                    P.Create(text: $"Are you sure you want to make {I18N.DontLocalize(State.claimName)} the new capital of {I18N.DontLocalize(Props.empireName)}?"),
+                    P.Create(text: $"Are you sure you want to make {{0}} the new capital of {{1}}?|~{I18N.DontLocalize(State.claimName)}|~{I18N.DontLocalize(Props.empireName)}"),
                     P.Create(
                         className: "text-red",
                         text: "All foundries including their Hexite Capsules will be destroyed."),

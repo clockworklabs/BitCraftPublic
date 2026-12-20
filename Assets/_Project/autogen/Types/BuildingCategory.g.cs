@@ -38,5 +38,6 @@ namespace BitCraft.Spacetime
         PremiumBuilding,
         OneWayWaystone,
         RegionalBank,
+        Infrastructure,
     }
 }

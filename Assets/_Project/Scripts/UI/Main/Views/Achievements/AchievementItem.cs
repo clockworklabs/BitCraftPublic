@@ -56,7 +56,7 @@ namespace BitCraft.UI.Randy
             {
                 checklistEntries.Add(new ChecklistEntry
                 {
-                    label = $"Achieve level {State.skillLevelRequired} in {skill.Name}",
+                    label = $"Achieve level {{0}} in {{1}}|~{State.skillLevelRequired}|~{skill.Name}",
                     check = State.skillLevel >= State.skillLevelRequired
                 });
             }
@@ -65,7 +65,7 @@ namespace BitCraft.UI.Randy
             {
                 checklistEntries.Add(new ChecklistEntry
                 {
-                    label = $"Complete {AchievementDesc.Get(achievementId).Name}",
+                    label = $"Complete {{0}}|~{AchievementDesc.Get(achievementId).Name}",
                     check = Discovery.AcquiredAchievement(achievementId)
                 });
             }
@@ -76,7 +76,7 @@ namespace BitCraft.UI.Randy
                 {
                     checklistEntries.Add(new ChecklistEntry
                     {
-                        label = $"Acquire {item.Name}",
+                        label = $"Acquire {{0}}|~{item.Name}",
                         check = acquired || Discovery.AcquiredItem(itemId)
                     });
                 }
@@ -95,7 +95,7 @@ namespace BitCraft.UI.Randy
                 {
                     checklistEntries.Add(new ChecklistEntry
                     {
-                        label = $"Acquire {cargo.Name}",
+                        label = $"Acquire {{0}}|~{cargo.Name}",
                         check = acquired || Discovery.AcquiredCargo(cargoId)
                     });
                 }
@@ -114,7 +114,7 @@ namespace BitCraft.UI.Randy
                 {
                     checklistEntries.Add(new ChecklistEntry
                     {
-                        label = $"Acquire {resource.Name}",
+                        label = $"Acquire {{0}}|~{resource.Name}",
                         check = acquired || Discovery.AcquiredResource(resourceId)
                     });
                 }
@@ -133,7 +133,7 @@ namespace BitCraft.UI.Randy
                 {
                     checklistEntries.Add(new ChecklistEntry
                     {
-                        label = $"Discover {recipe.Name} recipe",
+                        label = $"Discover {{0}} recipe|~{recipe.Name}",
                         check = acquired || Discovery.DiscoveredCrafting(recipeId)
                     });
                 }

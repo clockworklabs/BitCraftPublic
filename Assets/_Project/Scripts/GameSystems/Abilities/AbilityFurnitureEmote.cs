@@ -45,7 +45,7 @@ public class AbilityFurnitureEmote : AbilityBase
         if (!TryFindNearestFurniture(furnitureEmote, out var buildingEntityId))
         {
             var ability = new AbilityFurnitureEmote(0, furnitureEmote);
-            UIState.ShowBannerNotification($"No nearby {ability.FurnitureType} to {ability.ActionName}", NotificationSeverity.ActionDenied);
+            UIState.ShowBannerNotification($"No nearby {{0}} to {{1}}|~{ability.FurnitureType}|~{ability.ActionName}", NotificationSeverity.ActionDenied);
             return;
         }
 
@@ -162,13 +162,13 @@ public class AbilityFurnitureEmote : AbilityBase
 
         if (Player.Local.IsSwimming)
         {
-            errorMessage = $"You can't {ActionName} while swimming";
+            errorMessage = $"You can't {{0}} while swimming|~{ActionName}";
             return false;
         }
 
         if (IsOccupied(EmoteLocation))
         {
-            errorMessage = $"This {FurnitureType} is occupied";
+            errorMessage = $"This {{0}} is occupied|~{FurnitureType}";
             return false;
         }
 
@@ -181,7 +181,7 @@ public class AbilityFurnitureEmote : AbilityBase
         // Unlike the default behavior, don't emote where we stand if the furniture can't be reached
         if (!LocalPlayerAction.FollowPathTo(Target, atDestination))
         {
-            UIState.ShowBannerNotification($"Can't reach the {FurnitureType}", NotificationSeverity.ActionDenied);
+            UIState.ShowBannerNotification($"Can't reach the {{0}}|~{FurnitureType}", NotificationSeverity.ActionDenied);
         }
     }
 

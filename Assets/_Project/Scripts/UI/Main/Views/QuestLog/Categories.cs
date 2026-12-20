@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using BitCraft.Onboarding.New;
 using BitCraft.StaticData;
 using RishUI;
@@ -45,7 +45,7 @@ namespace BitCraft.UI.Randy
                     {
                         options.Add(CategoryButton.Create(
                             selected: State.selectedIndex == index,
-                            label: $"{group.Name} ({group.AvailableCount})",
+                            label: $"{{0}} ({{1}})|~{group.Name}|~{group.AvailableCount}",
                             icon: group.Icon,
                             index: index,
                             onGroupSelected: Sappy.OnGroupSelected

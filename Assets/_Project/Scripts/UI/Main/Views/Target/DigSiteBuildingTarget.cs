@@ -1,4 +1,4 @@
-﻿using BitCraft.Spacetime;
+using BitCraft.Spacetime;
 using RishUI;
 
 namespace BitCraft.UI.Randy
@@ -49,7 +49,7 @@ namespace BitCraft.UI.Randy
                 primaryInfo: Props.primaryInfo,
                 secondaryInfo1: new PropertyProps
                 {
-                    text = State.digging ? $"From {State.currentHeight} to {State.targetHeight}" : $"Current Height is {State.currentHeight}",
+                    text = State.digging ? $"From {{0}} to {{1}}|~{State.currentHeight}|~{State.targetHeight}" : $"Current Height is {{0}}|~{State.currentHeight}",
                     icon = State.digging ? BasicIcons.Shovel : State.currentHeight > State.naturalHeight ? BasicIcons.WASDUp : State.currentHeight < State.naturalHeight ? BasicIcons.WASDDown : BasicIcons.KeyMinus
                 });
 

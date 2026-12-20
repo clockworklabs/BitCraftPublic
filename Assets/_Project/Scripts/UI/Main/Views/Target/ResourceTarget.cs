@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using BitCraft.Spacetime;
 using RishUI;
 using UnityEngine;
@@ -44,7 +44,7 @@ namespace BitCraft.UI.Randy
 
                     secondaryInfo1 = new PropertyProps
                     {
-                        text = $"{State.requiredToolTypeName} {TierFormat.LongName(State.requiredToolTypeTier)}",
+                        text = $"{{0}} {{1}}|~{State.requiredToolTypeName}|~{TierFormat.LongName(State.requiredToolTypeTier)}",
                         icon = sufficed ? BasicIcons.Check : BasicIcons.Cross,
                         iconColor = sufficed ? Property.IconColor.Positive : Property.IconColor.Negative
                     };
@@ -61,7 +61,7 @@ namespace BitCraft.UI.Randy
 
                     secondaryInfo2 = new PropertyProps
                     {
-                        text = $"Lv. {State.requiredSkillLevel} {State.requiredSkillName}",
+                        text = $"Lv. {{0}} {{1}}|~{State.requiredSkillLevel}|~{State.requiredSkillName}",
                         icon = sufficed ? BasicIcons.Check : BasicIcons.Cross,
                         iconColor = sufficed ? Property.IconColor.Positive : Property.IconColor.Negative
                     };
@@ -76,7 +76,7 @@ namespace BitCraft.UI.Randy
                     portrait: ConceptPortrait.Create(conceptFrame: ResourceConcept.Create(id: State.descriptionId)),
                     name: State.name,
                     progressBar: HealthProgressBar.Create(value: State.health.Value, total: State.maxHealth, hideLabel: State.ignoreDamage),
-                    primaryInfo: State.tier > 0 ? $"{TierFormat.LongName(State.tier)} - {State.tag}" : State.tag,
+                    primaryInfo: State.tier > 0 ? $"{{0}} - {{1}}|~{TierFormat.LongName(State.tier)}|~{State.tag}" : State.tag,
                     secondaryInfo1: secondaryInfo1,
                     secondaryInfo2: secondaryInfo2);
             }

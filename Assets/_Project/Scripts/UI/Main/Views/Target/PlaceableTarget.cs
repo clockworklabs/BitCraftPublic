@@ -54,7 +54,7 @@ namespace BitCraft.UI.Randy
                 else
                 {
                     var tag = State.tag.ToString();
-                    primaryInfo = State.tier > 0 ? $"{TierFormat.LongName(State.tier)} - {tag}" : tag;
+                    primaryInfo = State.tier > 0 ? $"{{0}} - {{1}}|~{TierFormat.LongName(State.tier)}|~{tag}" : tag;
                 }
 
                 return AbstractTarget.Create(

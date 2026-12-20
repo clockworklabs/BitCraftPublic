@@ -41,7 +41,7 @@ namespace BitCraft.UI.Randy
                 gap: 3,
                 children: new Children
                 {
-                    H4.Create(text: $"Withdraw {ItemDesc.EmpireCurrencyName}"),
+                    H4.Create(text: $"Withdraw {{0}}|~{ItemDesc.EmpireCurrencyName}"),
                     RTL.Create(
                         size: RTL.Size.S400,
                         details: RTLDetails.Simple()),

@@ -14,9 +14,11 @@ namespace BitCraft.Onboarding.New
 
         [SerializeField, HideLabel, HorizontalGroup(120), ToggleButtons("Any building", "Specific Building", true)]
         private bool anyBuilding;
-        
+
         [SerializeField, HorizontalGroup, HideLabel, HideIf(nameof(anyBuilding))]
         private Building building;
+
+        public int BuildingId => !anyBuilding && building != null ? building.id : 0;
 
         public override void Activate()
         {

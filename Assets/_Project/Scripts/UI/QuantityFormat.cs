@@ -11,10 +11,10 @@ namespace BitCraft.UI.Randy
 
             if (quantity < 10000000)
             {
-                return $"{quantity / 1000}K";
+                return $"{{0}}K|~{quantity / 1000}";
             }
 
-            return $"{quantity / 1000000}M";
+            return $"{{0}}M|~{quantity / 1000000}";
         }
 
         public static string Format(long quantity)
@@ -26,15 +26,15 @@ namespace BitCraft.UI.Randy
 
             if (quantity < 10000000)
             {
-                return $"{quantity / 1000}K";
+                return $"{{0}}K|~{quantity / 1000}";
             }
 
             if (quantity < 10000000000)
             {
-                return $"{quantity / 1000000}M";
+                return $"{{0}}M|~{quantity / 1000000}";
             }
 
-            return $"{quantity / 1000000000}B";
+            return $"{{0}}B|~{quantity / 1000000000}";
         }
 
         public static string Format(ulong quantity)
@@ -46,15 +46,15 @@ namespace BitCraft.UI.Randy
 
             if (quantity < 10000000)
             {
-                return $"{quantity / 1000}K";
+                return $"{{0}}K|~{quantity / 1000}";
             }
 
             if (quantity < 10000000000)
             {
-                return $"{quantity / 1000000}M";
+                return $"{{0}}M|~{quantity / 1000000}";
             }
 
-            return $"{quantity / 1000000000}B";
+            return $"{{0}}B|~{quantity / 1000000000}";
         }
     }
 }

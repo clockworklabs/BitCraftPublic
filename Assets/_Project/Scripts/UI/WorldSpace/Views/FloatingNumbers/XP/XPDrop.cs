@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Motion;
 using RishUI;
 using Roots;
@@ -103,7 +103,7 @@ namespace BitCraft.UI.Randy.WorldSpace
                             outlineClassName: "text-azure",
                             showOutline: true),
                         H5.Create(
-                            text: $"{Props.value} EXP",
+                            text: $"{{0}} EXP|~{Props.value}",
                             outlineClassName: "text-azure",
                             showOutline: true)
                     }));

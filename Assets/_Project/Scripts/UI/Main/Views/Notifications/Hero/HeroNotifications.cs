@@ -57,7 +57,7 @@ namespace BitCraft.UI.Randy
                     continue;
                 }
 
-                Enqueue(skill.IconAssetName, skill.Name, $"Level {newLevel}");
+                Enqueue(skill.IconAssetName, skill.Name, $"Level {{0}}|~{newLevel}");
             }
 
             UpdateAchievements();

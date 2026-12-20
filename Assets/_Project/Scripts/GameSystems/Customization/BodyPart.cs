@@ -197,7 +197,7 @@ public class BodyPart : AttachmentPart
 
         if (showsSkin && mesh.subMeshCount < 1)
         {
-            yield return $"Mesh submesh count must be at least 1 when skin is enabled, but was {mesh.subMeshCount}.";
+            yield return $"Mesh submesh count must be at least 1 when skin is enabled, but was {{0}}.|~{mesh.subMeshCount}";
             yield break;
         }
 
@@ -214,7 +214,7 @@ public class BodyPart : AttachmentPart
 
         if (materialVariants == null || materialVariants.Length == 0)
         {
-            yield return $"No material variants are configured, but the mesh expects {expectedClothingMaterialCount} clothing materials.";
+            yield return $"No material variants are configured, but the mesh expects {{0}} clothing materials.|~{expectedClothingMaterialCount}";
             yield break;
         }
 
@@ -223,7 +223,7 @@ public class BodyPart : AttachmentPart
             var clothingMaterials = materialVariants[i]?.clothingMaterials ?? Array.Empty<Material>();
             if (clothingMaterials.Length != expectedClothingMaterialCount)
             {
-                yield return $"Variant {i} has {clothingMaterials.Length} clothing materials, expected {expectedClothingMaterialCount} from mesh submeshes.";
+                yield return $"Variant {{0}} has {{1}} clothing materials, expected {{2}} from mesh submeshes.|~{i}|~{clothingMaterials.Length}|~{expectedClothingMaterialCount}";
                 continue;
             }
 
@@ -231,7 +231,7 @@ public class BodyPart : AttachmentPart
             {
                 if (clothingMaterials[j] == null)
                 {
-                    yield return $"Variant {i} clothing material slot {j} is missing a material reference.";
+                    yield return $"Variant {{0}} clothing material slot {{1}} is missing a material reference.|~{i}|~{j}";
                 }
             }
         }

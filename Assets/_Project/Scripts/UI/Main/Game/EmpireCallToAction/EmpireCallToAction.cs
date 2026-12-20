@@ -69,7 +69,7 @@ namespace BitCraft.UI.Randy
                             inSiege ? FlexibleRTL.Create() : Element.Null,
                             P.Create(
                                 text: isUnaligned
-                                    ? $"Join {I18N.DontLocalize(Props.empireName)} to become a Citizen. You can then deliver <style=highlight>Hexite Capsules</style> to watchtowers to maintain the empire’s influence."
+                                    ? $"Join {{0}} to become a Citizen. You can then deliver <style=highlight>Hexite Capsules</style> to watchtowers to maintain the empire’s influence.|~{I18N.DontLocalize(Props.empireName)}"
                                     : inSiege
                                         ? "Your empire marked this Watchtower for siege. You can deliver <style=highlight>Hexite Capsules</style> here to begin a siege. <b>This will alert the empire that owns this Watchtower.</b>"
                                         : "By marking this Watchtower, members of your empire can deliver a <style=highlight>Hexite Capsule</style> here and begin a siege. The opposing empire will not be alerted if you mark this watchtower, however they will be alerted once the siege begins.",

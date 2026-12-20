@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using BitCraft.Spacetime;
 using Motion;
 using RishUI;
@@ -52,7 +52,7 @@ namespace BitCraft.UI.Randy
                     }),
                 name: State.name,
                 primaryInfo: State.skillName,
-                secondaryInfo1: State.secondsLeft > 0f ? new PropertyProps { text = $"Tasks Refresh in {TimeFormat.Numeric(State.secondsLeft)}" } : default);
+                secondaryInfo1: State.secondsLeft > 0f ? new PropertyProps { text = $"Tasks Refresh in {{0}}|~{TimeFormat.Numeric(State.secondsLeft)}" } : default);
 
             private void SetupStaticData(NpcState state)
             {

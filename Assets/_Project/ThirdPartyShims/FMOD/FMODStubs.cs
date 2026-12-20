@@ -165,7 +165,9 @@ namespace FMODUnity
         public static FMOD.ATTRIBUTES_3D To3DAttributes(this Vector3 pos) => new FMOD.ATTRIBUTES_3D { position = pos.ToFMODVector() };
         public static FMOD.ATTRIBUTES_3D To3DAttributes(this Transform t) => new FMOD.ATTRIBUTES_3D
         {
-            position = t.position.ToFMODVector(), forward = t.forward.ToFMODVector(), up = t.up.ToFMODVector()
+            position = t.position.ToFMODVector(),
+            forward = t.forward.ToFMODVector(),
+            up = t.up.ToFMODVector()
         };
         public static FMOD.ATTRIBUTES_3D To3DAttributes(this GameObject go) => go.transform.To3DAttributes();
     }

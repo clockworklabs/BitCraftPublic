@@ -20,7 +20,7 @@ namespace BitCraft.UI.Randy
                 { Global.EmpirePermission.PromoteLesserRanks, "Promote Lower Ranks" },
                 { Global.EmpirePermission.CraftHexiteCapsule, "Craft Hexite Capsules" },
                 { Global.EmpirePermission.HarvestEmpireResources, "Harvest Empire Resources" },
-                { Global.EmpirePermission.WithdrawEmpireCurrency, $"Withdraw {ItemDesc.EmpireCurrencyName}" },
+                { Global.EmpirePermission.WithdrawEmpireCurrency, $"Withdraw {{0}}|~{ItemDesc.EmpireCurrencyName}" },
                 { Global.EmpirePermission.ManageBlacklist, "Manage Blocklist" },
             };
 

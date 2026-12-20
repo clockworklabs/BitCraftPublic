@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using UnityEngine;
 using System.Collections.Generic;
 using BitCraft.Spacetime;
@@ -192,6 +192,29 @@ public class AtmosphericManager : MonoBehaviour
         UserPrefs.Brightness.ValueChanged += OnBrightnessValueChanged;
         SetBrightnessValue(UserPrefs.Brightness);
         ParticleEffects.CategoryToggled += OnParticleCategoryToggled;
+        UserPrefs.DisableAtmosphericFog.ValueChanged += OnDisableAtmosphericFogChanged;
+        SetAtmosphericFogDisabled(UserPrefs.DisableAtmosphericFog);
+    }
+
+    private void OnDisableAtmosphericFogChanged(bool disabled) => SetAtmosphericFogDisabled(disabled);
+
+    private void SetAtmosphericFogDisabled(bool disabled)
+    {
+#if BITCRAFT_HEIGHTFOG
+        if (_heightFogGlobal == null)
+        {
+            return;
+        }
+
+        // Keep HeightFogGlobal running across logins so shader globals (including color ramps and
+        // nonzero distance/height/noise divisors) are initialized and refreshed even with fog hidden.
+        // Zero intensity alone cannot suppress NaNs calculated from uninitialized shader globals.
+        _heightFogGlobal.fogIntensity = disabled ? 0f : _smoothedFogState.FogIntensity;
+        if (disabled)
+        {
+            Shader.SetGlobalFloat("AHF_FogIntensity", 0f);
+        }
+#endif
     }
 
     private void OnParticleCategoryToggled(ParticleCategory category, bool disabled)
@@ -325,6 +348,7 @@ public class AtmosphericManager : MonoBehaviour
     private void OnDestroy()
     {
         ParticleEffects.CategoryToggled -= OnParticleCategoryToggled;
+        UserPrefs.DisableAtmosphericFog.ValueChanged -= OnDisableAtmosphericFogChanged;
         DisposeNativeArrays();
     }
 
@@ -385,7 +409,7 @@ public class AtmosphericManager : MonoBehaviour
 
         _directionalColor = _smoothedFogState.DirectionalColor;
 #if BITCRAFT_HEIGHTFOG
-        _heightFogGlobal.fogIntensity = _smoothedFogState.FogIntensity;
+        _heightFogGlobal.fogIntensity = UserPrefs.DisableAtmosphericFog ? 0f : _smoothedFogState.FogIntensity;
         _heightFogGlobal.fogDistanceStart = _smoothedFogState.FogDistanceStart;
         _heightFogGlobal.fogDistanceEnd = _smoothedFogState.FogDistanceEnd;
         _heightFogGlobal.fogHeightStart = _smoothedFogState.FogHeightStart;

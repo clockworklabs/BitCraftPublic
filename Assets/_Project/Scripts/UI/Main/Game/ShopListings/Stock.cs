@@ -1,4 +1,4 @@
-﻿using RishUI;
+using RishUI;
 
 namespace BitCraft.UI.Randy
 {
@@ -11,7 +11,7 @@ namespace BitCraft.UI.Randy
                 var outOfStock = Props.shopStock <= 0;
 
                 var total = Props.shopTotal == int.MaxValue
-                    ? $"<style=icon>{BasicIcons.Infinite}</style>"
+                    ? $"<style=icon>{{0}}</style>|~{BasicIcons.Infinite}"
                     : $"{Props.shopTotal}";
 
                 return Square.Create(

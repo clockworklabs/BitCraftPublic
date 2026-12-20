@@ -15,6 +15,14 @@ use crate::{
     ContributionState,
 };
 
+// Prizes are sorted by minimum contribution, lowest first.
+fn qualifying_item_list(contribution_prizes: &[(i32, i32, bool)], contribution: f32) -> Option<i32> {
+    contribution_prizes
+        .iter()
+        .rfind(|prize| contribution >= prize.0 as f32)
+        .map(|prize| prize.1)
+}
+
 impl ContributionState {
     pub fn add_damage(ctx: &ReducerContext, player_entity_id: u64, enemy_entity_id: u64, damage: i32) {
         // We add 1000 contribution (e.g. itemlist rolls) for each 100% healthbar removed
@@ -108,12 +116,10 @@ impl ContributionState {
                 continue;
             }
 
-            let mut i = 0;
+            let Some(item_list_id) = qualifying_item_list(&contribution_prizes, contribution_state.contribution) else {
+                continue;
+            };
             let contribution = contribution_state.contribution.ceil() as i32;
-            while i + 1 < contribution_prizes.len() && contribution >= contribution_prizes[i + 1].0 {
-                i += 1;
-            }
-            let item_list_id = contribution_prizes[i].1;
             let empty_vec = Vec::new();
             let mut rewards = item_lists[&item_list_id].roll(ctx, if single_roll { 1 } else { contribution }, empty_vec, Some(contribution_state.player_entity_id));
             let mut auto_collected_by_player: HashSet<i32> = HashSet::new();

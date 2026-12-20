@@ -16,7 +16,7 @@ namespace BitCraft.UI.Randy
 
                 children.Add(RightLargeButton.Create(
                     type: LargeButton.Type.Primary,
-                    label: $"{children.Count + 1}. {opt.text}",
+                    label: $"{{0}}. {{1}}|~{children.Count + 1}|~{opt.text}",
                     ellipsisPosition: TextOverflowPosition.End,
                     icon: opt.icon,
                     disabled: opt.disabled,

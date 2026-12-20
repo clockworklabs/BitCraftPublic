@@ -115,7 +115,7 @@ public class AbilityCustom : AbilityBase
                     .Select(buff => buff.Description)
                     .ToList();
                 errorMessage = requiredBuffNames.Count > 0
-                    ? $"Requires one of: {string.Join(", ", requiredBuffNames)}"
+                    ? $"Requires one of: {{0}}|~{string.Join(", ", requiredBuffNames)}"
                     : "Required buff is not active";
                 return false;
             }
@@ -178,7 +178,7 @@ public class AbilityCustom : AbilityBase
                     var inputName = inputs.Key.ItemType == ItemType.Item
                         ? ItemDesc.Get(inputs.Key.ItemId)?.Name
                         : CargoDesc.Get(inputs.Key.ItemId)?.Name;
-                    errorMessage = $"Requires {requiredQuantity} {inputName ?? "items"} (you have {ownedQuantity})";
+                    errorMessage = $"Requires {{0}} {{1}} (you have {{2}})|~{requiredQuantity}|~{inputName ?? "items"}|~{ownedQuantity}";
                     return false;
                 }
             }

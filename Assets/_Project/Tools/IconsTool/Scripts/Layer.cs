@@ -86,6 +86,16 @@ namespace BitCraft.IconsTool
             parentSerializedObject.ApplyModifiedProperties();
         }
 
+        /// <summary>
+        /// GPU block compression (DXT/BC7) works on 4x4 blocks, so Unity can only compress textures whose
+        /// width and height are multiples of 4; anything else is stored uncompressed (RGBA32, 4x the memory).
+        /// The template keeps its layout size (the medium frame is 130x130), but the saved PNG is rounded
+        /// down to the nearest multiple of 4. The capture is supersampled from the Game View, so this is a
+        /// clean downscale rather than an importer resize.
+        /// </summary>
+        private static Vector2Int CompressibleSize(Vector2Int size) =>
+            new Vector2Int(Mathf.Max(4, size.x / 4 * 4), Mathf.Max(4, size.y / 4 * 4));
+
         protected IEnumerator Render(string spritesPath, string path, Vector2Int size, Camera camera, RenderFilter filter)
         {
             if (!filter.Includes(this))
@@ -176,7 +186,7 @@ namespace BitCraft.IconsTool
 #if UNITY_EDITOR
                     EditorUtility.DisplayProgressBar("Icons Tool", $"Rendering Icons {gameObject.name} / {iconGO.name} ...", i / (float) n);
                     Directory.CreateDirectory(folderPath);
-                    yield return TransparentBackgroundScreenshotRecorder.CaptureFrameScreenshot(camera, finalScreenshotPath, saveDebugScreenshots, size);
+                    yield return TransparentBackgroundScreenshotRecorder.CaptureFrameScreenshot(camera, finalScreenshotPath, saveDebugScreenshots, CompressibleSize(size));
 #endif
                     visibility.SetActive(iconGO, false);
                 }

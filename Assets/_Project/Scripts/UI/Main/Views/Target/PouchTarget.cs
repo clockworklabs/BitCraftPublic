@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using BitCraft.Spacetime;
 using RishUI;
 using RishUI.MemoryManagement;
@@ -101,7 +101,7 @@ namespace BitCraft.UI.Randy
                     secondaryInfo1: State.ownerEntityId > 0
                         ? new PropertyProps
                         {
-                            text = $"Owned by {State.ownerUsername}"
+                            text = $"Owned by {{0}}|~{State.ownerUsername}"
                         }
                         : default);
             }

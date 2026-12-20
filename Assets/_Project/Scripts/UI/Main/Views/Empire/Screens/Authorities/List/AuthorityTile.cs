@@ -35,7 +35,7 @@ namespace BitCraft.UI.Randy
                 selected: Props.isSelected,
                 icon: Props.icon,
                 title: State.title,
-                body: $"{State.count} {I18N.DontLocalize(State.title)}",
+                body: $"{{0}} {{1}}|~{State.count}|~{I18N.DontLocalize(State.title)}",
                 action: Sappy.OnTileClicked);
 
             private void InitState()

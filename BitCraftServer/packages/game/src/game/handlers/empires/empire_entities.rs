@@ -124,7 +124,10 @@ impl EmpirePlayerDataState {
                 components::ClaimPermission::Inventory,
             );
         }
-        Self::has_permission(ctx, player_entity_id, permission)
+        let Some(player) = ctx.db.empire_player_data_state().entity_id().find(player_entity_id) else {
+            return false;
+        };
+        player.empire_entity_id == empire_entity_id && Self::has_permission(ctx, player_entity_id, permission)
     }
 }
 

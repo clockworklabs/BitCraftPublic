@@ -472,7 +472,7 @@ namespace BitCraft.Spacetime
         private static bool IsHomesteadUpgrade(ClaimTechDesc desc) => desc.TechType == ClaimTechType.Homestead && desc.Tier > 0;
 
         private static bool IsGeneralUpgrade(ClaimTechDesc desc) =>
-            desc.Tier > 0 && desc.TechType is ClaimTechType.TownBank or ClaimTechType.OneWayWaystones;
+            desc.Tier > 0 && desc.TechType is ClaimTechType.TownBank or ClaimTechType.OneWayWaystones or ClaimTechType.IrrigationTech;
 
         private static bool IsOneOffUpgrade(ClaimTechDesc desc)
         {

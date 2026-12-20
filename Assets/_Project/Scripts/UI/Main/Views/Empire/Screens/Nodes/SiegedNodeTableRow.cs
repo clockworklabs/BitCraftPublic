@@ -58,20 +58,20 @@ namespace BitCraft.UI.Randy
                             skipI18N: true),
                         text: State.empireName,
                         skipI18N: true),
-                    P.Create(text: $"N {State.offsetCoordinates.Z}, E {State.offsetCoordinates.X}"),
+                    P.Create(text: $"N {{0}}, E {{1}}|~{State.offsetCoordinates.Z}|~{State.offsetCoordinates.X}"),
                     Div.Create(
                         className: "text-red",
                         children: BadgeLabel.Create(
                             badge: State.isDefending ? BasicIcons.Armor : BasicIcons.Weapon,
-                            label: State.startTimestamp == 0 ? "Marked for attack" : State.isDefending ? $"Defending for {TimeFormat.Short(State.statusDuration / 1000f)}" : $"Attacking for {TimeFormat.Short(State.statusDuration / 1000f)}")),
+                            label: State.startTimestamp == 0 ? "Marked for attack" : State.isDefending ? $"Defending for {{0}}|~{TimeFormat.Short(State.statusDuration / 1000f)}" : $"Attacking for {{0}}|~{TimeFormat.Short(State.statusDuration / 1000f)}")),
                     SimpleTooltip.Create(
                         content: ProgressBar.Create(
                             value: (float)State.TotalEnergy / ParametersDesc.Values.EmpireNodeMaxEnergy,
                             color: ProgressBar.Color.Blue),
-                        text: $"{State.TotalEnergy} / {ParametersDesc.Values.EmpireNodeMaxEnergy}"),
+                        text: $"{{0}} / {{1}}|~{State.TotalEnergy}|~{ParametersDesc.Values.EmpireNodeMaxEnergy}"),
                     UpkeepTooltip.Create(
                         watchtowerEntityId: Props.empireNodeEntityId,
-                        content: P.Create(text: State.upkeepPaused ? "Paused" : $"{State.upkeep * 24} per day")),
+                        content: P.Create(text: State.upkeepPaused ? "Paused" : $"{{0}} per day|~{State.upkeep * 24}")),
                     SimpleTooltip.Create(
                         content: BadgeLabel.Create(
                             badge: BasicIcons.Timer,

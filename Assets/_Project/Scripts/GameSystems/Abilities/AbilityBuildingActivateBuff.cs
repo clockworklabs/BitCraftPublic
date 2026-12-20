@@ -120,7 +120,7 @@ public class AbilityBuildingActivateBuff : AbilityBase
             var total = inventories.Sum(inv => inv.ItemCount(ItemDesc.EmpireCurrencyId, ItemType.Item));
             if (total < buildingBuff.EmpireCurrencyCost)
             {
-                errorMessage = $"You require {buildingBuff.EmpireCurrencyCost} {ItemDesc.EmpireCurrencyName} to activate";
+                errorMessage = $"You require {{0}} {{1}} to activate|~{buildingBuff.EmpireCurrencyCost}|~{ItemDesc.EmpireCurrencyName}";
                 return false;
             }
         }
@@ -142,7 +142,7 @@ public class AbilityBuildingActivateBuff : AbilityBase
         var buildingBuff = SpacetimeService.conn.Db.BuildingBuffDesc.BuildingId.Filter(building.Description.Id).FirstOrDefault();
         var andMore = buildingBuff.Buffs.Count > 1 ? " and more" : "";
         var buff = BuffDesc.Get(buildingBuff.Buffs[0].BuffId).Description;
-        var str = $"You'll be donating {buildingBuff.EmpireCurrencyCost} {ItemDesc.EmpireCurrencyName} for {buff}{andMore}.";
+        var str = $"You'll be donating {{0}} {{1}} for {{2}}{{3}}.|~{buildingBuff.EmpireCurrencyCost}|~{ItemDesc.EmpireCurrencyName}|~{buff}|~{andMore}";
 
         using (ManagedContext.New())
         {

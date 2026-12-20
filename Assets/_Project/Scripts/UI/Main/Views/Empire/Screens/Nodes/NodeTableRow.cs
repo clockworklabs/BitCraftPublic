@@ -59,20 +59,20 @@ namespace BitCraft.UI.Randy
                             skipI18N: true),
                         text: State.empireName,
                         skipI18N: true),
-                    P.Create(text: State.offsetCoordinates.HasValue ? $"N {State.offsetCoordinates.Value.Z}, E {State.offsetCoordinates.Value.X}" : null),
+                    P.Create(text: State.offsetCoordinates.HasValue ? $"N {{0}}, E {{1}}|~{State.offsetCoordinates.Value.Z}|~{State.offsetCoordinates.Value.X}" : null),
                     P.Create(text: "Uncontested"),
                     State.watchtower
                         ? SimpleTooltip.Create(
                             content: ProgressBar.Create(
                                 value: (float)State.energy / ParametersDesc.Values.EmpireNodeMaxEnergy,
                                 color: ProgressBar.Color.Blue),
-                            text: $"{State.energy} / {ParametersDesc.Values.EmpireNodeMaxEnergy}"
+                            text: $"{{0}} / {{1}}|~{State.energy}|~{ParametersDesc.Values.EmpireNodeMaxEnergy}"
                         )
                         : Div.Create(),
                     State.watchtower
                         ? UpkeepTooltip.Create(
                             watchtowerEntityId: Props.empireNodeEntityId,
-                            content: P.Create(text: $"{State.upkeep * 24} per day"))
+                            content: P.Create(text: $"{{0}} per day|~{State.upkeep * 24}"))
                         : P.Create(text: "—"),
                     State.watchtower
                         ? SimpleTooltip.Create(

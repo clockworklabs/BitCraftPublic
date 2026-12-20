@@ -61,7 +61,7 @@ namespace BitCraft.UI.Randy
 
             var message = string.IsNullOrWhiteSpace(username)
                 ? "Are you sure you want to mute this player in chat?"
-                : $"Are you sure you want to mute {I18N.DontLocalize(username)} in chat?";
+                : $"Are you sure you want to mute {{0}} in chat?|~{I18N.DontLocalize(username)}";
 
             using (ManagedContext.New())
             {

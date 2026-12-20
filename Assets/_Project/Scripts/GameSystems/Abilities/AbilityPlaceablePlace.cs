@@ -9,11 +9,15 @@ public class AbilityPlaceablePlace : AbilityPocketBase
 {
     private readonly PlaceablePlacementDesc _placeablePlacementDesc;
     private readonly PlaceableDesc _placeableDesc;
+    private readonly bool _massPlace;
 
-    public override string Title => _placeableDesc != null ? $"Place {_placeableDesc.Name}" : "Place";
+    public override string Title => _placeableDesc != null
+        ? $"{{0}} {{1}}|~{(_massPlace ? "Mass Place" : "Place")}|~{_placeableDesc.Name}"
+        : _massPlace ? "Mass Place" : "Place";
 
-    public AbilityPlaceablePlace(int pocketIndex, ulong owningInventoryEntityId)
+    public AbilityPlaceablePlace(int pocketIndex, ulong owningInventoryEntityId, bool massPlace = false)
     {
+        _massPlace = massPlace;
         PocketIndex = pocketIndex;
         OwningInventoryEntityId = owningInventoryEntityId;
         _placeablePlacementDesc = GetPlaceablePlacementDesc();
@@ -30,7 +34,7 @@ public class AbilityPlaceablePlace : AbilityPocketBase
 
     public override bool IsEnabled()
     {
-        return _placeablePlacementDesc != null;
+        return _placeablePlacementDesc != null && (!_massPlace || _placeablePlacementDesc.MassPlaceable);
     }
 
     public override bool Evaluate(out string errorMessage)
@@ -77,6 +81,34 @@ public class AbilityPlaceablePlace : AbilityPocketBase
             }
         }
 
+        if (_placeablePlacementDesc.RequiredKnowledges.Any(id => !Discovery.AcquiredSecondaryKnowledge(id)))
+        {
+            errorMessage = "You don't have the knowledge required to place this";
+            return false;
+        }
+        if (_placeablePlacementDesc.BlockingKnowledges.Count > 0 &&
+            _placeablePlacementDesc.BlockingKnowledges.All(Discovery.AcquiredSecondaryKnowledge))
+        {
+            errorMessage = "You don't need to place this anymore";
+            return false;
+        }
+        if (_massPlace)
+        {
+            foreach (var requirement in _placeablePlacementDesc.MassPlaceLevelRequirements ?? new())
+            {
+                if (playerState.LevelInSkill(requirement.SkillId) < requirement.Level)
+                {
+                    errorMessage = $"Requires {{0}} level {{1}} to mass place|~{SkillDesc.Get(requirement.SkillId)?.Name}|~{requirement.Level}";
+                    return false;
+                }
+            }
+            if (_placeablePlacementDesc.MassPlaceRequiredKnowledges?.Any(id => !Discovery.AcquiredSecondaryKnowledge(id)) == true)
+            {
+                errorMessage = "You don't have the knowledge required to mass place this";
+                return false;
+            }
+        }
+
         errorMessage = null;
         return true;
     }
@@ -93,7 +125,8 @@ public class AbilityPlaceablePlace : AbilityPocketBase
         ConstructionController.EnterPlacingMode();
         ConstructionController.BeginPlaceablePlacement(
             Player.Local.SmallHexTileCoordinates,
-            _placeablePlacementDesc
+            _placeablePlacementDesc,
+            _massPlace
         );
     }
 
@@ -184,7 +217,7 @@ public class AbilityPlaceablePlace : AbilityPocketBase
             return "You don't meet the level requirements to place this";
         }
 
-        return $"Requires {skillName} level {requiredLevel} to place this";
+        return $"Requires {{0}} level {{1}} to place this|~{skillName}|~{requiredLevel}";
     }
 
     private static string ToolRequirementError(string toolName, int tier)
@@ -196,9 +229,9 @@ public class AbilityPlaceablePlace : AbilityPocketBase
 
         if (tier > 1)
         {
-            return $"Requires a Tier {tier} {toolName} equipped to place this";
+            return $"Requires a Tier {{0}} {{1}} equipped to place this|~{tier}|~{toolName}";
         }
 
-        return $"Requires a {toolName} equipped to place this";
+        return $"Requires a {{0}} equipped to place this|~{toolName}";
     }
 }

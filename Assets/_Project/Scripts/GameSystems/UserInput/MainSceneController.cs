@@ -482,7 +482,7 @@ public class MainSceneController : MonoBehaviour
             {
                 var percentUncovered = newValue.AchievementExploredChunksCount / (float)achievementWorldChunkCount;
                 var uncovered = $"{percentUncovered * 100:N2}";
-                UIState.ShowBannerNotification($"You uncovered new land! ({uncovered}% explored)", NotificationSeverity.Info);
+                UIState.ShowBannerNotification($"You uncovered new land! ({{0}}% explored)|~{uncovered}", NotificationSeverity.Info);
             }
             else
             {
@@ -555,10 +555,10 @@ public class MainSceneController : MonoBehaviour
         _placeProjectSiteController.Init(DeployableDesc.Get(deployableId), target.Coordinates, minMaxRange, OnCompleteAction);
     }
 
-    public void BeginPlaceablePlacementMode(SmallHexTile target, PlaceablePlacementDesc placeablePlacementDesc, Action<SmallHexTile, HexDirection> onCompleteAction)
+    public void BeginPlaceablePlacementMode(SmallHexTile target, PlaceablePlacementDesc placeablePlacementDesc, Action<SmallHexTile, HexDirection> onCompleteAction, bool massPlace = false)
     {
         BuildMode = true;
-        _placeProjectSiteController.Init(placeablePlacementDesc, target.Coordinates, onCompleteAction);
+        _placeProjectSiteController.Init(placeablePlacementDesc, target.Coordinates, onCompleteAction, massPlace);
     }
 
 

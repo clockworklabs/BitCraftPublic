@@ -90,7 +90,7 @@ namespace BitCraft.UI.Randy
                     isActionEnabled: true,
                     isActionSecondary: !State.completed,
                     progress: State.queued
-                        ? P.Create(text: $"Est. {TimeFormat.Short(State.queueTime)} left in queue")
+                        ? P.Create(text: $"Est. {{0}} left in queue|~{TimeFormat.Short(State.queueTime)}")
                         : TimerBar.Create(startTimeMs: State.startTimeMs, duration: State.duration, grow: true),
                     action: Sappy.OnAction,
                     backAction: SappyProps.BackAction);

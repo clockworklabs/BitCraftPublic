@@ -339,6 +339,7 @@ fn import_building_desc_internal(ctx: &ReducerContext, records: Vec<BuildingDesc
         }
     }
     crate::game::handlers::migration::migration_static_data::migrate_health_of_existing_buildings(ctx, old_descs)?;
+    agents::infrastructure::invalidate(ctx);
     log::info!("Inserted {} records of type BuildingDesc", len);
     Ok(())
 }
@@ -484,6 +485,7 @@ fn import_building_type_desc_internal(ctx: &ReducerContext, records: Vec<Buildin
         }
     }
     log::info!("Inserted {} records of type BuildingTypeDesc", len);
+    agents::infrastructure::invalidate(ctx);
     Ok(())
 }
 
@@ -4452,6 +4454,7 @@ fn import_placeable_interaction_desc_internal(ctx: &ReducerContext, records: Vec
         }
     }
     log::info!("Inserted {} records of type PlaceableInteractionDesc", len);
+    agents::infrastructure::invalidate(ctx);
     Ok(())
 }
 

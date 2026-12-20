@@ -104,6 +104,14 @@ pub fn create_building_component(
     building: &BuildingDesc,
     actor_id: u64,
 ) -> u64 {
+    if building.has_category(ctx, BuildingCategory::Infrastructure) {
+        use crate::infrastructure_fuel_state;
+        ctx.db.infrastructure_fuel_state().insert(crate::messages::components::InfrastructureFuelState {
+            entity_id: building_entity_id,
+            fuel: 0.0,
+            updated_at: ctx.timestamp,
+        });
+    }
     if building.build_permission == BuildingInteractionLevel::Empire {
         if let Some(empire_rank) = ctx.db.empire_player_data_state().entity_id().find(actor_id) {
             if let Some(empire) = ctx.db.empire_state().entity_id().find(empire_rank.empire_entity_id) {
@@ -216,6 +224,9 @@ pub fn create_building_component(
         });
     }
 
+    if building.has_category(ctx, BuildingCategory::Infrastructure) {
+        crate::agents::infrastructure::building_changed(ctx, building_entity_id);
+    }
     building_entity_id
 }
 
@@ -372,6 +383,8 @@ pub fn delete_building(
     let building = ctx.db.building_state().entity_id().find(entity_id).unwrap();
     let location = ctx.db.location_state().entity_id().find(entity_id).unwrap().coordinates();
     let description = ctx.db.building_desc().id().find(building.building_description_id).unwrap();
+
+    crate::agents::infrastructure::remove_building(ctx, entity_id);
 
     let mut all_expelled_players = Vec::new();
 
@@ -677,6 +690,10 @@ pub fn move_building_unsafe(
     }
     // Update new footprints
     create_building_footprint(ctx, building_entity_id, facing_direction, &building_desc, &None);
+
+    if building_desc.has_category(ctx, BuildingCategory::Infrastructure) {
+        crate::agents::infrastructure::building_changed(ctx, building_entity_id);
+    }
 
     clear_resources_under_building(ctx, coordinates.into(), &building_desc, facing_direction);
 

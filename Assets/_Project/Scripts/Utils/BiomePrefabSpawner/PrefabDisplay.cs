@@ -32,7 +32,7 @@ namespace BitCraft
 
             displayPlane.transform.localScale = Vector3.one * displaySize / 10.0f;
 
-            gameObject.name = $"Display - {prefab.name} [{displayName}]";
+            gameObject.name = $"Display - {{0}} [{{1}}]|~{prefab.name}|~{displayName}";
 #endif
         }
 

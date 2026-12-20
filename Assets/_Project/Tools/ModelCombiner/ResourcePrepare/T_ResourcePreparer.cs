@@ -29,11 +29,11 @@ namespace BitCraft
         {
             get
             {
-                #if UNITY_EDITOR
+#if UNITY_EDITOR
                 return PrefabUtility.GetOutermostPrefabInstanceRoot(Child0) != null;
-                #else
+#else
                 return false;
-                #endif
+#endif
             }
         }
 
@@ -44,8 +44,8 @@ namespace BitCraft
                 var meshFilter = Child0.GetComponent<MeshFilter>();
                 return meshFilter != null && meshFilter.sharedMesh != null;
             }
-        } 
-        
+        }
+
 #if BITCRAFT_MESHCOMBINER
         private T_ModelCombiner _modelCombiner;
 #endif
@@ -54,10 +54,10 @@ namespace BitCraft
 
         private GameObject _lastPreparedInstance;
         public GameObject LastPreparedInstance => _lastPreparedInstance;
-        
+
         private GameObject _lastPreparedPrefab;
         public GameObject LastPreparedPrefab => _lastPreparedPrefab;
-        
+
         private GameObject _targetObj;
         public GameObject TargetObject => _targetObj;
 
@@ -66,14 +66,14 @@ namespace BitCraft
 
         private Dictionary<int, List<GameObject>> _prefabGroups = new();
         public Dictionary<int, List<GameObject>> PrefabGroups => _prefabGroups;
-        
+
         private bool _appliedChanges;
         public bool AppliedChanges => _appliedChanges;
 
         private List<Renderer> _billboardingRenderers = new();
         public List<Renderer> BillboardingRenderers => _billboardingRenderers;
 
-         [Tooltip("Modifier to understand performance impact of total vert count in a scene.")]
+        [Tooltip("Modifier to understand performance impact of total vert count in a scene.")]
         private float _frequencyScore = 1f;
 
         private T_PrefabTypeCode _selectedPrefabTypeCode;
@@ -82,7 +82,7 @@ namespace BitCraft
             get => _selectedPrefabTypeCode;
             set => _selectedPrefabTypeCode = value;
         }
-        
+
         public float FrequencyScore
         {
             get => _frequencyScore;
@@ -91,7 +91,7 @@ namespace BitCraft
 
         private int _totalVertCount;
         public int TotalVertCount => _totalVertCount;
-        
+
         private int _totalSubMeshCount;
         public int TotalSubMeshCount => _totalSubMeshCount;
 
@@ -107,7 +107,7 @@ namespace BitCraft
 
         public void PrepareGameResource()
         {
-            #if UNITY_EDITOR
+#if UNITY_EDITOR
             if (!HasValidTarget)
             {
                 return;
@@ -133,7 +133,7 @@ namespace BitCraft
 #else
             Debug.LogWarning("Combining meshes requires the Mesh Combiner package (BITCRAFT_MESHCOMBINER).");
 #endif
-            #endif
+#endif
         }
 
         public void DeleteCreatedFilesFolders()
@@ -141,7 +141,7 @@ namespace BitCraft
 #if BITCRAFT_MESHCOMBINER
             if (_modelCombiner == null) return;
             
-            #if UNITY_EDITOR
+#if UNITY_EDITOR
 
             foreach (var assetPath in _modelCombiner.AssetPaths)
             {
@@ -154,7 +154,7 @@ namespace BitCraft
                 AssetDatabase.DeleteAsset(folderPath);
             }
             
-            #endif
+#endif
 #endif
         }
 
@@ -168,7 +168,7 @@ namespace BitCraft
             _billboardingRenderers = new();
             _totalVertCount = _totalSubMeshCount = 0;
             _uniqueMaterials = new();
-            
+
             MeshFiltersToIgnoreInModelCombine.Clear();
         }
 
@@ -195,21 +195,21 @@ namespace BitCraft
 
         public void ApplyChangesToPrefab()
         {
-            #if UNITY_EDITOR
+#if UNITY_EDITOR
             _appliedChanges = true;
             PrefabUtility.ApplyPrefabInstance(_lastPreparedInstance, InteractionMode.AutomatedAction);
             Reset();
-            #endif
+#endif
         }
 
         public void RevertChangesToPrefab()
         {
-            #if UNITY_EDITOR
+#if UNITY_EDITOR
             //delete files/folders created
             DeleteCreatedFilesFolders();
             PrefabUtility.RevertPrefabInstance(_targetObj, InteractionMode.AutomatedAction);
             Reset();
-            #endif
+#endif
         }
     }
 }

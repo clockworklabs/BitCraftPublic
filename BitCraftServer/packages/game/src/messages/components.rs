@@ -2250,3 +2250,13 @@ pub struct PreviousEmpireNameState {
     #[unique]
     pub empire_lower_case_name: String,
 }
+
+#[spacetimedb::table(accessor = infrastructure_fuel_state, public)]
+#[derive(Clone, Debug, bitcraft_macro::Operations)]
+#[operations(delete)]
+pub struct InfrastructureFuelState {
+    #[primary_key]
+    pub entity_id: u64,
+    pub fuel: f32,
+    pub updated_at: spacetimedb::Timestamp,
+}

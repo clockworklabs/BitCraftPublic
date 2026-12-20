@@ -7,7 +7,11 @@ namespace BitCraft.UI.Randy.WorldSpace
     public partial class InScreenTracking : RishElement<InScreenTrackingProps>
     {
         protected override Element Render() => MotionDiv.Create(
-            className: "absolute-fill",
+            className: new ClassName
+            {
+                "absolute-fill",
+                "pointer-none"
+            },
             initial: new Initial { margin = 0 },
             animate: new Target
             {

@@ -53,11 +53,11 @@ namespace BitCraft.Spacetime
 
             if (stat.IsPct)
             {
-                str = $"{statName} {statSign}{value * 100}%";
+                str = $"{{0}} {{1}}{{2}}%|~{statName}|~{statSign}|~{value * 100}";
             }
             else
             {
-                str = $"{statName} {statSign}{value}";
+                str = $"{{0}} {{1}}{{2}}|~{statName}|~{statSign}|~{value}";
             }
             return str;
         }
@@ -72,7 +72,7 @@ namespace BitCraft.Spacetime
 
             foreach (var stat in statsList)
             {
-                str = $"{str}{linePrefix}{StatDetailString(stat)}\n";
+                str = $"{{0}}{{1}}{{2}}\n|~{str}|~{linePrefix}|~{StatDetailString(stat)}";
             }
             return str;
         }

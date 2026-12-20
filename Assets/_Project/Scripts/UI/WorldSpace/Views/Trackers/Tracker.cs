@@ -85,6 +85,7 @@ namespace BitCraft.UI.Randy.WorldSpace
         {
             if ((Props.hideInUnexplored && !State.explored) || (!Props.detailed.IsValid && !Props.mini.IsValid)) return Element.Null;
 
+            var showTrackingMarker = (State.tracking || Props.forceTracking) && !Props.discreteTracking;
             AnchoredElement inScreen, offScreen;
             if (State.mapZoom.HasValue)
             {
@@ -121,43 +122,67 @@ namespace BitCraft.UI.Randy.WorldSpace
                         subtitle = Props.subtitle;
                     }
 
+                    if (showTrackingMarker)
+                    {
+                        tracker.normal = TrackingMarkerIcon.Create(symbol: Props.offScreenIcon, questTracking: State.questTracking);
+                        if (tracker.hovered.IsValid)
+                            tracker.hovered = TrackingMarkerIcon.Create(
+                                symbol: Props.offScreenIcon,
+                                questTracking: State.questTracking,
+                                state: MapTrackerState.Hovered);
+                        if (tracker.pressed.IsValid)
+                            tracker.pressed = TrackingMarkerIcon.Create(
+                                symbol: Props.offScreenIcon,
+                                questTracking: State.questTracking,
+                                state: MapTrackerState.Pressed);
+                        if (tracker.disabled.IsValid)
+                            tracker.disabled = TrackingMarkerIcon.Create(
+                                symbol: Props.offScreenIcon,
+                                questTracking: State.questTracking,
+                                state: MapTrackerState.Disabled);
+                    }
+
+                    var menu = !inMinimap && State.questTracking
+                        ? QuestTrackerMenu.Create(targetEntityId: Props.trackingEntityId)
+                        : Props.menu;
+                    var content = Content.Create(
+                        mapZoom: mapZoom,
+                        hexTile: Props.hexTile,
+                        content: tracker,
+                        title: title,
+                        subtitle: subtitle,
+                        disabled: Props.disabled,
+                        hoverOverlay: Props.hoverOverlay,
+                        menu: menu.IsValid
+                            ? menu
+                            : SimpleMenu.Create(
+                                entityId: Props.trackingEntityId,
+                                hexTile: Props.hexTile,
+                                title: Props.title,
+                                subtitle: Props.subtitle));
+
                     inScreen = new AnchoredElement
                     {
                         anchor = tracker.anchor,
-                        element = Content.Create(
-                            mapZoom: mapZoom,
-                            hexTile: Props.hexTile,
-                            content: tracker,
-                            // infoMapZoom: Props.infoMapZoom,
-                            title: title,
-                            subtitle: subtitle,
-                            disabled: Props.disabled,
-                            hoverOverlay: Props.hoverOverlay,
-                            tracking: (State.tracking || Props.forceTracking) && !Props.discreteTracking,
-                            menu: Props.menu.IsValid
-                                ? Props.menu
-                                : SimpleMenu.Create(
-                                    entityId: Props.trackingEntityId,
-                                    hexTile: Props.hexTile,
-                                    title: Props.title,
-                                    subtitle: Props.subtitle))
+                        element = TrackingMarker.Create(
+                            content: content,
+                            questTracking: State.questTracking,
+                            showBrackets: !inMinimap && showTrackingMarker)
                     };
 
                     offScreen = State.tracking
-                        ? inMinimap
+                        ? inMinimap && !showTrackingMarker
                             ? new AnchoredElement
                             {
                                 anchor = tracker.anchor,
-                                element = Content.Create(content: tracker, tracking: true)
+                                element = Content.Create(content: tracker)
                             }
                             : new AnchoredElement
                             {
                                 anchor = Anchor.Centered,
                                 element = OffScreenTracker.Create(
-                                    interactable: true,
                                     icon: Props.offScreenIcon,
-                                    hexTile: Props.hexTile,
-                                    offset: Props.offset)
+                                    questTracking: State.questTracking)
                             }
                         : default;
                 }
@@ -172,15 +197,23 @@ namespace BitCraft.UI.Randy.WorldSpace
                 inScreen = Props.detailed.IsValid
                     ? new AnchoredElement
                     {
-                        anchor = Props.detailed.anchor,
-                        element = Content.Create(content: Props.detailed.normal)
+                        anchor = showTrackingMarker ? Anchor.Bottom : Props.detailed.anchor,
+                        element = showTrackingMarker
+                            ? TrackingMarker.Create(
+                                content: TrackingMarkerIcon.Create(symbol: Props.offScreenIcon, questTracking: State.questTracking),
+                                questTracking: State.questTracking,
+                                showChevron: true)
+                            : Content.Create(content: Props.detailed.normal)
                     }
                     : default;
 
                 offScreen = new AnchoredElement
                 {
                     anchor = Anchor.Centered,
-                    element = OffScreenTracker.Create(icon: Props.offScreenIcon)
+                    element = OffScreenTracker.Create(
+                        icon: Props.offScreenIcon,
+                        questTracking: State.questTracking,
+                        showArrow: true)
                 };
             }
             else

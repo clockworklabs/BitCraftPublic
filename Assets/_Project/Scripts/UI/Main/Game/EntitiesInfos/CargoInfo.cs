@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using BitCraft.Spacetime;
 using RishUI;
@@ -57,10 +57,10 @@ namespace BitCraft.UI.Randy
                 }
             }
 
-            var tag = cargoDesc.Tier > 0 ? $"Tier {cargoDesc.Tier} {cargoDesc.Tag}" : $"{cargoDesc.Tag}";
+            var tag = cargoDesc.Tier > 0 ? $"Tier {{0}} {{1}}|~{cargoDesc.Tier}|~{cargoDesc.Tag}" : $"{cargoDesc.Tag}";
             if (isRepair)
             {
-                tag = $"Supply Pack - {repair.RepairValue} supplies";
+                tag = $"Supply Pack - {{0}} supplies|~{repair.RepairValue}";
             }
 
             // Description
@@ -72,15 +72,15 @@ namespace BitCraft.UI.Randy
             desc = cargoDesc.Description;
             if (countCraftingRecipes > 0)
             {
-                desc = $"{desc}\nCrafting Recipes {countCraftingRecipes}";
+                desc = $"{{0}}\nCrafting Recipes {{1}}|~{desc}|~{countCraftingRecipes}";
             }
             if (countConstructionRecipes > 0)
             {
-                desc = $"{desc}\nBuilding Recipes {countConstructionRecipes}";
+                desc = $"{{0}}\nBuilding Recipes {{1}}|~{desc}|~{countConstructionRecipes}";
             }
             if (countTravelerTrades > 0)
             {
-                desc = $"{desc}\nTraveler Trades {countTravelerTrades}";
+                desc = $"{{0}}\nTraveler Trades {{1}}|~{desc}|~{countTravelerTrades}";
             }
 
             // Instructions
@@ -91,7 +91,7 @@ namespace BitCraft.UI.Randy
             }
             if (hasExtract)
             {
-                instructions = $"{instructions}Drop on the ground and hold Right-click to Loot";
+                instructions = $"{{0}}Drop on the ground and hold Right-click to Loot|~{instructions}";
             }
 
             // Requirements
@@ -103,7 +103,7 @@ namespace BitCraft.UI.Randy
                     if (SkillDesc.TryGet(levelRequirement.SkillId, out var skillDesc))
                     {
                         requirements.Add(EntityRequirement.Create(
-                                             text: $"Requires {(skillDesc.Id == 1 ? "any skill at" : skillDesc.Name)} Lvl {levelRequirement.Level} to gather",
+                                             text: $"Requires {{0}} Lvl {{1}} to gather|~{(skillDesc.Id == 1 ? "any skill at" : skillDesc.Name)}|~{levelRequirement.Level}",
                                              isRequirementMet: RecipeUtils.MeetsLevelRequirement(levelRequirement, Player.Local.Experience.ExperienceStacks)));
                     }
                 }

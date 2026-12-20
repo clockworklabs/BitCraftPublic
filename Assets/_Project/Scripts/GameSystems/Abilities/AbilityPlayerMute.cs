@@ -7,7 +7,7 @@ using System.Linq;
 
 public class AbilityPlayerMute : AbilityBase
 {
-    public override string Title => $"Mute {I18N.DontLocalize(PlayerUsernameState.CensoredUsername)} ({PlayerState.Level})";
+    public override string Title => $"Mute {{0}} ({{1}})|~{I18N.DontLocalize(PlayerUsernameState.CensoredUsername)}|~{PlayerState.Level}";
 
     private ulong PlayerEntityId { get; set; }
 

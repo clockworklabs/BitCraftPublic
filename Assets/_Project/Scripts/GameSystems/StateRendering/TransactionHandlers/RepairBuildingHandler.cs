@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using BitCraft.Spacetime;
 using BitCraft.UI.Randy;
@@ -66,7 +66,7 @@ public class RepairBuildingHandler : TransactionHandler<PlayerBuildingRepairRequ
 
             UIState.ShowActionProgress(new ActionProgress
             {
-                name = $"Repairing {building.Description.Name}",
+                name = $"Repairing {{0}}|~{building.Description.Name}",
                 total = building.Description.MaxHealth,
                 progress = (int)health.Health,
                 toolPower = tool.Power,

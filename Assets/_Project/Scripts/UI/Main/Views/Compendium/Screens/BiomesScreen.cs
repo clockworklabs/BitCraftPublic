@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+using System;
 using System.Linq;
 using BitCraft.Internationalization;
 using BitCraft.Spacetime;
@@ -11,20 +11,11 @@ namespace BitCraft.UI.Randy
     {
         private partial class BiomesScreen : RishElement<BiomesScreenProps, BiomesScreenState>, IPropsListener
         {
-            private static readonly HashSet<byte> HiddenBiomes = new()
-            {
-                (byte)Biome.Dev,
-                (byte)Biome.Cave,
-                (byte)Biome.TropicalCanopy,
-                (byte)Biome.DesertedBeach,
-                (byte)Biome.VolcanicCrag,
-                (byte)Biome.UnchartedOcean
-            };
-
             void IPropsListener.PropsDidChange()
             {
-                var biome = SpacetimeService.conn.Db.BiomeDesc.BiomeType.Find((byte)Props.initialSelectedEntityId)
-                    ?? SpacetimeService.conn.Db.BiomeDesc.Iter().Where(entry => !HiddenBiomes.Contains(entry.BiomeType)).OrderBy(entry => entry.BiomeType).FirstOrDefault();
+                var biomes = SpacetimeService.conn.Db.BiomeDesc.Iter().Where(entry => entry.IsVisibleInCompendium());
+                var biome = biomes.FirstOrDefault(entry => entry.BiomeType == Props.initialSelectedEntityId)
+                    ?? biomes.OrderBy(entry => entry.BiomeType).FirstOrDefault();
                 SetSelectedBiomeId(biome != null ? (int?)biome.BiomeType : null);
             }
 
@@ -33,12 +24,9 @@ namespace BitCraft.UI.Randy
             protected override Element Render()
             {
                 var entries = new Children();
-                foreach (var biome in SpacetimeService.conn.Db.BiomeDesc.Iter().OrderBy(entry => entry.Name))
+                foreach (var biome in SpacetimeService.conn.Db.BiomeDesc.Iter()
+                    .Where(entry => entry.IsVisibleInCompendium()).OrderBy(entry => entry.Name))
                 {
-                    if (HiddenBiomes.Contains(biome.BiomeType))
-                    {
-                        continue;
-                    }
                     if (!LocalizedSearch.Matches(biome.Name, State.nameFilter)) continue;
                     entries.Add(AbstractDropdown.Option.Create(
                         selected: State.selectedBiomeId == biome.BiomeType,
@@ -70,23 +58,17 @@ namespace BitCraft.UI.Randy
                                     VScrollView.Create(className: "compendium-knowledge-tags", gap: 2, children: entries)
                                 }),
                             borderDetails: RTLDetails.Simple()),
-                        selected != null
-                            ? VScrollView.Create(
+                        selected.IsVisibleInCompendium()
+                            ? EntityDetails.Create(
                                 key: selected.BiomeType,
-                                className: "flex-grow-1",
-                                children: VStack.Create(
-                                    className: new ClassName
-                                    {
-                                        "align-items-center",
-                                        "text-center"
-                                    },
-                                    gap: 3,
-                                    children: new Children
-                                    {
-                                        Image.Create(className: "compendium-details-icon", spriteAddress: selected.IconAddress),
-                                        H3.Create(text: selected.Name),
-                                        P.Create(className: "py-3", text: selected.Description)
-                                    }))
+                                type: EntityType.Biome,
+                                id: selected.BiomeType,
+                                iconAddress: selected.IconAddress,
+                                name: selected.Name,
+                                initialTab: Props.initialInteractionId != 0 && Props.initialSelectedEntityId == selected.BiomeType
+                                    ? Props.initialDetailTab : EntityDetailTab.Obtain,
+                                initialInteractionId: Props.initialSelectedEntityId == selected.BiomeType ? Props.initialInteractionId : 0,
+                                entityNavigationAction: Props.entityNavigationAction)
                             : Element.Null
                     });
             }
@@ -99,6 +81,10 @@ namespace BitCraft.UI.Randy
         public struct BiomesScreenProps
         {
             public int initialSelectedEntityId;
+            public EntityDetailTab initialDetailTab;
+            public int initialInteractionId;
+            [IgnoreComparison]
+            public Action<EntityType, int, EntityDetailTab, int> entityNavigationAction;
         }
 
         [RishValueType]

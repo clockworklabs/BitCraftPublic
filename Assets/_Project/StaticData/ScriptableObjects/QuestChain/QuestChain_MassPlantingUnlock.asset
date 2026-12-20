@@ -1,0 +1,103 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e16c4af4c6b4e288937f52c0900d579, type: 3}
+  m_Name: QuestChain_MassPlantingUnlock
+  m_EditorClassIdentifier: 
+  id: 1605800998
+  QuestChainNameInternal: MassPlantingUnlock
+  QuestChainName: Heimlich's Harvest
+  description: Heimlich is preparing a meal to share and experimenting with Hexite-infused
+    food. Bring him a harvest of Starbulbs, Embergrain, and Wispweave, then help
+    him find the energy for his cooking experiment.
+  shortDescription: Help Heimlich prepare a harvest meal and learn to mass place
+    crops.
+  questGroup:
+    obj: {fileID: 11400000, guid: 05733b8d2c5638142b8e12e8b040f42c, type: 2}
+  isHint: 0
+  isSecret: 0
+  recommendedPriority: 0
+  onboardingEvent:
+    rid: -2
+  <HintPopup>k__BackingField:
+    waitForClose: 1
+    windowTitle: 
+    text:
+      text: 
+    spriteAddress: 
+  unstartable: 0
+  requirements:
+  - type: 0
+    questChain: {fileID: 11400000, guid: df8134d2ca3438045bcf1c1af2970570, type: 2}
+    skillAndLevel:
+      skill: {fileID: 0}
+      level: 0
+    achievement: {fileID: 0}
+    itemStack:
+      quantity: 0
+      type: 0
+      item: {fileID: 0}
+      cargo: {fileID: 0}
+    collectible: {fileID: 0}
+    knowledge: {fileID: 0}
+  - type: 1
+    questChain: {fileID: 0}
+    skillAndLevel:
+      skill: {fileID: 11400000, guid: ec3b521651078d14b9c85d6cdb28d043, type: 2}
+      level: 10
+    achievement: {fileID: 0}
+    itemStack:
+      quantity: 0
+      type: 0
+      item: {fileID: 0}
+      cargo: {fileID: 0}
+    collectible: {fileID: 0}
+    knowledge: {fileID: 0}
+  rewards:
+  - type: 1
+    itemStack:
+      quantity: 0
+      type: 0
+      item: {fileID: 0}
+      cargo: {fileID: 0}
+    experience:
+      skill: {fileID: 11400000, guid: ec3b521651078d14b9c85d6cdb28d043, type: 2}
+      experience: 1500
+    achievement: {fileID: 0}
+    collectible: {fileID: 0}
+    knowledge: {fileID: 0}
+  - type: 0
+    itemStack:
+      quantity: 1
+      type: 0
+      item: {fileID: 11400000, guid: 37a4dd582553432a957f925ab89c2c34, type: 2}
+      cargo: {fileID: 0}
+    experience:
+      skill: {fileID: 0}
+      experience: 0
+    achievement: {fileID: 0}
+    collectible: {fileID: 0}
+    knowledge: {fileID: 0}
+  implicitRewards: []
+  questStages:
+  - {fileID: 11400000, guid: 943b51a9326f79f9c8c1071906141edd, type: 2}
+  - {fileID: 11400000, guid: bfab1d6698dc0cba02d72a400d2f0fb7, type: 2}
+  - {fileID: 11400000, guid: 7b1888bb4e0f5cc4d60388a8c30e4fcc, type: 2}
+  - {fileID: 11400000, guid: 5ecd01d400ef0063f0031417158ea19f, type: 2}
+  - {fileID: 11400000, guid: 6218f2e1b7133ce4a2fda2a1dcfaa2df, type: 2}
+  - {fileID: 11400000, guid: 830695c51667248c185ddf7072d703b4, type: 2}
+  - {fileID: 11400000, guid: dccd600391cc17002f8a330af0a465db, type: 2}
+  - {fileID: 11400000, guid: 87e78ff6ee7b345d4e3750445a8635de, type: 2}
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }

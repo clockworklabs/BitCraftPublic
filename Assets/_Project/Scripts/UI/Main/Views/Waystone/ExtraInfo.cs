@@ -1,4 +1,4 @@
-﻿using BitCraft.Spacetime;
+using BitCraft.Spacetime;
 using RishUI;
 
 namespace BitCraft.UI.Randy
@@ -46,12 +46,12 @@ namespace BitCraft.UI.Randy
                             "alpha-50",
                             "text-center"
                         },
-                        text: $"{State.regionName} (R{State.regionIndex})"),
+                        text: $"{{0}} (R{{1}})|~{State.regionName}|~{State.regionIndex}"),
                     H4.Create(className: "text-center", text: State.claimName, skipI18N: true),
                     State.playerRegionIndex != State.regionIndex && State.queueSize > 0
                         ? BadgeLabel.Create(
                             badge: SmallBadgeProps.Alert,
-                            label: $"{State.queueSize} players in queue",
+                            label: $"{{0}} players in queue|~{State.queueSize}",
                             backgroundFill: true)
                         : Element.Null,
                     RTL.Create(size: RTL.Size.S600, details: 4),
@@ -64,18 +64,18 @@ namespace BitCraft.UI.Randy
                                 gap: 3,
                                 children: new Children
                                 {
-                                    P.Create(text: $"{State.distanceToPlayer} Hexes Away"),
+                                    P.Create(text: $"{{0}} Hexes Away|~{State.distanceToPlayer}"),
                                     FlexibleRTL.Create(className: "flex-grow-1"),
-                                    H6.Create(text: $"+{State.distanceCost:0.##}")
+                                    H6.Create(text: $"+{{0}}|~{State.distanceCost:0.##}")
                                 }),
                             HStack.Create(
                                 className: "align-items-center",
                                 gap: 3,
                                 children: new Children
                                 {
-                                    P.Create(text: $"{(State.inventoryProportion * 100):0.##}% Inventory Filled"),
+                                    P.Create(text: $"{{0}}% Inventory Filled|~{(State.inventoryProportion * 100):0.##}"),
                                     FlexibleRTL.Create(className: "flex-grow-1"),
-                                    H6.Create(text: $"x{State.inventoryCost:0.##}")
+                                    H6.Create(text: $"x{{0}}|~{State.inventoryCost:0.##}")
                                 })
                         }),
                     Square.Create(

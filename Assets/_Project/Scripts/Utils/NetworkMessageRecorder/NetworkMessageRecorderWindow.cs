@@ -39,7 +39,7 @@ namespace BitCraft
             EditorGUILayout.Space();
             DrawReplayElements();
             EditorGUILayout.Space();
-            EditorGUILayout.LabelField($"Status: {_status}");
+            EditorGUILayout.LabelField($"Status: {{0}}|~{_status}");
         }
 
 #endregion
@@ -84,7 +84,7 @@ namespace BitCraft
 
             if (_status == Status.Recording)
             {
-                EditorGUILayout.LabelField($"Recorded messages: {NetworkMessageRecorder.MessageCount}");
+                EditorGUILayout.LabelField($"Recorded messages: {{0}}|~{NetworkMessageRecorder.MessageCount}");
 
                 if (GUILayout.Button("Stop"))
                 {
@@ -118,7 +118,7 @@ namespace BitCraft
                 case Status.Paused:
                     {
                         var progress = NetworkMessageReplayer.Instance.Progress;
-                        EditorGUI.ProgressBar(EditorGUILayout.GetControlRect(true, 20), progress, $"{Mathf.Round(progress * 100f)}%");
+                        EditorGUI.ProgressBar(EditorGUILayout.GetControlRect(true, 20), progress, $"{{0}}%|~{Mathf.Round(progress * 100f)}");
 
                         EditorGUILayout.BeginHorizontal();
 

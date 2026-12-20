@@ -7,7 +7,7 @@ using System.Linq;
 
 public class AbilityPlayerWhisper : AbilityBase
 {
-    public override string Title => $"Whisper {I18N.DontLocalize(PlayerUsernameState.CensoredUsername)} ({PlayerState.Level})";
+    public override string Title => $"Whisper {{0}} ({{1}})|~{I18N.DontLocalize(PlayerUsernameState.CensoredUsername)}|~{PlayerState.Level}";
 
     private ulong PlayerEntityId { get; set; }
 

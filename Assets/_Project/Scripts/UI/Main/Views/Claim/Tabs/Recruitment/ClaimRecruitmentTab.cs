@@ -73,7 +73,7 @@ namespace BitCraft.UI.Randy
                                 {
                                     "flex-grow-1",
                                     "text-middle-left"
-                                }, text: $"Recruitment Openings ({totalOpenings} member slots available)"),
+                                }, text: $"Recruitment Openings ({{0}} member slots available)|~{totalOpenings}"),
                             Props.localPlayerPermissions >= ClaimMemberPermissionsCode.CoOwner
                                 ? SmallButton.Create(label: "Add New Opening", action: OnAddNewOpening)
                                 : Element.Null

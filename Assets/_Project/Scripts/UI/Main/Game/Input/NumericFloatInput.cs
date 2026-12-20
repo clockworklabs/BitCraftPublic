@@ -28,9 +28,9 @@ namespace BitCraft.UI.Randy
                 skipI18N: Props.skipI18N,
                 displayValue: Props.displayValue.IsEmpty
                     ? isInfinite
-                        ? $"<style=icon>{BasicIcons.Infinite}</style>"
+                        ? $"<style=icon>{{0}}</style>|~{BasicIcons.Infinite}"
                         : Props.showRange && Props.range != null
-                            ? $"{Props.value}/{Props.range.Value.y}"
+                            ? $"{{0}}/{{1}}|~{Props.value}|~{Props.range.Value.y}"
                             : string.Empty
                     : Props.displayValue,
                 alignment: Props.alignment ?? TextAnchor.MiddleCenter,

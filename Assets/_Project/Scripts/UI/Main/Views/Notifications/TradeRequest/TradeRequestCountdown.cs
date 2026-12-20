@@ -1,4 +1,4 @@
-﻿using Motion;
+using Motion;
 using RishUI;
 
 namespace BitCraft.UI.Randy
@@ -19,7 +19,7 @@ namespace BitCraft.UI.Randy
                 CountdownId.Stop();
             }
 
-            protected override Element Render() => P.Create(text: $"{TimeFormat.Short(State.secondsLeft)} to respond");
+            protected override Element Render() => P.Create(text: $"{{0}} to respond|~{TimeFormat.Short(State.secondsLeft)}");
 
             private float GetSecondsLeft() => State.secondsLeft;
         }

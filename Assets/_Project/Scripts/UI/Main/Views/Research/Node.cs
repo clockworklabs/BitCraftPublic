@@ -336,7 +336,11 @@ namespace BitCraft.UI.Randy
                         break;
                     case ClaimTechType.OneWayWaystones:
                     case ClaimTechType.DestinationWaystones:
-                        icon = SimplifiedIcons.ClaimResearchArea;
+                        icon = BasicIcons.Teleport;
+                        professionColor = null;
+                        break;
+                    case ClaimTechType.IrrigationTech:
+                        icon = SkillDesc.Get((int)SkillType.Farming)?.IconAssetName;
                         professionColor = null;
                         break;
                     default:

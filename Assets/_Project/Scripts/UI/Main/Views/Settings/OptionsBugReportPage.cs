@@ -74,14 +74,14 @@ namespace BitCraft.UI.Randy
                     if (!string.IsNullOrWhiteSpace(error))
                     {
                         message = @$"Thank you for helping us make BitCraft better!
-We will review this bug report and reach out to you if we have any firther questions. Unfortunately there was a problem uploading one or more supporting files. Please consider sending us your log file located in '{Application.consoleLogPath}'.
-You can use report ID {bugReportId.ToUpper()} in your communications with us to reference this issue";
+We will review this bug report and reach out to you if we have any firther questions. Unfortunately there was a problem uploading one or more supporting files. Please consider sending us your log file located in '{{0}}'.
+You can use report ID {{1}} in your communications with us to reference this issue|~{Application.consoleLogPath}|~{bugReportId.ToUpper()}";
                     }
                     else
                     {
                         message = @$"Thank you for helping us make BitCraft better!
 We will review this bug report and reach out to you if we have any firther questions. In the meantime feel free to reach out to us if there's anything we can do to help. 
-You can use report ID {bugReportId.ToUpper()} in your communications with us to reference this issue";
+You can use report ID {{0}} in your communications with us to reference this issue|~{bugReportId.ToUpper()}";
                     }
                     using (ManagedContext.New())
                     {
@@ -101,8 +101,8 @@ You can use report ID {bugReportId.ToUpper()} in your communications with us to 
                         {
                             title = "Failed to submit bug report",
                             message = @$"Something went wrong and your bug report couldn't be submitted.
-Please consider sending us your log file located in '{Application.consoleLogPath}'.
-",
+Please consider sending us your log file located in '{{0}}'.
+|~{Application.consoleLogPath}",
                             submitText = "OK",
                         });
                     }

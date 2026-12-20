@@ -26,7 +26,7 @@ namespace BitCraft.UI.Randy
                             {
                                 BadgeLabel.Create(
                                     badge: BasicIcons.Tool,
-                                    label: $"Tier {Props.tier} {ToolTypeDesc.Get(Props.type).Name}"),
+                                    label: $"Tier {{0}} {{1}}|~{Props.tier}|~{ToolTypeDesc.Get(Props.type).Name}"),
                                 Props.meetsRequirement ? SmallBadge.Sufficient : SmallBadge.Insufficient
                             })
                     });

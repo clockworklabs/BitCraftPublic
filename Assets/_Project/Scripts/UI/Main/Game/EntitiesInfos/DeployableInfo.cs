@@ -1,4 +1,4 @@
-﻿using BitCraft.Spacetime;
+using BitCraft.Spacetime;
 using RishUI;
 using System.Collections.Generic;
 
@@ -24,31 +24,31 @@ namespace BitCraft.UI.Randy
             }
             if (deployableDesc.Capacity >= 2)
             {
-                children.Add(P.Create(text: $"Passenger Seats: {deployableDesc.Capacity - 1}"));
+                children.Add(P.Create(text: $"Passenger Seats: {{0}}|~{deployableDesc.Capacity - 1}"));
             }
 
             if (deployableDesc.Capacity > 0)
             {
                 if (deployableDesc.DeployableType == DeployableType.Boat)
                 {
-                    children.Add(P.Create(text: $"Speed: {deployableDesc.Speed[(int)SurfaceType.Lake].Speed}"));
-                    children.Add(P.Create(text: $"Water Climb Height: {deployableDesc.Pathfinding.MaxSwimHeightDelta}"));
+                    children.Add(P.Create(text: $"Speed: {{0}}|~{deployableDesc.Speed[(int)SurfaceType.Lake].Speed}"));
+                    children.Add(P.Create(text: $"Water Climb Height: {{0}}|~{deployableDesc.Pathfinding.MaxSwimHeightDelta}"));
                 }
                 else
                 {
-                    children.Add(P.Create(text: $"Speed: {deployableDesc.Speed[(int)SurfaceType.Ground].Speed}"));
+                    children.Add(P.Create(text: $"Speed: {{0}}|~{deployableDesc.Speed[(int)SurfaceType.Ground].Speed}"));
                 }
             }
 
             if (deployableDesc.Storage > 0)
             {
-                children.Add(P.Create(text: $"Item Storage Slots: {deployableDesc.Storage}"));
-                children.Add(P.Create(text: $"Item Slot Depth: {deployableDesc.ItemSlotSize / 6000}x"));
+                children.Add(P.Create(text: $"Item Storage Slots: {{0}}|~{deployableDesc.Storage}"));
+                children.Add(P.Create(text: $"Item Slot Depth: {{0}}x|~{deployableDesc.ItemSlotSize / 6000}"));
             }
             if (deployableDesc.Stockpile > 0)
             {
-                children.Add(P.Create(text: $"Cargo Storage Slots: {deployableDesc.Stockpile}"));
-                children.Add(P.Create(text: $"Cargo Slot Depth: {deployableDesc.CargoSlotSize / 6000}x"));
+                children.Add(P.Create(text: $"Cargo Storage Slots: {{0}}|~{deployableDesc.Stockpile}"));
+                children.Add(P.Create(text: $"Cargo Slot Depth: {{0}}x|~{deployableDesc.CargoSlotSize / 6000}"));
             }
 
             var stats = new RishList<EntityStat>();

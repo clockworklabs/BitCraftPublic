@@ -27,6 +27,8 @@ namespace BitCraft.Onboarding.New
         [SerializeReference]
         private OnboardingEvent completionEvent;
 
+        public OnboardingEvent CompletionEvent => completionEvent;
+
         public bool CompletionEventTriggered => completionEvent?.HasTriggered ?? false;
 
         public bool Complete { get; set; }

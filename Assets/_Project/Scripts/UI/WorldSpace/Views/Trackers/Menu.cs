@@ -42,7 +42,7 @@ namespace BitCraft.UI.Randy.WorldSpace
                         children: new Children
                         {
                             Props.hexTile.HasValue
-                                ? H6.Create(text: $"{State.offsetCoordinates.Z}N {State.offsetCoordinates.X}E")
+                                ? H6.Create(text: $"{{0}}N {{1}}E|~{State.offsetCoordinates.Z}|~{State.offsetCoordinates.X}")
                                 : Element.Null,
                             SmallButton.Create(
                                 className: new ClassName

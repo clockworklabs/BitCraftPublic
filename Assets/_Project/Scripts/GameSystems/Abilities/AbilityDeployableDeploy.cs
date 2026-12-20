@@ -5,7 +5,7 @@ using System;
 
 public class AbilityDeployableDeploy : AbilityBase
 {
-    public override string Title => $"Deploy {DeployableDesc.Name} to Vault";
+    public override string Title => $"Deploy {{0}} to Vault|~{DeployableDesc.Name}";
 
     private int CollectibleId { get; set; }
     /*

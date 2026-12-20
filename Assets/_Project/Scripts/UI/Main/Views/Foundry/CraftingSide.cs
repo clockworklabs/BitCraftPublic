@@ -93,7 +93,7 @@ namespace BitCraft.UI.Randy
                                                 showSlider: true,
                                                 showMax: true,
                                                 onChange: SappyState.SetMultiplier),
-                                            LargeButton.Create(action: QueueCrafts, type: LargeButton.Type.Secondary, disabled: empireCurrencyRequired > State.empireCurrency || suppliesRequired > State.safeSuppliesCount, label: $"Craft X{multiplier}")
+                                            LargeButton.Create(action: QueueCrafts, type: LargeButton.Type.Secondary, disabled: empireCurrencyRequired > State.empireCurrency || suppliesRequired > State.safeSuppliesCount, label: $"Craft X{{0}}|~{multiplier}")
                                         })
                                 }))
                     });

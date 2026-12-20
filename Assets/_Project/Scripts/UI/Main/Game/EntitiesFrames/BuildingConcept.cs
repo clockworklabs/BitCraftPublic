@@ -27,12 +27,6 @@ namespace BitCraft.UI.Randy
         {
             var building = BuildingDesc.Get(Props.id);
 
-            if (!building.ShowInCompendium)
-            {
-                // Disabling until we remove targeting these
-                //Debug.LogError($"We should never show building {building.Name} ({Props.id}).");
-            }
-
             var badges = EntityBadges.None;
             if (!State.acquired &&
                 !Props.doNotDisplayUnacquiredBadge)

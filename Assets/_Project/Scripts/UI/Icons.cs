@@ -283,6 +283,10 @@ namespace BitCraft.UI.Randy
         public const string HeavySwings = "\u011a";
         public const string HewingStrike = "\u011b";
         public const string PullUp = "\u011c";
+        public const string Castle = "\u011d";
+        public const string Claw = "\u011e";
+        public const string DiamondTracking = "\u011f";
+        public const string Scroll = "\u0120";
 
         private static HashSet<char> _allChars;
         private static HashSet<char> AllChars

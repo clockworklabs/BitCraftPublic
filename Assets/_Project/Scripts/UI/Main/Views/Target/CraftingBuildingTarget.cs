@@ -1,4 +1,4 @@
-﻿using BitCraft.Spacetime;
+using BitCraft.Spacetime;
 using RishUI;
 
 namespace BitCraft.UI.Randy
@@ -76,7 +76,7 @@ namespace BitCraft.UI.Randy
                     text = State.inactiveCount > 0
                         ? "Paused project waiting"
                         : State.completedCount > 0
-                            ? $"{State.completedCount} completed {(State.completedCount > 1 ? "projects" : "project")} ready to be collected"
+                            ? $"{{0}} completed {{1}} ready to be collected|~{State.completedCount}|~{(State.completedCount > 1 ? "projects" : "project")}"
                             : State.processingCount > 0 || State.activeCount > 0
                                 ? "Crafting a project"
                                 : "Ready to start a project",

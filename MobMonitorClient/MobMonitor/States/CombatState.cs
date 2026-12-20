@@ -13,6 +13,11 @@ namespace BitCraft.MobMonitor
         private MobEntity previousTarget = null;
         private int nextCombatActionIndex;
         private bool waitOnAttackCallback;
+        private float attackCallbackDeadline;
+
+        // The server silently skips an enemy attack (no AttackTimer row) when its checks fail, e.g. target too far.
+        // Never wait longer than the lead-in plus this grace period for the timer to resolve.
+        private const float ATTACK_CALLBACK_GRACE_SECONDS = 2f;
 
         public CombatState(StateMachine sm) : base(sm) { }
 
@@ -52,7 +57,13 @@ namespace BitCraft.MobMonitor
 
         public override void OnLeave()
         {
+            StopWaitingOnAttackCallback();
+        }
+
+        private void StopWaitingOnAttackCallback()
+        {
             SpacetimeRegionService.Conn.Db.AttackTimer.OnBeforeDelete -= AttackTimer_OnBeforeDelete;
+            waitOnAttackCallback = false;
         }
 
 
@@ -168,8 +179,14 @@ namespace BitCraft.MobMonitor
                 if (other == null)
                 {
                     // attack timer lost somewhere, possibly because of target leaving the zone. Don't wait on this anymore.
-                    SpacetimeRegionService.Conn.Db.AttackTimer.OnBeforeDelete -= AttackTimer_OnBeforeDelete;
-                    waitOnAttackCallback = false;
+                    StopWaitingOnAttackCallback();
+                }
+                else if (Time.RealtimeSinceStartup >= attackCallbackDeadline)
+                {
+                    // The server rejected the attack without scheduling an AttackTimer (e.g. target out of range).
+                    // Without this the mob stays frozen for as long as anyone holds threat on it.
+                    MobMonitor.TrackingLog(entity.entityId, "attack timer never resolved; resuming combat AI");
+                    StopWaitingOnAttackCallback();
                 }
                 else
                 {
@@ -250,6 +267,7 @@ namespace BitCraft.MobMonitor
                 SpacetimeRegionService.Conn.Db.AttackTimer.OnBeforeDelete += AttackTimer_OnBeforeDelete;
 
                 waitOnAttackCallback = true;
+                attackCallbackDeadline = Time.RealtimeSinceStartup + entity.actionLeadInTimes[actionIndex] + ATTACK_CALLBACK_GRACE_SECONDS;
 
                 SpacetimeRegionService.Conn.Reducers.AttackStart(new Spacetime.EntityAttackRequest
                 {
@@ -331,8 +349,7 @@ namespace BitCraft.MobMonitor
         {
             if (row.AttackerEntityId == entity.entityId)
             {
-                SpacetimeRegionService.Conn.Db.AttackTimer.OnBeforeDelete -= AttackTimer_OnBeforeDelete;
-                waitOnAttackCallback = false;
+                StopWaitingOnAttackCallback();
             }
         }
     }

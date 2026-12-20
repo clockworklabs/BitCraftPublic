@@ -1,4 +1,4 @@
-﻿using RishUI;
+using RishUI;
 using Roots;
 
 namespace BitCraft.UI.Randy
@@ -29,7 +29,7 @@ namespace BitCraft.UI.Randy
                                     children: new Children
                                     {
                                         P.Create(text: Props.name),
-                                        H6.Create(className: notEnough ? "text-red" : string.Empty, text: $"{Props.count} / {Props.required}"),
+                                        H6.Create(className: notEnough ? "text-red" : string.Empty, text: $"{{0}} / {{1}}|~{Props.count}|~{Props.required}"),
                                         Props.body.IsValid ? Props.body : Element.Null
                                     })
                             })),

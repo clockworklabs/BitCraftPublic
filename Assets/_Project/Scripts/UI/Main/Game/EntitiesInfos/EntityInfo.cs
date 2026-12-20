@@ -1,4 +1,4 @@
-﻿using RishUI;
+using RishUI;
 using Sappy;
 
 namespace BitCraft.UI.Randy
@@ -82,7 +82,7 @@ namespace BitCraft.UI.Randy
                         children: new Children
                         {
                             !Props.showActions ? RTL.Create(size: RTL.Size.S400, details: 2) : Element.Null,
-                            P.Create(text: $"<style=icon>{BasicIcons.KeyAlt}</style> + <style=icon>{BasicIcons.LeftClick}</style> Open in Compendium", enableRichText: true)
+                            P.Create(text: $"<style=icon>{{0}}</style> + <style=icon>{{1}}</style> Open in Compendium|~{BasicIcons.KeyAlt}|~{BasicIcons.LeftClick}", enableRichText: true)
                         }
                     )
             });

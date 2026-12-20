@@ -58,6 +58,8 @@ namespace BitCraft.UI.Randy
                                 tag: itemDesc.Tag,
                                 name: State.selectedEntity.Value.name,
                                 rarity: itemDesc.Rarity,
+                                initialTab: Props.initialSelectedEntityId == State.selectedEntity.Value.id ? Props.initialDetailTab : EntityDetailTab.Obtain,
+                                initialInteractionId: Props.initialSelectedEntityId == State.selectedEntity.Value.id ? Props.initialInteractionId : 0,
                                 entityNavigationAction: SappyProps.EntityNavigationAction)
                             : Element.Null
                     });
@@ -117,9 +119,11 @@ namespace BitCraft.UI.Randy
         public struct ItemsScreenProps
         {
             public int initialSelectedEntityId;
+            public EntityDetailTab initialDetailTab;
+            public int initialInteractionId;
 
             [IgnoreComparison]
-            public Action<EntityType, int> entityNavigationAction;
+            public Action<EntityType, int, EntityDetailTab, int> entityNavigationAction;
         }
 
         [RishValueType]

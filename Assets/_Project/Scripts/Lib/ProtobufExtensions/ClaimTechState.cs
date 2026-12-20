@@ -17,6 +17,24 @@ namespace BitCraft.Spacetime
 
         public bool HasResearched(int id) => Learned.Contains(id);
 
+        public bool IsHomestead
+        {
+            get
+            {
+                var hasHomesteadUpgrade = false;
+                foreach (var id in Learned)
+                {
+                    if (!ClaimTechDesc.TryGet(id, out var desc)) continue;
+
+                    // Migrated townships can have learned both branches.
+                    if (desc.IsTownshipUpgrade()) return false;
+                    hasHomesteadUpgrade |= desc.IsHomesteadUpgrade();
+                }
+
+                return hasHomesteadUpgrade;
+            }
+        }
+
         public bool CanResearch(int id)
         {
             if (HasResearched(id) || !ClaimTechDesc.TryGet(id, out var desc) || desc.Tier > (desc.IsTierUpgrade() ? Tier + 1 : Tier)) return false;

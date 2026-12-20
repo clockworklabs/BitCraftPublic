@@ -63,10 +63,13 @@ impl PlaceableState {
             HerdState::attach(ctx, entity_id, enemy_params_id, coordinates.to_offset_coordinates());
         }
 
+        crate::agents::infrastructure::placeable_spawned(ctx, entity_id, placeable_id, coordinates);
+
         Ok(())
     }
 
     pub fn despawn(&self, ctx: &ReducerContext) {
+        crate::agents::infrastructure::placeable_removed(ctx, self.entity_id);
         delete_placeable_growth_timer(ctx, self.entity_id);
         AttachedHerdsState::delete(ctx, self.entity_id);
         delete_entity(ctx, self.entity_id);

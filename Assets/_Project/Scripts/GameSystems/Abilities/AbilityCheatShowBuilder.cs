@@ -76,7 +76,7 @@ public class AbilityCheatShowBuilder : AbilityBase
         {
             UIState.ShowTakeover(new SimpleTakeover
             {
-                message = playerName != null ? $"This building was constructed by {playerName} entityId = {playerEntityId}" : $"Could not find a player for entityId {playerEntityId}",
+                message = playerName != null ? $"This building was constructed by {{0}} entityId = {{1}}|~{playerName}|~{playerEntityId}" : $"Could not find a player for entityId {{0}}|~{playerEntityId}",
                 submitText = "OK"
             });
         }

@@ -23,29 +23,29 @@ namespace BitCraft.UI.Randy
 
         private static string GetDaysText(int days, bool abbreviated, bool omitNumber)
         {
-            return abbreviated ? $"{days}d" : days > 1 ? $"{days} days" : omitNumber ? "day" : "1 day";
+            return abbreviated ? $"{{0}}d|~{days}" : days > 1 ? $"{{0}} days|~{days}" : omitNumber ? "day" : "1 day";
         }
 
         private static string GetHoursText(int hours, bool abbreviated, bool omitNumber)
         {
-            return abbreviated ? $"{hours}h" : hours > 1 ? $"{hours} hours" : omitNumber ? "hour" : "1 hour";
+            return abbreviated ? $"{{0}}h|~{hours}" : hours > 1 ? $"{{0}} hours|~{hours}" : omitNumber ? "hour" : "1 hour";
         }
 
         private static string GetMinutesText(int minutes, bool abbreviated, bool omitNumber)
         {
-            return abbreviated ? $"{minutes}m" : minutes > 1 ? $"{minutes} minutes" : omitNumber ? "minute" : "1 minute";
+            return abbreviated ? $"{{0}}m|~{minutes}" : minutes > 1 ? $"{{0}} minutes|~{minutes}" : omitNumber ? "minute" : "1 minute";
         }
 
         private static string GetSecondsText(int seconds, bool abbreviated, bool omitNumber)
         {
-            return abbreviated ? $"{seconds}s" : seconds > 1 ? $"{seconds} seconds" : omitNumber ? "second" : "1 second";
+            return abbreviated ? $"{{0}}s|~{seconds}" : seconds > 1 ? $"{{0}} seconds|~{seconds}" : omitNumber ? "second" : "1 second";
         }
 
         private static string GetFractionalSecondsText(double totalSeconds, bool abbreviated, ushort decimalPoints = 1)
         {
             var mul = Mathf.Pow(10, decimalPoints);
             var seconds = Mathf.Ceil((float)totalSeconds * mul) / mul;
-            return abbreviated ? $"{seconds.ToString($"F{decimalPoints}", CultureInfo.InvariantCulture)}s" : $"{seconds.ToString($"F{decimalPoints}", CultureInfo.InvariantCulture)} seconds";
+            return abbreviated ? $"{{0}}s|~{seconds.ToString($"F{decimalPoints}", CultureInfo.InvariantCulture)}" : $"{{0}} seconds|~{seconds.ToString($"F{decimalPoints}", CultureInfo.InvariantCulture)}";
         }
 
         public static string Long(float seconds, bool abbreviated = false, ushort decimalPoints = 1)
@@ -54,17 +54,17 @@ namespace BitCraft.UI.Randy
 
             if (timeSpan.Days >= 1)
             {
-                return $"{GetDaysText(timeSpan.Days, abbreviated, false)}{(timeSpan.Hours > 0 ? $" {GetHoursText(timeSpan.Hours, abbreviated, false)}" : "")}{(timeSpan.Minutes > 0 ? $" {GetMinutesText(timeSpan.Minutes, abbreviated, false)}" : "")}";
+                return $"{{0}}{{1}}{{2}}|~{GetDaysText(timeSpan.Days, abbreviated, false)}|~{(timeSpan.Hours > 0 ? $" {{0}}|~{GetHoursText(timeSpan.Hours, abbreviated, false)}" : "")}|~{(timeSpan.Minutes > 0 ? $" {{0}}|~{GetMinutesText(timeSpan.Minutes, abbreviated, false)}" : "")}";
             }
 
             if (timeSpan.Hours >= 1)
             {
-                return $"{GetHoursText(timeSpan.Hours, abbreviated, false)}{(timeSpan.Minutes > 0 ? $" {GetMinutesText(timeSpan.Minutes, abbreviated, false)}" : "")}{(timeSpan.Seconds > 0 ? $" {GetSecondsText(timeSpan.Seconds, abbreviated, false)}" : "")}";
+                return $"{{0}}{{1}}{{2}}|~{GetHoursText(timeSpan.Hours, abbreviated, false)}|~{(timeSpan.Minutes > 0 ? $" {{0}}|~{GetMinutesText(timeSpan.Minutes, abbreviated, false)}" : "")}|~{(timeSpan.Seconds > 0 ? $" {{0}}|~{GetSecondsText(timeSpan.Seconds, abbreviated, false)}" : "")}";
             }
 
             if (timeSpan.Minutes >= 1)
             {
-                return $"{GetMinutesText(timeSpan.Minutes, abbreviated, false)}{(timeSpan.Seconds > 0 ? $" {GetSecondsText(timeSpan.Seconds, abbreviated, false)}" : "")}";
+                return $"{{0}}{{1}}|~{GetMinutesText(timeSpan.Minutes, abbreviated, false)}|~{(timeSpan.Seconds > 0 ? $" {{0}}|~{GetSecondsText(timeSpan.Seconds, abbreviated, false)}" : "")}";
             }
 
             if (timeSpan.Seconds >= 10)
@@ -81,17 +81,17 @@ namespace BitCraft.UI.Randy
 
             if (timeSpan.Days >= 1)
             {
-                return $"{GetDaysText(timeSpan.Days, abbreviated, false)} {GetHoursText(timeSpan.Hours, abbreviated, false)}";
+                return $"{{0}} {{1}}|~{GetDaysText(timeSpan.Days, abbreviated, false)}|~{GetHoursText(timeSpan.Hours, abbreviated, false)}";
             }
 
             if (timeSpan.Hours >= 1)
             {
-                return $"{GetHoursText(timeSpan.Hours, abbreviated, false)} {GetMinutesText(timeSpan.Minutes, abbreviated, false)}";
+                return $"{{0}} {{1}}|~{GetHoursText(timeSpan.Hours, abbreviated, false)}|~{GetMinutesText(timeSpan.Minutes, abbreviated, false)}";
             }
 
             if (timeSpan.Minutes >= 1)
             {
-                return $"{GetMinutesText(timeSpan.Minutes, abbreviated, false)} {GetSecondsText(timeSpan.Seconds, abbreviated, false)}";
+                return $"{{0}} {{1}}|~{GetMinutesText(timeSpan.Minutes, abbreviated, false)}|~{GetSecondsText(timeSpan.Seconds, abbreviated, false)}";
             }
 
             if (timeSpan.Seconds >= 10)
@@ -138,15 +138,15 @@ namespace BitCraft.UI.Randy
 
             if (timeSpan.Days > 0)
             {
-                return $"{timeSpan.Days:D2}:{timeSpan.Hours:D2}:{timeSpan.Minutes:D2}:{timeSpan.Seconds:D2}";
+                return $"{{0}}:{{1}}:{{2}}:{{3}}|~{timeSpan.Days:D2}|~{timeSpan.Hours:D2}|~{timeSpan.Minutes:D2}|~{timeSpan.Seconds:D2}";
             }
 
             if (timeSpan.Hours > 0)
             {
-                return $"{timeSpan.Hours:D2}:{timeSpan.Minutes:D2}:{timeSpan.Seconds:D2}";
+                return $"{{0}}:{{1}}:{{2}}|~{timeSpan.Hours:D2}|~{timeSpan.Minutes:D2}|~{timeSpan.Seconds:D2}";
             }
 
-            return $"{timeSpan.Minutes:D2}:{timeSpan.Seconds:D2}";
+            return $"{{0}}:{{1}}|~{timeSpan.Minutes:D2}|~{timeSpan.Seconds:D2}";
         }
 
         public static string DateTime(DateTime dateTime)

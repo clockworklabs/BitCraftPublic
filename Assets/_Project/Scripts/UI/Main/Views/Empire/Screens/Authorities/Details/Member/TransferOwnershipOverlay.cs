@@ -27,11 +27,11 @@ namespace BitCraft.UI.Randy
                 children: new Children
                 {
                     H4.Create(text: "Transfer Empire Ownership"),
-                    H6.Create(text: $"Transfer ownership of {I18N.DontLocalize(State.empireName)}?"),
+                    H6.Create(text: $"Transfer ownership of {{0}}?|~{I18N.DontLocalize(State.empireName)}"),
                     P.Create(
                         className: "text-red",
                         text: "This will revoke your Rank 1 Emperor title and permissions. You will NOT be able to undo this action as a citizen."),
-                    P.Create(text: $"Search for a player by name to transfer ownership to them. The player must already be a citizen of {I18N.DontLocalize(State.empireName)}."),
+                    P.Create(text: $"Search for a player by name to transfer ownership to them. The player must already be a citizen of {{0}}.|~{I18N.DontLocalize(State.empireName)}"),
                     PlayerSearch.Create(
                         searchText: State.searchText,
                         playerEntityId: State.searchedPlayerEntityId,

@@ -3,6 +3,7 @@ use std::time::Duration;
 use crate::game::reducer_helpers::health_helpers::update_health_and_check_death;
 use crate::game::terrain_chunk::TerrainChunkCache;
 use crate::messages::authentication::ServerIdentity;
+use crate::messages::events::{environment_damage_event, EnvironmentDamageEvent};
 use crate::{
     agents,
     game::entities::buff,
@@ -143,8 +144,16 @@ fn environment_debuff_agent_loop(ctx: &ReducerContext, _timer: EnvironmentDebuff
                     // Hurt player because of debuff
                     let mut health_state = ctx.db.health_state().entity_id().find(player_entity_id).unwrap();
                     if health_state.health > 0.0 {
+                        let previous_health = health_state.health;
                         health_state.add_health_delta(-damage, ctx.timestamp);
                         update_health_and_check_death(ctx, &mut terrain_cache, health_state, player_entity_id, None);
+
+                        if let Some(updated_health) = ctx.db.health_state().entity_id().find(player_entity_id) {
+                            let damage = previous_health - updated_health.health;
+                            if damage > 0.0 {
+                                ctx.db.environment_damage_event().insert(EnvironmentDamageEvent { player_entity_id, damage });
+                            }
+                        }
                     }
                 }
             }

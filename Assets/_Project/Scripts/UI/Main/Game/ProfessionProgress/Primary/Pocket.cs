@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using BitCraft.Spacetime;
 using RishUI;
 
@@ -29,7 +29,7 @@ namespace BitCraft.UI.Randy
                 onDrop: OnDrop,
                 onDropNowhere: OnDropNowhere,
                 placeholderIcon: SimplifiedIcons.Hands,
-                placeholderTooltipText: $"{SkillDesc.Get(Props.skillId).Name} Tool");
+                placeholderTooltipText: $"{{0}} Tool|~{SkillDesc.Get(Props.skillId).Name}");
 
             private bool CanDrop(UIPocketKey other)
             {

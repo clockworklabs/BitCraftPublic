@@ -68,6 +68,3 @@ namespace BitCraft.StaticData
 
     }
 }
-
-
-

@@ -3,7 +3,7 @@ using BitCraft.Spacetime;
 
 public class AbilityEat : AbilityPocketBase
 {
-    public override string Title => "Eat";
+    public override string Title => FoodDesc.IsThrowable(ItemId) ? "Throw" : "Eat";
 
     public AbilityEat(int pocketIndex, ulong owningInventoryEntityId)
     {
@@ -61,7 +61,17 @@ public class AbilityEat : AbilityPocketBase
         return true;
     }
 
-    protected override void Execute() => SpacetimeService.conn.Reducers.Eat(new PlayerEatRequest { PocketIndex = PocketIndex });
+    protected override void Execute()
+    {
+        // Throwables (e.g. Snowball) are thrown at the mouse cursor; ThrowController sends the eat and the throw emote.
+        if (FoodDesc.IsThrowable(ItemId))
+        {
+            ThrowController.ThrowAtCursor(ItemId);
+            return;
+        }
+
+        SpacetimeService.conn.Reducers.Eat(new PlayerEatRequest { PocketIndex = PocketIndex });
+    }
 
 
     #region Events

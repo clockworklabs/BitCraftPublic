@@ -179,6 +179,7 @@ namespace BitCraft.Global
             AddTable(HerdState = new(conn));
             AddTable(HexiteExchangeEntryDesc = new(conn));
             AddTable(IdentityRole = new(conn));
+            AddTable(InfrastructureFuelState = new(conn));
             AddTable(InterModuleMessage = new(conn));
             AddTable(InterModuleMessageCounter = new(conn));
             AddTable(InterModuleMessageErrors = new(conn));
@@ -1129,6 +1130,7 @@ namespace BitCraft.Global
             new QueryBuilder().From.HerdState().ToSql(),
             new QueryBuilder().From.HexiteExchangeEntryDesc().ToSql(),
             new QueryBuilder().From.IdentityRole().ToSql(),
+            new QueryBuilder().From.InfrastructureFuelState().ToSql(),
             new QueryBuilder().From.InterModuleMessage().ToSql(),
             new QueryBuilder().From.InterModuleMessageCounter().ToSql(),
             new QueryBuilder().From.InterModuleMessageErrors().ToSql(),
@@ -1603,6 +1605,7 @@ namespace BitCraft.Global
         public global::SpacetimeDB.Table<HerdState, HerdStateCols, HerdStateIxCols> HerdState() => new("herd_state", new HerdStateCols("herd_state"), new HerdStateIxCols("herd_state"));
         public global::SpacetimeDB.Table<HexiteExchangeEntryDesc, HexiteExchangeEntryDescCols, HexiteExchangeEntryDescIxCols> HexiteExchangeEntryDesc() => new("hexite_exchange_entry_desc", new HexiteExchangeEntryDescCols("hexite_exchange_entry_desc"), new HexiteExchangeEntryDescIxCols("hexite_exchange_entry_desc"));
         public global::SpacetimeDB.Table<IdentityRole, IdentityRoleCols, IdentityRoleIxCols> IdentityRole() => new("identity_role", new IdentityRoleCols("identity_role"), new IdentityRoleIxCols("identity_role"));
+        public global::SpacetimeDB.Table<InfrastructureFuelState, InfrastructureFuelStateCols, InfrastructureFuelStateIxCols> InfrastructureFuelState() => new("infrastructure_fuel_state", new InfrastructureFuelStateCols("infrastructure_fuel_state"), new InfrastructureFuelStateIxCols("infrastructure_fuel_state"));
         public global::SpacetimeDB.Table<InterModuleMessage, InterModuleMessageCols, InterModuleMessageIxCols> InterModuleMessage() => new("inter_module_message", new InterModuleMessageCols("inter_module_message"), new InterModuleMessageIxCols("inter_module_message"));
         public global::SpacetimeDB.Table<InterModuleMessageCounter, InterModuleMessageCounterCols, InterModuleMessageCounterIxCols> InterModuleMessageCounter() => new("inter_module_message_counter", new InterModuleMessageCounterCols("inter_module_message_counter"), new InterModuleMessageCounterIxCols("inter_module_message_counter"));
         public global::SpacetimeDB.Table<InterModuleMessageErrors, InterModuleMessageErrorsCols, InterModuleMessageErrorsIxCols> InterModuleMessageErrors() => new("inter_module_message_errors", new InterModuleMessageErrorsCols("inter_module_message_errors"), new InterModuleMessageErrorsIxCols("inter_module_message_errors"));

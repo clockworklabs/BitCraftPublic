@@ -1,4 +1,4 @@
-﻿using BitCraft.Spacetime;
+using BitCraft.Spacetime;
 using RishUI;
 using Roots;
 using Sappy;
@@ -71,7 +71,7 @@ namespace BitCraft.UI.Randy
                                     "alpha-50"
                                 },
                                 context: UIContext.HUD),
-                            H5.Create(text: !State.regionName.IsEmpty ?$"{State.regionName} (R{State.regionIndex})" : $"Region {State.regionIndex}"),
+                            H5.Create(text: !State.regionName.IsEmpty ?$"{{0}} (R{{1}})|~{State.regionName}|~{State.regionIndex}" : $"Region {{0}}|~{State.regionIndex}"),
                             FlexibleRTL.Create(
                                 className: new ClassName
                                 {

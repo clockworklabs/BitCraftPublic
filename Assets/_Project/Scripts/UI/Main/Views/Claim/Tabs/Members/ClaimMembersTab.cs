@@ -21,7 +21,7 @@ namespace BitCraft.UI.Randy
                                 "flex-grow-1",
                                 "text-middle-left"
                             },
-                            text: $"Members ({Props.membersCount}/{Props.membersMax})"),
+                            text: $"Members ({{0}}/{{1}})|~{Props.membersCount}|~{Props.membersMax}"),
                         Props.localPlayerPermissions >= ClaimMemberPermissionsCode.CoOwner
                             ? SmallButton.Create(action: OnAddMember, label: "Add a Member")
                             : Element.Null

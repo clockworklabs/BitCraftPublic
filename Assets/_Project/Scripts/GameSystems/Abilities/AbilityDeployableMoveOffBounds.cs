@@ -6,7 +6,7 @@ using System.Linq;
 
 public class AbilityDeployableMoveOffBounds : AbilityBase
 {
-    public override string Title => $"Move {DeployableStateV2.Get(DeployableEntityId)?.Description?.Name} Out";
+    public override string Title => $"Move {{0}} Out|~{DeployableStateV2.Get(DeployableEntityId)?.Description?.Name}";
     private ulong DeployableEntityId { get; set; }
 
     private static List<AbilityDeployableMoveOffBounds> generatedAbilities = new List<AbilityDeployableMoveOffBounds>();

@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: MassPlantingUnlock_HarvestCompleteDialogue
+  m_EditorClassIdentifier:
+  description:
+    text: ""
+  onboardingActions:
+  - rid: 10001
+  - rid: 10002
+  featuresToEnableWhenComplete: []
+  Order: 7
+  <Collection>k__BackingField: Intro/Travelers/Heimlich/MassPlantingUnlock
+  references:
+    version: 2
+    RefIds:
+    - rid: 10001
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+    - rid: 10002
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 2
+          speakerName: Heimlich
+          text:
+            text: "Ah, you've brought it! Thank you. Just set it here. I'll add a little at a time... I do try to make my experiments small enough to fit in a saucepan."
+        - npc: 2
+          speakerName: Heimlich
+          text:
+            text: "There. The Starbulbs are simmering, the Embergrain is nearly ready, and there's <style=highlight>{ItemName(828972621)}</style> working its way into the food. It already smells rather promising. Though I suppose I usually say that about supper."
+        - npc: 2
+          speakerName: Heimlich
+          text:
+            text: "And here are those planting notes I promised you. I used to plant everything one little patch at a time. Then I'd forget where I'd stopped and spend the afternoon counting rows."
+        - npc: 2
+          speakerName: Heimlich
+          text:
+            text: "Right click a seed and choose Mass Place. You can plant up to seven crops of the same type at once: one where you point, and the six spaces around it."
+        - npc: 2
+          speakerName: Heimlich
+          text:
+            text: "You'll still need enough seeds for each crop and somewhere suitable to plant it. Blocked spaces are skipped, and the crops will still need tending and watering."
+        - npc: 2
+          speakerName: Heimlich
+          text:
+            text: "There we are. A fuller field and, with any luck, a rather interesting meal. Thank you for helping me with both. I'll keep a bowl ready for you."

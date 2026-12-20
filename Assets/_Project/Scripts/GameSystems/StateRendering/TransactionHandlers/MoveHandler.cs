@@ -14,7 +14,7 @@ public class MoveHandler : TransactionHandler<PlayerMoveRequest>
     {
         //Don't show error notifications on cancel
         var vem = MainSceneController.Shared.VisibleEntityManager;
-        if (vem.Players.TryGetValue(actorId, out var player))
+        if (vem.Players.TryGetValue(actorId, out var player) && HealthState.Get(actorId) is not { Health: <= 0f })
         {
             //All players need to process this - they may not have received THIS transaction, but there may be a move in progress
             var oc = request.Origin;

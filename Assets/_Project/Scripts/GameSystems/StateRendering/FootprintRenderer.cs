@@ -265,7 +265,10 @@ namespace BitCraft
                     }
                 }
 
-                var isCompletelyBlocked = invalidDimension || !flatSurface;
+                var massPlace = kvp.Key == PlaceProjectSiteController.CurrentPseudoEntity?.EntityId &&
+                    PlaceProjectSiteController.CurrentPseudoEntity is PseudoPlaceable { MassPlace: true } mass ? mass : null;
+                var massPreview = massPlace?.GetMassPlacementPreview(center);
+                var isCompletelyBlocked = invalidDimension || (massPlace == null && !flatSurface);
                 if (kvp.Key == PlaceProjectSiteController.CurrentPseudoEntity?.EntityId)
                 {
                     isCompletelyBlocked |= PlaceProjectSiteController.CurrentPseudoEntity.IsValidPlacement(center, footprint, out var _) != null;
@@ -286,7 +289,9 @@ namespace BitCraft
                     var isBlocked = isCompletelyBlocked;
                     if (kvp.Key == PlaceProjectSiteController.CurrentPseudoEntity?.EntityId)
                     {
-                        isBlocked |= PlaceProjectSiteController.CurrentPseudoEntity.IsValidTilePlacement(coord, type) != null;
+                        isBlocked |= massPreview != null
+                            ? massPreview[i].Error != null
+                            : PlaceProjectSiteController.CurrentPseudoEntity.IsValidTilePlacement(coord, type) != null;
                     }
 
                     var footprintType = FootprintVisualType.Building;
@@ -458,7 +463,7 @@ namespace BitCraft
             return null;
         }
 
-        public static string CanPlaceFootprintTile(SmallHexTile coord, FootprintType footprintType, ulong movedBuildingEntityId, bool allowPartiallySubmerged, bool allowSubmerged, bool bypassClaims)
+        public static string CanPlaceFootprintTile(SmallHexTile coord, FootprintType footprintType, ulong movedBuildingEntityId, bool allowPartiallySubmerged, bool allowSubmerged, bool bypassClaims, bool requiresBuildingSupport = true)
         {
 #if !BITCRAFT_PRODUCTION
             if (CheatModes.PlaceBuilding)
@@ -491,7 +496,7 @@ namespace BitCraft
                 }
             }
 
-            if (footprintType != FootprintType.Perimeter && footprintType != FootprintType.Platform &&
+            if (requiresBuildingSupport && footprintType != FootprintType.Perimeter && footprintType != FootprintType.Platform &&
                 FloatingPlatformDesc.GetPlatformsAt(coord).Any(platform =>
                     FloatingPlatformDesc.TryGet(platform.BuildingDescriptionId, out var platformDesc) && !platformDesc.SupportsBuildings))
             {

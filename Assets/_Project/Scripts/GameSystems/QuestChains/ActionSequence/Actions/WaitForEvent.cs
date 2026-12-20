@@ -8,6 +8,8 @@ namespace BitCraft.Onboarding.New
         [SerializeReference, LabelText("Event")]
         private OnboardingEvent _event;
 
+        public OnboardingEvent Event => _event;
+
         public override string Description => "Waits for an event to trigger before proceeding.";
         public override void Execute()
         {

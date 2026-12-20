@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using BitCraft.Spacetime;
 using RishUI;
 
@@ -38,7 +38,7 @@ namespace BitCraft.UI.Randy
 
                     secondaryInfo1 = new PropertyProps
                     {
-                        text = $"{State.requiredToolTypeName} {TierFormat.LongName(State.requiredToolTypeTier)}",
+                        text = $"{{0}} {{1}}|~{State.requiredToolTypeName}|~{TierFormat.LongName(State.requiredToolTypeTier)}",
                         icon = sufficed ? BasicIcons.Check : BasicIcons.Cross,
                         iconColor = sufficed ? Property.IconColor.Positive : Property.IconColor.Negative
                     };
@@ -55,7 +55,7 @@ namespace BitCraft.UI.Randy
 
                     secondaryInfo2 = new PropertyProps
                     {
-                        text = $"Lv. {State.requiredSkillLevel} {State.requiredSkillName}",
+                        text = $"Lv. {{0}} {{1}}|~{State.requiredSkillLevel}|~{State.requiredSkillName}",
                         icon = sufficed ? BasicIcons.Check : BasicIcons.Cross,
                         iconColor = sufficed ? Property.IconColor.Positive : Property.IconColor.Negative
                     };

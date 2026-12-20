@@ -210,6 +210,12 @@ pub struct AttackEvent {
     pub is_dodge: bool,
 }
 
+#[spacetimedb::table(accessor = environment_damage_event, public, event)]
+pub struct EnvironmentDamageEvent {
+    pub player_entity_id: u64,
+    pub damage: f32,
+}
+
 #[spacetimedb::table(accessor = enemy_move_event, public, event)]
 pub struct EnemyMoveEvent {
     pub request: EnemyMoveRequest,

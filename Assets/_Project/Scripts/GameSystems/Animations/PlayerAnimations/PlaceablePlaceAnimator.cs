@@ -14,7 +14,7 @@ public class PlaceablePlaceAnimator : AbstractPlayerActionAnimator
 
     public override bool Animates(Reducer reducer)
     {
-        return reducer is Reducer.PlaceablePlaceStart;
+        return reducer is Reducer.PlaceablePlaceStart or Reducer.PlaceableMassPlaceStart;
     }
 
     protected override PlayerActionLayer GetLayer()
@@ -43,7 +43,7 @@ public class PlaceablePlaceAnimator : AbstractPlayerActionAnimator
 
     public override void EnableToolOverride(Reducer reducer, Player player)
     {
-        var request = ((Reducer.PlaceablePlaceStart)reducer).Request;
+        var request = GetRequest(reducer);
         var recipe = SpacetimeService.conn.Db.PlaceablePlacementDesc.Id.Find(request.PlaceablePlacementId);
         if (recipe == null || recipe.ToolRequirements.Count == 0)
         {
@@ -57,7 +57,7 @@ public class PlaceablePlaceAnimator : AbstractPlayerActionAnimator
     public override (AnimatedPlayerAction animation, float duration, Vector3? faceDirection, Vector3? vehicleFaceDirection) GetActionAnimation(
         Reducer reducer, Player player, Animator animator)
     {
-        var request = ((Reducer.PlaceablePlaceStart)reducer).Request;
+        var request = GetRequest(reducer);
         var recipe = SpacetimeService.conn.Db.PlaceablePlacementDesc.Id.Find(request.PlaceablePlacementId);
         if (recipe == null)
         {
@@ -76,6 +76,13 @@ public class PlaceablePlaceAnimator : AbstractPlayerActionAnimator
 
         return (GetActionForAnimationStateName(startAnimation), 0f, coords.ToCenterPosition(), null);
     }
+
+    private static PlayerPlaceablePlaceRequest GetRequest(Reducer reducer) => reducer switch
+    {
+        Reducer.PlaceableMassPlaceStart massPlace => massPlace.Request,
+        Reducer.PlaceablePlaceStart place => place.Request,
+        _ => null
+    };
 
     public override void OnEnd(Player player, Animator animator, bool completed)
     {

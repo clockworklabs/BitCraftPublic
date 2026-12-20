@@ -64,7 +64,7 @@ namespace BitCraft.Spacetime
             }
 
             var enemy_desc = Get((EnemyType)enemy.EnemyType);
-            return $"{enemy_desc.Description}\nMax Health: {enemy.MaxHealth}";
+            return $"{{0}}\nMax Health: {{1}}|~{enemy_desc.Description}|~{enemy.MaxHealth}";
         }
 
         public enum BehaviorType { Neutral, Passive, Aggressive }

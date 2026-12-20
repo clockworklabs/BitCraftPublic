@@ -240,7 +240,7 @@ impl DroppedInventoryState {
         let dropped_inventory_coordinates = game_state_filters::coordinates_any(ctx, self.entity_id);
         let player_coordinates = game_state_filters::coordinates_any(ctx, actor_id);
     
-        if dropped_inventory_coordinates.distance_to(player_coordinates) > 3 {
+        if dropped_inventory_coordinates.distance_to(player_coordinates) > 5 {
             return Err("Too far".into());
         }
     

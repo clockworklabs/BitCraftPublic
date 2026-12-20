@@ -159,11 +159,46 @@ namespace BitCraft.Tools
 
         public void ResetSubscribedTerrain()
         {
+#if UNITY_EDITOR
+            if (Application.isPlaying)
+            {
+                UnityEditor.EditorApplication.playModeStateChanged -= OnPlayModeStateChanged;
+                UnityEditor.EditorApplication.playModeStateChanged += OnPlayModeStateChanged;
+            }
+#endif
             ResetTerrainData(SubscribedTerrainBufferSize, SubscribedTerrainBufferSize);
             UsesSubscribedTerrain = true;
             ClearMaps();
             RefreshSubscribedTerrain();
         }
+
+#if UNITY_EDITOR
+        private void OnPlayModeStateChanged(UnityEditor.PlayModeStateChange state)
+        {
+            if (state != UnityEditor.PlayModeStateChange.ExitingPlayMode) return;
+
+            UnityEditor.EditorApplication.playModeStateChanged -= OnPlayModeStateChanged;
+            if (_chunkRoutine != null && _chunkRoutineOwner != null)
+                _chunkRoutineOwner.StopCoroutine(_chunkRoutine);
+            _chunkRoutine = null;
+            _chunkRoutineOwner = null;
+            _chunkQueue.Clear();
+            _refreshSubscribedTerrain = false;
+            UsesSubscribedTerrain = false;
+
+            if (HeightMapData.IsCreated) HeightMapData.Dispose();
+            if (WaterHeightMapData.IsCreated) WaterHeightMapData.Dispose();
+            if (LayersMapData.IsCreated) LayersMapData.Dispose();
+            if (ChunkHeightData.IsCreated) ChunkHeightData.Dispose();
+            if (ChunkWaterData.IsCreated) ChunkWaterData.Dispose();
+            if (ChunkLayerData.IsCreated) ChunkLayerData.Dispose();
+
+            if (ChunkTextureR8 != null) DestroyImmediate(ChunkTextureR8);
+            if (ChunkTextureR16 != null) DestroyImmediate(ChunkTextureR16);
+            ChunkTextureR8 = null;
+            ChunkTextureR16 = null;
+        }
+#endif
 
         public void RefreshSubscribedTerrain()
         {

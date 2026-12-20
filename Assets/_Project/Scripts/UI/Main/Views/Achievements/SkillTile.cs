@@ -37,7 +37,7 @@ namespace BitCraft.UI.Randy
                     H6.Create(text: skill.Name),
                     IconLabel.Create(
                         icon: BasicIcons.Chalice,
-                        label: $"{State.acquiredPoints}/{State.totalPoints}")
+                        label: $"{{0}}/{{1}}|~{State.acquiredPoints}|~{State.totalPoints}")
                 },
                 action: OnAction);
         }

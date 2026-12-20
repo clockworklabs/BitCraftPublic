@@ -235,7 +235,7 @@ public partial class PlayerActionController : MonoBehaviour
                 var building = BuildingState.GetBuildingState((SmallHexTile)target, true);
                 if (building != null)
                 {
-                    infoMessage = $"{building.Description.Name}\n";
+                    infoMessage = $"{{0}}\n|~{building.Description.Name}";
                 }
                 else
                 {
@@ -246,13 +246,13 @@ public partial class PlayerActionController : MonoBehaviour
                         {
                             var recipe = SpacetimeService.conn.Db.ConstructionRecipeDesc.Id.Find(projectSite.ConstructionRecipeId);
                             var buildingDescription = SpacetimeService.conn.Db.BuildingDesc.Id.Find(recipe.BuildingDescriptionId);
-                            infoMessage = $"{buildingDescription}\n";
+                            infoMessage = $"{{0}}\n|~{buildingDescription}";
                         }
                         else
                         {
                             var recipe = SpacetimeService.conn.Db.ResourcePlacementRecipeDesc.Id.Find(projectSite.ResourcePlacementRecipeId);
                             var resourceDescription = SpacetimeService.conn.Db.ResourceDesc.Id.Find(recipe.ResourceDescriptionId);
-                            infoMessage = $"{resourceDescription}\n";
+                            infoMessage = $"{{0}}\n|~{resourceDescription}";
                         }
                     }
                 }
@@ -260,7 +260,7 @@ public partial class PlayerActionController : MonoBehaviour
 
             // info about terrain cell
             var offsetCoordinates = targetLargeTile.ToOffsetCoordinates();
-            var coordString = $"( N {offsetCoordinates.Z}, E {offsetCoordinates.X} )";
+            var coordString = $"( N {{0}}, E {{1}} )|~{offsetCoordinates.Z}|~{offsetCoordinates.X}";
 
             infoMessage += coordString;
             UIState.ShowWorldContextMenu(contextPosition, actions, () => SelectCell(null));
@@ -386,7 +386,7 @@ public partial class PlayerActionController : MonoBehaviour
                 if (showErrorNotifications)
                 {
                     var weaponType = enemyState.Description.Huntable ? "hunting" : "combat";
-                    UIState.ShowBannerNotification($"Requires a {weaponType} weapon equipped to engage this creature", NotificationSeverity.ActionDenied);
+                    UIState.ShowBannerNotification($"Requires a {{0}} weapon equipped to engage this creature|~{weaponType}", NotificationSeverity.ActionDenied);
                 }
 
                 return;
@@ -398,7 +398,7 @@ public partial class PlayerActionController : MonoBehaviour
             {
                 if (showErrorNotifications)
                 {
-                    UIState.ShowBannerNotification($"Requires a Tier {enemyTier} weapon to attack", NotificationSeverity.ActionDenied);
+                    UIState.ShowBannerNotification($"Requires a Tier {{0}} weapon to attack|~{enemyTier}", NotificationSeverity.ActionDenied);
                 }
 
                 return;
@@ -764,7 +764,7 @@ public partial class PlayerActionController : MonoBehaviour
                 {
                     var item = abilityEntries[i];
                     if (item.entityId == 0 || !item.entry.isValid || !duplicateLabels.Contains(item.entry.label)) continue;
-                    item.entry.label = $"{item.entry.label} ({GetContextMenuEntityName(item.entityId)})";
+                    item.entry.label = $"{{0}} ({{1}})|~{item.entry.label}|~{GetContextMenuEntityName(item.entityId)}";
                     abilityEntries[i] = item;
                 }
             }
@@ -849,7 +849,7 @@ public partial class PlayerActionController : MonoBehaviour
         else if (PlaceableState.TryGet(entityId, out var placeable)) name = placeable.Description?.Name;
         else if (ProjectSiteState.TryGet(entityId, out var projectSite)) name = projectSite.CurrentProject?.Name;
         else if (LootChestState.TryGet(entityId, out var chest)) name = LootChestDesc.Get(chest.LootChestId)?.Name;
-        return string.IsNullOrWhiteSpace(name) ? $"Entity {entityId}" : name;
+        return string.IsNullOrWhiteSpace(name) ? $"Entity {{0}}|~{entityId}" : name;
     }
 
     private void AddSelectedEntityAbilities(ulong entityId, bool isTargetedEntityAbility = false)
@@ -1345,13 +1345,13 @@ public partial class PlayerActionController : MonoBehaviour
 
         foreach (var deployable in vem.DeployablesOn(target.ParentSmallTile).Where(entity => !entityOnly || entity.EntityId == selectedEntityId))
         {
-            ability = new AbilityDebugCopyEntityId($"Deployable {deployable.Description.Name}", deployable.EntityId);
+            ability = new AbilityDebugCopyEntityId($"Deployable {{0}}|~{deployable.Description.Name}", deployable.EntityId);
             AddAbilityIfEnabled(ability, sourceEntityId: deployable.EntityId, isGm: true);
         }
 
         if (ResourceState.TryGet(selectedEntityId, out var resource))
         {
-            ability = new AbilityDebugCopyEntityId($"Resource {resource.Resource.Name}", selectedEntityId);
+            ability = new AbilityDebugCopyEntityId($"Resource {{0}}|~{resource.Resource.Name}", selectedEntityId);
             AddAbilityIfEnabled(ability, sourceEntityId: selectedEntityId, isGm: true);
             ability = new AbilityDebugShowFootprint(selectedEntityId);
             AddAbilityIfEnabled(ability, sourceEntityId: selectedEntityId, isGm: true);
@@ -1359,20 +1359,20 @@ public partial class PlayerActionController : MonoBehaviour
 
         foreach (var player in MainSceneController.Shared.VisibleEntityManager.PlayersOn(target.ParentSmallTile).Where(entity => !entityOnly || entity.EntityId == selectedEntityId))
         {
-            ability = new AbilityDebugCopyEntityId($"Player {player.State.Username}", player.EntityId);
+            ability = new AbilityDebugCopyEntityId($"Player {{0}}|~{player.State.Username}", player.EntityId);
             AddAbilityIfEnabled(ability, sourceEntityId: player.EntityId, isGm: true);
         }
 
         foreach (var enemy in MainSceneController.Shared.VisibleEntityManager.EnemiesOn(target.ParentSmallTile).Where(entity => !entityOnly || entity.EntityId == selectedEntityId))
         {
-            ability = new AbilityDebugCopyEntityId($"Enemy {EnemyDesc.Get(enemy.State.EnemyType).Name}", enemy.EntityId);
+            ability = new AbilityDebugCopyEntityId($"Enemy {{0}}|~{EnemyDesc.Get(enemy.State.EnemyType).Name}", enemy.EntityId);
             AddAbilityIfEnabled(ability, sourceEntityId: enemy.EntityId, isGm: true);
         }
 
         var building = BuildingState.Get(selectedEntityId);
         if (building != null)
         {
-            ability = new AbilityDebugCopyEntityId($"Building {building.Description.Name}", selectedEntityId);
+            ability = new AbilityDebugCopyEntityId($"Building {{0}}|~{building.Description.Name}", selectedEntityId);
             AddAbilityIfEnabled(ability, sourceEntityId: selectedEntityId, isGm: true);
             ability = new AbilityDebugShowFootprint(selectedEntityId);
             AddAbilityIfEnabled(ability, sourceEntityId: selectedEntityId, isGm: true);
@@ -1381,13 +1381,13 @@ public partial class PlayerActionController : MonoBehaviour
         var projectSite = ProjectSiteState.GetProjectSiteAt(target.ParentSmallTile);
         if (projectSite != null && (!entityOnly || projectSite.EntityId == selectedEntityId))
         {
-            ability = new AbilityDebugCopyEntityId($"Project Site {projectSite.CurrentProject?.Name}", projectSite.EntityId);
+            ability = new AbilityDebugCopyEntityId($"Project Site {{0}}|~{projectSite.CurrentProject?.Name}", projectSite.EntityId);
             AddAbilityIfEnabled(ability, sourceEntityId: projectSite.EntityId, isGm: true);
         }
 
         if (PlaceableState.TryGet(selectedEntityId, out var placeable))
         {
-            ability = new AbilityDebugCopyEntityId($"Placeable {placeable.Description.Name}", selectedEntityId);
+            ability = new AbilityDebugCopyEntityId($"Placeable {{0}}|~{placeable.Description.Name}", selectedEntityId);
             AddAbilityIfEnabled(ability, sourceEntityId: selectedEntityId, isGm: true);
         }
 #endif

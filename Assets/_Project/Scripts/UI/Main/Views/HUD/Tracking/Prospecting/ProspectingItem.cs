@@ -1,5 +1,6 @@
 using System;
 using BitCraft.Spacetime;
+using BitCraft.UI.Randy.WorldSpace;
 using RishUI;
 using RishUI.Events;
 using RishUI.MemoryManagement;
@@ -66,7 +67,7 @@ namespace BitCraft.UI.Randy
                                              skipI18N: true),
                                          P.Create(
                                              className: children.Count == 0 ? "text-mustard" : "text-white",
-                                             text: State.totalSteps > 0 ? $"{participant.node} / {State.totalSteps}" : "Resource")
+                                             text: State.totalSteps > 0 ? $"{{0}} / {{1}}|~{participant.node}|~{State.totalSteps}" : "Resource")
                                      }));
 
                     if (children.Count >= MAX_PARTICIPANTS)
@@ -84,7 +85,7 @@ namespace BitCraft.UI.Randy
                                                  customColor: true),
                                              P.Create(
                                                  className: "text-white--7",
-                                                 text: $"{State.participants.Count - MAX_PARTICIPANTS}+ more players"),
+                                                 text: $"{{0}}+ more players|~{State.participants.Count - MAX_PARTICIPANTS}"),
                                              FlexibleRTL.Create(
                                                  className: new ClassName
                                                  {
@@ -130,14 +131,14 @@ namespace BitCraft.UI.Randy
                                     gap: 2,
                                     children: new Children
                                     {
-                                        Icon.Create(size: 3, symbol: SimplifiedIcons.Prospecting),
+                                        TrackingMarkerIcon.Create(symbol: SimplifiedIcons.Exploration),
                                         H6.Create(text: State.name),
                                     }),
                                 Roots.Div.Create(
                                     className: State.showUntrackButton ? string.Empty : "hidden",
                                     children: SmallButton.Create(
                                         context: UIContext.HUD,
-                                        icon: BasicIcons.Cross,
+                                        icon: BasicIcons.Minus,
                                         action: Sappy.OnCancelButtonClicked))
                             }),
                         VStack.Create(className: "p-2", gap: 2, children: children)

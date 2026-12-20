@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using BitCraft.Spacetime;
 using RishUI;
 using RishUI.MemoryManagement;
@@ -184,7 +184,7 @@ namespace BitCraft.UI.Randy
                                 "text-azure",
                                 "themed",
                                 "flex-grow-1"
-                            }, text: $"Members {memberCount}/10"), // right now max tenants is hard-coded to 10
+                            }, text: $"Members {{0}}/10|~{memberCount}"), // right now max tenants is hard-coded to 10
 
                             (canAddTrustedGuest ? SmallButton.Create(type: SmallButton.Type.Primary,
                                 label: "Add Trusted Guest",

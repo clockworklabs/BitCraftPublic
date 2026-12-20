@@ -6,7 +6,7 @@ using System.Linq;
 
 public class AbilityPavingRemove : AbilityBase
 {
-    public override string Title => $"{(ClaimTileState.TryGetClaimOnTile(_target.ParentSmallTile) != 0 ? "Collect" : "Destroy")} Paving";
+    public override string Title => $"{{0}} Paving|~{(ClaimTileState.TryGetClaimOnTile(_target.ParentSmallTile) != 0 ? "Collect" : "Destroy")}";
 
     private FloatHexTile _target;
     protected override FloatHexTile Target => _target;

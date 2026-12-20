@@ -42,6 +42,13 @@ namespace BitCraft.UI.Randy
                             continue;
                         }
 
+                        // Throw emotes (e.g. Throw Snowball) are played by throwing the item, not from the emote list.
+                        if (EmoteDesc.TryGetFromCollectible(collectibleDesc.Id, out var emoteDesc)
+                            && FoodDesc.TryGetThrowableForEmote(emoteDesc.Id, out _))
+                        {
+                            continue;
+                        }
+
                         if (!LocalizedSearch.Matches(collectibleDesc.Name, Props.searchText))
                         {
                             continue;

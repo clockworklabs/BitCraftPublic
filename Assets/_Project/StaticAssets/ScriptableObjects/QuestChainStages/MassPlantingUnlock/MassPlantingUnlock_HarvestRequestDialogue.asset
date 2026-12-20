@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 272f92112b004eb0b3ef543b121547af, type: 3}
+  m_Name: MassPlantingUnlock_HarvestRequestDialogue
+  m_EditorClassIdentifier: 
+  description:
+    text: 
+  onboardingActions:
+  - rid: 10001
+  - rid: 10002
+  featuresToEnableWhenComplete: 
+  Order: 1
+  <Collection>k__BackingField: Intro/Travelers/Heimlich/MassPlantingUnlock
+  references:
+    version: 2
+    RefIds:
+    - rid: 10001
+      type: {class: ClearTravelerDialogue, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data: 
+    - rid: 10002
+      type: {class: TakeoverDialogueChain, ns: BitCraft.Onboarding.New, asm: Assembly-CSharp}
+      data:
+        spawnWisp: 0
+        dialogueChain:
+        - npc: 2
+          speakerName: Heimlich
+          text:
+            text: Oh, hello! You're just in time. Well... not for the meal. For the
+              planning of the meal.
+        - npc: 2
+          speakerName: Heimlich
+          text:
+            text: You've been getting rather good at growing things, haven't you?
+              I was hoping you might help me fill these bowls. And perhaps a few
+              more. It's always nicer when there's enough to share.
+        - npc: 2
+          speakerName: Heimlich
+          text:
+            text: Could you bring me 120 <style=highlight>{ItemName(1100010)}</style>
+              and 600 <style=highlight>{ItemName(1100007)}</style>? About three good
+              harvests of each should put us somewhere close. Plants do have their
+              own ideas about portions.
+        - npc: 2
+          speakerName: Heimlich
+          text:
+            text: And 75 <style=highlight>{ItemName(1100017)}</style> for the kitchen
+              cloths.
+        - npc: 2
+          speakerName: Heimlich
+          text:
+            text: Bring the three of them back when you're ready. While you're tending
+              your rows, I'll put together my planting notes for you. A little less
+              time in the field means a little more time at the table.

@@ -38,7 +38,7 @@ namespace BitCraft.Spacetime
                     }
                     else
                     {
-                        weaponsList = $"{weaponsList}, {WeaponTypeDesc.Get(weaponType).Name}";
+                        weaponsList = $"{{0}}, {{1}}|~{weaponsList}|~{WeaponTypeDesc.Get(weaponType).Name}";
                     }
                 }
             }

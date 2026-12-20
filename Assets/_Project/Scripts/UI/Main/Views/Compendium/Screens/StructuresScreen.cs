@@ -70,6 +70,8 @@ namespace BitCraft.UI.Randy
                                         tier: State.selectedEntity.Value.tier,
                                         tag: buildingDesc.Functions.Count > 0 ? BuildingTypeDesc.Get(buildingDesc.Functions[0].FunctionType).Name : string.Empty,
                                         name: State.selectedEntity.Value.name,
+                                        initialTab: Props.initialSelectedEntityId == State.selectedEntity.Value.id ? Props.initialDetailTab : EntityDetailTab.Obtain,
+                                        initialInteractionId: Props.initialSelectedEntityId == State.selectedEntity.Value.id ? Props.initialInteractionId : 0,
                                         entityNavigationAction: OnEntityNavigation),
                                     !State.isBuildButtonEnabled
                                         ? SimpleTooltip.Create(
@@ -143,7 +145,8 @@ namespace BitCraft.UI.Randy
                 }
             }
 
-            private void OnEntityNavigation(EntityType entityType, int entityId) => Props.entityNavigationAction?.Invoke(entityType, entityId);
+            private void OnEntityNavigation(EntityType entityType, int entityId, EntityDetailTab detailTab, int interactionId) =>
+                Props.entityNavigationAction?.Invoke(entityType, entityId, detailTab, interactionId);
 
             private void OnBuildButtonClicked()
             {
@@ -162,9 +165,11 @@ namespace BitCraft.UI.Randy
         public struct StructuresScreenProps
         {
             public int initialSelectedEntityId;
+            public EntityDetailTab initialDetailTab;
+            public int initialInteractionId;
 
             [IgnoreComparison]
-            public Action<EntityType, int> entityNavigationAction;
+            public Action<EntityType, int, EntityDetailTab, int> entityNavigationAction;
         }
 
         [RishValueType]

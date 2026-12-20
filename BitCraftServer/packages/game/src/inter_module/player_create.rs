@@ -114,7 +114,6 @@ fn find_spawn_position(ctx: &ReducerContext, location_cache: &LocationCache) -> 
 fn create_player(ctx: &ReducerContext, entity_id: u64) -> Result<u64, String> {
     let username = format!("player{}", entity_id);
     let username_lowercase = username.to_lowercase();
-    let default_pocket_volume = 6000;
 
     let location_cache = unwrap_or_err!(
         ctx.db.location_cache().version().find(0),
@@ -295,7 +294,7 @@ fn create_player(ctx: &ReducerContext, entity_id: u64) -> Result<u64, String> {
     if !InventoryState::new_with_index(
         ctx,
         num_toolbelt_pockets,
-        default_pocket_volume,
+        InventoryState::DEFAULT_PLAYER_POCKET_VOLUME,
         0, // no cargo on toolbelt
         1, // Toolbelt is index 1 for player
         num_toolbelt_pockets,
@@ -332,7 +331,7 @@ fn create_player(ctx: &ReducerContext, entity_id: u64) -> Result<u64, String> {
     if !InventoryState::new_with_index(
         ctx,
         num_wallet_pockets,
-        default_pocket_volume,
+        InventoryState::DEFAULT_PLAYER_POCKET_VOLUME,
         0, // no cargo in wallet
         2, // Wallet is index 2 for player
         num_wallet_pockets,
@@ -384,9 +383,9 @@ fn create_player(ctx: &ReducerContext, entity_id: u64) -> Result<u64, String> {
     if !InventoryState::new(
         ctx,
         num_pockets + num_cargo_pockets,
-        default_pocket_volume,
-        default_pocket_volume, // can only hold 1 cargo at a time
-        num_pockets,           // cargo pockets at the end
+        InventoryState::DEFAULT_PLAYER_POCKET_VOLUME,
+        InventoryState::DEFAULT_PLAYER_POCKET_VOLUME, // can only hold 1 cargo at a time
+        num_pockets,                                  // cargo pockets at the end
         entity_id,
         0,
         None,

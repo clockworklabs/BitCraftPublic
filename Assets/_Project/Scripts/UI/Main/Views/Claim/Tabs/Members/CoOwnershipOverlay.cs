@@ -37,8 +37,8 @@ namespace BitCraft.UI.Randy
                 {
                     H4.Create(text: Props.isRemove ? "Remove Co-Ownership" : "Give Co-Ownership"),
                     H6.Create(text: Props.isRemove
-                        ? $"Remove co-ownership of {I18N.DontLocalize(State.claimName)} from {I18N.DontLocalize(State.username)}"
-                        : $"Give co-ownership of {I18N.DontLocalize(State.claimName)} to {I18N.DontLocalize(State.username)}?"),
+                        ? $"Remove co-ownership of {{0}} from {{1}}|~{I18N.DontLocalize(State.claimName)}|~{I18N.DontLocalize(State.username)}"
+                        : $"Give co-ownership of {{0}} to {{1}}?|~{I18N.DontLocalize(State.claimName)}|~{I18N.DontLocalize(State.username)}"),
                     MemberContainer.Create(
                         claimEntityId: Props.claimEntityId,
                         entityId: Props.entityId,

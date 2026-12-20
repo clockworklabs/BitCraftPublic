@@ -1,4 +1,4 @@
-﻿using BitCraft.Spacetime;
+using BitCraft.Spacetime;
 using RishUI;
 using RishUI.MemoryManagement;
 using Sappy;
@@ -27,7 +27,7 @@ namespace BitCraft.UI.Randy
                             children: new Children
                             {
                                 H6.Create(text: "Research"),
-                                P.Create(className: "text-ellipsis", text: $"{TierFormat.LongName(Props.tier)} claim")
+                                P.Create(className: "text-ellipsis", text: $"{{0}} claim|~{TierFormat.LongName(Props.tier)}")
                             })
                     }));
 

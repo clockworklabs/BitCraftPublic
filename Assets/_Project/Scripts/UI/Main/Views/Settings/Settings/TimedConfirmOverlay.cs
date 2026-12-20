@@ -36,10 +36,10 @@ namespace BitCraft.UI.Randy
                         text: Props.title),
                     P.Create(
                         className: "text-center",
-                        text: $"You have adjusted your {Props.screenName.ToLower()} settings, please confirm these changes if you would like to keep them."),
+                        text: $"You have adjusted your {{0}} settings, please confirm these changes if you would like to keep them.|~{Props.screenName.ToLower()}"),
                     H6.Create(
                         className: "text-center",
-                        text: $"Changes will revert in {TimeFormat.Short(State.timeRemaining, false)}"),
+                        text: $"Changes will revert in {{0}}|~{TimeFormat.Short(State.timeRemaining, false)}"),
                     HStack.Create(
                         gap: 2,
                         children: new Children

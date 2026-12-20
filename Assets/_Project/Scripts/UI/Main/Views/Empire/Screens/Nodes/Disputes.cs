@@ -26,7 +26,7 @@ namespace BitCraft.UI.Randy
             protected override Element Render() => EmpireStack.Create(
                 title: "Disputes",
                 icon: BasicIcons.CrossSwords,
-                subtitle: $"{State.rows.Count} disputes",
+                subtitle: $"{{0}} disputes|~{State.rows.Count}",
                 searchFilter: State.searchText,
                 content: NodesTable.Create(
                     State.rows,

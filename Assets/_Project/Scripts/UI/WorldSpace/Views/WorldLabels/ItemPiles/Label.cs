@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using BitCraft.Spacetime;
 using RishUI;
 using RishUI.MemoryManagement;
@@ -35,7 +35,7 @@ namespace BitCraft.UI.Randy.WorldSpace
                     ? new WorldLabelContent
                     {
                         spriteAddress = "UI/item-bag",
-                        title = $"Item Bag ({State.totalCount})"
+                        title = $"Item Bag ({{0}})|~{State.totalCount}"
                     }
                     : RishList<WorldLabelContent>.Null,
                 content: State.contents,
@@ -79,12 +79,12 @@ namespace BitCraft.UI.Randy.WorldSpace
                                     case ItemType.Item:
                                         var item = ItemDesc.Get(stack.ItemId);
                                         spriteAddress = item.IconAssetName;
-                                        name = quantity > 1 ? $"{item.Name} ({quantity})" : item.Name;
+                                        name = quantity > 1 ? $"{{0}} ({{1}})|~{item.Name}|~{quantity}" : item.Name;
                                         break;
                                     case ItemType.Cargo:
                                         var cargo = CargoDesc.Get(stack.ItemId);
                                         spriteAddress = cargo.IconAssetName;
-                                        name = quantity > 1 ? $"{cargo.Name} ({quantity})" : cargo.Name;
+                                        name = quantity > 1 ? $"{{0}} ({{1}})|~{cargo.Name}|~{quantity}" : cargo.Name;
                                         break;
                                     default:
                                         throw new ArgumentOutOfRangeException();
@@ -107,7 +107,7 @@ namespace BitCraft.UI.Randy.WorldSpace
                         {
                             contents.Add(new WorldLabelContent
                             {
-                                detail1 = $"And {extraCount} more items"
+                                detail1 = $"And {{0}} more items|~{extraCount}"
                             });
                         }
                     }

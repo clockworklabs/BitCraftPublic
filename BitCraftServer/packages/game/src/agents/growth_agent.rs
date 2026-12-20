@@ -61,14 +61,15 @@ pub fn init(ctx: &ReducerContext) {
 }
 
 #[spacetimedb::reducer]
-fn growth_agent_loop(ctx: &ReducerContext, _timer: GrowthLoopTimer) {
+#[bitcraft_macro::shared_table_reducer]
+fn growth_agent_loop(ctx: &ReducerContext, _timer: GrowthLoopTimer) -> Result<(), String> {
     if ServerIdentity::validate_server_or_admin(ctx).is_err() {
         log::error!("Unauthorized access to growth agent");
-        return;
+        return Ok(());
     }
 
     if !agents::should_run(ctx) {
-        return;
+        return Ok(());
     }
 
     let now = ctx.timestamp;
@@ -152,4 +153,6 @@ fn growth_agent_loop(ctx: &ReducerContext, _timer: GrowthLoopTimer) {
             }
         }
     }
+    agents::infrastructure::ensure_initialized(ctx);
+    Ok(())
 }

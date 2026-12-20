@@ -48,7 +48,7 @@ namespace BitCraft.UI.Randy
                             {
                                 H4.Create(className: "flex-grow-1", text: "Visit A House"),
                                 Props.totalSlotsCount > 0
-                                    ? P.Create(className: "alpha-70", text: $"{Props.occupiedSlotsCount}/{Props.totalSlotsCount} slots occupied")
+                                    ? P.Create(className: "alpha-70", text: $"{{0}}/{{1}} slots occupied|~{Props.occupiedSlotsCount}|~{Props.totalSlotsCount}")
                                     : Element.Null
                             }),
                         DirectoryList.Create(

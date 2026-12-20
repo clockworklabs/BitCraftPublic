@@ -34,7 +34,7 @@ public class AbilityPlaceableInteract : AbilityBase
 
         if (Player.Local.IsSwimming)
         {
-            errorMessage = $"Can't {_placeableInteractionDesc?.VerbPhrase ?? "interact"} while swimming";
+            errorMessage = $"Can't {{0}} while swimming|~{_placeableInteractionDesc?.VerbPhrase ?? "interact"}";
             return false;
         }
 
@@ -47,7 +47,7 @@ public class AbilityPlaceableInteract : AbilityBase
                 var itemName = inputStack.ItemType == ItemType.Item
                     ? ItemDesc.Get(inputStack.ItemId).Name
                     : CargoDesc.Get(inputStack.ItemId).Name;
-                errorMessage = $"Requires {inputStack.Quantity} {itemName} (you have {ownedQuantity})";
+                errorMessage = $"Requires {{0}} {{1}} (you have {{2}})|~{inputStack.Quantity}|~{itemName}|~{ownedQuantity}";
                 return false;
             }
         }

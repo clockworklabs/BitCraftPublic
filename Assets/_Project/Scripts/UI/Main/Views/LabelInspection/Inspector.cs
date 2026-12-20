@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using BitCraft.Internationalization;
 using RishUI;
 using Sappy;
@@ -65,7 +65,7 @@ namespace BitCraft.UI.Randy
                                         gap: 3,
                                         children: new Children
                                         {
-                                            P.Create(text: $"ID: {State.id}"),
+                                            P.Create(text: $"ID: {{0}}|~{State.id}"),
                                             State.validated.HasValue
                                                 ? SimpleTooltip.Create(
                                                     text: State.validated.Value.ToString("o"),

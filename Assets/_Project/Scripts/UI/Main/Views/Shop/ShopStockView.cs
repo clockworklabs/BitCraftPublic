@@ -48,7 +48,7 @@ namespace BitCraft.UI.Randy
                 children: new Children
                 {
                     H5.Create(
-                        text: $"{title} ({stockCount}/{stockMaxCount})",
+                        text: $"{{0}} ({{1}}/{{2}})|~{title}|~{stockCount}|~{stockMaxCount}",
                         className: new ClassName
                         {
                             "listings-title",

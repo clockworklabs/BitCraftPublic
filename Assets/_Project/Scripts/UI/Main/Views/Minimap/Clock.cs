@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Motion;
 using RishUI;
 using Sappy;
@@ -25,7 +25,7 @@ namespace BitCraft.UI.Randy
 
             protected override Element Render() => AbstractButton.Create(
                 action: Sappy.ToggleMilitaryTime,
-                normal: H5.Create(className: "pointer-detection", text: $"{(State.militaryTime ? State.hours : State.hours > 12 ? State.hours - 12 : State.hours <= 0 ? 0 : State.hours):00}:{State.minutes:00}{(State.militaryTime ? null : State.hours >= 12 ? "PM" : "AM")}"));
+                normal: H5.Create(className: "pointer-detection", text: $"{{0}}:{{1}}{{2}}|~{(State.militaryTime ? State.hours : State.hours > 12 ? State.hours - 12 : State.hours <= 0 ? 0 : State.hours):00}|~{State.minutes:00}|~{(State.militaryTime ? null : State.hours >= 12 ? "PM" : "AM")}"));
 
             [SapTarget]
             private void ToggleMilitaryTime()

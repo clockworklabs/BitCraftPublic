@@ -57,9 +57,11 @@
     height: var(--icon-height);
     margin: auto;
 }
+/* 128, not the frame's 130 opening: generated icons are 128x128 so they block-compress, and a
+   128 box centered by margin: auto draws them 1:1 instead of stretching them 1.6%. */
 .entity-frame-md .entity-icon {
-    --icon-width: 130px;
-    --icon-height: 130px;
+    --icon-width: 128px;
+    --icon-height: 128px;
 }
 .entity-frame-lg .entity-icon {
     --icon-width: 184px;

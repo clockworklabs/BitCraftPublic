@@ -67,6 +67,10 @@ namespace BitCraft.Spacetime
         public global::SpacetimeDB.Col<PlaceablePlacementDesc, int> RecipePerformanceId { get; }
         public global::SpacetimeDB.Col<PlaceablePlacementDesc, System.Collections.Generic.List<PlaceableSelfBuffChance>> SelfBuffs { get; }
         public global::SpacetimeDB.Col<PlaceablePlacementDesc, System.Collections.Generic.List<int>> AcceptablePavements { get; }
+        public global::SpacetimeDB.Col<PlaceablePlacementDesc, System.Collections.Generic.List<int>> AcceptableRiverPlatforms { get; }
+        public global::SpacetimeDB.Col<PlaceablePlacementDesc, bool> MassPlaceable { get; }
+        public global::SpacetimeDB.Col<PlaceablePlacementDesc, System.Collections.Generic.List<LevelRequirement>> MassPlaceLevelRequirements { get; }
+        public global::SpacetimeDB.Col<PlaceablePlacementDesc, System.Collections.Generic.List<int>> MassPlaceRequiredKnowledges { get; }
 
         public PlaceablePlacementDescCols(string tableName)
         {
@@ -97,6 +101,10 @@ namespace BitCraft.Spacetime
             RecipePerformanceId = new global::SpacetimeDB.Col<PlaceablePlacementDesc, int>(tableName, "recipe_performance_id");
             SelfBuffs = new global::SpacetimeDB.Col<PlaceablePlacementDesc, System.Collections.Generic.List<PlaceableSelfBuffChance>>(tableName, "self_buffs");
             AcceptablePavements = new global::SpacetimeDB.Col<PlaceablePlacementDesc, System.Collections.Generic.List<int>>(tableName, "acceptable_pavements");
+            AcceptableRiverPlatforms = new global::SpacetimeDB.Col<PlaceablePlacementDesc, System.Collections.Generic.List<int>>(tableName, "acceptable_river_platforms");
+            MassPlaceable = new global::SpacetimeDB.Col<PlaceablePlacementDesc, bool>(tableName, "mass_placeable");
+            MassPlaceLevelRequirements = new global::SpacetimeDB.Col<PlaceablePlacementDesc, System.Collections.Generic.List<LevelRequirement>>(tableName, "mass_place_level_requirements");
+            MassPlaceRequiredKnowledges = new global::SpacetimeDB.Col<PlaceablePlacementDesc, System.Collections.Generic.List<int>>(tableName, "mass_place_required_knowledges");
         }
     }
 

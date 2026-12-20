@@ -10,6 +10,10 @@ public class PseudoPlaceable : IPseudoEntity
 {
     public ulong PlaceableEntityId;
     public PlaceablePlacementDesc Recipe;
+    public bool MassPlace;
+    private int _previewFrame = -1;
+    private SmallHexTile _previewCenter;
+    private List<(SmallHexTile Tile, string Error)> _massPreview;
 
     private int _directionIndex = (int)HexDirection.Ne;
 
@@ -20,7 +24,7 @@ public class PseudoPlaceable : IPseudoEntity
     public ResourceState ResourceState => null;
     public ulong EntityId => PlaceableEntityId;
     public ulong MovedEntityId => 0;
-    public int FootprintCount => 1;
+    public int FootprintCount => MassPlace ? 7 : 1;
     public bool SnapToLargeTile => false;
     public int RotationSteps => 1;
     public bool UseWaterLevel => PlaceableDesc?.SpawnsInWater ?? false;
@@ -64,10 +68,102 @@ public class PseudoPlaceable : IPseudoEntity
     {
     }
 
-    public List<(SmallHexTile, FootprintType)> GetFootprint(SmallHexTile center) =>
-        new(1) { (center, FootprintType.Hitbox) };
+    public static IEnumerable<SmallHexTile> PlacementTiles(SmallHexTile center)
+    {
+        yield return center;
+        foreach (var neighbor in center.ImmediateNeighbors)
+        {
+            yield return neighbor;
+        }
+    }
+
+    public List<(SmallHexTile, FootprintType)> GetFootprint(SmallHexTile center) => MassPlace
+        ? PlacementTiles(center).Select(tile => (tile, FootprintType.Hitbox)).ToList()
+        : new(1) { (center, FootprintType.Hitbox) };
 
     public string IsValidPlacement(SmallHexTile buildPosition, List<(SmallHexTile, FootprintType)> footprint, out bool destroyResourcesWarning)
+    {
+        if (!MassPlace)
+        {
+            return ValidateSinglePlacement(buildPosition, footprint, out destroyResourcesWarning);
+        }
+        destroyResourcesWarning = false;
+        var preview = GetMassPlacementPreview(buildPosition);
+        return preview.Any(tile => tile.Error == null) ? null : preview[0].Error;
+    }
+
+    public List<(SmallHexTile Tile, string Error)> GetMassPlacementPreview(SmallHexTile center)
+    {
+        if (_previewFrame == Time.frameCount && _previewCenter == center)
+        {
+            return _massPreview;
+        }
+        _previewFrame = Time.frameCount;
+        _previewCenter = center;
+        _massPreview = new(7);
+        var accepted = new List<SmallHexTile>(7);
+        var inventories = InventoryState.GetNearbyPlayerInventories(Player.Local,
+            InventoryState.GetNearbyDeployableInventories(Player.Local, center));
+        var remaining = inventories.Sum(inventory => (long)inventory.QuantityOf(Recipe.InputItem));
+        foreach (var tile in PlacementTiles(center))
+        {
+            var error = ValidateSinglePlacement(tile, new(1) { (tile, FootprintType.Hitbox) }, out _);
+            error ??= ValidateMassTile(tile, accepted);
+            if (error == null && (Recipe.InputItem.Quantity <= 0 || remaining < Recipe.InputItem.Quantity))
+            {
+                error = "Not enough materials to mass place";
+            }
+            if (error == null)
+            {
+                remaining -= Recipe.InputItem.Quantity;
+                accepted.Add(tile);
+            }
+            _massPreview.Add((tile, error));
+        }
+        return _massPreview;
+    }
+
+    private string ValidateMassTile(SmallHexTile tile, List<SmallHexTile> accepted)
+    {
+        if (PlaceableState.TryGetAtLocation(tile, out _))
+        {
+            return "This tile is occupied";
+        }
+        if (accepted.Any(other => other.DistanceTo(tile) < Recipe.MinDistanceToOtherPlaceables))
+        {
+            return "Too close to another one of your placeables";
+        }
+        if (Recipe.MinDistanceToExistingFootprints > 0)
+        {
+            foreach (var nearby in SmallHexTile.CoordinatesInRadius(tile, Recipe.MinDistanceToExistingFootprints - 1))
+            {
+                if (FootprintTileState.TryGetFootprintsOnLocation(nearby, out var footprints) &&
+                    footprints.Any(footprint => !BuildingState.TryGet(footprint.OwnerEntityId, out var building) ||
+                        !FloatingPlatformDesc.IsFloatingPlatform(building.BuildingDescriptionId)))
+                {
+                    return "Too close to another structure";
+                }
+            }
+        }
+        foreach (var group in SpacetimeService.conn.Db.PlaceableGroupDesc.Iter().Where(group => group.PlaceableIds.Contains(Recipe.PlacedPlaceableId)))
+        {
+            var owned = SpacetimeService.conn.Db.PlaceableState.OwnerEntityId.Filter(Player.LocalEntityId)
+                .Where(placeable => group.PlaceableIds.Contains(placeable.PlaceableId)).ToList();
+            if (owned.Count + accepted.Count >= group.PlacementLimit)
+            {
+                return $"You can only place {{0}} {{1}}|~{group.PlacementLimit}|~{group.Name}";
+            }
+            if (Recipe.MinDistanceToGroup > 0 &&
+                (owned.Any(placeable => GameState.Coordinates(placeable.EntityId).DistanceTo(tile) < Recipe.MinDistanceToGroup) ||
+                 accepted.Any(other => other.DistanceTo(tile) < Recipe.MinDistanceToGroup)))
+            {
+                return "Too close to another one of your placeables";
+            }
+        }
+        return null;
+    }
+
+    private string ValidateSinglePlacement(SmallHexTile buildPosition, List<(SmallHexTile, FootprintType)> footprint, out bool destroyResourcesWarning)
     {
         destroyResourcesWarning = false;
 
@@ -121,23 +217,10 @@ public class PseudoPlaceable : IPseudoEntity
             }
         }
 
-        if (Recipe.AcceptablePavements is { Count: > 0 } &&
-            (!PavedTileState.TryGetComponentAtLocation(buildPosition, out var acceptablePavedTile) ||
-             !Recipe.AcceptablePavements.Contains(acceptablePavedTile.TileTypeId)))
+        var surfaceError = ValidateSurface(buildPosition);
+        if (surfaceError != null)
         {
-            return $"Requires pavement: {string.Join(", ", Recipe.AcceptablePavements.Select(id => PavingTileDesc.Get(id)?.Name ?? $"Pavement {id}"))}";
-        }
-
-        if (Recipe.RequiredPavingTier >= 0)
-        {
-            var validPaving = PavedTileState.TryGetComponentAtLocation(buildPosition, out var pavedTile) &&
-                              SpacetimeService.conn.Db.PavingTileDesc.Id.Find(pavedTile.TileTypeId)?.Tier >= Recipe.RequiredPavingTier;
-            if (!validPaving)
-            {
-                return Recipe.RequiredPavingTier == 0
-                    ? "This placeable requires paving!"
-                    : $"This placeable requires tier {Recipe.RequiredPavingTier} paving!";
-            }
+            return surfaceError;
         }
 
         var curDimension = Dimensions.CurrentDimension;
@@ -157,13 +240,13 @@ public class PseudoPlaceable : IPseudoEntity
 
             if (curDimension.InteriorInstanceId == 0)
             {
-                return $"Requires Tier {Recipe.RequiredInteriorTier} interior";
+                return $"Requires Tier {{0}} interior|~{Recipe.RequiredInteriorTier}";
             }
 
             var interior = InteriorInstanceDesc.Get(curDimension.InteriorInstanceId);
             if (interior.Tier < Recipe.RequiredInteriorTier)
             {
-                return $"Requires Tier {Recipe.RequiredInteriorTier} interior";
+                return $"Requires Tier {{0}} interior|~{Recipe.RequiredInteriorTier}";
             }
         }
 
@@ -200,8 +283,74 @@ public class PseudoPlaceable : IPseudoEntity
             0,
             false,
             placeableDesc?.SpawnsInWater ?? false,
-            true
+            true,
+            requiresBuildingSupport: false
         );
+    }
+
+    private string ValidateSurface(SmallHexTile buildPosition)
+    {
+        var platforms = Recipe.AcceptableRiverPlatforms;
+        var requiresPlatform = platforms is { Count: > 0 };
+        var (a, b, c) = buildPosition.TerrainCoordinates();
+        bool HasAcceptablePlatform(LargeHexTile cell) =>
+            FloatingPlatformDesc.TryGetPlatformAt(cell.CenterTile, out var platform) &&
+            platforms.Contains(platform.BuildingDescriptionId);
+
+        if (requiresPlatform && HasAcceptablePlatform(a) && HasAcceptablePlatform(b) && HasAcceptablePlatform(c))
+        {
+            return null;
+        }
+
+        var pavingError = ValidatePaving(buildPosition);
+        if (!requiresPlatform)
+        {
+            return pavingError;
+        }
+
+        var requiresPaving = Recipe.RequiredPavingTier >= 0 || Recipe.AcceptablePavements is { Count: > 0 };
+        if (requiresPaving && pavingError == null)
+        {
+            return null;
+        }
+
+        var platformNames = string.Join(", ", platforms.Select(id => BuildingDesc.Get(id)?.Name ?? $"River platform {{0}}|~{id}"));
+        if (pavingError != null)
+        {
+            var pavementNames = Recipe.AcceptablePavements is { Count: > 0 }
+                ? string.Join(", ", Recipe.AcceptablePavements.Select(id => PavingTileDesc.Get(id)?.Name ?? $"Pavement {{0}}|~{id}"))
+                : "Any";
+            if (Recipe.RequiredPavingTier > 0)
+            {
+                pavementNames += $" (Tier {{0}}+)|~{Recipe.RequiredPavingTier}";
+            }
+            return $"Requires Pavement: {{0}} or Platform: {{1}}|~{pavementNames}|~{platformNames}";
+        }
+        return $"This placeable requires a river platform: {{0}}.|~{platformNames}";
+    }
+
+    private string ValidatePaving(SmallHexTile buildPosition)
+    {
+        if (Recipe.AcceptablePavements is { Count: > 0 } &&
+            (!PavedTileState.TryGetComponentAtLocation(buildPosition, out var acceptablePavedTile) ||
+             !Recipe.AcceptablePavements.Contains(acceptablePavedTile.TileTypeId)))
+        {
+            return $"Requires pavement: {{0}}|~{string.Join(", ", Recipe.AcceptablePavements.Select(id => PavingTileDesc.Get(id)?.Name ?? $"Pavement {{0}}|~{id}"))}";
+        }
+
+        if (Recipe.RequiredPavingTier >= 0)
+        {
+            var validPaving = PavedTileState.TryGetComponentAtLocation(buildPosition, out var pavedTile) &&
+                              SpacetimeService.conn.Db.PavingTileDesc.Id.Find(pavedTile.TileTypeId)?.Tier >= Recipe.RequiredPavingTier;
+            if (!validPaving)
+            {
+                return Recipe.RequiredPavingTier == 0
+                    ? "This placeable requires paving!"
+                    : $"This placeable requires tier {{0}} paving!|~{Recipe.RequiredPavingTier}";
+            }
+        }
+
+        return null;
     }
 
     private string ValidateOtherPlaceables(SmallHexTile buildPosition)
@@ -245,13 +394,13 @@ public class PseudoPlaceable : IPseudoEntity
                    && buildingCoordinates.DistanceTo(buildPosition) <= Recipe.MaxDistanceToBuildings;
         });
 
-        return hasMatchingBuildingInRange ? null : $"Must be placed near {RequiredBuildingNames()}";
+        return hasMatchingBuildingInRange ? null : $"Must be placed near {{0}}|~{RequiredBuildingNames()}";
     }
 
     private string RequiredBuildingNames()
     {
         return string.Join("/ ", Recipe.Buildings
-            .Select(id => BuildingDesc.Get(id)?.Name ?? $"Building {id}")
+            .Select(id => BuildingDesc.Get(id)?.Name ?? $"Building {{0}}|~{id}")
             .Distinct());
     }
 

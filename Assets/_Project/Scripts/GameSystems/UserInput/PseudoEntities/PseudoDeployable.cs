@@ -1,4 +1,4 @@
-﻿using BitCraft.Spacetime;
+using BitCraft.Spacetime;
 using BitCraft;
 using System.Collections.Generic;
 using UnityEngine;
@@ -81,7 +81,7 @@ public class PseudoDeployable : IPseudoEntity
             var d = buildPosition.DistanceTo(Center);
             if (d < MinMaxRange.x || d > MinMaxRange.y)
             {
-                return $"You need to locate this deployable within {MinMaxRange.x} and {MinMaxRange.y} tiles from the target";
+                return $"You need to locate this deployable within {{0}} and {{1}} tiles from the target|~{MinMaxRange.x}|~{MinMaxRange.y}";
             }
         }
 

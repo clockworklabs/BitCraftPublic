@@ -63,7 +63,7 @@ namespace BitCraft.UI.Randy
                             }
 
                             var repeat = (int)(Time.realtimeSinceStartup % 4);
-                            var newText = $"Linking To Steam{new String('.', repeat)}";
+                            var newText = $"Linking To Steam{{0}}|~{new String('.', repeat)}";
                             SetLinkingToSteamText(newText);
                             yield return new WaitForSeconds(0.1f);
                         }

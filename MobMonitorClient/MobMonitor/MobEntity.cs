@@ -85,6 +85,8 @@ namespace BitCraft.MobMonitor
 
     public class EnemyEntity : MobEntity
     {
+        const float ATTACK_RANGE_SERVER_MARGIN = 1f;
+
         public ulong herdEntityId;
         public float nextTimestamp;
         public float nextActionTimestamp;
@@ -144,9 +146,19 @@ namespace BitCraft.MobMonitor
             inactionTimes = actionIds.Select(a => SpacetimeRegionService.Conn.Db.CombatActionDesc.Id.Find(a).InactionTime).ToArray();
 
             actionCooldownTimestamps = new float[actionCooldowns.Length];
-            attackRanges = actionIds.Select(a => (float)SpacetimeRegionService.Conn.Db.CombatActionDesc.Id.Find(a).Range).ToArray();
-
             selfTargetActions = actionIds.Select(a => SpacetimeRegionService.Conn.Db.CombatActionDesc.Id.Find(a).IsSelfTargeting).ToArray();
+
+            // The server validates against MaxRange using its own interpolated positions, which can differ from ours.
+            // Keep a margin below MaxRange so we don't fire attacks the server rejects (e.g. range 30 / max range 30 throws).
+            attackRanges = actionIds.Select(a =>
+            {
+                var action = SpacetimeRegionService.Conn.Db.CombatActionDesc.Id.Find(a);
+                if (action.IsSelfTargeting)
+                {
+                    return (float)action.Range;
+                }
+                return Mathf.Max(0f, Mathf.Min(action.Range, action.MaxRange - ATTACK_RANGE_SERVER_MARGIN));
+            }).ToArray();
             pathfindingId = enemyDesc.PathfindingId;
             minSpeed = enemyDesc.MinSpeed;
             maxSpeed = enemyDesc.MaxSpeed;

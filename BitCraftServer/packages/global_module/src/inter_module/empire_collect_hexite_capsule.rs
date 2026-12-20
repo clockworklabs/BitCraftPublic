@@ -11,7 +11,9 @@ pub fn process_message_on_destination(ctx: &ReducerContext, request: EmpireColle
         "This is not an empire foundry"
     );
 
-    if !EmpirePlayerDataState::has_permission(ctx, request.player_entity_id, EmpirePermission::CollectHexiteCapsule) {
+    if !EmpirePlayerDataState::is_part_of_empire(ctx, request.player_entity_id, foundry.empire_entity_id)
+        || !EmpirePlayerDataState::has_permission(ctx, request.player_entity_id, EmpirePermission::CollectHexiteCapsule)
+    {
         return Err("You don't have the permissions to collect a hexite capsule".into());
     }
 

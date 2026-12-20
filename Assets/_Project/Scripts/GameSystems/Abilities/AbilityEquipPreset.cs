@@ -6,7 +6,7 @@ using System.Linq;
 
 public class AbilityEquipPreset : AbilityBase
 {
-    public override string Title => $"Activate Equipment Preset {PresetIndex}";
+    public override string Title => $"Activate Equipment Preset {{0}}|~{PresetIndex}";
 
     private int PresetIndex { get; set; }
 

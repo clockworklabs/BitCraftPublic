@@ -2,17 +2,16 @@ use bitcraft_macro::feature_gate;
 use std::collections::HashMap;
 
 use bitcraft_macro::shared_table_reducer;
-use spacetimedb::{log, ReducerContext, Table};
+use spacetimedb::{log, ReducerContext};
 
 use crate::{
     game::{
         coordinates::{ChunkCoordinates, FloatHexTile, OffsetCoordinatesSmall, SmallHexTile},
-        discovery::Discovery,
         game_state::{self},
         handlers::player::player_housing_change_entrance,
         reducer_helpers::interior_helpers,
     },
-    messages::{action_request::ServerTeleportReason, components::*, static_data::player_housing_desc},
+    messages::{action_request::ServerTeleportReason, components::*},
 };
 
 #[shared_table_reducer]
@@ -33,16 +32,7 @@ pub fn player_housing_update_impl(ctx: &ReducerContext, building_entity_id: u64)
 
     let outside_dimension = ctx.db.location_state().entity_id().find(building_entity_id).unwrap().dimension;
 
-    let mut highest_rank = 0;
-    let mut template_building_id = 0;
-
-    for player_housing in ctx.db.player_housing_desc().iter() {
-        if Discovery::already_acquired_secondary(ctx, actor_id, player_housing.secondary_knowledge_id) && highest_rank < player_housing.rank
-        {
-            highest_rank = player_housing.rank;
-            template_building_id = player_housing.template_building_id;
-        }
-    }
+    let (highest_rank, template_building_id) = PlayerHousingState::get_rank_and_template_building(ctx, actor_id);
 
     if highest_rank == 0 {
         return Err("You do not own a personal house".into());

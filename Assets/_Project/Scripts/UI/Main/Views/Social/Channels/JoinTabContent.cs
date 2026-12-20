@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using BitCraft.Global;
 using C5;
@@ -74,7 +74,7 @@ namespace BitCraft.UI.Randy
                                         children: LoadingSpinner.Create())
                                     : Element.Null,
                                 invalid
-                                    ? P.Create(className: "text-red", text: $"No channel named {State.searchText} found.")
+                                    ? P.Create(className: "text-red", text: $"No channel named {{0}} found.|~{State.searchText}")
                                     : Element.Null,
                                 valid
                                     ? ComplexContainer.Create(
@@ -88,7 +88,7 @@ namespace BitCraft.UI.Randy
                                                     children: new Children
                                                     {
                                                         H6.Create(text: State.channelName),
-                                                        P.Create(className: "alpha-70", text: $"{State.membersCount} / {Channels.MAX_MEMBERS_PER_CHAT_CHANNELS}")
+                                                        P.Create(className: "alpha-70", text: $"{{0}} / {{1}}|~{State.membersCount}|~{Channels.MAX_MEMBERS_PER_CHAT_CHANNELS}")
                                                     }),
                                                 P.Create(className: "text-ellipsis", text: State.channelDescription)
                                             }))

@@ -93,7 +93,7 @@ impl PlayerState {
                     >= dimension_desc_start.dimension_position_large_z as i32 + dimension_desc_start.dimension_size_large_z as i32)
             {
                 return Err(format!(
-                    "Move origin outside of world bounds! Origin: ({} {})",
+                    "Move origin outside of world bounds! Origin: ({{0}} {{1}})|~{}|~{}",
                     start_coordinates.x, start_coordinates.z
                 ));
             }
@@ -106,7 +106,7 @@ impl PlayerState {
                 >= dimension_desc_target.dimension_position_large_z as i32 + dimension_desc_target.dimension_size_large_z as i32)
         {
             return Err(format!(
-                "Move origin target of world bounds! Target: ({} {})",
+                "Move origin target of world bounds! Target: ({{0}} {{1}})|~{}|~{}",
                 target_coordinates.x, target_coordinates.z
             ));
         }
@@ -348,8 +348,12 @@ impl PlayerState {
                 let mut toolbar_abilities = Vec::new();
                 PlayerState::collect_stats(ctx, actor_id);
 
+                let mut combat_actions: Vec<_> = ctx.db.combat_action_desc().iter().collect();
+                // Match the abilities UI's case-insensitive alphabetical order.
+                combat_actions.sort_by_cached_key(|action| (action.name.to_lowercase(), action.id));
+
                 let mut i = 1;
-                for combat_action in ctx.db.combat_action_desc().iter() {
+                for combat_action in combat_actions {
                     if combat_action.learned_by_player
                         && combat_action.weapon_type_requirements.contains(&weapon_type.id)
                         && !combat_action.auto_cast

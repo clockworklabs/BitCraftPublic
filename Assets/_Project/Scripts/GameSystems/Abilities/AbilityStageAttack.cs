@@ -5,7 +5,7 @@ using System.Linq;
 
 public class AbilityStageAttack : AbilityBase
 {
-    public override string Title => $"Attack {TargetName}";
+    public override string Title => $"Attack {{0}}|~{TargetName}";
 
     private ulong EnemyEntityId => TargetEntityId == 0 ? TargetManager.TargetEntityId : TargetEntityId;
     private string TargetName => EnemyState?.Description.Name ?? PlayerState.Get(EnemyEntityId)?.Username ?? "Target";

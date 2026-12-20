@@ -64,7 +64,7 @@ namespace BitCraft.UI.Randy
                             {
                                 contextualEntries.Add(new ContextualEntry
                                 {
-                                    label = $"Toggle Auto-Follow {(deployState.AutoFollow ? "OFF" : "ON")}",
+                                    label = $"Toggle Auto-Follow {{0}}|~{(deployState.AutoFollow ? "OFF" : "ON")}",
                                     action = () => SpacetimeService.conn.Reducers.DeployableToggleAutoFollow((int)deployableDescriptionId)
                                 });
                             }

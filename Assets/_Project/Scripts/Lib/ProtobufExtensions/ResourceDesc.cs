@@ -47,21 +47,21 @@ namespace BitCraft.Spacetime
             bool acquired = Discovery.AcquiredResource(resource.Id);
             bool discovered = Discovery.DiscoveredResource(resource.Id);
 
-            string str = $"<b>{resource.Name}</b>\n";
+            string str = $"<b>{{0}}</b>\n|~{resource.Name}";
             //Discovery State
             if (acquired)
             {
-                str = $"{str}[ACQUIRED]\n";
+                str = $"{{0}}[ACQUIRED]\n|~{str}";
             }
             else if (discovered)
             {
-                str = $"{str}[DISCOVERED]\n";
+                str = $"{{0}}[DISCOVERED]\n|~{str}";
             }
             else
             {
-                str = $"{str}[UNKNOWN]\n";
+                str = $"{{0}}[UNKNOWN]\n|~{str}";
             }
-            str = $"{str}Max Health: {resource.MaxHealth}\n";
+            str = $"{{0}}Max Health: {{1}}\n|~{str}|~{resource.MaxHealth}";
             //builder.AppendLine($"Walkable: {(FootprintDeltaType)resource.Footprint[0].FootprintType != FootprintDeltaType.Hitbox}"); // assuming footprint[0] is at x:0,z:0
             return str;
         }

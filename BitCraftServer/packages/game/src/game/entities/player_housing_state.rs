@@ -483,8 +483,10 @@ impl PlayerHousingState {
         let mut template_building_id = 0;
 
         for player_housing in ctx.db.player_housing_desc().iter() {
-            if Discovery::already_acquired_secondary(ctx, actor_id, player_housing.secondary_knowledge_id) {
-                highest_rank = player_housing.rank.max(highest_rank);
+            if Discovery::already_acquired_secondary(ctx, actor_id, player_housing.secondary_knowledge_id)
+                && highest_rank < player_housing.rank
+            {
+                highest_rank = player_housing.rank;
                 template_building_id = player_housing.template_building_id;
             }
         }

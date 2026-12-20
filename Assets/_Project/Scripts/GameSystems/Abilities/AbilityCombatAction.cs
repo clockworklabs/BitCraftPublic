@@ -244,7 +244,7 @@ public class AbilityCombatAction : AbilityBase
                     if (immunityLeft > 0)
                     {
                         immunityLeft /= 1000;
-                        errorMessage = $"You have to wait {immunityLeft} {(immunityLeft > 1 ? "seconds" : "second")} before attacking this enemy";
+                        errorMessage = $"You have to wait {{0}} {{1}} before attacking this enemy|~{immunityLeft}|~{(immunityLeft > 1 ? "seconds" : "second")}";
                         return false;
                     }
                 }

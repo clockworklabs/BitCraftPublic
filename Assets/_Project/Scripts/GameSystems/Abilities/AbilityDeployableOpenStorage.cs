@@ -10,7 +10,7 @@ public class AbilityDeployableOpenStorage : AbilityBase
     {
         get
         {
-            return IsBarter ? $"View {DeployableStateV2.Description.Name}" : $"View {DeployableStateV2.Description.Name} Storage";
+            return IsBarter ? $"View {{0}}|~{DeployableStateV2.Description.Name}" : $"View {{0}} Storage|~{DeployableStateV2.Description.Name}";
         }
     }
 

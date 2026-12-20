@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using BitCraft.Spacetime;
 using RishUI;
@@ -12,7 +12,7 @@ namespace BitCraft.UI.Randy
             protected override Element Render() => MediumTile.Create(
                 type: MediumTile.TileType.Number,
                 number: $"{Props.count}",
-                title: $"Level {Props.requiredLevel}+",
+                title: $"Level {{0}}+|~{Props.requiredLevel}",
                 body: "Openings",
                 disabled: Props.localPlayerPermissions < ClaimMemberPermissionsCode.Officer && (Props.localPlayerPermissions >= ClaimMemberPermissionsCode.Member || Props.localPlayerLevel < Props.requiredLevel),
                 action: OnAction);

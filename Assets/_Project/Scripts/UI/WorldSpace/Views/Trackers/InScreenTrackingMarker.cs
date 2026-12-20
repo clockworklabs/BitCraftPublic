@@ -20,7 +20,8 @@ namespace BitCraft.UI.Randy.WorldSpace
                         Side.Top => "top",
                         Side.Right => "right",
                         Side.Bottom => "bottom",
-                        Side.Left => "left"
+                        Side.Left => "left",
+                        _ => null
                     },
                     "tint-indigo"
                 },

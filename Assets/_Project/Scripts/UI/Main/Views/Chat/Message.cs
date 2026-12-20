@@ -80,8 +80,8 @@ namespace BitCraft.UI.Randy
                 if (Props.target.entityId > 0 && Props.target.type == ChatTargetType.Player)
                 {
                     text = Props.authorEntityId == Player.LocalEntityId && Props.target.entityId != Player.LocalEntityId
-                        ? $"To <color={authorColor}>[<link=channel>{I18N.DontLocalize(State.targetName)}</link>]</color> {text}"
-                        : $"{State.title}<color={authorColor}>[<link=whisper>{I18N.DontLocalize(GetAuthorUsername())}</link>]</color> whispers {text}";
+                        ? $"To <color={{0}}>[<link=channel>{{1}}</link>]</color> {{2}}|~{authorColor}|~{I18N.DontLocalize(State.targetName)}|~{text}"
+                        : $"{{0}}<color={{1}}>[<link=whisper>{{2}}</link>]</color> whispers {{3}}|~{State.title}|~{authorColor}|~{I18N.DontLocalize(GetAuthorUsername())}|~{text}";
                 }
                 else
                 {
@@ -89,7 +89,7 @@ namespace BitCraft.UI.Randy
 
                     if (!string.IsNullOrWhiteSpace(authorUsername))
                     {
-                        text = $"{State.title}<color={authorColor}>[<link=whisper>{I18N.DontLocalize(authorUsername)}</link>]</color> {text}";
+                        text = $"{{0}}<color={{1}}>[<link=whisper>{{2}}</link>]</color> {{3}}|~{State.title}|~{authorColor}|~{I18N.DontLocalize(authorUsername)}|~{text}";
                     }
 
                     if (State.showChannel && Props.channel != ChatChannel.System)
@@ -103,12 +103,12 @@ namespace BitCraft.UI.Randy
                             _ => I18N.DontLocalize(State.targetName.value)
                         };
 
-                        text = $"[<link=channel>{channelTag}</link>] {text}";
+                        text = $"[<link=channel>{{0}}</link>] {{1}}|~{channelTag}|~{text}";
                     }
                 }
                 if (State.showTimestamp)
                 {
-                    text = $"[<style=monospace>{TimeFormat.DateTime(Props.timestamp)}</style>] {text}";
+                    text = $"[<style=monospace>{{0}}</style>] {{1}}|~{TimeFormat.DateTime(Props.timestamp)}|~{text}";
                 }
 
                 var style = State.textSize switch
@@ -144,7 +144,7 @@ namespace BitCraft.UI.Randy
                                 }
                         },
                         parseEscapeSequences: false,
-                        text: I18N.Get($"<style={style}>{text}</style>".InsertScript(UserPrefs.Language.Value.Script))));
+                        text: I18N.Get($"<style={{0}}>{{1}}</style>|~{style}|~{text}".InsertScript(UserPrefs.Language.Value.Script))));
 
                 if (authoredByLocalPlayer)
                 {

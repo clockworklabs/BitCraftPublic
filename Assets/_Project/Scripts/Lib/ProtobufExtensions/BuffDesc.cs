@@ -65,7 +65,7 @@ namespace BitCraft.Spacetime
                         var debuff = EnvironmentDebuffDesc.Get(debuffId);
                         var coldResistance = playerState.GetStatAsInt(CharacterStatType.ColdProtection);
                         var inWater = TerrainChunks.IsCellSubmerged(Player.Local.SmallHexTileCoordinates.ParentLargeTile);
-                        return $"\"{(debuff.ResistanceUnmetText)}\", need {debuff.ResistanceLevel} {debuff.ResistanceType} resistance, have {coldResistance}, taking {(inWater ? debuff.WaterDamage : debuff.GroundDamage)} dmg/sec ";
+                        return $"\"{{0}}\", need {{1}} {{2}} resistance, have {{3}}, taking {{4}} dmg/sec |~{(debuff.ResistanceUnmetText)}|~{debuff.ResistanceLevel}|~{debuff.ResistanceType}|~{coldResistance}|~{(inWater ? debuff.WaterDamage : debuff.GroundDamage)}";
                     }
                 case BuffCategory.Overheating:
                     {
@@ -73,7 +73,7 @@ namespace BitCraft.Spacetime
                         var debuff = EnvironmentDebuffDesc.Get(debuffId);
                         var heatResistance = playerState.GetStatAsInt(CharacterStatType.HeatProtection);
                         var inWater = TerrainChunks.IsCellSubmerged(Player.Local.SmallHexTileCoordinates.ParentLargeTile);
-                        return $"\"{(debuff.ResistanceUnmetText)}\", need {debuff.ResistanceLevel} {debuff.ResistanceType} resistance, have {heatResistance}, taking {(inWater ? debuff.WaterDamage : debuff.GroundDamage)} dmg/sec ";
+                        return $"\"{{0}}\", need {{1}} {{2}} resistance, have {{3}}, taking {{4}} dmg/sec |~{(debuff.ResistanceUnmetText)}|~{debuff.ResistanceLevel}|~{debuff.ResistanceType}|~{heatResistance}|~{(inWater ? debuff.WaterDamage : debuff.GroundDamage)}";
                     }
             }
 
@@ -89,9 +89,9 @@ namespace BitCraft.Spacetime
             buffList.Sort();
             foreach (var buff in buffList)
             {
-                str = @$"{str}\n<style=h4yellow>{Get(buff).Description}</style>
-Lasts {TimeFormat.Long(Get(buff).Duration)}
-{CharacterStatDesc.StatsDetailsString(Get(buff).Stats)}";
+                str = @$"{{0}}\n<style=h4yellow>{{1}}</style>
+Lasts {{2}}
+{{3}}|~{str}|~{Get(buff).Description}|~{TimeFormat.Long(Get(buff).Duration)}|~{CharacterStatDesc.StatsDetailsString(Get(buff).Stats)}";
             }
             return str;
         }

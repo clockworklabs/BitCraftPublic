@@ -30,7 +30,7 @@ namespace BitCraft.UI.Randy.WorldSpace
                 children: new Children
                 {
                     CallToActions.Create(),
-                    Trackers.Create(showTrackers: true),
+                    Trackers.Create(showTrackers: true, isWorldMap: State.cameraState == CameraState.Map),
                     WorldLabels.Create(),
                     QuickClimbHint.Create(),
                     NameTags.Create(),

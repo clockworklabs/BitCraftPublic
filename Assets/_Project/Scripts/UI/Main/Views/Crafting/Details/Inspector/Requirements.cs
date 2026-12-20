@@ -1,4 +1,4 @@
-﻿using BitCraft.Spacetime;
+using BitCraft.Spacetime;
 using RishUI;
 
 namespace BitCraft.UI.Randy
@@ -29,20 +29,20 @@ namespace BitCraft.UI.Randy
                         {
                             var requirement = recipe.BuildingRequirement;
                             var buildingType = BuildingTypeDesc.Get(requirement.BuildingType);
-                            children.Add(Requirement.Create(key: 1, icon: BasicIcons.House, label: $"Lv. {requirement.Tier} {buildingType.Name}", value: sufficientBadge));
+                            children.Add(Requirement.Create(key: 1, icon: BasicIcons.House, label: $"Lv. {{0}} {{1}}|~{requirement.Tier}|~{buildingType.Name}", value: sufficientBadge));
                         }
 
                         foreach (var requirement in Props.skillRequirements)
                         {
                             var skill = SkillDesc.Get(requirement.skillId);
                             var icon = requirement.yield == 0f ? insufficientBadge : (requirement.yield >= 1f ? sufficientBadge : difficultBadge);
-                            children.Add(Requirement.Create(key: 2, icon: skill.IconAssetName, label: $"Lv. {requirement.level} {skill.Name}", value: icon));
+                            children.Add(Requirement.Create(key: 2, icon: skill.IconAssetName, label: $"Lv. {{0}} {{1}}|~{requirement.level}|~{skill.Name}", value: icon));
                         }
 
                         foreach (var requirement in Props.toolRequirements)
                         {
                             var toolType = ToolTypeDesc.Get(requirement.toolType);
-                            children.Add(Requirement.Create(key: 3, icon: BasicIcons.Tool, label: $"Lv. {requirement.tier} {toolType.Name}", value: requirement.sufficed ? sufficientBadge : insufficientBadge));
+                            children.Add(Requirement.Create(key: 3, icon: BasicIcons.Tool, label: $"Lv. {{0}} {{1}}|~{requirement.tier}|~{toolType.Name}", value: requirement.sufficed ? sufficientBadge : insufficientBadge));
                         }
 
                         children.Add(SimpleTooltip.Create(
@@ -55,12 +55,12 @@ namespace BitCraft.UI.Randy
 
                         if (Props.playerLimit.HasValue)
                         {
-                            children.Add(Requirement.Create(key: 4, icon: BasicIcons.Menu, label: $"Projects Limit: {Props.playerCount}/{Props.playerLimit}", value: Props.playerCount < Props.playerLimit ? sufficientBadge : insufficientBadge));
+                            children.Add(Requirement.Create(key: 4, icon: BasicIcons.Menu, label: $"Projects Limit: {{0}}/{{1}}|~{Props.playerCount}|~{Props.playerLimit}", value: Props.playerCount < Props.playerLimit ? sufficientBadge : insufficientBadge));
                         }
 
                         if (Props.availableSlots.HasValue)
                         {
-                            children.Add(Requirement.Create(key: 5, icon: BasicIcons.Store, label: $"Available Slots: {Props.availableSlots}", value: Props.availableSlots.Value > 0 ? sufficientBadge : insufficientBadge));
+                            children.Add(Requirement.Create(key: 5, icon: BasicIcons.Store, label: $"Available Slots: {{0}}|~{Props.availableSlots}", value: Props.availableSlots.Value > 0 ? sufficientBadge : insufficientBadge));
                         }
 
                         if (Props.extraRequirements.Count > 0)

@@ -87,7 +87,7 @@ namespace BitCraft.Spacetime
 
         public string GetLevelTitle(int level)
         {
-            return $"{Titles[Mathf.CeilToInt(level / 10f) - 1]} {Title}";
+            return $"{{0}} {{1}}|~{Titles[Mathf.CeilToInt(level / 10f) - 1]}|~{Title}";
         }
 
         public static List<string> Titles = new List<string>

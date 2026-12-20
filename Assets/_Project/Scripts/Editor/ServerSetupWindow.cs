@@ -875,10 +875,18 @@ public class ServerSetupWindow : EditorWindow
         PublishModule(moduleName, Path.Combine(Application.dataPath, "../BitCraftServer/packages/game"), clear);
     }
 
+    private static void CallSetupReducer(string host, string module, string reducer, params object[] args)
+    {
+        var json = Newtonsoft.Json.JsonConvert.SerializeObject(args, WorldUploader.JsonSettings);
+        if (!HttpRequestUtil.CallReducer(host, module, reducer, json, GetAuthToken()))
+        {
+            throw new InvalidOperationException($"Setup reducer '{reducer}' failed on '{module}'. Check the module logs for details.");
+        }
+    }
+
     private static void InitializeRegionInfo(string host, string module, byte regionIndex, byte regionCount, Vector2Int regionSize)
     {
-        var args = new object[] { regionSize.x, regionSize.y, regionIndex, regionCount };
-        SpacetimeDBWindow.InternalCallReducer("init_region_info", args, host, module);
+        CallSetupReducer(host, module, "init_region_info", regionSize.x, regionSize.y, regionIndex, regionCount);
     }
 
     private static void InitializeModule(string host, string module, byte regionIndex, byte regionCount, WorldDefinition worldToUpload = null, bool placeStarterTown = false)
@@ -886,8 +894,8 @@ public class ServerSetupWindow : EditorWindow
         Log($"Initializing module {module}");
         EditorUtility.DisplayProgressBar("Initializing module", $"Initializing module {module}...", 0f);
 
+        StaticDataUpdater.UpdateConfig((reducer, args) => CallSetupReducer(host, module, reducer, args));
         var conn = GetDbConnection(host, module);
-        StaticDataUpdater.UpdateConfig((reducer, args) => SpacetimeDBWindow.InternalCallReducer(reducer, args, host, module));
         StaticDataUpdater.UpdateWithScriptableObjects(conn);
         if (worldToUpload != null)
         {
@@ -901,14 +909,6 @@ public class ServerSetupWindow : EditorWindow
             // We won't use the connection again, so it's safe to close it.
             conn.Disconnect();
 
-            while (SpacetimeDBWindow.HasPendingReducers)
-            {
-                // I (pgoldman 2025-08-08) suspect that this loop is never entered,
-                // because `GenerateAndUploadWorld` submits reducer requests through the `conn`,
-                // not through the `SpacetimeDBWindow.blockingQueue`.
-
-                System.Threading.Thread.Sleep(10);
-            }
             if (placeStarterTown)
             {
                 PlaceStarterTown(host, module, regionIndex, regionCount, worldToUpload);
@@ -919,6 +919,7 @@ public class ServerSetupWindow : EditorWindow
     private static void InitializeGlobalModuleData(string modulePrefix, byte regionCount, Vector2Int regionSize)
     {
         string host = GetHost();
+        string module = $"{modulePrefix}-global";
 
         List<WorldRegionState> region = new List<WorldRegionState>()
         {
@@ -933,7 +934,7 @@ public class ServerSetupWindow : EditorWindow
                 RegionWidthChunks = (ushort)regionSize.y,
             }
         };
-        SpacetimeDBWindow.InternalCallReducer("import_world_region_state", new object[] { region }, host, $"{modulePrefix}-global");
+        CallSetupReducer(host, module, "import_world_region_state", region);
 
         var regions = new List<RegionConnectionInfo>();
         var regionSignInParameters = new List<RegionSignInParameters>();
@@ -957,8 +958,8 @@ public class ServerSetupWindow : EditorWindow
                 GracePeriodSeconds = 480
             });
         }
-        SpacetimeDBWindow.InternalCallReducer("import_region_connection_info", new object[] { regions }, host, $"{modulePrefix}-global");
-        SpacetimeDBWindow.InternalCallReducer("import_region_sign_in_parameters", new object[] { regionSignInParameters }, host, $"{modulePrefix}-global");
+        CallSetupReducer(host, module, "import_region_connection_info", regions);
+        CallSetupReducer(host, module, "import_region_sign_in_parameters", regionSignInParameters);
     }
 
     private static void PlaceStarterTown(string host, string module, byte regionIndex, byte regionCount, WorldDefinition map)

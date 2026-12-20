@@ -13,6 +13,7 @@ pub mod duel_agent;
 pub mod enemy_regen_agent;
 pub mod environment_debuff_agent;
 pub mod growth_agent;
+pub mod infrastructure;
 pub mod npc_ai_agent;
 pub mod player_housing_income_agent;
 pub mod player_regen_agent;

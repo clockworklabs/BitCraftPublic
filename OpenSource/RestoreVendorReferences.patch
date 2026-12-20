@@ -1,7 +1,7 @@
 diff --git a/Assets/AddressableAssetsData/AssetGroups/Remote Assets.asset b/Assets/AddressableAssetsData/AssetGroups/Remote Assets.asset
 --- a/Assets/AddressableAssetsData/AssetGroups/Remote Assets.asset
 +++ b/Assets/AddressableAssetsData/AssetGroups/Remote Assets.asset
-@@ -6848,4 +6848,9 @@
+@@ -7093,4 +7093,9 @@
      m_SerializedLabels: []
      FlaggedDuringContentUpdateRestriction: 0
 +  - m_GUID: 1fb6395ffbbc4470b873a90bda9bda6c
@@ -11,7 +11,7 @@ diff --git a/Assets/AddressableAssetsData/AssetGroups/Remote Assets.asset b/Asse
 +    FlaggedDuringContentUpdateRestriction: 0
    - m_GUID: 1fba12046551d9a4f9eabcda2f066f62
      m_Address: Prefabs/Buildings/T8_Wall_Connector
-@@ -8768,4 +8773,9 @@
+@@ -9018,4 +9023,9 @@
      m_SerializedLabels: []
      FlaggedDuringContentUpdateRestriction: 0
 +  - m_GUID: 288d09e18c5514cedbf3a82a8abc3db4
@@ -21,7 +21,7 @@ diff --git a/Assets/AddressableAssetsData/AssetGroups/Remote Assets.asset b/Asse
 +    FlaggedDuringContentUpdateRestriction: 0
    - m_GUID: 288ff20c281e82a479671ee0785971ca
      m_Address: ScriptableObjects/Customization/Head/Head_Carpenter_T1
-@@ -13738,4 +13748,9 @@
+@@ -14053,4 +14063,9 @@
      m_SerializedLabels: []
      FlaggedDuringContentUpdateRestriction: 0
 +  - m_GUID: 412b0035350bb4ac8a054449e149862f
@@ -31,7 +31,7 @@ diff --git a/Assets/AddressableAssetsData/AssetGroups/Remote Assets.asset b/Asse
 +    FlaggedDuringContentUpdateRestriction: 0
    - m_GUID: 412f5523b1869eb4380b5ed70c81f0bd
      m_Address: Sprites/GeneratedIcons/Items/ForgottenLibrariansBook
-@@ -38098,4 +38113,9 @@
+@@ -38643,4 +38658,9 @@
      m_SerializedLabels: []
      FlaggedDuringContentUpdateRestriction: 0
 +  - m_GUID: b9fe996d5cf0c4be3b3607e81dc13fd7
@@ -41,7 +41,7 @@ diff --git a/Assets/AddressableAssetsData/AssetGroups/Remote Assets.asset b/Asse
 +    FlaggedDuringContentUpdateRestriction: 0
    - m_GUID: ba04c2bf515897641bbd295b0efefcbe
      m_Address: Prefabs/Buildings/WoodenWallMidSection03
-@@ -39013,4 +39033,9 @@
+@@ -39573,4 +39593,9 @@
      m_SerializedLabels: []
      FlaggedDuringContentUpdateRestriction: 0
 +  - m_GUID: bed1cccf1482e4549bd7006c25193611
@@ -51,7 +51,7 @@ diff --git a/Assets/AddressableAssetsData/AssetGroups/Remote Assets.asset b/Asse
 +    FlaggedDuringContentUpdateRestriction: 0
    - m_GUID: bee09c48cc3c8814c9e166fb95647e0f
      m_Address: Prefabs/Buildings/t2_fence_empty
-@@ -39505,4 +39530,9 @@
+@@ -40065,4 +40090,9 @@
    - m_GUID: c0ef6ddf34c8ce04c8fac4428dbaa240
      m_Address: ScriptableObjects/Customization/Equipment/T9_Saw_Uncommon
 +    m_ReadOnly: 0
@@ -140,28 +140,30 @@ diff --git a/Assets/_Project/Settings/UniversalRP-HighQuality_Renderer.asset b/A
 +    outline: {fileID: 4800000, guid: 90865e175cad4ccd80a2e1965c38f3e9, type: 3}
  --- !u!114 &-4489411054035807522
  MonoBehaviour:
-@@ -150,6 +170,7 @@
+@@ -150,7 +170,8 @@
    - {fileID: -1584827990588245739}
    - {fileID: 5533473027692997538}
 +  - {fileID: -6267343232469507326}
    - {fileID: -4289396282151567969}
--  m_RendererFeatureMap: 35f095e36a195cc2ded27ba96e68b2c11539e4de568f01eaa2abd8ad66d8ca4c9f7d79bdce0079c4
-+  m_RendererFeatureMap: 35f095e36a195cc2ded27ba96e68b2c11539e4de568f01eaa2abd8ad66d8ca4c02e3342f89ec05a99f7d79bdce0079c4
+   - {fileID: 8191917462710001001}
+-  m_RendererFeatureMap: 35f095e36a195cc2ded27ba96e68b2c11539e4de568f01eaa2abd8ad66d8ca4c9f7d79bdce0079c4691d269a8789af71
++  m_RendererFeatureMap: 35f095e36a195cc2ded27ba96e68b2c11539e4de568f01eaa2abd8ad66d8ca4c02e3342f89ec05a99f7d79bdce0079c4691d269a8789af71
    m_UseNativeRenderPass: 0
    postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
 diff --git a/Assets/_Project/Settings/UniversalRP-LowQuality_Renderer.asset b/Assets/_Project/Settings/UniversalRP-LowQuality_Renderer.asset
 --- a/Assets/_Project/Settings/UniversalRP-LowQuality_Renderer.asset
 +++ b/Assets/_Project/Settings/UniversalRP-LowQuality_Renderer.asset
-@@ -171,6 +171,7 @@
+@@ -171,7 +171,8 @@
    - {fileID: -83891779774039541}
    - {fileID: 1743664722349283850}
 +  - {fileID: 7322412859394317519}
    - {fileID: 7627611341820605703}
--  m_RendererFeatureMap: c18730a64901d7836f08227ca3739ab10b3afeeadef4d5fe0a5a029fd3bd32180735f5411ab8da69
-+  m_RendererFeatureMap: c18730a64901d7836f08227ca3739ab10b3afeeadef4d5fe0a5a029fd3bd3218cf5cf326b36f9e650735f5411ab8da69
+   - {fileID: 8191917462710001001}
+-  m_RendererFeatureMap: c18730a64901d7836f08227ca3739ab10b3afeeadef4d5fe0a5a029fd3bd32180735f5411ab8da69691d269a8789af71
++  m_RendererFeatureMap: c18730a64901d7836f08227ca3739ab10b3afeeadef4d5fe0a5a029fd3bd3218cf5cf326b36f9e650735f5411ab8da69691d269a8789af71
    m_UseNativeRenderPass: 0
    postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
-@@ -242,4 +243,24 @@
+@@ -243,4 +244,24 @@
    m_EditorClassIdentifier: 
    m_Active: 1
 +--- !u!114 &7322412859394317519
@@ -214,18 +216,19 @@ diff --git a/Assets/_Project/Settings/UniversalRP-UltraQuality_Renderer.asset b/
 +    outline: {fileID: 4800000, guid: 90865e175cad4ccd80a2e1965c38f3e9, type: 3}
  --- !u!114 &-7177590220717511891
  MonoBehaviour:
-@@ -105,7 +125,9 @@
+@@ -105,8 +125,10 @@
    - {fileID: -5118364335620519182}
    - {fileID: 2981627905570889800}
 +  - {fileID: 4276817724088459110}
    - {fileID: 7832874121593692656}
 +  - {fileID: -7584616331320892448}
    - {fileID: 9035537096924075115}
--  m_RendererFeatureMap: 2dabd006b913649cf28a4f48c1eaf7b848e0f163c8de6029f021f16383f5b36c6b1406091ead647d
-+  m_RendererFeatureMap: 2dabd006b913649cf28a4f48c1eaf7b848e0f163c8de6029661f637d0f4f5a3bf021f16383f5b36ce0e3fdb5a107be966b1406091ead647d
+   - {fileID: 8191917462710001001}
+-  m_RendererFeatureMap: 2dabd006b913649cf28a4f48c1eaf7b848e0f163c8de6029f021f16383f5b36c6b1406091ead647d691d269a8789af71
++  m_RendererFeatureMap: 2dabd006b913649cf28a4f48c1eaf7b848e0f163c8de6029661f637d0f4f5a3bf021f16383f5b36ce0e3fdb5a107be966b1406091ead647d691d269a8789af71
    m_UseNativeRenderPass: 0
    postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
-@@ -174,4 +196,17 @@
+@@ -175,4 +197,17 @@
    m_CopyDepthPS: {fileID: 4800000, guid: d6dae50ee9e1bfa4db75f19f99355220, type: 3}
    m_DBufferClear: {fileID: 4800000, guid: f056d8bd2a1c7e44e9729144b4c70395, type: 3}
 +--- !u!114 &4276817724088459110
@@ -8290,6 +8293,125 @@ diff --git a/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/material
 +  m_Shader: {fileID: 4800000, guid: bee44b4a58655ee4cbff107302a3e131, type: 3}
    m_Parent: {fileID: 0}
    m_ModifiedSerializedProperties: 0
+diff --git a/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/materials/HolidayLampLights_Blue.mat b/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/materials/HolidayLampLights_Blue.mat
+--- a/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/materials/HolidayLampLights_Blue.mat
++++ b/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/materials/HolidayLampLights_Blue.mat
+@@ -9,5 +9,5 @@
+   m_PrefabAsset: {fileID: 0}
+   m_Name: HolidayLampLights_Blue
+-  m_Shader: {fileID: 4800000, guid: a98eec4f16d7c45fbbe7584b82968acf, type: 3}
++  m_Shader: {fileID: 4800000, guid: bee44b4a58655ee4cbff107302a3e131, type: 3}
+   m_Parent: {fileID: 0}
+   m_ModifiedSerializedProperties: 0
+diff --git a/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/materials/HolidayLampLights_BrightWhite.mat b/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/materials/HolidayLampLights_BrightWhite.mat
+--- a/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/materials/HolidayLampLights_BrightWhite.mat
++++ b/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/materials/HolidayLampLights_BrightWhite.mat
+@@ -9,5 +9,5 @@
+   m_PrefabAsset: {fileID: 0}
+   m_Name: HolidayLampLights_BrightWhite
+-  m_Shader: {fileID: 4800000, guid: a98eec4f16d7c45fbbe7584b82968acf, type: 3}
++  m_Shader: {fileID: 4800000, guid: bee44b4a58655ee4cbff107302a3e131, type: 3}
+   m_Parent: {fileID: 0}
+   m_ModifiedSerializedProperties: 0
+diff --git a/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/materials/HolidayLampLights_CoolWhite.mat b/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/materials/HolidayLampLights_CoolWhite.mat
+--- a/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/materials/HolidayLampLights_CoolWhite.mat
++++ b/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/materials/HolidayLampLights_CoolWhite.mat
+@@ -9,5 +9,5 @@
+   m_PrefabAsset: {fileID: 0}
+   m_Name: HolidayLampLights_CoolWhite
+-  m_Shader: {fileID: 4800000, guid: a98eec4f16d7c45fbbe7584b82968acf, type: 3}
++  m_Shader: {fileID: 4800000, guid: bee44b4a58655ee4cbff107302a3e131, type: 3}
+   m_Parent: {fileID: 0}
+   m_ModifiedSerializedProperties: 0
+diff --git a/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/materials/HolidayLampLights_Green.mat b/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/materials/HolidayLampLights_Green.mat
+--- a/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/materials/HolidayLampLights_Green.mat
++++ b/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/materials/HolidayLampLights_Green.mat
+@@ -9,5 +9,5 @@
+   m_PrefabAsset: {fileID: 0}
+   m_Name: HolidayLampLights_Green
+-  m_Shader: {fileID: 4800000, guid: a98eec4f16d7c45fbbe7584b82968acf, type: 3}
++  m_Shader: {fileID: 4800000, guid: bee44b4a58655ee4cbff107302a3e131, type: 3}
+   m_Parent: {fileID: 0}
+   m_ModifiedSerializedProperties: 0
+diff --git a/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/materials/HolidayLampLights_IcyWhite.mat b/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/materials/HolidayLampLights_IcyWhite.mat
+--- a/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/materials/HolidayLampLights_IcyWhite.mat
++++ b/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/materials/HolidayLampLights_IcyWhite.mat
+@@ -9,5 +9,5 @@
+   m_PrefabAsset: {fileID: 0}
+   m_Name: HolidayLampLights_IcyWhite
+-  m_Shader: {fileID: 4800000, guid: a98eec4f16d7c45fbbe7584b82968acf, type: 3}
++  m_Shader: {fileID: 4800000, guid: bee44b4a58655ee4cbff107302a3e131, type: 3}
+   m_Parent: {fileID: 0}
+   m_ModifiedSerializedProperties: 0
+diff --git a/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/materials/HolidayLampLights_Multicolor.mat b/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/materials/HolidayLampLights_Multicolor.mat
+--- a/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/materials/HolidayLampLights_Multicolor.mat
++++ b/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/materials/HolidayLampLights_Multicolor.mat
+@@ -9,5 +9,5 @@
+   m_PrefabAsset: {fileID: 0}
+   m_Name: HolidayLampLights_Multicolor
+-  m_Shader: {fileID: 4800000, guid: a98eec4f16d7c45fbbe7584b82968acf, type: 3}
++  m_Shader: {fileID: 4800000, guid: bee44b4a58655ee4cbff107302a3e131, type: 3}
+   m_Parent: {fileID: 0}
+   m_ModifiedSerializedProperties: 0
+diff --git a/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/materials/HolidayLampLights_Red.mat b/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/materials/HolidayLampLights_Red.mat
+--- a/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/materials/HolidayLampLights_Red.mat
++++ b/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/materials/HolidayLampLights_Red.mat
+@@ -9,5 +9,5 @@
+   m_PrefabAsset: {fileID: 0}
+   m_Name: HolidayLampLights_Red
+-  m_Shader: {fileID: 4800000, guid: a98eec4f16d7c45fbbe7584b82968acf, type: 3}
++  m_Shader: {fileID: 4800000, guid: bee44b4a58655ee4cbff107302a3e131, type: 3}
+   m_Parent: {fileID: 0}
+   m_ModifiedSerializedProperties: 0
+diff --git a/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/materials/HolidayLampLights_SoftWhite.mat b/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/materials/HolidayLampLights_SoftWhite.mat
+--- a/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/materials/HolidayLampLights_SoftWhite.mat
++++ b/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/materials/HolidayLampLights_SoftWhite.mat
+@@ -9,5 +9,5 @@
+   m_PrefabAsset: {fileID: 0}
+   m_Name: HolidayLampLights_SoftWhite
+-  m_Shader: {fileID: 4800000, guid: a98eec4f16d7c45fbbe7584b82968acf, type: 3}
++  m_Shader: {fileID: 4800000, guid: bee44b4a58655ee4cbff107302a3e131, type: 3}
+   m_Parent: {fileID: 0}
+   m_ModifiedSerializedProperties: 0
+diff --git a/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/materials/HolidayLampLights_WarmWhite.mat b/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/materials/HolidayLampLights_WarmWhite.mat
+--- a/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/materials/HolidayLampLights_WarmWhite.mat
++++ b/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/materials/HolidayLampLights_WarmWhite.mat
+@@ -9,5 +9,5 @@
+   m_PrefabAsset: {fileID: 0}
+   m_Name: HolidayLampLights_WarmWhite
+-  m_Shader: {fileID: 4800000, guid: a98eec4f16d7c45fbbe7584b82968acf, type: 3}
++  m_Shader: {fileID: 4800000, guid: bee44b4a58655ee4cbff107302a3e131, type: 3}
+   m_Parent: {fileID: 0}
+   m_ModifiedSerializedProperties: 0
+diff --git a/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/materials/HolidayLanternGlow.mat b/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/materials/HolidayLanternGlow.mat
+--- a/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/materials/HolidayLanternGlow.mat
++++ b/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/materials/HolidayLanternGlow.mat
+@@ -9,5 +9,5 @@
+   m_PrefabAsset: {fileID: 0}
+   m_Name: HolidayLanternGlow
+-  m_Shader: {fileID: 4800000, guid: 5b73bd565f53e4a758353394316859a7, type: 3}
++  m_Shader: {fileID: 4800000, guid: a3a929c6ce1b6c24a86decaf6ab40814, type: 3}
+   m_Parent: {fileID: 0}
+   m_ModifiedSerializedProperties: 0
+@@ -57,9 +57,9 @@
+         m_Offset: {x: 0, y: 0}
+     - _NoiseTex:
+-        m_Texture: {fileID: 2800000, guid: af628da655aae66804486bbaa8e91cb5, type: 3}
++        m_Texture: {fileID: 2800000, guid: 772031b03d9d46e4ab03e15c8e17718c, type: 3}
+         m_Scale: {x: 1, y: 1}
+         m_Offset: {x: 0, y: 0}
+     - _NoiseTexture:
+-        m_Texture: {fileID: 2800000, guid: 18f03e369e9fc0b97022da8c5cf483f8, type: 3}
++        m_Texture: {fileID: 2800000, guid: 32a4c22345786dd43886feb67b1ac7e2, type: 3}
+         m_Scale: {x: 1, y: 1}
+         m_Offset: {x: 0, y: 0}
+@@ -69,5 +69,5 @@
+         m_Offset: {x: 0, y: 0}
+     - _TopTexture0:
+-        m_Texture: {fileID: 2800000, guid: af628da655aae66804486bbaa8e91cb5, type: 3}
++        m_Texture: {fileID: 2800000, guid: 772031b03d9d46e4ab03e15c8e17718c, type: 3}
+         m_Scale: {x: 1, y: 1}
+         m_Offset: {x: 0, y: 0}
 diff --git a/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/materials/HolidayMetalRibbons 1.mat b/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/materials/HolidayMetalRibbons 1.mat
 --- a/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/materials/HolidayMetalRibbons 1.mat
 +++ b/Assets/_Project/StaticAssets/InProgress/HolidayDecorations/materials/HolidayMetalRibbons 1.mat
@@ -13818,6 +13940,30 @@ diff --git a/Assets/_Project/StaticAssets/Materials/Buildings/Grass_Ganagra.mat 
          m_Scale: {x: 1, y: 1}
          m_Offset: {x: 0, y: 0}
 @@ -86,5 +86,5 @@
+         m_Offset: {x: 0, y: 0}
+     - _WindMap:
+-        m_Texture: {fileID: 2800000, guid: 6143b9a245f4c5fc87c59714fa6ddc86, type: 3}
++        m_Texture: {fileID: 2800000, guid: 58ee3d953f2ad1d4bb6dce9e0821b8c0, type: 3}
+         m_Scale: {x: 1, y: 1}
+         m_Offset: {x: 0, y: 0}
+diff --git a/Assets/_Project/StaticAssets/Materials/Buildings/Grass_Grain.mat b/Assets/_Project/StaticAssets/Materials/Buildings/Grass_Grain.mat
+--- a/Assets/_Project/StaticAssets/Materials/Buildings/Grass_Grain.mat
++++ b/Assets/_Project/StaticAssets/Materials/Buildings/Grass_Grain.mat
+@@ -9,5 +9,5 @@
+   m_PrefabAsset: {fileID: 0}
+   m_Name: Grass_Grain
+-  m_Shader: {fileID: 4800000, guid: 0445f9e33b91b4ef0861836d54d1a9da, type: 3}
++  m_Shader: {fileID: 4800000, guid: d7dd1c3f4cba1d441a7d295a168bac0d, type: 3}
+   m_ValidKeywords:
+   - _ADVANCED_LIGHTING
+@@ -55,5 +55,5 @@
+         m_Offset: {x: 0, y: 0}
+     - _MainTex:
+-        m_Texture: {fileID: 2800000, guid: a73fb1e8ad67398b865e559142cc6000, type: 3}
++        m_Texture: {fileID: 2800000, guid: baac77a69801b814db973a5b99aa0733, type: 3}
+         m_Scale: {x: 1, y: 1}
+         m_Offset: {x: 0, y: 0}
+@@ -83,5 +83,5 @@
          m_Offset: {x: 0, y: 0}
      - _WindMap:
 -        m_Texture: {fileID: 2800000, guid: 6143b9a245f4c5fc87c59714fa6ddc86, type: 3}

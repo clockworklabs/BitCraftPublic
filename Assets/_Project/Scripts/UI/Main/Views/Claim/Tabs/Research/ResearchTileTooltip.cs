@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using BitCraft.Spacetime;
 using RishUI;
 using RishUI.MemoryManagement;
@@ -66,7 +66,7 @@ namespace BitCraft.UI.Randy
                                     },
                                     children: new Children
                                     {
-                                        BadgeLabel.Create(badge: BasicIcons.Supplies, label: $"{claimTechDesc.SuppliesCost} supplies", bold: true),
+                                        BadgeLabel.Create(badge: BasicIcons.Supplies, label: $"{{0}} supplies|~{claimTechDesc.SuppliesCost}", bold: true),
                                         BadgeLabel.Create(badge: BasicIcons.Timer, label: $"{TimeFormat.Short(claimTechDesc.ResearchTime)}", bold: true)
                                     }) : Element.Null,
                                 isOwner && inputChildren.Count > 0 ? HStack.Create(
@@ -105,29 +105,29 @@ namespace BitCraft.UI.Randy
                                 var requiredTech = SpacetimeService.conn.Db.ClaimTechDesc.Id.Find((int)requirement);
                                 if (requiredTech != null)
                                 {
-                                    text = $"{text}{ClaimModalCommon.GetResearchTechName(requiredTech)}";
+                                    text = $"{{0}}{{1}}|~{text}|~{ClaimModalCommon.GetResearchTechName(requiredTech)}";
                                     if (n > 1)
                                     {
                                         if (i == n - 2)
                                         {
                                             if (n > 2)
                                             {
-                                                text = $"{text}, and ";
+                                                text = $"{{0}}, and |~{text}";
                                             }
                                             else
                                             {
-                                                text = $"{text} and ";
+                                                text = $"{{0}} and |~{text}";
                                             }
                                         }
                                         else if (i < n - 2)
                                         {
                                             if (n > 2)
                                             {
-                                                text = $"{text}, ";
+                                                text = $"{{0}}, |~{text}";
                                             }
                                             else
                                             {
-                                                text = $"{text} and ";
+                                                text = $"{{0}} and |~{text}";
                                             }
                                         }
                                     }

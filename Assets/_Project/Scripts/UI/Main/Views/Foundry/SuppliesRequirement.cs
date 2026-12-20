@@ -44,7 +44,7 @@ namespace BitCraft.UI.Randy
                                     "themed",
                                     "text-azure--60"
                                 },
-                            text: $"{TimeFormat.Short(timeLeft)} protected time remaining")
+                            text: $"{{0}} protected time remaining|~{TimeFormat.Short(timeLeft)}")
                         : Element.Null);
             }
 

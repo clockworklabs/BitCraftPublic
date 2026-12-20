@@ -33,7 +33,7 @@ namespace BitCraft.UI.Randy
             var keybindingIcons = InputActionUtils.GetIconDisplayString(HotkeysActions.BasicControls.RegionTeleport);
             var targetText = State.targetName.IsEmpty
                 ? string.Empty
-                : $" to <{sandColor}>{State.targetName} (R{State.targetIndex})</color>";
+                : $" to <{{0}}>{{1}} (R{{2}})</color>|~{sandColor}|~{State.targetName}|~{State.targetIndex}";
 
             return AbstractEventNotification.Create(
                 icon: SimplifiedIcons.Boat,
@@ -42,19 +42,19 @@ namespace BitCraft.UI.Randy
                     H4.Create(
                         enableRichText: true,
                         text: State.preparingToTravel
-                            ? $"Preparing to travel{targetText}"
-                            : $"Travel {GetTravelDirection(State.travelDirection)}{targetText}"),
+                            ? $"Preparing to travel{{0}}|~{targetText}"
+                            : $"Travel {{0}}{{1}}|~{GetTravelDirection(State.travelDirection)}|~{targetText}"),
                     State.preparingToTravel
                         ? Countdown.Create()
-                        : H6.Create(text: $"<{sandColor}>{State.targetOnlinePlayers}</color> Online Players", enableRichText: true),
+                        : H6.Create(text: $"<{{0}}>{{1}}</color> Online Players|~{sandColor}|~{State.targetOnlinePlayers}", enableRichText: true),
                     P.Create(
                         className: "text-sand",
                         enableRichText: true,
                         text:  State.preparingToTravel
-                            ? $"Press <style=icon>{BasicIcons.KeyEsc}</style> to cancel"
+                            ? $"Press <style=icon>{{0}}</style> to cancel|~{BasicIcons.KeyEsc}"
                             : State.targetQueueSize > 0
-                                ? $"Press {keybindingIcons} to join the queue (you will immediately leave this region)"
-                                : $"Press {keybindingIcons} to travel"),
+                                ? $"Press {{0}} to join the queue (you will immediately leave this region)|~{keybindingIcons}"
+                                : $"Press {{0}} to travel|~{keybindingIcons}"),
                     State.targetQueueSize > 0
                         ? BadgeLabel.Create(
                             badge: new SmallBadgeProps
@@ -62,7 +62,7 @@ namespace BitCraft.UI.Randy
                                 icon = BasicIcons.Exclaim,
                                 color = SmallBadge.Color.Yellow
                             },
-                            label: $"{State.targetQueueSize} players in queue",
+                            label: $"{{0}} players in queue|~{State.targetQueueSize}",
                             backgroundFill: true)
                         : Element.Null
                 });

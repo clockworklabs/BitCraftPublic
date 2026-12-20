@@ -62,6 +62,8 @@ fn building_decay_agent_loop(ctx: &ReducerContext, _timer: BuildingDecayLoopTime
         return;
     }
 
+    crate::game::handlers::buildings::infrastructure_refuel::drain_all(ctx);
+
     // Decay every building outside a claim, draining their hitpoints.
     update_claim_building_health(
         ctx,

@@ -1,9 +1,13 @@
-use spacetimedb::{view, ViewContext};
+use std::collections::BTreeSet;
 
+use spacetimedb::{view, AnonymousViewContext, SpacetimeType, ViewContext};
+
+use crate::game::world_gen::resources_log::resources_log__view;
 use crate::messages::components::{
     crumb_trail_exposed_state__view, player_username_state__view, prospecting_state__view, user_state__view, CrumbTrailExposedState,
     ProspectingParticipant,
 };
+use crate::messages::static_data::{resource_clump_desc__view, resource_desc__view};
 
 #[view(accessor = prospecting_participants, name = "prospecting_participants", public)]
 pub fn prospecting_participants(ctx: &ViewContext) -> Vec<ProspectingParticipant> {
@@ -55,4 +59,44 @@ pub fn exposed_breadcrumbs(ctx: &ViewContext) -> Vec<CrumbTrailExposedState> {
         return vec![exposed_trail];
     }
     Vec::new()
+}
+
+#[derive(SpacetimeType)]
+pub struct CompendiumResourceBiome {
+    pub resource_id: i32,
+    pub biome: u8,
+}
+
+#[view(accessor = compendium_resource_biomes, public)]
+pub fn compendium_resource_biomes(ctx: &AnonymousViewContext) -> Vec<CompendiumResourceBiome> {
+    let Some(log) = ctx.db.resources_log().version().find(0) else {
+        return Vec::new();
+    };
+
+    let mut pairs = BTreeSet::new();
+    for entry in log.resource_clumps {
+        if let Some(clump) = ctx.db.resource_clump_desc().id().find(entry.clump_id) {
+            let visible_resources: Vec<_> = clump
+                .resource_id
+                .into_iter()
+                .filter(|id| {
+                    ctx.db
+                        .resource_desc()
+                        .id()
+                        .find(id)
+                        .is_some_and(|resource| resource.compendium_entry)
+                })
+                .collect();
+            for spawn in entry.spawn_info.into_iter().filter(|spawn| spawn.chance > 0.0) {
+                if let Ok(biome) = u8::try_from(spawn.biome_index) {
+                    pairs.extend(visible_resources.iter().copied().map(|id| (id, biome)));
+                }
+            }
+        }
+    }
+
+    pairs
+        .into_iter()
+        .map(|(resource_id, biome)| CompendiumResourceBiome { resource_id, biome })
+        .collect()
 }

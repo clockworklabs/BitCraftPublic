@@ -16,7 +16,7 @@ namespace BitCraft.UI.Randy
                     "tint-sand--2",
                     "p-2",
                 },
-                children: H6.Create(text: $"Rank {Props.rank + 1}"));
+                children: H6.Create(text: $"Rank {{0}}|~{Props.rank + 1}"));
         }
 
         [RishValueType]

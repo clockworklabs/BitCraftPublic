@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using RishUI;
 
 namespace BitCraft.UI.Randy
@@ -32,7 +32,7 @@ namespace BitCraft.UI.Randy
                             className: Props.defenderSecondsLeft <= 0
                                 ? "hidden"
                                 : null,
-                            text: $"Will last {TimeFormat.Medium(Props.defenderSecondsLeft)}")
+                            text: $"Will last {{0}}|~{TimeFormat.Medium(Props.defenderSecondsLeft)}")
                     });
                 var defendersSideDetails = H6.Create(className: "text-sea", text: "Tower Energy");
 
@@ -59,7 +59,7 @@ namespace BitCraft.UI.Randy
                             className: Props.attackerSecondsLeft <= 0
                                 ? "hidden"
                                 : null,
-                            text: $"Will last {TimeFormat.Medium(Props.attackerSecondsLeft)}")
+                            text: $"Will last {{0}}|~{TimeFormat.Medium(Props.attackerSecondsLeft)}")
                     });
                 var attackersSideDetails = H6.Create(className: "text-red", text: "Attack Charge");
 
@@ -75,7 +75,7 @@ namespace BitCraft.UI.Randy
                                 children: new Children
                                 {
                                     H3.Create(text: Props.side == SiegeSide.Defender ? "Under siege" : "Sieging"),
-                                    P.Create(text: $"Siege ongoing for {TimeFormat.Long(Props.siegeTotalSeconds)}")
+                                    P.Create(text: $"Siege ongoing for {{0}}|~{TimeFormat.Long(Props.siegeTotalSeconds)}")
                                 }),
                             RTL.Create(className: "align-self-center", size: RTL.Size.S600, details: 1),
                             HStack.Create(

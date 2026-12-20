@@ -58,9 +58,11 @@ namespace BitCraft.UI.Randy
                     id: Props.id,
                     selected: Props.selected,
                     action: Sappy.OnClicked),
-                EntityType.Biome => SmallButton.Create(
-                    label: BiomeDesc.Get((Biome)Props.id)?.Name,
-                    action: Sappy.OnClicked)
+                EntityType.Biome => BiomeDesc.Get((Biome)Props.id).IsVisibleInCompendium()
+                    ? SmallButton.Create(
+                        label: BiomeDesc.Get((Biome)Props.id)?.Name,
+                        action: Sappy.OnClicked)
+                    : Element.Null
             };
 
             [SapTarget]

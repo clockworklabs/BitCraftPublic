@@ -17,7 +17,8 @@ namespace BitCraft.UI.Randy
                 SpacetimeService.conn.Db.KnowledgeCraftState.OnUpdate += OnCraftKnowledgeUpdate;
                 SpacetimeService.conn.Db.KnowledgeExtractState.OnUpdate += OnExtractKnowledgeUpdate;
                 SpacetimeService.conn.Db.KnowledgeConstructionState.OnUpdate += OnConstructionKnowledgeUpdate;
-                SpacetimeService.conn.Db.KnowledgeResourcePlacementState.OnUpdate += OnPlantingKnowledgeUpdate;
+                SpacetimeService.conn.Db.QuestChainState.OnInsert += OnQuestStarted;
+                SpacetimeService.conn.Db.QuestChainState.OnUpdate += OnQuestChanged;
             }
 
             void IMountingListener.ElementWillUnmount()
@@ -26,7 +27,8 @@ namespace BitCraft.UI.Randy
                 SpacetimeService.conn.Db.KnowledgeCraftState.OnUpdate -= OnCraftKnowledgeUpdate;
                 SpacetimeService.conn.Db.KnowledgeExtractState.OnUpdate -= OnExtractKnowledgeUpdate;
                 SpacetimeService.conn.Db.KnowledgeConstructionState.OnUpdate -= OnConstructionKnowledgeUpdate;
-                SpacetimeService.conn.Db.KnowledgeResourcePlacementState.OnUpdate -= OnPlantingKnowledgeUpdate;
+                SpacetimeService.conn.Db.QuestChainState.OnInsert -= OnQuestStarted;
+                SpacetimeService.conn.Db.QuestChainState.OnUpdate -= OnQuestChanged;
             }
 
             private void RefreshRecipes(ulong entityId)
@@ -38,11 +40,11 @@ namespace BitCraft.UI.Randy
             private void OnCraftKnowledgeUpdate(EventContext ctx, KnowledgeCraftState oldValue, KnowledgeCraftState newValue) => RefreshRecipes(newValue.EntityId);
             private void OnExtractKnowledgeUpdate(EventContext ctx, KnowledgeExtractState oldValue, KnowledgeExtractState newValue) => RefreshRecipes(newValue.EntityId);
             private void OnConstructionKnowledgeUpdate(EventContext ctx, KnowledgeConstructionState oldValue, KnowledgeConstructionState newValue) => RefreshRecipes(newValue.EntityId);
-            private void OnPlantingKnowledgeUpdate(EventContext ctx, KnowledgeResourcePlacementState oldValue, KnowledgeResourcePlacementState newValue) => RefreshRecipes(newValue.EntityId);
+            private void OnQuestStarted(EventContext ctx, QuestChainState quest) => RefreshRecipes(quest.PlayerEntityId);
+            private void OnQuestChanged(EventContext ctx, QuestChainState oldValue, QuestChainState newValue) => RefreshRecipes(newValue.PlayerEntityId);
 
             protected override Element Render()
             {
-                var titles = new RishList<SmallTabTitle>();
                 var tabs = new RishList<SmallTab>();
                 for (var i = 0; i < (int)EntityDetailTab.Count; i++)
                 {
@@ -56,22 +58,17 @@ namespace BitCraft.UI.Randy
                                 key: State.recipeRevision,
                                 entityType: Props.type,
                                 entityId: Props.id,
-                                entityNavigationAction: SappyProps.EntityNavigationAction),
-                            EntityDetailTab.Obtain => ObtainScreen.Create(
+                                entityNavigationAction: OnInfoNavigation),
+                            _ => InteractionList.Create(
                                 key: State.recipeRevision,
                                 entityType: Props.type,
                                 entityId: Props.id,
-                                entityNavigationAction: SappyProps.EntityNavigationAction),
-                            EntityDetailTab.Use => UseScreen.Create(
-                                key: State.recipeRevision,
-                                entityType: Props.type,
-                                entityId: Props.id,
-                                entityNavigationAction: SappyProps.EntityNavigationAction)
+                                tab: tab,
+                                initialInteractionId: Props.initialInteractionId,
+                                navigate: Props.entityNavigationAction)
                         }
                     });
                 }
-
-                var isHuntableCreature = Props.type == EntityType.Creature && EnemyDesc.Get((EnemyType)Props.id).Huntable;
 
                 return VScrollView.Create(
                     key: (ulong)Props.id,
@@ -95,7 +92,7 @@ namespace BitCraft.UI.Randy
                                         className: $"text-tier-{(int)Props.tier}",
                                         text: Props.tag.IsEmpty
                                             ? TierFormat.LongName(Props.tier)
-                                            : $"{TierFormat.LongName(Props.tier)} {Props.tag}")
+                                            : $"{{0}} {{1}}|~{TierFormat.LongName(Props.tier)}|~{Props.tag}")
                                     : Element.Null,
                                 H3.Create(text: Props.name),
                                 Props.rarity.HasValue
@@ -103,7 +100,7 @@ namespace BitCraft.UI.Randy
                                         className: $"text-{Props.rarity.Value}",
                                         text: CultureInfo.InvariantCulture.TextInfo.ToTitleCase(Props.rarity.Value.ToString()))
                                     : Element.Null,
-                                Props.type != EntityType.Placeable ? Square.Create(
+                                Props.type != EntityType.Placeable && Props.type != EntityType.Biome ? Square.Create(
                                     radius: 2,
                                     className: new ClassName
                                     {
@@ -117,7 +114,7 @@ namespace BitCraft.UI.Randy
                                     children: BadgeLabel.Create(
                                         badge: Props.acquired ? SmallBadgeProps.Acquired : SmallBadgeProps.Unacquired,
                                         label: Props.acquired ? "Acquired" : "Unacquired")) : Element.Null,
-                                Props.type != EntityType.Placeable ? SmallButton.Create(
+                                Props.type != EntityType.Placeable && Props.type != EntityType.Biome ? SmallButton.Create(
                                     className: new ClassName
                                     {
                                         "position-absolute",
@@ -131,12 +128,15 @@ namespace BitCraft.UI.Randy
                             ? ResourceTrackButton.Create(Props.id)
                             : Props.type == EntityType.Building
                                 ? BuildingTrackButton.Create(Props.id)
-                            : isHuntableCreature
-                                ? HuntableTrackButton.Create(Props.id)
+                            : Props.type == EntityType.Creature
+                                ? EnemyTrackButton.Create(Props.id)
                                 : Element.Null,
-                        SmallTabsAutoNavigator.Create(className: "mt-3", gap: 1, tabs: tabs)
+                        SmallTabsAutoNavigator.Create(key: (ulong)Props.initialInteractionId, className: "mt-3", gap: 1,
+                            tabs: tabs, initialIndex: (int)Props.initialTab)
                     });
             }
+
+            private void OnInfoNavigation(EntityType type, int id) => Props.entityNavigationAction?.Invoke(type, id, EntityDetailTab.Obtain, 0);
 
             [SapTarget]
             private void CopyHyperlink()
@@ -182,9 +182,11 @@ namespace BitCraft.UI.Randy
             public RishString tag;
             public RishString name;
             public Rarity? rarity;
+            public EntityDetailTab initialTab;
+            public int initialInteractionId;
 
             [IgnoreComparison]
-            public Action<EntityType, int> entityNavigationAction;
+            public Action<EntityType, int, EntityDetailTab, int> entityNavigationAction;
         }
     }
 }

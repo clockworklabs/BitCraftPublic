@@ -24,7 +24,7 @@ namespace BitCraft.UI.Randy
 
             var attributes = Props.attributes + new ClassName
             {
-                $"complex-container-{Props.borderDetails.v}",
+                $"complex-container-{{0}}|~{Props.borderDetails.v}",
                 GetBackgroundColorClassName(inModal)
             };
 

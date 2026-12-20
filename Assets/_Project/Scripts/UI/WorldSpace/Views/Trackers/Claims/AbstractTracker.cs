@@ -11,13 +11,17 @@ namespace BitCraft.UI.Randy.WorldSpace
     {
         public partial class AbstractTracker : RishElement<AbstractTrackerProps, AbstractTrackerState>, IMountingListener, IPropsListener<AbstractTrackerProps>
         {
+            private const int DestinationWaystoneTechId = 1775534556;
+
             void IMountingListener.ElementDidMount()
             {
                 SpacetimeService.conn.Db.ClaimState.OnUpdate += Sappy.ClaimState_OnUpdate;
                 SpacetimeService.conn.Db.ClaimLocalState.OnUpdate += Sappy.ClaimLocalState_OnUpdate;
+                SpacetimeService.conn.Db.ClaimTechState.OnInsert += Sappy.ClaimTechState_OnInsert;
                 SpacetimeService.conn.Db.ClaimTechState.OnUpdate += Sappy.ClaimTechState_OnUpdate;
-                SpacetimeService.conn.Db.WaystoneState.OnInsert += Sappy.WaystoneState_OnInsert;
-                SpacetimeService.conn.Db.WaystoneState.OnDelete += Sappy.WaystoneState_OnDelete;
+                SpacetimeService.conn.Db.ClaimTechState.OnDelete += Sappy.ClaimTechState_OnDelete;
+                SpacetimeService.conn.Db.WaystoneState.OnInsert += Sappy.WaystoneState_OnInsertOrDelete;
+                SpacetimeService.conn.Db.WaystoneState.OnDelete += Sappy.WaystoneState_OnInsertOrDelete;
                 SpacetimeService.conn.Db.WaystoneState.OnUpdate += Sappy.WaystoneState_OnUpdate;
                 SpacetimeService.conn.Db.KnowledgeClaimState.OnUpdate += Sappy.KnowledgeClaimState_OnUpdate;
                 SpacetimeService.global.Db.EmpireSettlementState.OnUpdate += Sappy.EmpireSettlementState_OnUpdate;
@@ -28,9 +32,11 @@ namespace BitCraft.UI.Randy.WorldSpace
             {
                 SpacetimeService.conn.Db.ClaimState.OnUpdate -= Sappy.ClaimState_OnUpdate;
                 SpacetimeService.conn.Db.ClaimLocalState.OnUpdate -= Sappy.ClaimLocalState_OnUpdate;
+                SpacetimeService.conn.Db.ClaimTechState.OnInsert -= Sappy.ClaimTechState_OnInsert;
                 SpacetimeService.conn.Db.ClaimTechState.OnUpdate -= Sappy.ClaimTechState_OnUpdate;
-                SpacetimeService.conn.Db.WaystoneState.OnInsert -= Sappy.WaystoneState_OnInsert;
-                SpacetimeService.conn.Db.WaystoneState.OnDelete -= Sappy.WaystoneState_OnDelete;
+                SpacetimeService.conn.Db.ClaimTechState.OnDelete -= Sappy.ClaimTechState_OnDelete;
+                SpacetimeService.conn.Db.WaystoneState.OnInsert -= Sappy.WaystoneState_OnInsertOrDelete;
+                SpacetimeService.conn.Db.WaystoneState.OnDelete -= Sappy.WaystoneState_OnInsertOrDelete;
                 SpacetimeService.conn.Db.WaystoneState.OnUpdate -= Sappy.WaystoneState_OnUpdate;
                 SpacetimeService.conn.Db.KnowledgeClaimState.OnUpdate -= Sappy.KnowledgeClaimState_OnUpdate;
                 SpacetimeService.global.Db.EmpireSettlementState.OnUpdate -= Sappy.EmpireSettlementState_OnUpdate;
@@ -44,7 +50,6 @@ namespace BitCraft.UI.Randy.WorldSpace
                 Setup(ClaimState.Get(Props.entityId));
                 Setup(ClaimLocalState.Get(Props.entityId));
                 Setup(ClaimTechState.Get(Props.entityId));
-                Setup(SpacetimeService.conn.Db.WaystoneState.ClaimEntityId.Filter(Props.entityId).FirstOrDefault());
                 SetupDiscovered();
                 Setup(Global.EmpireSettlementState.Get(State.buildingEntityId));
             }
@@ -52,6 +57,13 @@ namespace BitCraft.UI.Randy.WorldSpace
 
             protected override Element Render()
             {
+                if (Props.hideHomesteads && State.isHomestead) return Element.Null;
+
+                if (Props.tierRange is { } range && (State.tier < range.x || State.tier > range.y))
+                {
+                    return Element.Null;
+                }
+
                 if (State.isSettlement)
                 {
                     if (State.isCapital)
@@ -126,34 +138,43 @@ namespace BitCraft.UI.Randy.WorldSpace
                 }
             }
 
-            [SapTarget(typeof(RemoteTableHandle<EventContext, ClaimTechState>.UpdateEventHandler))]
-            private void ClaimTechState_OnUpdate(EventContext context, ClaimTechState oldValue, ClaimTechState newValue)
+            [SapTarget(typeof(RemoteTableHandle<EventContext, ClaimTechState>.RowEventHandler))]
+            private void ClaimTechState_OnInsert(EventContext context, ClaimTechState row)
             {
-                if (newValue.EntityId == Props.entityId)
+                if (row.EntityId == Props.entityId)
                 {
-                    Setup(newValue);
+                    Setup(row);
+                }
+            }
+
+            [SapTarget(typeof(RemoteTableHandle<EventContext, ClaimTechState>.UpdateEventHandler))]
+            private void ClaimTechState_OnUpdate(EventContext context, ClaimTechState oldValue, ClaimTechState newValue) => ClaimTechState_OnInsert(context, newValue);
+
+            [SapTarget(typeof(RemoteTableHandle<EventContext, ClaimTechState>.RowEventHandler))]
+            private void ClaimTechState_OnDelete(EventContext context, ClaimTechState row)
+            {
+                if (row.EntityId == Props.entityId)
+                {
+                    Setup((ClaimTechState)null);
                 }
             }
 
             [SapTarget(typeof(RemoteTableHandle<EventContext, WaystoneState>.RowEventHandler))]
-            private void WaystoneState_OnInsert(EventContext context, WaystoneState row)
+            private void WaystoneState_OnInsertOrDelete(EventContext context, WaystoneState row)
             {
-                if (State.waystoneEntityId > 0 || row.ClaimEntityId != Props.entityId) return;
-                Setup(row);
+                if (row.ClaimEntityId == Props.entityId)
+                {
+                    RefreshDestinationWaystone(ClaimTechState.Get(Props.entityId));
+                }
             }
-            [SapTarget(typeof(RemoteTableHandle<EventContext, WaystoneState>.RowEventHandler))]
-            private void WaystoneState_OnDelete(EventContext context, WaystoneState row)
-            {
-                if (State.waystoneEntityId != row.BuildingEntityId) return;
-                Setup((WaystoneState)null);
-            }
+
             [SapTarget(typeof(RemoteTableHandle<EventContext, WaystoneState>.UpdateEventHandler))]
             private void WaystoneState_OnUpdate(EventContext context, WaystoneState prevRow, WaystoneState newRow)
             {
-                if (newRow.ClaimEntityId == prevRow.ClaimEntityId) return;
-
-                WaystoneState_OnDelete(context, prevRow);
-                WaystoneState_OnInsert(context, newRow);
+                if (prevRow.ClaimEntityId == Props.entityId || newRow.ClaimEntityId == Props.entityId)
+                {
+                    RefreshDestinationWaystone(ClaimTechState.Get(Props.entityId));
+                }
             }
 
             [SapTarget(typeof(RemoteTableHandle<EventContext, KnowledgeClaimState>.UpdateEventHandler))]
@@ -187,7 +208,12 @@ namespace BitCraft.UI.Randy.WorldSpace
                 SetBuildingEntityId(state?.OwnerBuildingEntityId ?? 0);
             }
 
-            private void Setup(ClaimTechState state) => SetTier(state?.DisplayTier ?? 1);
+            private void Setup(ClaimTechState state)
+            {
+                SetTier(state?.DisplayTier ?? 1);
+                SetIsHomestead(state?.IsHomestead ?? false);
+                RefreshDestinationWaystone(state);
+            }
 
             private void Setup(ClaimLocalState local)
             {
@@ -195,15 +221,14 @@ namespace BitCraft.UI.Randy.WorldSpace
                 SetSupplied(local?.Supplies > 0);
             }
 
-            private void Setup(WaystoneState state)
+            private void RefreshDestinationWaystone(ClaimTechState research)
             {
-                if (state == null)
-                {
-                    SetWaystoneEntityId(0);
-                    return;
-                }
-                SetWaystoneEntityId(state.BuildingEntityId);
-                SetWaystoneHexTile(state.Coordinates.Coordinates);
+                var destination = research?.HasResearched(DestinationWaystoneTechId) == true
+                    ? SpacetimeService.conn.Db.WaystoneState.ClaimEntityId.Filter(Props.entityId).FirstOrDefault()
+                    : null;
+
+                SetWaystoneEntityId(destination?.BuildingEntityId ?? 0);
+                SetWaystoneHexTile(destination?.Coordinates.Coordinates ?? default);
             }
 
             private void SetupDiscovered() => SetDiscovered(Discovery.AcquiredClaim(Props.entityId));
@@ -229,6 +254,8 @@ namespace BitCraft.UI.Randy.WorldSpace
         {
             public ulong entityId;
             public bool show;
+            public bool hideHomesteads;
+            public Vector2Int? tierRange;
             public bool isLocalPlayerHome;
             public bool isLocalPlayerTeleport;
         }
@@ -247,6 +274,7 @@ namespace BitCraft.UI.Randy.WorldSpace
             public Color empirePrimaryColor;
             public Color empireSecondaryColor;
             public Tier tier;
+            public bool isHomestead;
             public ulong waystoneEntityId;
             public SmallHexTile waystoneHexTile;
             public bool discovered;

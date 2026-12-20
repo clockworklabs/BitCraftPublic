@@ -92,7 +92,7 @@ public static class WeaponUtil
         var enemyTier = attackable.Tier;
         if (enemyTier > WeaponDesc.Get(matchingWeapon.ItemId).Tier)
         {
-            errorMessage = $"Requires a Tier {enemyTier} weapon to perform this action";
+            errorMessage = $"Requires a Tier {{0}} weapon to perform this action|~{enemyTier}";
             return false;
         }
 

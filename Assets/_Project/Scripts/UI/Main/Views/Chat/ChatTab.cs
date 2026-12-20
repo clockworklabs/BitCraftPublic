@@ -271,7 +271,7 @@ namespace BitCraft.UI.Randy
 
                             if (!signedIn)
                             {
-                                UIState.ShowBannerNotification($"{targetName} is not online", NotificationSeverity.ActionDenied);
+                                UIState.ShowBannerNotification($"{{0}} is not online|~{targetName}", NotificationSeverity.ActionDenied);
                                 GlobalState.InvalidateWhisperTarget(targetEntityId);
                                 return;
                             }

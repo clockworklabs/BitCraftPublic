@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using BitCraft.Global;
 using RishUI;
 using RishUI.MemoryManagement;
@@ -85,10 +85,10 @@ namespace BitCraft.UI.Randy
                         rows.Add(TableRow.Create(
                             children: new Children
                             {
-                                P.Create(text: time < 60 ? "Now" : $"{TimeFormat.Short(time)} ago"),
+                                P.Create(text: time < 60 ? "Now" : $"{{0}} ago|~{TimeFormat.Short(time)}"),
                                 BadgeLabel.Create(badge: BasicIcons.User, label: username),
                                 P.Create(text: $"{donations}"),
-                                BadgeLabel.Create(badge: isGift ? BasicIcons.Wave : BasicIcons.Gem, label: isGift ? $"{payerUsername}'s gift" : "Donated")
+                                BadgeLabel.Create(badge: isGift ? BasicIcons.Wave : BasicIcons.Gem, label: isGift ? $"{{0}}'s gift|~{payerUsername}" : "Donated")
                             }));
                     }
 

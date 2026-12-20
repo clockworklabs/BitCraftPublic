@@ -55,6 +55,17 @@ public class PlaceablePlacementValidator : RootObjectValidator<PlaceablePlacemen
             }
         }
 
+        if (Value.acceptableRiverPlatforms != null)
+        {
+            foreach (var platform in Value.acceptableRiverPlatforms)
+            {
+                if (platform == null || platform.building == null)
+                {
+                    result.AddError("PlaceablePlacement acceptable river platforms must reference a floating platform with a building.");
+                }
+            }
+        }
+
         if (Value.requiredClaimTier < 0)
         {
             result.AddError("PlaceablePlacement requiredClaimTier cannot be negative.");
@@ -67,6 +78,27 @@ public class PlaceablePlacementValidator : RootObjectValidator<PlaceablePlacemen
             Value.maxDistanceToBuildings < 0)
         {
             result.AddError("PlaceablePlacement distance constraints cannot be negative.");
+        }
+
+        if (Value.massPlaceLevelRequirements != null)
+        {
+            foreach (var requirement in Value.massPlaceLevelRequirements)
+            {
+                if (!requirement.Valid || requirement.Level < 1)
+                {
+                    result.AddError("Mass Place level requirements must reference a skill and a positive level.");
+                }
+            }
+        }
+        if (Value.massPlaceRequiredKnowledges != null)
+        {
+            foreach (var knowledge in Value.massPlaceRequiredKnowledges)
+            {
+                if (knowledge == null)
+                {
+                    result.AddError("Mass Place knowledge requirements must reference a knowledge.");
+                }
+            }
         }
 
         if (Value.selfBuffs == null)

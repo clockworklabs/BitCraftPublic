@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using BitCraft.Internationalization;
 using BitCraft.Spacetime;
 using RishUI;
@@ -33,7 +33,7 @@ namespace BitCraft.UI.Randy
             protected override Element Render() => AbstractNotification.Create(
                 isLeaving: Props.isLeaving,
                 name: I18N.DontLocalize(State.name),
-                subtitle: !State.emperorUsername.IsEmpty ? $"Ruled by {I18N.DontLocalize(State.emperorUsername)}" : default,
+                subtitle: !State.emperorUsername.IsEmpty ? $"Ruled by {{0}}|~{I18N.DontLocalize(State.emperorUsername)}" : default,
                 empireEntityId: Props.entityId);
 
             private void OnEmpireUpdate(Global.EventContext ctx, Global.EmpireState oldValue, Global.EmpireState newValue)

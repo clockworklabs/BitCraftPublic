@@ -40,7 +40,7 @@ namespace BitCraft.UI.Randy.WorldSpace
                         layer: 1,
                         hexTile: Props.hexTile,
                         name: I18N.DontLocalize(Props.name),
-                        subtitle: !string.IsNullOrEmpty(State.ownerUsername) ? $"{I18N.DontLocalize(State.ownerUsername)}'s claim".ToUpper() : string.Empty,
+                        subtitle: !string.IsNullOrEmpty(State.ownerUsername) ? $"{{0}}'s claim|~{I18N.DontLocalize(State.ownerUsername)}".ToUpper() : string.Empty,
                         tier: tier,
                         isLocalPlayerHome: Props.isLocalPlayerHome,
                         isLocalPlayerTeleport: Props.isLocalPlayerTeleport,

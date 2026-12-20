@@ -29,7 +29,7 @@ namespace BitCraft.UI.Randy
 
         protected override Element Render()
         {
-            var headerText = Props.playerName.IsEmpty ? "Your Offer" : $"{I18N.DontLocalize(Props.playerName)}'s Offer";
+            var headerText = Props.playerName.IsEmpty ? "Your Offer" : $"{{0}}'s Offer|~{I18N.DontLocalize(Props.playerName)}";
             var tradePockets = new Children();
 
             for (var i = 0; i < 6; i++)

@@ -71,7 +71,7 @@ namespace BitCraft.UI.Randy
                                         {
                                             Icon.Create(size: 3, symbol: BasicIcons.User),
                                             H4.Create(text: "Top 15 Players"),
-                                            P.Create(text: $"{State.playersCount} Players")
+                                            P.Create(text: $"{{0}} Players|~{State.playersCount}")
                                         }),
                                     ContributionsPlayersTable.Create(),
                                     SmallButton.Create(type: SmallButton.Type.Secondary, label: "See All Players", action: InspectTopPlayers)

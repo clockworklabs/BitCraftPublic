@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -77,10 +77,10 @@ namespace BitCraft.Spacetime
 
             var type = collectible.CollectibleType;
             var rarity = collectible.CollectibleRarity;
-            string str = $"<b>{collectible.Name}</b>\n{CategoryNames[type]} - <#{RarityColors[rarity]}>{rarity}</color>\n{(collectible.Locked ? "Unwithdrawable" : "Withdrawable")}";
+            string str = $"<b>{{0}}</b>\n{{1}} - <#{{2}}>{{3}}</color>\n{{4}}|~{collectible.Name}|~{CategoryNames[type]}|~{RarityColors[rarity]}|~{rarity}|~{(collectible.Locked ? "Unwithdrawable" : "Withdrawable")}";
             if (!string.IsNullOrEmpty(collectible.Description))
             {
-                str = $"{str}\n{collectible.Description}\n";
+                str = $"{{0}}\n{{1}}\n|~{str}|~{collectible.Description}";
             }
 
             return str;

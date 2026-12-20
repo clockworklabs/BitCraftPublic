@@ -1,4 +1,4 @@
-﻿using BitCraft.Spacetime;
+using BitCraft.Spacetime;
 using Motion;
 using RishUI;
 using Sappy;
@@ -44,7 +44,7 @@ namespace BitCraft.UI.Randy.WorldSpace
                     {
                         title = State.name,
                         detail1 = State.ownerUsername,
-                        detail2 = !State.timeLeft.IsEmpty ? $"Time left: {State.timeLeft}" : null,
+                        detail2 = !State.timeLeft.IsEmpty ? $"Time left: {{0}}|~{State.timeLeft}" : null,
                         icon = BasicIcons.Drop,
                         green = State.ownerEntityId == Player.LocalEntityId
                     });

@@ -91,8 +91,8 @@ namespace BitCraft.UI.Randy
                         color: quantityPromotion ? PromotionBadge.Color.Green : PromotionBadge.Color.Yellow,
                         icon: quantityPromotion ? BasicIcons.Star : BasicIcons.Tag,
                         value: quantityPromotion
-                            ? $"+{Props.info.BonusPercentage}%"
-                            : $"{Mathf.CeilToInt((Props.info.price / Props.info.basePrice - 1) * 100)}%")
+                            ? $"+{{0}}%|~{Props.info.BonusPercentage}"
+                            : $"{{0}}%|~{Mathf.CeilToInt((Props.info.price / Props.info.basePrice - 1) * 100)}")
                     : Element.Null;
 
                 return Lighting.Create(  // TODO: Should we show quantity somewhere?
@@ -259,7 +259,7 @@ namespace BitCraft.UI.Randy
                         : Element.Null,
                     H4.Create(text: priceInShards
                         ? price.ToString(CultureInfo.InvariantCulture)
-                        : $"{price:F2} USD"),
+                        : $"{{0}} USD|~{price:F2}"),
                     strikethrough
                         ? Strikethrough.Create(
                             className: new ClassName

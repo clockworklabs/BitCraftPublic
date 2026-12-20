@@ -176,6 +176,11 @@ namespace BitCraft.UI.Randy
                     return SignModal.Create(key: Props.entityId, entityId: Props.entityId);
                 }
 
+                if (description.HasCategory(BuildingCategory.Infrastructure))
+                {
+                    return InfrastructureModal.Create(key: Props.entityId, entityId: Props.entityId);
+                }
+
                 return Element.Null;
             }
         }

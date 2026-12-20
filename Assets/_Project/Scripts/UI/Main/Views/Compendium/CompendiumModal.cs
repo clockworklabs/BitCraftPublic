@@ -7,8 +7,6 @@ namespace BitCraft.UI.Randy
 {
     public partial class CompendiumModal : RishElement<CompendiumModalProps, CompendiumModalState>, IPropsListener
     {
-        private const string NotDiscoveredYetText = "<style=highlight>You haven't discovered this yet</style>";
-
         // Display order is independent of the enum values serialized in quest actions.
         private static readonly Tab[] TabOrder =
         {
@@ -37,29 +35,47 @@ namespace BitCraft.UI.Randy
                     {
                         Tab.Items => ItemsScreen.Create(
                             initialSelectedEntityId: State.selectedEntityId,
+                            initialDetailTab: State.detailTab,
+                            initialInteractionId: State.interactionId,
                             entityNavigationAction: Sappy.OnEntityNavigation),
                         Tab.Cargo => CargoScreen.Create(
                             initialSelectedEntityId: State.selectedEntityId,
+                            initialDetailTab: State.detailTab,
+                            initialInteractionId: State.interactionId,
                             entityNavigationAction: Sappy.OnEntityNavigation),
                         Tab.Creatures => CreaturesScreen.Create(
                             initialSelectedEntityId: State.selectedEntityId,
+                            initialDetailTab: State.detailTab,
+                            initialInteractionId: State.interactionId,
                             entityNavigationAction: Sappy.OnEntityNavigation),
                         Tab.Resources => ResourcesScreen.Create(
                             initialSelectedEntityId: State.selectedEntityId,
+                            initialDetailTab: State.detailTab,
+                            initialInteractionId: State.interactionId,
                             entityNavigationAction: Sappy.OnEntityNavigation),
                         Tab.Structures => StructuresScreen.Create(
                             initialSelectedEntityId: State.selectedEntityId,
+                            initialDetailTab: State.detailTab,
+                            initialInteractionId: State.interactionId,
                             entityNavigationAction: Sappy.OnEntityNavigation),
                         Tab.Collection => CollectionScreen.Create(
                             initialSelectedEntityId: State.selectedEntityId,
+                            initialDetailTab: State.detailTab,
+                            initialInteractionId: State.interactionId,
                             entityNavigationAction: Sappy.OnEntityNavigation),
                         Tab.Progression => ProgressionScreen.Create(initialSelectedId: State.selectedEntityId),
                         // Tab.Geography => GeographyScreen.Create(),
                         Tab.Knowledge => KnowledgeScreen.Create(initialSelectedEntityId: State.selectedEntityId),
                         Tab.Placeables => PlaceablesScreen.Create(
                             initialSelectedEntityId: State.selectedEntityId,
+                            initialDetailTab: State.detailTab,
+                            initialInteractionId: State.interactionId,
                             entityNavigationAction: Sappy.OnEntityNavigation),
-                        Tab.Biomes => BiomesScreen.Create(initialSelectedEntityId: State.selectedEntityId),
+                        Tab.Biomes => BiomesScreen.Create(
+                            initialSelectedEntityId: State.selectedEntityId,
+                            initialDetailTab: State.detailTab,
+                            initialInteractionId: State.interactionId,
+                            entityNavigationAction: Sappy.OnEntityNavigation),
                         // Tab.Guides => GuidesScreen.Create(),
                     }
                 });
@@ -86,6 +102,8 @@ namespace BitCraft.UI.Randy
         {
             SetTabIndex(Array.IndexOf(TabOrder, Props.initialTab));
             SetSelectedEntityId(Props.initialSelectedEntityId);
+            SetDetailTab(EntityDetailTab.Obtain);
+            SetInteractionId(0);
         }
 
         [SapTarget]
@@ -93,10 +111,12 @@ namespace BitCraft.UI.Randy
         {
             SetTabIndex(index);
             SetSelectedEntityId(0);
+            SetDetailTab(EntityDetailTab.Obtain);
+            SetInteractionId(0);
         }
 
         [SapTarget]
-        private void OnEntityNavigation(EntityType entityType, int entityId)
+        private void OnEntityNavigation(EntityType entityType, int entityId, EntityDetailTab detailTab, int interactionId)
         {
             var tab = entityType switch
             {
@@ -113,6 +133,8 @@ namespace BitCraft.UI.Randy
 
             SetTabIndex(Array.IndexOf(TabOrder, tab));
             SetSelectedEntityId(entityId);
+            SetDetailTab(detailTab);
+            SetInteractionId(interactionId);
         }
     }
 
@@ -128,5 +150,7 @@ namespace BitCraft.UI.Randy
     {
         public int tabIndex;
         public int selectedEntityId;
+        public CompendiumModal.EntityDetailTab detailTab;
+        public int interactionId;
     }
 }

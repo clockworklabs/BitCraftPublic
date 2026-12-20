@@ -1,4 +1,4 @@
-﻿using BitCraft.Spacetime;
+using BitCraft.Spacetime;
 using RishUI;
 
 namespace BitCraft.UI.Randy
@@ -24,7 +24,7 @@ namespace BitCraft.UI.Randy
                         gap: 3,
                         children: new Children
                         {
-                            H5.Create(className: "alpha-70", text: $"Level {Props.level}"),
+                            H5.Create(className: "alpha-70", text: $"Level {{0}}|~{Props.level}"),
                             H3.Create(text: State.name),
                             P.Create(className: "alpha-70", text: State.description),
                         })

@@ -5,6 +5,7 @@ pub mod building_move;
 pub mod building_repair;
 pub mod building_set_nickname;
 pub mod building_set_sign_text;
+pub mod infrastructure_refuel;
 pub mod project_site_add_materials;
 pub mod project_site_advance_project;
 pub mod project_site_cancel;

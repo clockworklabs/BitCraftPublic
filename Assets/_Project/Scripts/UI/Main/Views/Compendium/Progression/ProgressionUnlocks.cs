@@ -1,4 +1,4 @@
-﻿using RishUI;
+using RishUI;
 using Roots;
 
 namespace BitCraft.UI.Randy
@@ -51,8 +51,8 @@ namespace BitCraft.UI.Randy
                                             },
                                             children: new Children
                                             {
-                                                H6.Create(text: $"{Props.experience} / {Props.nextTarget} EXP"),
-                                                P.Create(text: $"{Props.nextTarget - Props.experience} EXP to {Props.level + 1}")
+                                                H6.Create(text: $"{{0}} / {{1}} EXP|~{Props.experience}|~{Props.nextTarget}"),
+                                                P.Create(text: $"{{0}} EXP to {{1}}|~{Props.nextTarget - Props.experience}|~{Props.level + 1}")
                                             })
                                     }),
                             }),

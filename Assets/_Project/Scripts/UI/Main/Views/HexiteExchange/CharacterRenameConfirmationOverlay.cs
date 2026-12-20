@@ -41,7 +41,7 @@ namespace BitCraft.UI.Randy
                                         {
                                             P.Create(
                                                 className: !HasValidLength(State.username) ? "text-red" : string.Empty,
-                                                text: $"Must be between {MinLength} and {MaxLength} characters long."),
+                                                text: $"Must be between {{0}} and {{1}} characters long.|~{MinLength}|~{MaxLength}"),
                                             P.Create(
                                                 className: !HasValidCharacters(State.username) ? "text-red" : string.Empty,
                                                 text: "Must not contain spaces or symbols.")

@@ -84,13 +84,13 @@ namespace BitCraft.UI.Randy
                         children: new Children
                         {
                             H5.Create(text: "Statistics"),
-                            Stat.Create(key: 1, icon: BasicIcons.Claim, label: "Claim Tier", value: $"Tier {Props.tier}"),
-                            Stat.Create(key: 2, icon: BasicIcons.User, label: "Members", value: $"{Props.membersCount}/{Props.membersMax}"),
-                            Stat.Create(key: 3, icon: BasicIcons.House, label: "Housing", value: $"{Props.housingOccupied}/{Props.housingMax}"),
-                            Stat.Create(key: 4, icon: BasicIcons.Hexagon, label: "Total Area", value: $"{Props.tilesCount}/{Props.tilesMax}"),
+                            Stat.Create(key: 1, icon: BasicIcons.Claim, label: "Claim Tier", value: $"Tier {{0}}|~{Props.tier}"),
+                            Stat.Create(key: 2, icon: BasicIcons.User, label: "Members", value: $"{{0}}/{{1}}|~{Props.membersCount}|~{Props.membersMax}"),
+                            Stat.Create(key: 3, icon: BasicIcons.House, label: "Housing", value: $"{{0}}/{{1}}|~{Props.housingOccupied}|~{Props.housingMax}"),
+                            Stat.Create(key: 4, icon: BasicIcons.Hexagon, label: "Total Area", value: $"{{0}}/{{1}}|~{Props.tilesCount}|~{Props.tilesMax}"),
                             SimpleTooltip.Create(content: Stat.Create(key: 5, icon: BasicIcons.Stability, label: "Stability", value: $"{State.rawStability:F4}"), title: "Claim Stability", text: "Average number of adjacent claimed tiles per tile (up to six neighbors). Calculated as total tile neighbors divided by total claim tiles, before the upkeep multiplier is applied. <br><br>The upkeep multiplier stays at x1.00 as long as stability is at or above 5.65.", showTip: true),
-                            SimpleTooltip.Create(content: Stat.Create(key: 7, icon: BasicIcons.Stability, label: "Stability Upkeep Multiplier", value: $"x{State.upkeepMultiplier:F2}"), title: "Stability Upkeep Multiplier", text: "Multiplies the upkeep cost of your claimed tiles. More stable claims have a lower multiplier, with a minimum of x1.00. Building upkeep is added separately.", showTip: true),
-                            Stat.Create(key: 6, icon: BasicIcons.Decrease, label: "Upkeep", value: $"-{State.maintenance} supplies/{TimeFormat.Short(ParametersDesc.Values.BuildingDecayTickMillis * 0.001f, false, true)}"),
+                            SimpleTooltip.Create(content: Stat.Create(key: 7, icon: BasicIcons.Stability, label: "Stability Upkeep Multiplier", value: $"x{{0}}|~{State.upkeepMultiplier:F2}"), title: "Stability Upkeep Multiplier", text: "Multiplies the upkeep cost of your claimed tiles. More stable claims have a lower multiplier, with a minimum of x1.00. Building upkeep is added separately.", showTip: true),
+                            Stat.Create(key: 6, icon: BasicIcons.Decrease, label: "Upkeep", value: $"-{{0}} supplies/{{1}}|~{State.maintenance}|~{TimeFormat.Short(ParametersDesc.Values.BuildingDecayTickMillis * 0.001f, false, true)}"),
                         }),
                     Props.isLocalPlayerMember || Props.suppliesCount < Props.suppliesPurchaseThreshold
                         ? SuppliesDropContainer.Create(

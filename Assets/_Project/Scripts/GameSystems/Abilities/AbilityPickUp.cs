@@ -3,8 +3,8 @@ using BitCraft.Spacetime;
 public class AbilityPickUp : AbilityPocketBase
 {
     public override string Title => IsCargo ?
-        (CargoDesc.TryGet(ItemId, out var cargoDesc) ? $"Pick Up {cargoDesc.Name}" : "Pick Up") :
-        (ItemDesc.TryGet(ItemId, out var itemDesc) ? $"Pick Up {itemDesc.Name}" : "Pick Up");
+        (CargoDesc.TryGet(ItemId, out var cargoDesc) ? $"Pick Up {{0}}|~{cargoDesc.Name}" : "Pick Up") :
+        (ItemDesc.TryGet(ItemId, out var itemDesc) ? $"Pick Up {{0}}|~{itemDesc.Name}" : "Pick Up");
 
     public AbilityPickUp(int pocketIndex, ulong owningInventoryEntityId)
     {

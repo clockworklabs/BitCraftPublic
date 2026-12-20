@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using BitCraft.Internationalization;
 using BitCraft.Spacetime;
 using RishUI;
@@ -38,7 +38,7 @@ namespace BitCraft.UI.Randy
             protected override Element Render() => AbstractNotification.Create(
                 isLeaving: Props.isLeaving,
                 name: I18N.DontLocalize(State.name),
-                subtitle: State.empireEntityId > 0 ? $"Aligned with {I18N.DontLocalize(State.empireName)}" : null,
+                subtitle: State.empireEntityId > 0 ? $"Aligned with {{0}}|~{I18N.DontLocalize(State.empireName)}" : null,
                 isHome: State.isHome,
                 empireEntityId: State.empireEntityId);
 

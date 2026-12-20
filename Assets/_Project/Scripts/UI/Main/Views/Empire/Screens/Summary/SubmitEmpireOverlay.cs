@@ -30,7 +30,7 @@ namespace BitCraft.UI.Randy
                 children: new Children
                 {
                     H4.Create(text: "Submit Empire"),
-                    P.Create(text: $"Do you want to send a request to submit {I18N.DontLocalize(State.empireName)} to another empire?"),
+                    P.Create(text: $"Do you want to send a request to submit {{0}} to another empire?|~{I18N.DontLocalize(State.empireName)}"),
                     P.Create(
                         className: "text-red",
                         text: "If the request is accepted, your empire territory will be taken over and your empire will cease to exist. This will forgo your and all your authorities’ ranks and permissions. You will not be able to undo this action as a citizen."),
@@ -70,7 +70,7 @@ namespace BitCraft.UI.Randy
                         : !State.lastUsedSearchText.IsEmpty
                             ? P.Create(
                                 className: "text-red",
-                                text: $"No empire named \"{State.lastUsedSearchText}\" found.")
+                                text: $"No empire named \"{{0}}\" found.|~{State.lastUsedSearchText}")
                             : Element.Null,
                     HStack.Create(
                         gap: 2,

@@ -303,11 +303,13 @@ public static class SubscriptionQueries
     // TODO: Continue from here - see if we can get updates about UesrModeratioState.
     private static readonly string[] StaticDataSubscriptions = new[] {
         "SELECT * FROM achievement_desc",
+        "SELECT * FROM compendium_resource_biomes",
         "SELECT * FROM alert_desc",
         "SELECT * FROM biome_desc",
         "SELECT * FROM buff_type_desc",
         "SELECT * FROM buff_desc",
         "SELECT * FROM building_desc",
+        "SELECT * FROM building_spawn_desc",
         "SELECT * FROM building_claim_desc",
         "SELECT * FROM building_portal_desc",
         "SELECT * FROM building_repairs_desc",
@@ -333,6 +335,7 @@ public static class SubscriptionQueries
         "SELECT * FROM empire_color_desc",
         "SELECT * FROM empire_icon_desc",
         "SELECT * FROM enemy_desc",
+        "SELECT * FROM enemy_ai_params_desc",
         "SELECT * FROM environment_debuff_desc",
         "SELECT * FROM equipment_desc",
         "SELECT * FROM extraction_recipe_desc",
@@ -343,12 +346,15 @@ public static class SubscriptionQueries
         "SELECT * FROM interior_portal_connections_desc",
         "SELECT * FROM interior_shape_desc",
         "SELECT * FROM interior_spawn_desc",
+        "SELECT * FROM interior_spawn_random_group_desc",
+        "SELECT * FROM interior_spawn_destroy_trigger_desc",
         "SELECT * FROM item_desc",
         "SELECT * FROM item_conversion_recipe_desc",
         "SELECT * FROM item_list_desc",
         "SELECT * FROM knowledge_scroll_desc",
         "SELECT * FROM knowledge_stat_modifier_desc",
         "SELECT * FROM loot_chest_desc",
+        "SELECT * FROM chest_rarity_desc",
         "SELECT * FROM loot_table_desc",
         "SELECT * FROM npc_desc",
         "SELECT * FROM parameters_desc",
@@ -362,6 +368,7 @@ public static class SubscriptionQueries
         "SELECT * FROM placeable_placement_desc",
         "SELECT * FROM resource_desc",
         "SELECT * FROM resource_clump_desc",
+        "SELECT * FROM resource_growth_recipe_desc",
         "SELECT * FROM resource_placement_recipe_desc",
         "SELECT * FROM secondary_knowledge_desc",
         "SELECT * FROM skill_level_knowledge_desc",
@@ -396,6 +403,9 @@ public static class SubscriptionQueries
         "SELECT * FROM quest_chain_desc",
         "SELECT * FROM building_buff_desc",
         "SELECT * FROM quest_stage_desc",
+        "SELECT * FROM quest_drop_desc",
+        "SELECT * FROM stage_rewards_desc",
+        "SELECT * FROM onboarding_reward_desc",
         "SELECT * FROM building_map_icon_desc",
     };
 
@@ -603,6 +613,7 @@ public static class SubscriptionQueries
         subscriptions.Add("SELECT * FROM deployable_disembark_event");
         subscriptions.Add("SELECT * FROM deployable_mount_event");
         subscriptions.Add("SELECT * FROM server_teleport_event");
+        subscriptions.Add($"SELECT * FROM environment_damage_event WHERE player_entity_id = {LocalPlayerEntityId}");
         subscriptions.Add($"SELECT * FROM threat_state WHERE target_entity_id = {LocalPlayerEntityId}");
 
         subscriptions.Add($"SELECT * FROM action_bar_state WHERE player_entity_id = {LocalPlayerEntityId}");
@@ -647,6 +658,7 @@ public static class SubscriptionQueries
         subscriptions.Add($"SELECT resource_state.* FROM resource_state {LocationJoin("resource_state")} WHERE location_state.chunk_index = {chunkIndex}");
         subscriptions.Add($"SELECT player_note_state.* FROM player_note_state {LocationJoin("player_note_state")} WHERE location_state.chunk_index = {chunkIndex}");
         subscriptions.Add($"SELECT light_source_state.* FROM light_source_state {LocationJoin("light_source_state")} WHERE location_state.chunk_index = {chunkIndex}");
+        subscriptions.Add($"SELECT infrastructure_fuel_state.* FROM infrastructure_fuel_state {LocationJoin("infrastructure_fuel_state")} WHERE location_state.chunk_index = {chunkIndex}");
         subscriptions.Add($"SELECT * FROM location_state WHERE location_state.chunk_index = {chunkIndex}");
         subscriptions.Add($"SELECT health_state.* FROM health_state {LocationJoin("health_state")} WHERE location_state.chunk_index = {chunkIndex}");
         subscriptions.Add($"SELECT resource_health_state.* FROM resource_health_state {LocationJoin("resource_health_state")} WHERE location_state.chunk_index = {chunkIndex}");

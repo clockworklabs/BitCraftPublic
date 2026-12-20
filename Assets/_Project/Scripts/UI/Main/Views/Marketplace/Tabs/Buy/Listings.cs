@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using BitCraft.Internationalization;
 using BitCraft.Spacetime;
@@ -146,7 +146,7 @@ namespace BitCraft.UI.Randy
                         children.Add(SmallExpandableView.Create(
                             key: (ulong)children.Count,
                             name: name,
-                            metadata: BadgeLabel.Create(badge: BasicIcons.Tag, label: $"{category.Value.Count} Listings"),
+                            metadata: BadgeLabel.Create(badge: BasicIcons.Tag, label: $"{{0}} Listings|~{category.Value.Count}"),
                             expanded: expanded,
                             onExpanded: value => SetCategoryExpanded(name, value),
                             children: VStack.Create(gap: 1, children: listings)));

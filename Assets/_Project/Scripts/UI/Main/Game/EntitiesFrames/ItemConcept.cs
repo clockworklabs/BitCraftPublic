@@ -32,11 +32,6 @@ namespace BitCraft.UI.Randy
                 );
             }
 
-            if (!item.CompendiumEntry && item.ItemListId <= 0)
-            {
-                Debug.LogError($"We should never show item {item.Name} ({Props.id}).");
-            }
-
             if (Props.showItemList && item.ItemListId > 0)
             {
                 return ItemListConcept.Create(
@@ -112,10 +107,10 @@ namespace BitCraft.UI.Randy
         public ButtonType buttonType;
 
         public TooltipAnchor? tooltipAnchor;
-        
+
         public bool hideButtonsInTooltip;
         public bool hideOpenInCompendiumInTooltip;
-        
+
         public int? listColsCount;
 
         public Action action;

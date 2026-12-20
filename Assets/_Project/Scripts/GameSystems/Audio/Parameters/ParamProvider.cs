@@ -32,11 +32,11 @@ namespace BitCraft.Audio.Params
         [SuffixLabel("sec")]
         [LabelText("Tick every")]
         protected float tickInterval;
-        
+
         [BoxGroup("Float Param", VisibleIf = "@this.ParamType == AudioParam.Type.Float && UnityEngine.Application.isPlaying")]
         [ShowInInspector, HorizontalGroup("Float Param/Top")]
         public float FloatParam { get; private set; }
-        
+
         [ShowInInspector, HorizontalGroup("Float Param/Top"), LabelText("Override")]
         private bool EnableFloatOverride { get; set; }
 
@@ -46,7 +46,7 @@ namespace BitCraft.Audio.Params
         [BoxGroup("String Param", VisibleIf = "@this.ParamType == AudioParam.Type.String && UnityEngine.Application.isPlaying")]
         [ShowInInspector, HorizontalGroup("String Param/Top")]
         public string StringParam { get; private set; }
-        
+
         [ShowInInspector, HorizontalGroup("String Param/Top"), LabelText("Override")]
         private bool EnableStringOverride { get; set; }
 
@@ -58,8 +58,8 @@ namespace BitCraft.Audio.Params
 
         [ShowInInspector, HideInEditorMode]
         public Transform Transform { get; private set; }
-        
-        
+
+
 
         public bool Enabled { get; set; }
         public bool IsDirty { get; set; }
@@ -110,8 +110,8 @@ namespace BitCraft.Audio.Params
                 Update(accumulatedTime);
                 accumulatedTime = 0;
             }
-            
-            #if UNITY_EDITOR
+
+#if UNITY_EDITOR
             if (EnableFloatOverride)
             {
                 SetParam(OverrideFloat);
@@ -121,7 +121,7 @@ namespace BitCraft.Audio.Params
             {
                 SetParam(OverrideString);
             }
-            #endif
+#endif
         }
 
         public void SetEnabled(bool enabled)

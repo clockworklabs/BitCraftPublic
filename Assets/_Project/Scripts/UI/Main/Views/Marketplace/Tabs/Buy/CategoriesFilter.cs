@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
@@ -19,7 +19,7 @@ namespace BitCraft.UI.Randy
             private ReadOnlyCollection<Tag> _readOnlyChildren;
             public ReadOnlyCollection<Tag> AllChildren => _readOnlyChildren ??= Children?.AsReadOnly();
 
-            public string WholeTag => string.IsNullOrWhiteSpace(Parent?.WholeTag) ? Name : $"{Parent.WholeTag}/{Name}";
+            public string WholeTag => string.IsNullOrWhiteSpace(Parent?.WholeTag) ? Name : $"{{0}}/{{1}}|~{Parent.WholeTag}|~{Name}";
 
             public static Tag TopLevel { get; }
 
@@ -117,9 +117,9 @@ namespace BitCraft.UI.Randy
                 }
                 else
                 {
-                    stringBuilder.AppendLine($"{indentation}{level}: {Name}");
+                    stringBuilder.AppendLine($"{{0}}{{1}}: {{2}}|~{indentation}|~{level}|~{Name}");
                     childrenLevel = level + 1;
-                    childrenIndentation = $"{indentation}    ";
+                    childrenIndentation = $"{{0}}    |~{indentation}";
                 }
 
                 if (Children != null)

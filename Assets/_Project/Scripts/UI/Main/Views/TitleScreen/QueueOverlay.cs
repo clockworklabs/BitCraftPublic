@@ -64,7 +64,7 @@ namespace BitCraft.UI.Randy
                         className: "tint-white--2",
                         spriteAddress: "UI/title-overlay-divider"),
                     P.Create(
-                        text: $"Elapsed Time of <style=highlight>{TimeFormat.Long(State.elapsedSeconds)}</style>",
+                        text: $"Elapsed Time of <style=highlight>{{0}}</style>|~{TimeFormat.Long(State.elapsedSeconds)}",
                         enableRichText: true),
                     SmallButton.Create(
                         label: State.isTransfer ? "Cancel Transfer" : "Leave",

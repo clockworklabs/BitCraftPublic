@@ -17,7 +17,7 @@ namespace BitCraft.UI.Randy
                 children: new Children
                 {
                     H4.Create(text: "Take control"),
-                    P.Create(text: $"Are you sure you want to take control of the empire? This will make you the new emperor of {Props.empireName}."),
+                    P.Create(text: $"Are you sure you want to take control of the empire? This will make you the new emperor of {{0}}.|~{Props.empireName}"),
                     VStack.Create(
                         gap: 2,
                         children: new Children

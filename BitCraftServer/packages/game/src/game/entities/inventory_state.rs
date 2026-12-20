@@ -17,6 +17,8 @@ pub struct RemoveItemResult {
 }
 
 impl InventoryState {
+    pub const DEFAULT_PLAYER_POCKET_VOLUME: i32 = 6_000;
+
     pub fn is_regional_bank(&self) -> bool {
         self.owner_entity_id == 0 && self.player_owner_entity_id != 0
     }
@@ -1058,9 +1060,13 @@ impl InventoryState {
             } else {
                 0
             };
-            discovery.acquire_item(ctx, item_stack.item_id);
             let empire_currency_amount = if coin_amount == 0 { item_stack.quantity } else { 0 };
-            InventoryState::add_to_player_wallet_and_commit(ctx, player_entity_id, coin_amount, empire_currency_amount);
+            if !InventoryState::add_to_player_wallet_and_commit(ctx, player_entity_id, coin_amount, empire_currency_amount) {
+                return false;
+            }
+            // Match inventory deposits: the quantity left is what could not be added.
+            item_stack.quantity = 0;
+            discovery.acquire_item(ctx, item_stack.item_id);
             return true;
         }
 

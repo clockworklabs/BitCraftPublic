@@ -58,7 +58,7 @@ namespace BitCraft.UI.Randy
                                 "flex-grow-1",
                                 "text-center"
                             },
-                            text: $"Members will automatically obtain this rank when they donate <b>{State.nobilityThreshold} {ItemDesc.EmpireCurrencyName}</b> to the empire.",
+                            text: $"Members will automatically obtain this rank when they donate <b>{{0}} {{1}}</b> to the empire.|~{State.nobilityThreshold}|~{ItemDesc.EmpireCurrencyName}",
                             enableRichText: true)
                         : Element.Null,
                     Global.EmpireRankState.IsCitizenRank(Props.rank)

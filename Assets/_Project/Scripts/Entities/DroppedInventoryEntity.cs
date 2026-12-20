@@ -127,7 +127,7 @@ public class DroppedInventoryEntity : MonoBehaviour, IOutline, IEntity, IWorldSp
     public string WorldSpaceTooltip_GetText()
     {
         var ip = DroppedInventoryState.Get(_entityId);
-        return $"Dropped Inventory ({ip.Inventory().Pockets.Sum(i => i.Contents?.Quantity)}) - {TimeFormat.Short(ip.SecondsLeft())}";
+        return $"Dropped Inventory ({{0}}) - {{1}}|~{ip.Inventory().Pockets.Sum(i => i.Contents?.Quantity)}|~{TimeFormat.Short(ip.SecondsLeft())}";
     }
 
     private void OnEnable()

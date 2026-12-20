@@ -6,7 +6,7 @@ using System.Linq;
 
 public class AbilityDeployableToggle : AbilityBase
 {
-    public override string Title => $"Toggle {DeployableDesc.Get(CollectibleId).Name}";
+    public override string Title => $"Toggle {{0}}|~{DeployableDesc.Get(CollectibleId).Name}";
 
     private int CollectibleId { get; set; }
 

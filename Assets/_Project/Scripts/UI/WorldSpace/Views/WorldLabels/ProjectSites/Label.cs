@@ -1,4 +1,4 @@
-﻿using BitCraft.Spacetime;
+using BitCraft.Spacetime;
 using RishUI;
 using Sappy;
 using SpacetimeDB;
@@ -35,7 +35,7 @@ namespace BitCraft.UI.Randy.WorldSpace
                     content: new WorldLabelContent
                     {
                         title = State.name,
-                        detail1 = $"{State.progress} / {State.actionsRequired}",
+                        detail1 = $"{{0}} / {{1}}|~{State.progress}|~{State.actionsRequired}",
                         badge = new SmallBadgeProps
                         {
                             icon = SimplifiedIcons.Construction,

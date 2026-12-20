@@ -1,4 +1,4 @@
-﻿using BitCraft.Spacetime;
+using BitCraft.Spacetime;
 using RishUI;
 using UnityEngine;
 using System.Linq;
@@ -17,6 +17,9 @@ namespace BitCraft.UI.Randy.WorldSpace
                 SpacetimeService.conn.Db.TeleportationEnergyState.OnUpdate += Sappy.TeleportationEnergyState_OnUpdate;
                 SpacetimeService.conn.Db.MobileEntityState.OnUpdate += Sappy.MobileEntityState_OnUpdate;
                 SpacetimeService.conn.Db.InventoryState.OnUpdate += Sappy.InventoryState_OnUpdate;
+                SpacetimeService.conn.Db.ClaimTechState.OnInsert += Sappy.ClaimTechState_OnInsert;
+                SpacetimeService.conn.Db.ClaimTechState.OnUpdate += Sappy.ClaimTechState_OnUpdate;
+                SpacetimeService.conn.Db.ClaimTechState.OnDelete += Sappy.ClaimTechState_OnDelete;
                 SpacetimeService.conn.Db.WaystoneState.OnInsert += Sappy.WaystoneState_OnInsert;
                 SpacetimeService.conn.Db.WaystoneState.OnDelete += Sappy.WaystoneState_OnDelete;
                 SpacetimeService.conn.Db.WaystoneState.OnUpdate += Sappy.WaystoneState_OnUpdate;
@@ -35,6 +38,9 @@ namespace BitCraft.UI.Randy.WorldSpace
                 SpacetimeService.conn.Db.TeleportationEnergyState.OnUpdate -= Sappy.TeleportationEnergyState_OnUpdate;
                 SpacetimeService.conn.Db.MobileEntityState.OnUpdate -= Sappy.MobileEntityState_OnUpdate;
                 SpacetimeService.conn.Db.InventoryState.OnUpdate -= Sappy.InventoryState_OnUpdate;
+                SpacetimeService.conn.Db.ClaimTechState.OnInsert -= Sappy.ClaimTechState_OnInsert;
+                SpacetimeService.conn.Db.ClaimTechState.OnUpdate -= Sappy.ClaimTechState_OnUpdate;
+                SpacetimeService.conn.Db.ClaimTechState.OnDelete -= Sappy.ClaimTechState_OnDelete;
                 SpacetimeService.conn.Db.WaystoneState.OnInsert -= Sappy.WaystoneState_OnInsert;
                 SpacetimeService.conn.Db.WaystoneState.OnDelete -= Sappy.WaystoneState_OnDelete;
                 SpacetimeService.conn.Db.WaystoneState.OnUpdate -= Sappy.WaystoneState_OnUpdate;
@@ -58,6 +64,10 @@ namespace BitCraft.UI.Randy.WorldSpace
                 {
                     SetRegionalBankCount(SpacetimeService.conn.Db.RegionalBankState.ClaimEntityId.Filter(Props.entityId).Count());
                     SetMarketplacesCount(SpacetimeService.conn.Db.MarketplaceState.ClaimEntityId.Filter(Props.entityId).Count());
+                }
+                if (!prev.HasValue || Props.entityId != prev.Value.entityId || Props.tier?.v != prev.Value.tier?.v)
+                {
+                    SetTierSubtitle(GetTierSubtitle(Props.tier, ClaimTechState.Get(Props.entityId)));
                 }
                 if (!prev.HasValue || Props.waystoneEntityId != prev.Value.waystoneEntityId)
                 {
@@ -125,7 +135,7 @@ namespace BitCraft.UI.Randy.WorldSpace
                     hexTile: Props.hexTile,
                     title: Props.name,
                     subtitle: Props.subtitle,
-                    extraSubtitle: Props.tier.HasValue ? $"{TierFormat.LongName(Props.tier.Value)} Claim" : null,
+                    extraSubtitle: State.tierSubtitle,
                     content: Props.isLocalPlayerHome || Props.isLocalPlayerTeleport || Props.hasWaystone || State.hasRegionalBank || State.hasMarketplace || State.buyingSupplies
                         ? VStack.Create(
                             gap: 3,
@@ -228,6 +238,39 @@ namespace BitCraft.UI.Randy.WorldSpace
 
                 Setup(newValue);
             }
+            [SapTarget(typeof(RemoteTableHandle<EventContext, ClaimTechState>.RowEventHandler))]
+            private void ClaimTechState_OnInsert(EventContext context, ClaimTechState row)
+            {
+                if (row.EntityId != Props.entityId) return;
+                SetTierSubtitle(GetTierSubtitle(Props.tier, row));
+            }
+            [SapTarget(typeof(RemoteTableHandle<EventContext, ClaimTechState>.UpdateEventHandler))]
+            private void ClaimTechState_OnUpdate(EventContext context, ClaimTechState prevRow, ClaimTechState newRow) => ClaimTechState_OnInsert(context, newRow);
+
+            [SapTarget(typeof(RemoteTableHandle<EventContext, ClaimTechState>.RowEventHandler))]
+            private void ClaimTechState_OnDelete(EventContext context, ClaimTechState row)
+            {
+                if (row.EntityId != Props.entityId) return;
+                SetTierSubtitle(GetTierSubtitle(Props.tier, null));
+            }
+
+            private static string GetTierSubtitle(Tier? tier, ClaimTechState research)
+            {
+                if (!tier.HasValue) return null;
+
+                var tierName = TierFormat.LongName(tier.Value);
+                if (research != null)
+                {
+                    var townshipUpgrade = ClaimTechDesc.GetTownshipUpgrade(tier.Value);
+                    if (townshipUpgrade != 0 && research.HasResearched(townshipUpgrade)) return $"{{0}} Township|~{tierName}";
+
+                    var homesteadUpgrade = ClaimTechDesc.GetHomesteadUpgrade(tier.Value);
+                    if (homesteadUpgrade != 0 && research.HasResearched(homesteadUpgrade)) return $"{{0}} Homestead|~{tierName}";
+                }
+
+                return $"{{0}} Claim|~{tierName}";
+            }
+
             [SapTarget(typeof(RemoteTableHandle<EventContext, WaystoneState>.RowEventHandler))]
             private void WaystoneState_OnInsert(EventContext context, WaystoneState row)
             {
@@ -359,6 +402,7 @@ namespace BitCraft.UI.Randy.WorldSpace
         [RishValueType]
         public struct MenuState
         {
+            public RishString tierSubtitle;
             public byte regionIndex;
             public uint queueSize;
             public float teleportDistanceCost;

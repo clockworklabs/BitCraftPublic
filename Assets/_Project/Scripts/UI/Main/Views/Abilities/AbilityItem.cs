@@ -1,4 +1,4 @@
-﻿using BitCraft.Internationalization;
+using BitCraft.Internationalization;
 using BitCraft.Spacetime;
 using RishUI;
 using Roots;
@@ -59,12 +59,12 @@ namespace BitCraft.UI.Randy
                 AbilityTypeEnum.AutoAttack => "Auto Attack",
                 AbilityTypeEnum.CombatAction => CombatActionDesc.Get(Props.desc.targetId)?.Name,
                 AbilityTypeEnum.Eat => ItemDesc.Get(Props.desc.targetId)?.Name,
-                AbilityTypeEnum.PlaceablePlace => $"Place {ItemDesc.Get(Props.desc.targetId)?.Name}",
+                AbilityTypeEnum.PlaceablePlace => $"Place {{0}}|~{ItemDesc.Get(Props.desc.targetId)?.Name}",
                 AbilityTypeEnum.Equip => ItemDesc.Get(Props.desc.targetId)?.Name,
-                AbilityTypeEnum.DeployableDeploy => $"Toggle {DeployableDesc.GetFromCollectible(Props.desc.targetId)?.Name}", // now using toggle
+                AbilityTypeEnum.DeployableDeploy => $"Toggle {{0}}|~{DeployableDesc.GetFromCollectible(Props.desc.targetId)?.Name}", // now using toggle
                 AbilityTypeEnum.Prospecting => SpacetimeService.conn.Db.ProspectingDesc.Id.Find(Props.desc.targetId).Name,
-                AbilityTypeEnum.DeployableToggle => $"Toggle {DeployableDesc.GetFromCollectible(Props.desc.targetId)?.Name}",
-                AbilityTypeEnum.EquipPreset => $"Activate Equipment Preset {Props.desc.targetId + 1}",
+                AbilityTypeEnum.DeployableToggle => $"Toggle {{0}}|~{DeployableDesc.GetFromCollectible(Props.desc.targetId)?.Name}",
+                AbilityTypeEnum.EquipPreset => $"Activate Equipment Preset {{0}}|~{Props.desc.targetId + 1}",
                 AbilityTypeEnum.Emote => EmoteDesc.Get(Props.desc.targetId)?.Name,
                 _ => "Unknown ability"
             });

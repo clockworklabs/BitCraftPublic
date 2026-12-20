@@ -437,7 +437,26 @@ public class PlayerAnimator : MonoBehaviour
 
     private void SetHomeEvent_OnInsert(EventContext _, SetHomeEvent actionEvent) => AnimateRemoteStart(actionEvent.ActorId, new Reducer.SetHome(actionEvent.Request), PlayerActionType.SetHome, actionEvent.Request.TargetEntityId);
 
-    private void PlayerDeathStartEvent_OnInsert(EventContext _, PlayerDeathStartEvent actionEvent) => AnimateRemoteStart(actionEvent.ActorId, new Reducer.PlayerDeathStart(actionEvent.Timer), PlayerActionType.Death, 0);
+    private void PlayerDeathStartEvent_OnInsert(EventContext _, PlayerDeathStartEvent actionEvent)
+    {
+        if (_player == null || _player.EntityId != actionEvent.ActorId)
+        {
+            return;
+        }
+
+        if (_player.IsLocalPlayer)
+        {
+            var movement = _player._mobileEntityBehavior;
+            movement.StopMoveNoCheck(movement.LocalFloatCoordinates);
+            movement.ClearMoveCompleteCallback();
+            ShouldStopMoveNextFrame = false;
+            TraversalAnimator.CancelBlockingTransition();
+            TraversalAnimator.StopMove();
+            LocalPlayerAction.ClearPath();
+        }
+
+        AnimateReducerStart(new Reducer.PlayerDeathStart(actionEvent.Timer), PlayerActionType.Death, PlayerActionLayer.Base, 0);
+    }
 
     private void AnimateRemoteStart(ulong actorId, Reducer reducer, PlayerActionType actionType, ulong target)
     {

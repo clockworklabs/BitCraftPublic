@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using RishUI;
 
 namespace BitCraft.UI.Randy
@@ -15,7 +15,7 @@ namespace BitCraft.UI.Randy
                     children: new Children
                     {
                         H4.Create(className: "text-center", text: "Delete Friend"),
-                        P.Create(className: "text-center", text: $"This will revoke {Props.username}’s ability to see your status and location as a friend"),
+                        P.Create(className: "text-center", text: $"This will revoke {{0}}’s ability to see your status and location as a friend|~{Props.username}"),
                         // TODO: Player container
                         HStack.Create(
                             gap: 1,

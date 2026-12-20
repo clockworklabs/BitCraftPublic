@@ -29,7 +29,7 @@ namespace BitCraft.UI.Randy
                     gap: 3,
                     children: new Children
                     {
-                        H5.Create(text: $"Rank {Props.rank + 1} roles"),
+                        H5.Create(text: $"Rank {{0}} roles|~{Props.rank + 1}"),
                         State.rankUnlocks,
                         FlexibleRTL.Create(className: "flex-grow-1"),
                         HStack.Create(
@@ -66,8 +66,8 @@ namespace BitCraft.UI.Randy
                             },
                             children: new Children
                             {
-                                P.Create(text: $"{chunkCount} Territory"),
-                                P.Create(text: rankCount == 1 ? $"{rankCount} Role" : $"{rankCount} Roles")
+                                P.Create(text: $"{{0}} Territory|~{chunkCount}"),
+                                P.Create(text: rankCount == 1 ? $"{{0}} Role|~{rankCount}" : $"{{0}} Roles|~{rankCount}")
                             }
                         ));
                     }

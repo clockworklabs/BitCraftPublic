@@ -7,7 +7,7 @@ using System.Linq;
 
 public class AbilityPlayerAddFriend : AbilityBase
 {
-    public override string Title => $"Add {I18N.DontLocalize(CensoredUserName)} to Friends";
+    public override string Title => $"Add {{0}} to Friends|~{I18N.DontLocalize(CensoredUserName)}";
 
     private ulong PlayerEntityId { get; set; }
 

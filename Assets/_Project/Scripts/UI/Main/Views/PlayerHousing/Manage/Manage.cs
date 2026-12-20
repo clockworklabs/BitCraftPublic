@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using RishUI;
 using RishUI.MemoryManagement;
 
@@ -39,21 +39,21 @@ namespace BitCraft.UI.Randy
                                     {
                                         P.Create(text: "Occupancy"),
                                         FlexibleRTL.Create(className: "flex-grow-1"),
-                                        H6.Create(text: $"{Props.occupiedSlotsCount} / {Props.totalSlotsCount} Occupied")
+                                        H6.Create(text: $"{{0}} / {{1}} Occupied|~{Props.occupiedSlotsCount}|~{Props.totalSlotsCount}")
                                     }),
                                 HStack.Create(
                                     children: new Children
                                     {
                                         P.Create(text: "Daily Income"),
                                         FlexibleRTL.Create(className: "flex-grow-1"),
-                                        H6.Create(text: $"{Props.incomePerTenant * Props.occupiedSlotsCount} Hexcoin / Day")
+                                        H6.Create(text: $"{{0}} Hexcoin / Day|~{Props.incomePerTenant * Props.occupiedSlotsCount}")
                                     }),
                                 HStack.Create(
                                     children: new Children
                                     {
                                         P.Create(text: "Daily Income"),
                                         FlexibleRTL.Create(className: "flex-grow-1"),
-                                        H6.Create(text: $"{Props.incomePerTenant} Hexcoin / Tenant")
+                                        H6.Create(text: $"{{0}} Hexcoin / Tenant|~{Props.incomePerTenant}")
                                     })
                             })),
                     ManageList.Create(entityId: Props.entityId, onOverlay: OnOverlay),

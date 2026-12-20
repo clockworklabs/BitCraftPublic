@@ -68,6 +68,13 @@ public abstract class EmoteAnimator : AbstractPlayerActionAnimator
                 player.EnableToolOverride(new List<ToolRequirement>() { new ToolRequirement { ToolType = emote.ToolType, Level = 0, Power = 0 } }, emote.ToolMeshIndex, GetLayer());
             }
 
+            // Emotes without an animation (e.g. Throw Snowball, which only carries a target tile) just hold the action slot.
+            if (string.IsNullOrEmpty(animation))
+            {
+                yield return new WaitForSeconds(Mathf.Max(0f, emote.Duration));
+                yield break;
+            }
+
             player.Animator.PlayActionAnimation(AnimatedPlayerAction.Emote, Layer);
 
             if (emote.AllowWhileMoving)

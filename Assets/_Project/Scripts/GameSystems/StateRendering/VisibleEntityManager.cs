@@ -125,6 +125,7 @@ public class VisibleEntityManager : MonoBehaviour
     private HashSet<ulong /* deployable id */> _deployablesSpawning = new HashSet<ulong>();
 
     private HashSet<ulong /* placeable id */> _placeablesSpawning = new HashSet<ulong>();
+    private HashSet<ulong /* building entity id */> _buildingsSpawning = new HashSet<ulong>();
 
 
     private HashSet<ulong /* entity id */> _droppedInventorySpawning = new HashSet<ulong>();
@@ -414,9 +415,10 @@ public class VisibleEntityManager : MonoBehaviour
         {
             var coord = GameState.Coordinates(newValue.EntityId);
             var entities = GetTileEntities(coord.ParentLargeTile);
-            if (entities != null)
+            // The building may still be waiting for its model to load.
+            if (entities != null && Buildings.TryGetValue(newValue.EntityId, out var buildingFeature))
             {
-                UpdateBuildingCanvas(Buildings[newValue.EntityId], newValue.EntityId,
+                UpdateBuildingCanvas(buildingFeature, newValue.EntityId,
                     BuildingDesc.Get(building.BuildingDescriptionId), newValue);
             }
         }
@@ -1670,6 +1672,33 @@ public class VisibleEntityManager : MonoBehaviour
 
     private void SpawnBuilding(BuildingState building, SmallHexTile coordinates)
     {
+        // Building models load on demand: if this type's model isn't loaded yet, load it and spawn
+        // when it arrives. DespawnBuilding cancels a pending spawn, and the latest state is used.
+        if (!BuildingAssetManager.IsModelLoaded(building.BuildingDescriptionId))
+        {
+            var entityId = building.EntityId;
+            if (!_buildingsSpawning.Add(entityId))
+            {
+                return;
+            }
+
+            BuildingAssetManager.LoadModel(building.BuildingDescriptionId, _ =>
+            {
+                if (!_buildingsSpawning.Remove(entityId) || !BuildingState.TryGet(entityId, out var current))
+                {
+                    return;
+                }
+
+                SpawnBuildingNow(current, coordinates);
+            });
+            return;
+        }
+
+        SpawnBuildingNow(building, coordinates);
+    }
+
+    private void SpawnBuildingNow(BuildingState building, SmallHexTile coordinates)
+    {
         var feature = CreateBuildingFeature(building, coordinates);
         Buildings[building.EntityId] = feature;
         AllOutlines[building.EntityId] = feature;
@@ -1692,6 +1721,10 @@ public class VisibleEntityManager : MonoBehaviour
         feature.FeatureEntity.EntityId = building.EntityId;
         var entity = feature.Model.AddComponent<BuildingEntity>();
         entity.EntityId = building.EntityId;
+        if (feature.Model.TryGetComponent<InfrastructureActiveVisuals>(out var visuals))
+        {
+            visuals.Initialize(building.EntityId);
+        }
 
         return feature;
     }
@@ -1747,6 +1780,7 @@ public class VisibleEntityManager : MonoBehaviour
 
     private void DespawnBuilding(ulong entityId)
     {
+        _buildingsSpawning.Remove(entityId);
         if (!Buildings.Remove(entityId, out var feature))
         {
             return;

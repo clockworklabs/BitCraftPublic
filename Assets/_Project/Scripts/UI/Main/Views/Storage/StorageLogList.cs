@@ -1,4 +1,4 @@
-﻿using BitCraft.Internationalization;
+using BitCraft.Internationalization;
 using BitCraft.Spacetime;
 using RishUI;
 using RishUI.MemoryManagement;
@@ -85,7 +85,7 @@ namespace BitCraft.UI.Randy
                     _ => throw new NotImplementedException(log.Data.GetType().ToString())
 
                 };
-                var text = $"[<style=monospace>{TimeFormat.DateTime(timestamp)}</style>] {I18N.DontLocalize(username)} {verb} {item.Quantity} {item.Name}";
+                var text = $"[<style=monospace>{{0}}</style>] {{1}} {{2}} {{3}} {{4}}|~{TimeFormat.DateTime(timestamp)}|~{I18N.DontLocalize(username)}|~{verb}|~{item.Quantity}|~{item.Name}";
                 using (ManagedContext.New())
                 {
                     SetLogs(new Children

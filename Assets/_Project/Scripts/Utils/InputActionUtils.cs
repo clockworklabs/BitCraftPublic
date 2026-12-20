@@ -102,12 +102,12 @@ namespace BitCraft
                 if (IconStringBuilder.Length > 0)
                 {
                     IconStringBuilder.Append(wrapInIconStyle
-                        ? $" <style=icon>{BasicIcons.Plus}</style> "
-                        : $" {BasicIcons.Plus} ");
+                        ? $" <style=icon>{{0}}</style> |~{BasicIcons.Plus}"
+                        : $" {{0}} |~{BasicIcons.Plus}");
                 }
                 var icon = BasicIcons.FromHotkey(hotkey);
                 IconStringBuilder.Append(wrapInIconStyle
-                    ? $"<style=icon>{icon}</style>"
+                    ? $"<style=icon>{{0}}</style>|~{icon}"
                     : icon);
             });
 

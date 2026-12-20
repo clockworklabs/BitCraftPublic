@@ -1,5 +1,4 @@
 using RishUI;
-using RishUI.MemoryManagement;
 
 
 namespace BitCraft.UI.Randy
@@ -35,29 +34,6 @@ namespace BitCraft.UI.Randy
                     });
             }
         }
-
-        [RequiresManagedContext]
-        private static Element CreateRecipeSection(RishString title, Children children, bool stretchContent = false) =>
-            VStack.Create(
-                gap: 3,
-                children: new Children
-                {
-                    H6.Create(className: "text-center", text: title),
-                    VStack.Create(
-                        className: stretchContent ? null : "align-items-center",
-                        gap: 2,
-                        children: children)
-                });
-
-        [RequiresManagedContext]
-        private static Element CreateRecipeArrow() => HStack.Create(
-            gap: 3,
-            children: new Children
-            {
-                FlexibleRTL.Create(className: "flex-grow-1"),
-                Icon.Create(size: 3, symbol: BasicIcons.ArrowDown),
-                FlexibleRTL.Create(className: "flex-grow-1")
-            });
 
         [RishValueType]
         public struct EntityDetailPanelProps

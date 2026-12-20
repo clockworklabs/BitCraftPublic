@@ -28,8 +28,8 @@ namespace BitCraft.UI.Randy
                 children: new Children
                 {
                     H4.Create(text: "Leave Empire"),
-                    P.Create(text: $"Are you sure you want to leave {I18N.DontLocalize(State.empireName)}?"),
-                    P.Create(text: $"<b>You can join {I18N.DontLocalize(State.empireName)} again via any claim aligned to the empire or any of its watchtowers.</b>", enableRichText: true),
+                    P.Create(text: $"Are you sure you want to leave {{0}}?|~{I18N.DontLocalize(State.empireName)}"),
+                    P.Create(text: $"<b>You can join {{0}} again via any claim aligned to the empire or any of its watchtowers.</b>|~{I18N.DontLocalize(State.empireName)}", enableRichText: true),
                     HStack.Create(
                         gap: 2,
                         children: new Children

@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
@@ -16,6 +16,6 @@ public class CombatCanvas : MonoBehaviour
         healthBar.maxValue = sliderMax;
         healthBar.value = sliderValue;
         healthBar.fillRect.GetComponent<Image>().color = color;
-        text.text = $"{sliderValue} / {sliderMax}";
+        text.text = $"{{0}} / {{1}}|~{sliderValue}|~{sliderMax}";
     }
 }

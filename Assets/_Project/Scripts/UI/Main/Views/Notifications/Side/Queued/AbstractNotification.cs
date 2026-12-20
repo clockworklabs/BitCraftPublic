@@ -72,7 +72,7 @@ namespace BitCraft.UI.Randy
                                             "px-2",
                                             "justify-content-center"
                                         },
-                                        children: H6.Create(text: $"{Props.index}/{Props.total}"))
+                                        children: H6.Create(text: $"{{0}}/{{1}}|~{Props.index}|~{Props.total}"))
                                 }))
                     }));
 
